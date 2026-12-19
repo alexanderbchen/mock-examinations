@@ -1,0 +1,1545 @@
+\documentclass[11pt,oneside]{amsart}
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{11pt}
+
+% ---- ONE SOURCE, TWO DOCUMENTS -------------------------------------
+% \solutionstrue  -> solutions manual (also prints the answer key)
+% \solutionsfalse -> contest booklet  (no solutions, no key)
+\newif\ifsolutions
+\solutionsfalse
+\ifsolutions
+  \newcommand{\doctype}{Solutions}
+\else
+  \newcommand{\doctype}{Problems}
+\fi
+% --------------------------------------------------------------------
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent\textbf{\underline{\emph{Solution:}}} \, }
+
+% Answer row: bold letter, roman value, breakable glue so long
+% choices wrap instead of running into the margin.
+\newcommand{\chsep}{\hspace{1em plus 1fil minus 0.25em}}
+\newcommand{\choices}[5]{%
+  \par\smallskip
+  \begin{center}
+  \textbf{(A)}\;#1\chsep\textbf{(B)}\;#2\chsep\textbf{(C)}\;#3%
+  \chsep\textbf{(D)}\;#4\chsep\textbf{(E)}\;#5
+  \end{center}
+  \par\smallskip}
+\newcommand{\ansbox}[2]{\boxed{\textbf{(#1)}\ \ #2}}
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2026 AMC 10B Mock Test \MakeUppercase{\doctype}: 2026 SSAMC 10B}
+\author{Alex Chen \qquad Ryan Gong \\\\ \underline{The 2026-2027 Shady Side Academy Math Club/Team}}
+\begin{document}
+\begin{center}
+    \textsc{1st Annual Shady Side Academy Mathematics Competition}
+\end{center}
+
+\smallskip
+
+\maketitle
+
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\smallskip
+
+\begin{enumerate}
+    \item This is a twenty-five question multiple choice test. Each question is followed by answers marked A, B, C, D and E. Only one of these is correct.
+
+    \medskip
+
+    \item Mark your answer to each problem on the \href{https://alex-chen.involve.me/2026-ssamc-10b}{SSAMC 10B Answer Form} with the letter corresponding to your chosen answer choice. Use ``blank'' to indicate the option of not answering.
+
+    \medskip
+
+    \item  SCORING: You will receive 6 points for each correct answer, 1.5 points for each problem left unanswered, and 0 points for each incorrect answer.
+
+    \medskip
+
+    \item  No aids are permitted other than scratch paper, graph paper, rulers, compass, protractors, and erasers. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problems on the test will require the use of a calculator.
+
+    \medskip
+
+    \item Figures are not necessarily drawn to scale.
+
+    \medskip
+
+    \item When you are ready, begin working on the problems. You will have 75 minutes to complete the test.
+
+    \medskip
+
+    \item Good luck! Remember not to spend too much time on any problem, and don't be discouraged if you cannot solve them. Remember that this is simply a Mock Test and is likely to be significantly more difficult than the actual AMC 10.
+\end{enumerate}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\vspace{1.5cm}
+{\Huge \textbf{2026 AMC 10B Mock: 1$^{\text{st}}$ SSAMC 10B}}\\
+\smallskip
+\ifsolutions
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+\else
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+\fi
+\vspace{1.25cm}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen, Ryan Gong, and the 2026-27 Shady Side Academy Math Team alone. All problem statements are our own; where a problem dresses up a classical result, the solution says so. This mock test is free of charge to everyone and it is for the purposes of individual study only. We would like to encourage students to discuss the problems in private and/or public domains and forums. However, \textbf{commercial use of any kind is strictly prohibited.}\\[0.5em] \textbf{Syllabus:} SSAMC 10B stays inside the official AMC 10 syllabus. Problems requiring trigonometry, logarithms, complex numbers, or conics are reserved for SSAMC 12B. No problem on this test repeats an idea used on SSAMC 10A or 12A.}}
+
+\newpage
+
+\begin{enumerate}
+
+    %==================== PROBLEM 1 ====================
+    \item[1.] Compute
+    \[
+        \frac{1}{\sqrt1+\sqrt2} + \frac{1}{\sqrt2+\sqrt3} + \cdots + \frac{1}{\sqrt{2024}+\sqrt{2025}}.
+    \]
+
+    \choices{$43$}{$44$}{$45$}{$89$}{$2024$} %B
+
+    \bigskip
+
+    \ifsolutions
+    \sol Each denominator is a sum of two square roots, and multiplying by the conjugate turns it into a difference of one:
+    \[
+        \frac{1}{\sqrt k + \sqrt{k+1}} \cdot \frac{\sqrt{k+1}-\sqrt k}{\sqrt{k+1}-\sqrt k} = \frac{\sqrt{k+1}-\sqrt k}{(k+1)-k} = \sqrt{k+1}-\sqrt k .
+    \]
+    The sum telescopes, leaving only the two ends:
+    \[
+        \sum_{k=1}^{2024}\left(\sqrt{k+1}-\sqrt k\right) = \sqrt{2025}-\sqrt 1 = 45 - 1 = \ansbox{B}{44.}
+    \]
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 2 ====================
+    \item[2.] Square $ABCD$ has side length $1$. One quarter-circle arc of radius $1$ is drawn inside the square with center $A$, and another is drawn inside the square with center $C$. What is the area of the region lying inside both quarter-disks?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=3.1,line join=round]
+        \fill[gray!25] (1,0) arc[start angle=0, end angle=90, radius=1]
+                       arc[start angle=180, end angle=270, radius=1] -- cycle;
+        \draw[thick] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+        \draw[thick] (1,0) arc[start angle=0, end angle=90, radius=1];
+        \draw[thick] (0,1) arc[start angle=180, end angle=270, radius=1];
+        \foreach \p in {(0,0),(1,0),(1,1),(0,1)} \fill \p circle (0.012);
+        \node[below left] at (0,0) {$A$};
+        \node[below right] at (1,0) {$B$};
+        \node[above right] at (1,1) {$C$};
+        \node[above left] at (0,1) {$D$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$\dfrac{\pi}{4}-\dfrac12$}{$\dfrac{\pi}{3}+1-\sqrt3$}{$\dfrac{\pi}{2}-1$}{$\dfrac{\pi}{4}$}{$\dfrac{\pi}{3}$} %C
+
+    \bigskip
+
+    \ifsolutions
+    \sol Both arcs pass through $B$ and $D$: the arc centered at $A$ because $AB = AD = 1$, and the arc centered at $C$ because $CB = CD = 1$. So the two quarter-disks meet along a lens with corners $B$ and $D$, and finding its area by integrating or by chasing circular segments is more work than the problem needs.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} The two quarter-disks \emph{cover the square}. Indeed, take a point $(x,y)$ in the square with $A$ at the origin. If $x + y \le 1$ then
+    \[
+        x^2+y^2 \le (x+y)^2 \le 1,
+    \]
+    so the point lies in the quarter-disk at $A$; and if $x+y \ge 1$, then $(1-x)+(1-y)\le 1$ and the same estimate places it in the quarter-disk at $C$.
+
+    \medskip
+
+    Now inclusion--exclusion does everything. Writing $Q_A$ and $Q_C$ for the two quarter-disks,
+    \[
+        [Q_A] + [Q_C] = [Q_A \cup Q_C] + [Q_A \cap Q_C] = [ABCD] + [Q_A\cap Q_C],
+    \]
+    so
+    \[
+        [Q_A \cap Q_C] = \frac{\pi}{4}+\frac{\pi}{4} - 1 = \ansbox{C}{\frac{\pi}{2}-1.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} Choice (B) is the area of the lens formed by two unit arcs centered at \emph{adjacent} corners, which is the same picture one step off.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 3 ====================
+    \item[3.] For how many positive integers $n$ is
+    \[
+        \frac{n+2026}{n+1}
+    \]
+    an integer?
+
+    \choices{$14$}{$15$}{$16$}{$28$}{$30$} %A
+
+    \bigskip
+
+    \ifsolutions
+    \sol Split off the part that is automatically an integer:
+    \[
+        \frac{n+2026}{n+1} = \frac{(n+1) + 2025}{n+1} = 1 + \frac{2025}{n+1}.
+    \]
+    So the fraction is an integer exactly when $n+1$ divides $2025$. Since
+    \[
+        2025 = 45^2 = 3^4\cdot 5^2 ,
+    \]
+    it has $(4+1)(2+1) = 15$ positive divisors. Every divisor is a legal value of $n+1$ except $n+1 = 1$, which would force $n = 0$. That leaves
+    \[
+        15 - 1 = \ansbox{A}{14}
+    \]
+    values of $n$.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 4 ====================
+    \item[4.] Three points are chosen independently and uniformly at random on a circle. What is the probability that the triangle they form contains the center of the circle?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.15,line join=round]
+        \draw[thick] (0,0) circle (1);
+        \coordinate (P) at (100:1);
+        \coordinate (Q) at (215:1);
+        \coordinate (Rr) at (340:1);
+        \fill[gray!22] (P)--(Q)--(Rr)--cycle;
+        \draw[thick] (P)--(Q)--(Rr)--cycle;
+        \foreach \p in {P,Q,Rr} \fill (\p) circle (0.032);
+        \fill (0,0) circle (0.032);
+        \node[below right=-1pt] at (0,0) {\small $O$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$\dfrac18$}{$\dfrac16$}{$\dfrac14$}{$\dfrac13$}{$\dfrac12$} %C
+
+    \bigskip
+
+    \ifsolutions
+    \sol Generating the three points directly leads to an arc-length computation. Generate them in two stages instead.
+
+    \medskip
+
+    First pick three random \emph{diameters} of the circle, then pick one of the two endpoints of each diameter, independently and with probability $\tfrac12$ each. The resulting three points are uniform and independent, so this is the same experiment. Condition on the three diameters; almost surely they are distinct, and they cut the circle into six arcs, with the six endpoints forming three antipodal pairs
+    \[
+        \{P, P'\}, \qquad \{Q,Q'\}, \qquad \{R,R'\}.
+    \]
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.35,line join=round]
+        \draw[thick] (0,0) circle (1);
+        \draw[gray] (100:1)--(280:1);
+        \draw[gray] (215:1)--(35:1);
+        \draw[gray] (340:1)--(160:1);
+        \foreach \a/\l/\p in {100/$P$/above, 280/$P'$/below, 215/$Q$/below left, 35/$Q'$/above right, 340/$R$/below right, 160/$R'$/left}
+            {\fill (\a:1) circle (0.03); \node[\p, scale=0.85] at (\a:1) {\l};}
+        \fill (0,0) circle (0.03);
+    \end{tikzpicture}
+    \end{center}
+
+    A triangle inscribed in a circle contains the center if and only if it is not contained in a half-plane through the center, i.e.\ if and only if the three chosen points do not all lie on one semicircle. Among the $2^3 = 8$ equally likely sign choices, exactly the two \emph{antipodal} triples
+    \[
+        (P,Q,R) \qquad\text{and}\qquad (P',Q',R')
+    \]
+    avoid lying in a common semicircle; each of the other six choices puts two points on one side of some diameter and sandwiches the third. Hence the conditional probability is $\tfrac28$ for every choice of diameters, and therefore
+    \[
+        \Pr = \frac{2}{8} = \ansbox{C}{\frac14.}
+    \]
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 5 ====================
+    \item[5.] Real numbers $a$, $b$, and $c$ satisfy
+    \[
+        a+b+c = 6, \qquad a^2+b^2+c^2 = 14, \qquad a^3+b^3+c^3 = 36 .
+    \]
+    Compute $a^4+b^4+c^4$.
+
+    \choices{$70$}{$82$}{$90$}{$94$}{$98$} %E
+
+    \bigskip
+
+    \ifsolutions
+    \sol Chase the elementary symmetric functions $e_1 = a+b+c$, $e_2 = ab+bc+ca$, $e_3 = abc$. From the first two conditions,
+    \[
+        e_2 = \frac{e_1^2 - \left(a^2+b^2+c^2\right)}{2} = \frac{36-14}{2} = 11 ,
+    \]
+    and the identity $a^3+b^3+c^3 = e_1^3 - 3e_1e_2 + 3e_3$ gives
+    \[
+        36 = 216 - 198 + 3e_3 \qquad\Longrightarrow\qquad e_3 = 6 .
+    \]
+
+    \medskip
+
+    So $a$, $b$, $c$ are the roots of
+    \[
+        t^3 - 6t^2 + 11t - 6 = (t-1)(t-2)(t-3),
+    \]
+    that is, $\{a,b,c\} = \{1,2,3\}$ in some order. Therefore
+    \[
+        a^4+b^4+c^4 = 1 + 16 + 81 = \ansbox{E}{98.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} One can also finish without factoring, using Newton's identity $p_4 = e_1p_3 - e_2p_2 + e_3p_1 = 216 - 154 + 36 = 98$.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 6 ====================
+    \item[6.] Two circles have radii $5$ and $12$, and their centers are $13$ apart. Find the length of their common chord.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.30,line join=round]
+        \draw[thick] (0,0) circle (5);
+        \draw[thick] (13,0) circle (12);
+        \draw[dashed,gray] (0,0)--(13,0);
+        \draw[very thick] (1.9231,4.6154)--(1.9231,-4.6154);
+        \fill (0,0) circle (0.22) node[below left=-1pt] {\small $O_1$};
+        \fill (13,0) circle (0.22) node[below right=-1pt] {\small $O_2$};
+        \fill (1.9231,4.6154) circle (0.22) node[above right=-2pt] {\small $X$};
+        \fill (1.9231,-4.6154) circle (0.22) node[below right=-2pt] {\small $Y$};
+        \node at (-1.5,2.9) {\small $5$};
+        \node at (8.0,6.9) {\small $12$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$\dfrac{60}{13}$}{$\dfrac{120}{13}$}{$10$}{$\dfrac{144}{13}$}{$\dfrac{240}{13}$} %B
+
+    \bigskip
+
+    \ifsolutions
+    \sol Let the circles have centers $O_1$, $O_2$ and meet at $X$ and $Y$. The common chord $\overline{XY}$ is perpendicular to $\overline{O_1O_2}$ and is bisected by it, so everything reduces to one triangle.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} Look at $\triangle O_1XO_2$. Its sides are
+    \[
+        O_1X = 5, \qquad O_2X = 12, \qquad O_1O_2 = 13,
+    \]
+    and $5^2+12^2 = 13^2$, so the angle at $X$ is right. The numbers in the problem were chosen to make the triangle of radii a $5$-$12$-$13$ triangle.
+
+    \medskip
+
+    In a right triangle the altitude to the hypotenuse has length $\dfrac{\text{leg}\cdot\text{leg}}{\text{hypotenuse}}$. Here that altitude is exactly the distance from $X$ to line $O_1O_2$, which is half the chord:
+    \[
+        \frac{XY}{2} = \frac{5\cdot 12}{13} = \frac{60}{13} \qquad\Longrightarrow\qquad XY = \ansbox{B}{\frac{120}{13}.}
+    \]
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 7 ====================
+    \item[7.] Compute the sum of all positive integers $n$ for which $n^2+2n+2026$ is a perfect square.
+
+    \choices{$750$}{$1011$}{$1738$}{$1761$}{$2025$} %D
+
+    \bigskip
+
+    \ifsolutions
+    \sol Complete the square. If $n^2+2n+2026 = k^2$ for a positive integer $k$, then
+    \[
+        (n+1)^2 + 2025 = k^2 \qquad\Longrightarrow\qquad \left(k-n-1\right)\left(k+n+1\right) = 2025 .
+    \]
+    Write $d = k-n-1$ and $e = k+n+1$, so $de = 2025$ and
+    \[
+        n+1 = \frac{e-d}{2}, \qquad k = \frac{e+d}{2}.
+    \]
+    Since $2025$ is odd, $d$ and $e$ are both odd, so $\tfrac{e\pm d}{2}$ are automatically integers; and $n \ge 1$ forces $e > d$.
+
+    \medskip
+
+    So the solutions correspond exactly to the factorizations $2025 = de$ with $d < e$. As $2025 = 3^4\cdot 5^2$ has $15$ divisors, there are $\tfrac{15-1}{2} = 7$ such factorizations (the middle one, $45\cdot 45$, is excluded because it gives $n = -1$):
+    \[
+        \begin{array}{c|ccccccc}
+            (d,e) & (1,2025) & (3,675) & (5,405) & (9,225) & (15,135) & (25,81) & (27,75) \\\hline
+            n = \tfrac{e-d}{2}-1 & 1011 & 335 & 199 & 107 & 59 & 27 & 23
+        \end{array}
+    \]
+    Adding,
+    \[
+        1011+335+199+107+59+27+23 = \ansbox{D}{1761.}
+    \]
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 8 ====================
+    \item[8.] The numbers $1, 2, \dots, 8$ are split into four pairs uniformly at random. What is the probability that every pair has an odd sum?
+
+    \choices{$\dfrac{8}{105}$}{$\dfrac{8}{35}$}{$\dfrac27$}{$\dfrac{8}{21}$}{$\dfrac12$} %B
+
+    \bigskip
+
+    \ifsolutions
+    \sol A pair has an odd sum exactly when it contains one odd and one even number. Since there are four odd and four even numbers, the favorable pairings are precisely the perfect matchings between the odds and the evens: line up the odds and send them to the evens bijectively, giving $4! = 24$ favorable pairings.
+
+    \medskip
+
+    For the total, pair up the smallest unpaired number repeatedly:
+    \[
+        7\cdot 5\cdot 3\cdot 1 = 105 .
+    \]
+    Therefore
+    \[
+        \Pr = \frac{24}{105} = \ansbox{B}{\frac{8}{35}.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} A faster route avoids counting the total. Deal with the odd numbers one at a time: the partner of $1$ is even with probability $\tfrac47$; given that, the partner of the next unpaired odd number is even with probability $\tfrac35$, then $\tfrac23$, then $\tfrac11$. Multiplying,
+    \[
+        \frac47\cdot\frac35\cdot\frac23\cdot 1 = \frac{8}{35}.
+    \]
+    \fi
+
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 9 ====================
+    \item[9.] Compute
+    \[
+        \sqrt[3]{2+\sqrt5} + \sqrt[3]{2-\sqrt5} .
+    \]
+
+    \choices{$1$}{$\sqrt5-1$}{$\sqrt[3]{4}$}{$2$}{$4$} %A
+
+    \bigskip
+
+    \ifsolutions
+    \sol Denesting the two radicals separately is possible but unpleasant. Name the whole expression and cube it.
+
+    \medskip
+
+    Let $t = u+v$ where $u = \sqrt[3]{2+\sqrt5}$ and $v = \sqrt[3]{2-\sqrt5}$ (note $v < 0$, since $2 < \sqrt5$). Then
+    \[
+        u^3+v^3 = \left(2+\sqrt5\right)+\left(2-\sqrt5\right) = 4, \qquad uv = \sqrt[3]{\left(2+\sqrt5\right)\left(2-\sqrt5\right)} = \sqrt[3]{-1} = -1 .
+    \]
+    The conjugate radicals multiply to something trivial, which is the whole point of the problem. Now
+    \[
+        t^3 = (u+v)^3 = u^3+v^3+3uv(u+v) = 4 - 3t ,
+    \]
+    so $t^3+3t-4 = 0$. Factoring,
+    \[
+        t^3+3t-4 = (t-1)\left(t^2+t+4\right),
+    \]
+    and $t^2+t+4$ has discriminant $1-16 < 0$, so it has no real roots. As $t$ is real,
+    \[
+        t = \ansbox{A}{1.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} The two cube roots are $\varphi = \tfrac{1+\sqrt5}{2}$ and $-\tfrac1\varphi$, whose difference of reciprocals is the golden ratio identity $\varphi - \tfrac1\varphi = 1$.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 10 ====================
+    \item[10.] Two circles of radii $1$ and $2$ are externally tangent at $T$. A line tangent to both circles touches the smaller one at $P$ and the larger one at $Q$. Find the radius of the circle passing through $P$, $Q$, and $T$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.15,line join=round]
+        \draw[thick] (-1.2,0)--(4.3,0);
+        \draw[thick] (0,1) circle (1);
+        \draw[thick] (2.8284,2) circle (2);
+        \draw[gray] (0,1)--(2.8284,2);
+        \fill (0,0) circle (0.042) node[below] {\small $P$};
+        \fill (2.8284,0) circle (0.042) node[below] {\small $Q$};
+        \fill (0.9428,1.3333) circle (0.042);
+        \draw[gray,thin] (0.82,1.51)--(0.62,1.79);
+        \node[scale=0.9] at (0.53,1.94) {$T$};
+        \fill (0,1) circle (0.035) node[left=1pt] {\small $O_1$};
+        \fill (2.8284,2) circle (0.035) node[above=1pt] {\small $O_2$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$1$}{$\dfrac43$}{$\sqrt2$}{$\dfrac32$}{$2\sqrt2$} %C
+
+    \bigskip
+
+    \ifsolutions
+    \sol Two facts are needed, and the second one does almost all of the work.
+
+    \medskip
+
+    \noindent\textbf{First, the length $PQ$.} The centers sit at heights $1$ and $2$ above the tangent line, at distance $1+2 = 3$ apart, and $\overline{PQ}$ is the horizontal separation of the two feet. So
+    \[
+        PQ^2 = 3^2 - (2-1)^2 = 8, \qquad PQ = 2\sqrt2 .
+    \]
+
+    \medskip
+
+    \noindent\textbf{Second, the angle at $T$.} Draw the common tangent at $T$ and let it meet line $PQ$ at $M$. Tangents from $M$ to the small circle give $MP = MT$, and tangents from $M$ to the large circle give $MQ = MT$. Hence
+    \[
+        MP = MT = MQ ,
+    \]
+    so $M$ is the midpoint of $\overline{PQ}$ and $T$ lies on the circle with diameter $\overline{PQ}$. In particular $\angle PTQ = 90^\circ$, and the circle through $P$, $Q$, $T$ is exactly the circle with diameter $\overline{PQ}$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=1.15,line join=round]
+        \draw[thick] (-1.2,0)--(4.3,0);
+        \draw[thick] (0,1) circle (1);
+        \draw[thick] (2.8284,2) circle (2);
+        \draw[dashed] (1.4142,0) circle (1.4142);
+        \draw[gray] (0.9428,1.3333)--(1.4142,0);
+        \draw[thick] (0,0)--(0.9428,1.3333)--(2.8284,0);
+        \fill (0,0) circle (0.042) node[below] {\small $P$};
+        \fill (2.8284,0) circle (0.042) node[below] {\small $Q$};
+        \fill (0.9428,1.3333) circle (0.042);
+        \draw[gray,thin] (0.82,1.51)--(0.62,1.79);
+        \node[scale=0.9] at (0.53,1.94) {$T$};
+        \fill (1.4142,0) circle (0.042) node[below] {\small $M$};
+    \end{tikzpicture}
+    \end{center}
+
+    Therefore the radius is
+    \[
+        \frac{PQ}{2} = \ansbox{C}{\sqrt2.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} Choice (E) is $PQ$ itself, the diameter. Nothing in the argument used the specific radii, so the same proof shows $\angle PTQ = 90^\circ$ always: the circumradius is $\sqrt{r_1r_2}$, the geometric mean.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 11 ====================
+    \item[11.] An isosceles trapezoid has an inscribed circle of radius $3$, and its area is $60$. Find the length of its longer base.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.62,line join=round]
+        % schematic tangential isosceles trapezoid: bases 9 and 4, legs 6.5, height 6, r=3
+        \coordinate (Bb) at (0,0);
+        \coordinate (Cc) at (9,0);
+        \coordinate (Dd) at (6.5,6);
+        \coordinate (Aa) at (2.5,6);
+        \draw[thick] (Bb)--(Cc)--(Dd)--(Aa)--cycle;
+        \draw[thick] (4.5,3) circle (3);
+        \fill (4.5,3) circle (0.09);
+        \draw[dashed,gray] (4.5,3)--(4.5,0);
+        \node at (4.95,1.4) {\small $3$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$8$}{$10$}{$12$}{$16$}{$18$} %E
+
+    \bigskip
+
+    \ifsolutions
+    \sol Three standard facts about a tangential polygon, applied in order, pin everything down.
+
+    \medskip
+
+    \noindent\textbf{(1) Area $=rs$.} Join the incenter to each vertex. The trapezoid splits into four triangles, one per side, each with height $r$ to that side, so
+    \[
+        [\,\text{trapezoid}\,] = \tfrac12 r \cdot (\text{perimeter}) = r s ,
+    \]
+    where $s$ is the semiperimeter. Hence $60 = 3s$, so $s = 20$ and the perimeter is $40$.
+
+    \medskip
+
+    \noindent\textbf{(2) Pitot.} Equal tangent lengths from each vertex give
+    \[
+        b_1 + b_2 = \ell_1+\ell_2
+    \]
+    for the two bases and two legs. Both sides therefore equal $s = 20$, and since the trapezoid is isosceles each leg is $10$.
+
+    \medskip
+
+    \noindent\textbf{(3) The height is $2r$.} The circle is tangent to both parallel sides, so they are a distance $2r = 6$ apart.
+
+    \medskip
+
+    Now drop perpendiculars from the ends of the shorter base to the longer one. Each cuts off a right triangle with hypotenuse $10$ (the leg) and vertical side $6$ (the height), so its horizontal side is $\sqrt{100-36} = 8$. Those two horizontal pieces account for the difference of the bases:
+    \[
+        b_1 - b_2 = 2\cdot 8 = 16, \qquad b_1+b_2 = 20 ,
+    \]
+    so $b_1 = \ansbox{E}{18}$ and $b_2 = 2$.
+
+    \medskip
+
+    \noindent\textbf{Note:} Choices (B) and (D) are the leg and the difference of the bases, both of which appear along the way.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 12 ====================
+    \item[12.] The numbers $1, 2, \dots, 9$ are placed in the nine cells of a $3\times 3$ grid, one number per cell, so that every row increases from left to right and every column increases from top to bottom. How many such arrangements are there?
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.58,line join=round]
+        \draw[thick] (0,0) grid (3,3);
+        \foreach \x/\y/\v in {0/2/1, 1/2/2, 2/2/5, 0/1/3, 1/1/4, 2/1/6, 0/0/7, 1/0/8, 2/0/9}
+            \node at (\x+0.5,\y+0.5) {$\v$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$36$}{$40$}{$42$}{$56$}{$70$} %C
+
+    \bigskip
+
+    \ifsolutions
+    \sol Insert the numbers in increasing order and watch the shape of the filled region.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} At every stage, the set of filled cells is exactly a \emph{staircase}: left-justified in every row, with row lengths weakly decreasing from top to bottom. This is because a cell can be filled only after the cell to its left and the cell above it are filled, those holding smaller numbers. Conversely, any such staircase can be extended in one step at any cell whose left and upper neighbors are present.
+
+    \medskip
+
+    So an arrangement is the same thing as a path from the empty grid to the full grid, adding one cell at a time and staying a staircase throughout. Record a staircase by its row lengths $(a,b,c)$ with $3 \ge a \ge b \ge c \ge 0$, and let $N(a,b,c)$ count the paths reaching it. Then $N$ satisfies
+    \[
+        N(a,b,c) = N(a-1,b,c)+N(a,b-1,c)+N(a,b,c-1),
+    \]
+    where a term is dropped if it violates $a\ge b\ge c$. Starting from $N(0,0,0)=1$:
+    \[
+        \begin{array}{c|cccccc}
+            \text{cells} & \multicolumn{6}{c}{\text{shape}: N}\\\hline
+            1 & (1,0,0)\!:\!1 &&&&&\\
+            2 & (2,0,0)\!:\!1 & (1,1,0)\!:\!1 &&&&\\
+            3 & (3,0,0)\!:\!1 & (2,1,0)\!:\!2 & (1,1,1)\!:\!1 &&&\\
+            4 & (3,1,0)\!:\!3 & (2,2,0)\!:\!2 & (2,1,1)\!:\!3 &&&\\
+            5 & (3,2,0)\!:\!5 & (3,1,1)\!:\!6 & (2,2,1)\!:\!5 &&&\\
+            6 & (3,3,0)\!:\!5 & (3,2,1)\!:\!16 & (2,2,2)\!:\!5 &&&\\
+            7 & (3,3,1)\!:\!21 & (3,2,2)\!:\!21 &&&&\\
+            8 & (3,3,2)\!:\!42 &&&&&\\
+            9 & (3,3,3)\!:\!42 &&&&&
+        \end{array}
+    \]
+    The last cell added must be the bottom-right one, so $N(3,3,3) = N(3,3,2) = \ansbox{C}{42.}$
+
+    \medskip
+
+    \noindent\textbf{Note:} These arrangements are the standard Young tableaux of shape $3\times 3$, and the hook length formula gives
+    \[
+        \frac{9!}{5\cdot4\cdot3\cdot4\cdot3\cdot2\cdot3\cdot2\cdot1} = \frac{362880}{8640} = 42 .
+    \]
+    The same count for a $2\times n$ grid is the Catalan number $C_n$, so the coincidence $42 = C_5$ is an accident of small numbers rather than a pattern.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 13 ====================
+    \item[13.] Let $a$, $b$, and $c$ be the three roots of
+    \[
+        x^3 - x - 1 = 0 .
+    \]
+    Compute
+    \[
+        \frac{1+a}{1-a} + \frac{1+b}{1-b} + \frac{1+c}{1-c} .
+    \]
+
+    \choices{$-7$}{$-3$}{$-1$}{$1$}{$7$} %A
+
+    \bigskip
+
+    \ifsolutions
+    \sol Expanding each fraction into symmetric functions of $a,b,c$ works, but there is a cleaner route: the three quantities being added are themselves the roots of a cubic we can construct.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} The map
+    \[
+        y = \frac{1+x}{1-x} \qquad\Longleftrightarrow\qquad x = \frac{y-1}{y+1}
+    \]
+    is its own inverse and sends the roots of the given cubic to the three numbers we want to add. So substitute $x = \tfrac{y-1}{y+1}$ into $x^3-x-1 = 0$ and clear denominators by multiplying by $(y+1)^3$:
+    \[
+        (y-1)^3 - (y-1)(y+1)^2 - (y+1)^3 = 0 .
+    \]
+    Expanding the three pieces,
+    \begin{align*}
+        (y-1)^3 &= y^3-3y^2+3y-1, \\
+        (y-1)(y+1)^2 &= y^3+y^2-y-1, \\
+        (y+1)^3 &= y^3+3y^2+3y+1,
+    \end{align*}
+    so the equation becomes
+    \[
+        -y^3 - 7y^2 + y - 1 = 0 \qquad\Longleftrightarrow\qquad y^3+7y^2-y+1 = 0 .
+    \]
+
+    \medskip
+
+    None of $a,b,c$ equals $1$ (since $1^3-1-1 \ne 0$), so all three images are finite and they are exactly the three roots of this new cubic. Vieta gives their sum:
+    \[
+        \frac{1+a}{1-a}+\frac{1+b}{1-b}+\frac{1+c}{1-c} = -\frac{7}{1} = \ansbox{A}{-7.}
+    \]
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 14 ====================
+    \item[14.] For how many positive integers $n \le 2026$ is the sum of all positive divisors of $n$ odd?
+
+    \choices{$45$}{$63$}{$74$}{$76$}{$90$} %D
+
+    \bigskip
+
+    \ifsolutions
+    \sol Write $\sigma(n)$ for the sum of divisors. It is multiplicative, so factor $n = 2^{a}p_1^{e_1}\cdots p_k^{e_k}$ with the $p_i$ odd and test one prime power at a time:
+    \[
+        \sigma\!\left(2^{a}\right) = 2^{a+1}-1 \ \ \text{is always odd}, \qquad
+        \sigma\!\left(p^{e}\right) = 1+p+\cdots+p^{e} \equiv e+1 \pmod 2 ,
+    \]
+    the second because each of the $e+1$ terms is odd. So $\sigma(n)$ is odd exactly when every odd prime occurs to an even exponent, that is,
+    \[
+        n = 2^{a}m^2 \qquad\text{with } m \text{ odd}.
+    \]
+    Splitting on the parity of $a$ turns this into a clean description:
+    \[
+        \sigma(n) \text{ odd} \iff n \text{ is a perfect square or twice a perfect square.}
+    \]
+
+    \medskip
+
+    Now count up to $2026$. Perfect squares: $45^2 = 2025$, so there are $45$ of them. Twice a square: $2m^2 \le 2026$ means $m^2 \le 1013$, and $31^2 = 961$ while $32^2 = 1024$, so there are $31$. The two families are disjoint, since a square has even $v_2$ and twice a square has odd $v_2$. Hence
+    \[
+        45+31 = \ansbox{D}{76.}
+    \]
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 15 ====================
+    \item[15.] In right triangle $ABC$ the right angle is at $A$, and the altitude from $A$ meets $\overline{BC}$ at $H$. The incircle of $\triangle ABH$ has radius $3$ and the incircle of $\triangle ACH$ has radius $4$. Find the inradius of $\triangle ABC$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.28,line join=round]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (0,15);
+        \coordinate (C) at (20,0);
+        \coordinate (H) at (7.2,9.6);
+        \draw[thick] (A)--(B)--(C)--cycle;
+        \draw[thick] (A)--(H);
+        \draw (3,9) circle (3);
+        \draw (8,4) circle (4);
+        \draw (0,1.1)--(1.1,1.1)--(1.1,0);
+        \fill (A) circle (0.26) node[below left] {$A$};
+        \fill (B) circle (0.26) node[above left] {$B$};
+        \fill (C) circle (0.26) node[below right] {$C$};
+        \fill (H) circle (0.26) node[above right=-1pt] {$H$};
+        \node at (3,9) {\small $3$};
+        \node at (8,4) {\small $4$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$\dfrac{12}{5}$}{$5$}{$6$}{$7$}{$12$} %B
+
+    \bigskip
+
+    \ifsolutions
+    \sol The altitude from the right angle creates two triangles similar to the original, and inradius scales like length under similarity. That is the entire problem.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} Write $a = BC$, $b = CA$, $c = AB$, and let $r$, $r_1$, $r_2$ be the inradii of $\triangle ABC$, $\triangle ABH$, $\triangle ACH$. Since $\angle AHB = \angle BAC = 90^\circ$ and the two triangles share the angle at $B$,
+    \[
+        \triangle HBA \sim \triangle ABC \qquad\text{with ratio } \frac{AB}{BC} = \frac ca ,
+    \]
+    and likewise $\triangle HAC \sim \triangle ABC$ with ratio $\dfrac{AC}{BC} = \dfrac ba$. Corresponding lengths scale, so
+    \[
+        r_1 = r\cdot\frac ca, \qquad r_2 = r\cdot \frac ba .
+    \]
+
+    \medskip
+
+    Now the Pythagorean theorem does the rest, because $b^2+c^2 = a^2$:
+    \[
+        r_1^2 + r_2^2 = r^2\cdot\frac{b^2+c^2}{a^2} = r^2 .
+    \]
+    The inradii of the three triangles form a right triangle of their own. Hence
+    \[
+        r = \sqrt{3^2+4^2} = \ansbox{B}{5.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} Choice (D) is $r_1+r_2$. The relation forces the original triangle to be similar to a $3$-$4$-$5$ triangle, and indeed the unique triangle here has legs $15$ and $20$ with hypotenuse $25$; its two sub-triangles are $9$-$12$-$15$ and $12$-$16$-$20$.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 16 ====================
+    \item[16.] Real numbers $x$ and $y$ satisfy
+    \[
+        x^3-3x^2+5x = 1, \qquad y^3-3y^2+5y = 5 .
+    \]
+    Compute $x+y$.
+
+    \choices{$-2$}{$-1$}{$1$}{$2$}{$3$} %D
+
+    \bigskip
+
+    \ifsolutions
+    \sol Neither cubic factors, and solving them individually is hopeless. But the two right-hand sides average to $3$, which is a hint: recenter the variable at the inflection point $x = 1$.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} Let $f(t) = t^3-3t^2+5t$. Then
+    \[
+        f(t) = (t-1)^3 + 2(t-1) + 3 ,
+    \]
+    which one checks by expanding $(t-1)^3 = t^3-3t^2+3t-1$ and adding $2t-2+3$. Setting $u = x-1$ and $v = y-1$, the two equations become
+    \[
+        u^3+2u = -2, \qquad v^3+2v = 2 .
+    \]
+
+    \medskip
+
+    Let $g(t) = t^3+2t$. It is strictly increasing (its derivative $3t^2+2$ is positive, or simply note that $t\mapsto t^3$ and $t \mapsto 2t$ both increase), so it is injective; and it is odd, since $g(-t) = -g(t)$. From $g(u) = -2$ we get $g(-u) = 2 = g(v)$, and injectivity forces
+    \[
+        v = -u .
+    \]
+    Therefore $u+v = 0$, and
+    \[
+        x+y = (u+1)+(v+1) = \ansbox{D}{2.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} Nothing was needed about the actual values, which are irrational: $x \approx 0.2291$ and $y \approx 1.7709$. The graph of $f$ is symmetric about the point $(1,3)$, and the two given values $1$ and $5$ are symmetric about $3$.
+    \fi
+
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 17 ====================
+    \item[17.] How many functions $f$ from $\{1,2,\dots,7\}$ to itself satisfy
+    \[
+        f\!\left(f(n)\right) = f(n)
+    \]
+    for every $n$ in $\{1,2,\dots,7\}$?
+
+    \choices{$1057$}{$4102$}{$6231$}{$6321$}{$6322$} %E
+
+    \bigskip
+
+    \ifsolutions
+    \sol Read the condition as a statement about the image rather than about individual values.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} Let $S = f\!\left(\{1,\dots,7\}\right)$ be the image. Every element of $S$ has the form $f(n)$, and the condition says $f\!\left(f(n)\right) = f(n)$, i.e.
+    \[
+        f(s) = s \qquad\text{for every } s \in S .
+    \]
+    So $S$ is exactly the set of fixed points, and $f$ is the identity on $S$ while sending everything outside $S$ somewhere into $S$.
+
+    \medskip
+
+    Conversely, pick any nonempty $S \subseteq \{1,\dots,7\}$ and any function from the complement of $S$ into $S$, and define $f$ to be the identity on $S$. Then every value of $f$ lies in $S$ and is fixed, so $f\circ f = f$. Distinct choices give distinct functions, and $S$ is recovered as the image, so the correspondence is a bijection.
+
+    \medskip
+
+    If $|S| = k$ there are $\binom7k$ choices of $S$ and $k^{7-k}$ choices of the map on the remaining $7-k$ elements. Therefore the count is
+    \[
+        \sum_{k=1}^{7}\binom 7k k^{\,7-k}
+        = \underbrace{7\cdot 1}_{k=1} + \underbrace{21\cdot 32}_{k=2} + \underbrace{35\cdot 81}_{k=3} + \underbrace{35\cdot 64}_{k=4} + \underbrace{21\cdot 25}_{k=5} + \underbrace{7\cdot 6}_{k=6} + \underbrace{1\cdot 1}_{k=7} ,
+    \]
+    which is
+    \[
+        7 + 672 + 2835 + 2240 + 525 + 42 + 1 = \ansbox{E}{6322.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} Choice (D) is what one gets by forgetting the identity function ($k=7$), and choice (A) is the answer to the same question for $\{1,\dots,6\}$.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 18 ====================
+    \item[18.] Points $A$, $B$, and $C$ lie on a circle with
+    \[
+        AB = 4, \qquad BC = 10 ,
+    \]
+    and $M$ is the midpoint of the arc $AC$ that contains $B$. Let $F$ be the foot of the perpendicular from $M$ to $\overline{BC}$. Find $CF$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.52,line join=round]
+        \draw[thick] (0,0) circle (6);
+        \draw[thick] (1.0596,5.9057)--(4.5361,3.9273)--(1.8541,-5.7063);
+        \draw[thick] (5.9860,0.4095)--(3.7315,1.0372);
+        \draw (3.6108,0.6037)--(4.0443,0.4830)--(4.1650,0.9165);
+        \foreach \p/\l/\pos in {{(1.0596,5.9057)}/$A$/above left, {(4.5361,3.9273)}/$B$/above right,
+                                {(1.8541,-5.7063)}/$C$/below, {(5.9860,0.4095)}/$M$/right,
+                                {(3.7315,1.0372)}/$F$/below left}
+            {\fill \p circle (0.13); \node[\pos] at \p {\l};}
+        \node at (3.15,5.53) {\small $4$};
+        \node at (3.97,-1.10) {\small $10$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$3$}{$5$}{$6$}{$\dfrac{13}{2}$}{$7$} %E
+
+    \bigskip
+
+    \ifsolutions
+    \sol The radius of the circle is never given, which is the tell: the answer cannot depend on it, so no computation with lengths in the circle can be the intended route.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} Mark the point $N$ on segment $\overline{BC}$ with
+    \[
+        CN = AB = 4 .
+    \]
+    We claim $MN = MB$, which immediately finishes the problem: the perpendicular from $M$ to $\overline{BC}$ then meets it at the midpoint of $\overline{BN}$, because $\triangle MBN$ is isosceles.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.62,line join=round]
+        \draw[thick] (0,0) circle (6);
+        \draw[thick] (1.0596,5.9057)--(4.5361,3.9273)--(1.8541,-5.7063);
+        \draw[thick] (5.9860,0.4095)--(3.7315,1.0372);
+        \draw[dashed] (5.9860,0.4095)--(1.0596,5.9057);
+        \draw[dashed] (5.9860,0.4095)--(1.8541,-5.7063);
+        \draw[dashed] (5.9860,0.4095)--(4.5361,3.9273);
+        \draw[dashed] (5.9860,0.4095)--(2.9269,-1.8529);
+        \draw (3.6108,0.6037)--(4.0443,0.4830)--(4.1650,0.9165);
+        \foreach \p/\l/\pos in {{(1.0596,5.9057)}/$A$/above left, {(4.5361,3.9273)}/$B$/above right,
+                                {(1.8541,-5.7063)}/$C$/below, {(5.9860,0.4095)}/$M$/right,
+                                {(3.7315,1.0372)}/$F$/below left, {(2.9269,-1.8529)}/$N$/left}
+            {\fill \p circle (0.11); \node[\pos] at \p {\l};}
+        \node at (3.15,5.53) {\small $4$};
+        \node at (2.15,-4.05) {\small $4$};
+    \end{tikzpicture}
+    \end{center}
+
+    \noindent To prove the claim, compare $\triangle MAB$ with $\triangle MCN$.
+    \begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=2pt]
+        \item $MA = MC$, because $M$ is the arc midpoint: the arcs $AM$ and $MC$ are equal, and equal arcs subtend equal chords.
+        \item $\angle MAB = \angle MCB$, since both are inscribed angles subtending the arc $MB$ not containing $A$ or $C$. As $N$ lies on segment $\overline{CB}$, the second angle is $\angle MCN$.
+        \item $AB = CN = 4$ by construction.
+    \end{enumerate}
+    So $\triangle MAB \cong \triangle MCN$ by SAS, and in particular $MB = MN$ as claimed.
+
+    \medskip
+
+    Now finish. Since $MF \perp BN$ and $MB = MN$, the foot $F$ is the midpoint of $\overline{BN}$, and $BN = BC - CN = 10-4 = 6$, so $NF = FB = 3$. Therefore
+    \[
+        CF = CN + NF = 4 + 3 = \ansbox{E}{7,}
+    \]
+    which is exactly $\tfrac12\left(AB+BC\right)$ --- the perpendicular from the arc midpoint bisects the broken chord $A\!-\!B\!-\!C$. This is Archimedes' broken chord theorem.
+
+    \medskip
+
+    \noindent\textbf{Note:} Choice (A) is $BF$. The hypothesis $BC > AB$ matters only for the picture: it is what puts $F$ inside segment $\overline{BC}$.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 19 ====================
+    \item[19.] Given that $2027$ is prime, find the remainder when
+    \[
+        \binom{2026}{1013}
+    \]
+    is divided by $2027$.
+
+    \choices{$1$}{$2$}{$1013$}{$2025$}{$2026$} %E
+
+    \bigskip
+
+    \ifsolutions
+    \sol Write $p = 2027$ and $k = 1013$. The top of the binomial coefficient is $p-1$, so every factor in the numerator is just below a multiple of $p$:
+    \[
+        \binom{p-1}{k} = \frac{(p-1)(p-2)\cdots(p-k)}{k!} .
+    \]
+
+    \medskip
+
+    \noindent\textbf{Key idea.} Modulo $p$ we have $p - j \equiv -j$, so the numerator collapses:
+    \[
+        (p-1)(p-2)\cdots(p-k) \equiv (-1)(-2)\cdots(-k) = (-1)^k\, k! \pmod p .
+    \]
+    Clearing the denominator honestly, the identity $k!\binom{p-1}{k} = (p-1)(p-2)\cdots(p-k)$ holds over the integers, so
+    \[
+        k!\binom{p-1}{k} \equiv (-1)^k k! \pmod p .
+    \]
+    Every factor of $k!$ is a positive integer less than $p$, and $p$ is prime, so $k!$ is invertible modulo $p$ and may be cancelled:
+    \[
+        \binom{p-1}{k} \equiv (-1)^k \pmod p .
+    \]
+
+    \medskip
+
+    Here $k = 1013$ is odd, so the residue is $-1$, and the remainder is
+    \[
+        p - 1 = \ansbox{E}{2026.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} The same argument shows that the entire row $\binom{p-1}{0}, \binom{p-1}{1}, \dots, \binom{p-1}{p-1}$ of Pascal's triangle alternates $1, -1, 1, -1, \dots$ modulo $p$. Choice (A) is the answer for even $k$, and it is what one gets from an off-by-one in the parity.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 20 ====================
+    \item[20.] Let $ABC$ be an acute triangle with orthocenter $H$. Given that $AH = 10$ and $BC = 24$, find the circumradius of $\triangle ABC$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.21,line join=round]
+        \coordinate (A) at (4.4463,17.2160);
+        \coordinate (B) at (-12,0);
+        \coordinate (C) at (12,0);
+        \coordinate (H) at (4.4463,7.2160);
+        \draw[thick] (A)--(B)--(C)--cycle;
+        \draw[dashed,gray] (A)--(4.4463,0);
+        \draw[dashed,gray] (B)--(8.1256,8.8303);
+        \draw[dashed,gray] (C)--(-0.5485,11.9875);
+        \draw[very thick] (A)--(H);
+        \foreach \p/\l/\pos in {A/$A$/above, B/$B$/below left, C/$C$/below right, H/$H$/right}
+            {\fill (\p) circle (0.34); \node[\pos] at (\p) {\l};}
+        \node at (8.1,12.4) {\small $10$};
+        \node at (0,-2.1) {\small $24$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$13$}{$\sqrt{194}$}{$2\sqrt{61}$}{$24$}{$26$} %A
+
+    \bigskip
+
+    \ifsolutions
+    \sol The two given lengths look unrelated: one runs from a vertex to the orthocenter, the other is a side. One lemma links them.
+
+    \medskip
+
+    \noindent\textbf{Lemma.} If $O$ is the circumcenter and $M$ is the midpoint of $\overline{BC}$, then $AH = 2\,OM$.
+
+    \medskip
+
+    \noindent\emph{Proof.} Let $A'$ be the point diametrically opposite $A$ on the circumcircle. Since $\overline{AA'}$ is a diameter, $\angle ABA' = \angle ACA' = 90^\circ$, so
+    \[
+        A'B \perp AB \qquad\text{and}\qquad A'C\perp AC .
+    \]
+    But the altitudes give $CH \perp AB$ and $BH \perp AC$. Hence $A'B \parallel CH$ and $A'C\parallel BH$, so $BHCA'$ is a parallelogram.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.24,line join=round]
+        \coordinate (A) at (4.4463,17.2160);
+        \coordinate (B) at (-12,0);
+        \coordinate (C) at (12,0);
+        \coordinate (H) at (4.4463,7.2160);
+        \coordinate (O) at (0,5);
+        \coordinate (M) at (0,0);
+        \coordinate (Ap) at (-4.4463,-7.2160);
+        \draw[gray!55] (O) circle (13);
+        \draw[thick] (A)--(B)--(C)--cycle;
+        \draw[dashed,gray] (B)--(8.1256,8.8303);
+        \draw[dashed,gray] (C)--(-0.5485,11.9875);
+        \draw[thick] (B)--(H)--(C)--(Ap)--cycle;
+        \draw[thick] (A)--(Ap);
+        \draw[very thick] (O)--(M);
+        \draw[very thick] (A)--(H);
+        \foreach \p/\l/\pos in {A/$A$/above, B/$B$/left, C/$C$/right, H/$H$/above right, O/$O$/right, M/$M$/below right, Ap/$A'$/below}
+            {\fill (\p) circle (0.32); \node[\pos] at (\p) {\l};}
+    \end{tikzpicture}
+    \end{center}
+
+    \noindent Its diagonals $\overline{BC}$ and $\overline{HA'}$ bisect each other, so $M$ is the midpoint of $\overline{HA'}$. Also $O$ is the midpoint of $\overline{AA'}$. So in $\triangle AHA'$, the segment $\overline{OM}$ joins the midpoints of two sides, giving $OM = \tfrac12 AH$. \qed
+
+    \medskip
+
+    From the lemma, $OM = 5$. And $\overline{OM}$ is the perpendicular from the circumcenter to the chord $\overline{BC}$, so it bisects that chord: $BM = 12$. The right triangle $OMB$ now gives
+    \[
+        R = OB = \sqrt{OM^2+BM^2} = \sqrt{25+144} = \sqrt{169} = \ansbox{A}{13.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} Choice (C) is $\sqrt{10^2+12^2}$, from using $AH$ in place of $OM$. The lemma is also the statement that the homothety at the centroid with ratio $-\tfrac12$ sends $A\mapsto M$ and $H \mapsto O$, which is the Euler line.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 21 ====================
+    \item[21.] What is the largest possible number of elements in a subset $S$ of $\{1,2,\dots,2026\}$ such that no element of $S$ divides another element of $S$?
+
+    \choices{$506$}{$675$}{$1012$}{$1013$}{$1350$} %D
+
+    \bigskip
+
+    \ifsolutions
+    \sol Both directions are short once the right partition is in hand.
+
+    \medskip
+
+    \noindent\textbf{A set of size $1013$.} Take the top half,
+    \[
+        S = \{1014, 1015, \dots, 2026\},
+    \]
+    which has $2026-1014+1 = 1013$ elements. If $a, b \in S$ with $a < b$ and $a \mid b$, then $b \ge 2a \ge 2028 > 2026$, which is impossible. So no element divides another.
+
+    \medskip
+
+    \noindent\textbf{No set of size $1014$.} Every positive integer factors uniquely as $2^k m$ with $m$ odd. Group $\{1,\dots,2026\}$ by this odd part: for each odd $m$ with $1\le m \le 2025$, let
+    \[
+        C_m = \left\{m,\ 2m,\ 4m,\ 8m,\ \dots\right\}\cap\{1,\dots,2026\} .
+    \]
+    These chains are disjoint and cover everything, and there are exactly $1013$ of them, one for each odd number in the range.
+
+    \medskip
+
+    Inside a single chain, each element divides the next, so any two elements of $C_m$ are comparable under divisibility. A set with no divisibility relation can therefore contain at most one element from each chain, so it has at most $1013$ elements. Combined with the construction, the answer is
+    \[
+        \ansbox{D}{1013.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} The bound is a pigeonhole argument in disguise: $1014$ numbers among $1013$ chains must repeat a chain. Choice (B) is the number of multiples of $3$ in the range, a plausible-looking but unrelated count.
+    \fi
+
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 22 ====================
+    \item[22.] Each of the $2026$ students at a school writes their own name on a slip of paper. The slips are collected, shuffled, and handed back out so that every student receives exactly one slip, possibly their own. Alex then reads the name on his slip and walks to that student; that student reads their own slip and walks to the student named on it; and so on. The process stops as soon as some student reads a slip bearing Alex's name. Compute the expected number of students who read a slip, counting Alex.
+
+    \choices{$1013$}{$\dfrac{2027}{2}$}{$1014$}{$\dfrac{4052}{3}$}{$2026$} %B
+
+    \bigskip
+
+    \ifsolutions
+    \sol The redistribution is a uniformly random permutation $\sigma$ of the students, where $\sigma(X)$ is the name on $X$'s slip. The students who read a slip are
+    \[
+        \text{Alex},\quad \sigma(\text{Alex}),\quad \sigma^2(\text{Alex}),\ \dots
+    \]
+    up to the one whose slip says Alex, so the answer is the expected size of the cycle of $\sigma$ containing Alex. Computing the distribution of that size is possible but unnecessary: use linearity of expectation instead.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} For a fixed student $Y \ne$ Alex,
+    \[
+        \Pr\left[\,Y \text{ reads a slip}\,\right] = \frac12 .
+    \]
+    To see this, reveal the chain one slip at a time. Suppose $j$ slips have been read, so the chain so far is
+    \[
+        \text{Alex} \to x_1 \to \cdots \to x_j ,
+    \]
+    where Alex, $x_1,\dots,x_j$ are distinct and none of the $x_i$ is $Y$. The names revealed so far are exactly $x_1,\dots,x_j$, so the next name, the one on $x_j$'s slip, is uniform among the $2026-j$ names not yet revealed --- a list that still contains both Alex and $Y$. Hence, at every step,
+    \[
+        \Pr\left[\,\text{next name is } Y\,\right] = \Pr\left[\,\text{next name is Alex}\,\right] ,
+    \]
+    and the process continues only while neither has appeared. So the chain is a race between two outcomes that are equally likely at every step, and $Y$ wins with probability exactly $\tfrac12$. (The race cannot go on forever: some name must repeat, and the first repeat is Alex's.)
+
+    \medskip
+
+    Alex himself always reads a slip. Summing over the other $2025$ students,
+    \[
+        \mathbb E\left[\,\#\text{readers}\,\right] = 1 + 2025\cdot\frac12 = \ansbox{B}{\frac{2027}{2}.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} With $n$ students the answer is $\tfrac{n+1}{2}$, so the expected cycle length is a bit more than half the school --- much larger than most people guess. The same argument shows that two fixed students land in the same cycle with probability $\tfrac12$, independent of $n$.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 23 ====================
+    \item[23.] In triangle $ABC$ with
+    \[
+        AB = 7, \qquad BC = 12, \qquad CA = 13,
+    \]
+    the incircle touches $\overline{BC}$ at $D$. Let $E$ be the point of the incircle diametrically opposite $D$, and let line $AE$ meet $\overline{BC}$ at $F$. Find $DF$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.50,line join=round]
+        \coordinate (B) at (0,0);
+        \coordinate (C) at (12,0);
+        \coordinate (A) at (1,6.9282);
+        \coordinate (I) at (3,2.5981);
+        \coordinate (D) at (3,0);
+        \coordinate (E) at (3,5.1962);
+        \coordinate (F) at (9,0);
+        \draw[thick] (A)--(B)--(C)--cycle;
+        \draw[thick] (I) circle (2.5981);
+        \draw[thick] (A)--(F);
+        \draw[dashed,gray] (D)--(E);
+        \foreach \p/\l/\pos in {A/$A$/above, B/$B$/below left, C/$C$/below right,
+                                D/$D$/below, E/$E$/above right, F/$F$/below}
+            {\fill (\p) circle (0.14); \node[\pos] at (\p) {\l};}
+        \node at (0.1,3.7) {\small $7$};
+        \node at (7.6,4.2) {\small $13$};
+    \end{tikzpicture}
+    \end{center}
+
+    \choices{$3$}{$4$}{$6$}{$8$}{$9$} %C
+
+    \bigskip
+
+    \ifsolutions
+    \sol Write $a = BC = 12$, $b = CA = 13$, $c = AB = 7$, so the semiperimeter is $s = 16$. The tangent lengths from the vertices give the incircle touch point immediately:
+    \[
+        BD = s-b = 3, \qquad CD = s-c = 9 .
+    \]
+    Everything therefore depends on locating $F$, and the point $E$ is the clue: it is the point of the incircle \emph{farthest} from $\overline{BC}$, so the tangent line to the incircle at $E$ is parallel to $\overline{BC}$.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} Let $\Omega$ be the excircle opposite $A$, the circle tangent to $\overline{BC}$ and to the extensions of the other two sides. Both the incircle $\omega$ and $\Omega$ are tangent to ray $AB$ and to ray $AC$, and both lie inside the angle at $A$, so the homothety $h$ centered at $A$ with ratio $\tfrac{r_\Omega}{r_\omega} > 1$ carries $\omega$ to $\Omega$.
+
+    \begin{center}
+    \begin{tikzpicture}[scale=0.34,line join=round]
+        \coordinate (B) at (0,0);
+        \coordinate (C) at (12,0);
+        \coordinate (A) at (1,6.9282);
+        \coordinate (I) at (3,2.5981);
+        \coordinate (D) at (3,0);
+        \coordinate (E) at (3,5.1962);
+        \coordinate (F) at (9,0);
+        \coordinate (Ia) at (9,-10.3923);
+        \draw[gray!60] (Ia) circle (10.3923);
+        \draw[thick] (A)--(B)--(C)--cycle;
+        \draw[dashed,gray] (B)--(-1.644,-11.38);
+        \draw[dashed,gray] (C)--(16.654,-2.932);
+        \fill[gray!60] (-1.286,-8.908) circle (0.18);
+        \fill[gray!60] (14.538,-1.599) circle (0.18);
+        \draw[thick] (I) circle (2.5981);
+        \draw[thick] (A)--(F);
+        \draw[dashed] (-1.8,5.1962)--(7.0,5.1962);
+        \foreach \p/\l/\pos in {A/$A$/above, B/$B$/left, C/$C$/right,
+                                D/$D$/below left, E/$E$/above right, F/$F$/above right, Ia/$I_A$/right}
+            {\fill (\p) circle (0.20); \node[\pos] at (\p) {\l};}
+        \node[scale=0.85] at (-2.6,5.1962) {$\ell$};
+    \end{tikzpicture}
+    \end{center}
+
+    \noindent There are exactly two tangent lines to $\omega$ parallel to $\overline{BC}$: the line $BC$ itself, touching at $D$, and the line $\ell$ through $E$. Likewise $\Omega$ has exactly two, one of which is $BC$. Now $h$ permutes these two pairs, and since $h$ has ratio greater than $1$ and centre $A$, it pushes every line parallel to $BC$ \emph{away} from $A$. So $h(BC)$ cannot be $BC$; it must be the far tangent of $\Omega$, and therefore
+    \[
+        h(\ell) = BC .
+    \]
+    Tangency points map to tangency points, so $h(E)$ is the point where $\Omega$ touches $\overline{BC}$. In particular $A$, $E$, and that touch point are collinear, which means $F$ is exactly the touch point of the $A$-excircle:
+    \[
+        BF = s-c = 9 .
+    \]
+
+    \medskip
+
+    Hence $D$ and $F$ are the reflections of each other in the midpoint of $\overline{BC}$, and
+    \[
+        DF = BF - BD = 9-3 = \ansbox{C}{6.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} The general statement is $BD = CF$, so $DF = |b-c|$; here $|13-7| = 6$. Choice (A) is $BD$ and choice (E) is $BF$, both of which appear on the way. Nothing forces $F$ to be found by coordinates: the homothety is what makes $E$ worth introducing in the first place.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 24 ====================
+    \item[24.] For how many positive integers $n < 1000$ is $\dbinom{2n}{n}$ \emph{not} divisible by $4$?
+
+    \choices{$10$}{$11$}{$45$}{$55$}{$511$} %A
+
+    \bigskip
+
+    \ifsolutions
+    \sol Let $v(m)$ denote the exponent of $2$ in $m$, and let $s(n)$ denote the number of $1$'s in the binary expansion of $n$. The whole problem is one identity.
+
+    \medskip
+
+    \noindent\textbf{Lemma.} $v(n!) = n - s(n)$.
+
+    \medskip
+
+    \noindent\emph{Proof.} Legendre's count of factors of $2$ gives $v(n!) = \sum_{i\ge1}\left\lfloor n/2^i\right\rfloor$. Dividing by $2^i$ and rounding down just deletes the last $i$ binary digits, so if $n = 2^{a_1}+\cdots+2^{a_k}$ with distinct exponents, then
+    \[
+        \left\lfloor n/2^i\right\rfloor = \sum_{a_j \ge i} 2^{\,a_j - i} .
+    \]
+    Sum over all $i \ge 1$ and group by $j$: the term $2^{a_j}$ contributes $2^{a_j-1}+2^{a_j-2}+\cdots+1 = 2^{a_j}-1$. Hence
+    \[
+        v(n!) = \sum_{j=1}^{k}\left(2^{a_j}-1\right) = n - k = n - s(n).
+    \]
+    
+    \vspace{-0.5cm}
+    \qed
+
+    \bigskip
+
+    \noindent Now apply it three times. Doubling a number shifts its binary expansion, so $s(2n) = s(n)$, and
+    \[
+        v\!\left(\binom{2n}{n}\right) = v\!\left((2n)!\right) - 2\,v(n!) = \Big(2n - s(2n)\Big) - 2\Big(n-s(n)\Big) = 2s(n)-s(n) = s(n).
+    \]
+    So the exponent of $2$ in the central binomial coefficient is precisely the number of $1$'s in the binary expansion of $n$.
+
+    \medskip
+
+    Therefore $\binom{2n}{n}$ fails to be divisible by $4$ exactly when $s(n) \le 1$, i.e.\ exactly when $n$ is a power of $2$. For $1 \le n \le 999$ these are
+    \[
+        1, 2, 4, 8, 16, 32, 64, 128, 256, 512 ,
+    \]
+    giving $\ansbox{A}{10}$ values.
+
+    \medskip
+
+    \noindent\textbf{Note:} Equivalently, $s(n)$ is the number of carries when $n$ is added to itself in base $2$, which is Kummer's theorem. A useful corollary: $\binom{2n}{n}$ is never odd for $n\ge 1$, so ``not divisible by $2$'' would have answer $0$.
+    \fi
+
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 25 ====================
+    \item[25.] The $2026$ members of a club stand in a circle, numbered $1$ through $2026$ clockwise. Starting with member $1$, they count off clockwise: member $1$ stays, member $2$ leaves the circle, member $3$ stays, member $4$ leaves, and so on, with every second remaining member leaving. The counting continues around and around, skipping those who have already left, until exactly one member remains. What is that member's number?
+
+    \choices{$1002$}{$1013$}{$2003$}{$2005$}{$2025$} %D
+
+    \bigskip
+
+    \ifsolutions
+    \sol Simulating is out of the question, and the first pass is uninformative on its own: it eliminates $2, 4, \dots, 2026$ and leaves the $1013$ odd numbers, an odd count, so the alternation does not simply restart at $1$. Powers of two are what make the process transparent.
+
+    \medskip
+
+    \noindent\textbf{Key idea.} Suppose at some moment there are exactly $2^m$ members left and it is member $p$'s turn to be counted (so $p$ stays and the member after $p$ leaves). Then $p$ survives.
+
+    \medskip
+
+    \noindent\emph{Proof.} Go once around the circle from $p$. Because $2^m$ is even, the members alternate stay--leave--stay--leave all the way around, exactly half of them leave, and the count arrives back at $p$ with $2^{m-1}$ members remaining and $p$ again about to be counted. Repeating, the population runs $2^m \to 2^{m-1}\to\cdots\to 2 \to 1$, with $p$ still in the circle each time and still first in line. When one member is left, it is $p$. \qed
+
+    \medskip
+
+    So the task is to run the elimination only until the population is a power of two, and to see who is next in line at that instant. Write
+    \[
+        2026 = 1024 + 1002, \qquad 1024 = 2^{10}.
+    \]
+    The first $1002$ departures are members $2, 4, 6, \dots, 2004$. At that point the survivors are
+    \[
+        \underbrace{1, 3, 5, \dots, 2003}_{1002 \text{ members}} \quad\text{and}\quad \underbrace{2005, 2006, \dots, 2026}_{22 \text{ members}},
+    \]
+    a total of $1024$, and the last departure was member $2004$, so the next member to be counted is $2005$.
+
+    \medskip
+
+    By the key idea with $p = 2005$ and $m = 10$, the surviving member is
+    \[
+        \ansbox{D}{2005.}
+    \]
+
+    \medskip
+
+    \noindent\textbf{Note:} In general, writing $n = 2^m+\ell$ with $0 \le \ell < 2^m$, the survivor is $2\ell+1$; this is the Josephus problem for every-second elimination. In binary the rule is prettier still: move the leading $1$ of $n$ to the end. Here $2026 = 11111101010_2$ becomes $11111010101_2 = 2005$. Choice (A) is $\ell$ itself and choice (C) is $2\ell-1$, the two likeliest slips.
+    \fi
+
+\end{enumerate}
+
+\ifsolutions
+\newpage
+
+\noindent{\bf Some more (helpful) information...}
+
+\bigskip
+\bigskip
+
+\section*{Answer Key}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{*{13}{c}}
+\hline
+1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\textbf{B}&\textbf{C}&\textbf{A}&\textbf{C}&\textbf{E}&\textbf{B}&\textbf{D}&
+\textbf{B}&\textbf{A}&\textbf{C}&\textbf{E}&\textbf{C}&\textbf{A}\\
+\hline
+14&15&16&17&18&19&20&21&22&23&24&25&\\
+\textbf{D}&\textbf{B}&\textbf{D}&\textbf{E}&\textbf{E}&\textbf{E}&\textbf{A}&
+\textbf{D}&\textbf{B}&\textbf{C}&\textbf{A}&\textbf{D}&\\
+\hline
+\end{tabular}
+\end{center}
+
+\bigskip
+
+\bigskip
+
+{\small
+\noindent\textbf{Topic distribution.} 
+
+\medskip
+
+\begin{itemize}
+    \item \underline{Geometry:} 2, 6, 10, 11, 15, 18, 20, 23 \hfill (8)
+
+    \medskip
+    
+    \item \underline{Algebra:} 1, 5, 9, 13, 16 \hfill (5)
+
+    \medskip
+    
+    \item \underline{Number theory:} 3, 7, 14, 19, 24 \hfill (5)
+    
+    \medskip
+    
+    \item \underline{Combinatorics:} 12, 17, 21, 25 \hfill (4)
+    
+    \medskip
+    
+    \item \underline{Probability:} 4, 8, 22 \hfill (3)
+\end{itemize}
+
+\bigskip
+\bigskip
+
+\noindent\textbf{Difficulty bands.} 
+
+\medskip
+
+\begin{itemize}
+    \item Problems 1--5 are intended to be free for a serious contestant.
+
+    \medskip
+    
+    \item 6--12 sit near the real AMC 10 \#16--22. 
+
+    \medskip
+    
+    \item 13--21 sit near AMC 12 \#20--24. 
+
+    \medskip
+    
+    \item 22--25 are above anything on a real AMC 10: it's designed for AIME P10-13 level.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[xscale=0.48, yscale=0.45]
+    % Background Band Color Blocks
+    \fill[blue!7] (0,0) rectangle (26,3.0);
+    \fill[teal!10] (0,3.0) rectangle (26,6.5);
+    \fill[orange!12] (0,6.5) rectangle (26,9.5);
+    \fill[red!12] (0,9.5) rectangle (26,12.5);
+
+    % Tier Labels
+    \node[anchor=west, text=blue!80!black, font=\scriptsize\sffamily\bfseries] at (0.6, 1.5) {AMC 10 Early Tier (P1--5)};
+    \node[anchor=west, text=teal!80!black, font=\scriptsize\sffamily\bfseries] at (0.6, 4.75) {AMC 10 \#16--22 / Mid-AMC 12 (P6--12)};
+    \node[anchor=west, text=orange!90!black, font=\scriptsize\sffamily\bfseries] at (0.6, 8.0) {AMC 12 \#20--24 / Early AIME (P13--21)};
+    \node[anchor=west, text=red!80!black, font=\scriptsize\sffamily\bfseries] at (0.6, 11.0) {AIME \#10--13 Level (P22--25)};
+
+    % Grid & Tier Boundaries
+    \draw[dashed, gray!40] (0,3.0) -- (26,3.0);
+    \draw[dashed, gray!40] (0,6.5) -- (26,6.5);
+    \draw[dashed, gray!40] (0,9.5) -- (26,9.5);
+
+    % Axes
+    \draw[->, thick, >=stealth] (0,0) -- (26.5,0) node[right, font=\small\sffamily\bfseries] {Problem \#};
+    \draw[->, thick, >=stealth] (0,0) -- (0,13) node[above, font=\small\sffamily\bfseries] {Difficulty Rating};
+
+    % X-Axis Ticks
+    \foreach \x in {1, 5, 10, 15, 20, 25} {
+      \draw (\x,0.15) -- (\x,-0.15) node[below, font=\scriptsize\sffamily] {\x};
+    }
+
+    % Difficulty Curve Plot
+    \draw[ultra thick, color=red!70!black] 
+      plot coordinates {
+        (1,1.0) (2,1.5) (3,1.9) (4,2.4) (5,2.9)
+        (6,4.4) (7,4.9) (8,5.2) (9,5.6) (10,6.0) (11,6.3) (12,6.9)
+        (13,7.3) (14,7.6) (15,8.1) (16,8.3) (17,8.6) (18,9.0) (19,9.1) (20,9.3) (21,9.5)
+        (22,10.6) (23,11.1) (24,11.6) (25,12.1)
+      };
+
+    % Plot Nodes
+    \foreach \x/\y in {
+      1/1.0, 2/1.5, 3/1.9, 4/2.4, 5/2.9,
+      6/4.4, 7/4.9, 8/5.2, 9/5.6, 10/6.0, 11/6.3, 12/6.9,
+      13/7.3, 14/7.6, 15/8.1, 16/8.3, 17/8.6, 18/9.0, 19/9.1, 20/9.3, 21/9.5,
+      22/10.6, 23/11.1, 24/11.6, 25/12.1
+    } {
+      \fill[red!70!black] (\x,\y) circle (2.2pt);
+    }
+  \end{tikzpicture}
+  \label{fig:difficulty_curve_b}
+\end{figure}
+
+\noindent\textbf{On the B test.} Nothing here reuses an idea from SSAMC 10A or 12A: no Viviani, no rotation-by-$60^\circ$, no Descartes-style tangent chain, no Catalan stack, no $45^\circ$ square fold, no lifting the exponent, no median triangle. The recurring engine of this test is instead \emph{one substitution or one auxiliary object}, applied once:
+
+\medskip
+
+\begin{itemize}
+    \item Conjugates and recentering: 1, 9, 13, 16 (multiply by the conjugate; cube the sum; invert with $y=\tfrac{1+x}{1-x}$; shift to the inflection point).
+
+    \medskip
+
+    \item Counting the same thing twice: 2 (inclusion--exclusion on a cover), 4 (antipodal signs), 22 (a two-way race).
+
+    \medskip
+
+    \item One auxiliary point or circle: 10 ($M$ on the common tangent), 18 ($N$ with $CN=AB$), 20 (the antipode $A'$), 23 (the $A$-excircle).
+
+    \medskip
+
+    \item Structure forced by $2$-adic or divisibility bookkeeping: 14, 19, 21, 24, 25.
+\end{itemize}
+
+\bigskip
+
+\noindent\textbf{Candidates for sharing with SSAMC 12B.} Problems whose difficulty survives the AMC 12 toolkit unchanged --- that is, ones that trigonometry, logarithms, or complex numbers do not trivialize --- are 12, 14, 16, 17, 18, 19, 21, 22, 23, 24, and 25. Problems 4, 6, 10, and 20 all become considerably easier with the law of sines or the extended law of sines and should stay on the 10-level test.
+}
+\fi
+
+\end{document}
