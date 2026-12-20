@@ -72,15 +72,15 @@ TESTS = [
 
 CATALOG = {"competitions": [
     {"id": "ssamc", "short": "SSAMC", "name": "Shady Side Academy Mathematics Competition",
-     "about": "Mock AMC 10 and 12 tests: twenty-five multiple-choice questions in 75 minutes.",
+     "about": "Mock AMC 10 and 12 tests.",
      "tracks": [
          {"id": "10", "name": "SSAMC 10", "about": "For students in grade 10 and below.", "tests": []},
          {"id": "12", "name": "SSAMC 12", "about": "For students in grade 12 and below.", "tests": []}]},
     {"id": "ssaimme", "short": "SSAIMME", "name": "Shady Side Academy Invitational Mock Mathematics Examination",
-     "about": "A mock AIME: fifteen problems with integer answers, in two sections of 90 minutes each.",
+     "about": "Mock AIME tests. (2027-- format)",
      "tracks": [{"id": "aime", "name": "SSAIMME", "about": "Answers are integers from 000 to 999.", "tests": []}]},
     {"id": "ssajmmo", "short": "SSA(J)MMO", "name": "Shady Side Academy (Junior) Mock Mathematics Olympiad",
-     "about": "A mock USA(J)MO in the USAMO and IMO format: six proof problems over two days, three problems in 4.5 hours each day. You upload a photo or PDF of each solution.",
+     "about": "Mock USA(J)MOs.",
      "tracks": [
          {"id": "mmo", "name": "SSAMMO", "about": "Olympiad level.", "tests": []},
          {"id": "jmmo", "name": "SSAJMMO", "about": "Junior olympiad level.", "tests": []}],
@@ -90,7 +90,7 @@ CATALOG = {"competitions": [
                               {"title": "Day 2", "minutes": 270, "from": 4, "to": 6}],
                  "note": "Six classic warm-up proofs, so you can try the two-day upload format before a real olympiad."}},
     {"id": "ssamo", "short": "SSAMO", "name": "Shady Side Academy Mathematics Olympiad",
-     "about": "Our school-hosted competition: an individual round with prelims and finals, a team round, and a guts round.",
+     "about": "Individual prelims/finals, team round, guts round.",
      "link": {"href": "https://sites.google.com/view/ssamo-ssa-mathematics-olympiad/home", "label": "SSAMO website"},
      "tracks": [
          {"id": "prelims", "group": "Individual", "name": "Individual Prelims",
