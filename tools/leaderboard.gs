@@ -14,7 +14,8 @@
  * so the /exec URL stays the same.
  */
 var SHEET_NAME = 'Scores';
-var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt'];
+var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key'];
+var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16})$/;
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -22,6 +23,7 @@ function doGet(e) {
   try {
     if (p.action === 'submit') out = submit_(p);
     else if (p.action === 'board') out = board_(String(p.test || ''));
+    else if (p.action === 'remove') out = remove_(p);
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
     out = { ok: false, error: String(err) };
@@ -51,6 +53,8 @@ function clean_(s, n) {
 function submit_(p) {
   var test = clean_(p.test, 64), name = clean_(p.name, 40), attempt = clean_(p.attempt, 40);
   var score = Number(p.score), max = Number(p.max), seconds = Math.round(Number(p.seconds));
+  var key = String(p.key || '');
+  if (key && !KEY_RE.test(key)) return { ok: false, error: 'bad key' };
   if (!/^[a-z0-9-]+$/.test(test) || !name || !attempt) return { ok: false, error: 'bad entry' };
   if (!isFinite(score) || !isFinite(max) || score < 0 || max <= 0 || score > max || !(seconds >= 0)) {
     return { ok: false, error: 'bad score' };
@@ -64,7 +68,7 @@ function submit_(p) {
       var ids = sh.getRange(2, 7, last - 1, 1).getValues();
       for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === attempt) return { ok: true, duplicate: true };
     }
-    sh.appendRow([new Date(), test, name, score, max, seconds, attempt]);
+    sh.appendRow([new Date(), test, name, score, max, seconds, attempt, key]);
   } finally {
     lock.releaseLock();
   }
@@ -88,4 +92,27 @@ function board_(test) {
   var rows = Object.keys(best).map(function (k) { return best[k]; });
   rows.sort(function (a, b) { return (b.score - a.score) || (a.seconds - b.seconds) || (a.at - b.at); });
   return { ok: true, rows: rows.slice(0, 200) };
+}
+
+// Removes a person's scores for one test, if the name and password fingerprint match.
+function remove_(p) {
+  var test = clean_(p.test, 64), name = clean_(p.name, 40).toLowerCase(), key = String(p.key || '');
+  if (!test || !name || !KEY_RE.test(key)) return { ok: false, error: 'bad request' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sh = sheet_(), last = sh.getLastRow(), removed = 0;
+    if (last < 2) return { ok: true, removed: 0 };
+    var values = sh.getRange(2, 1, last - 1, 8).getValues();
+    for (var i = values.length - 1; i >= 0; i--) {
+      var r = values[i];
+      if (String(r[1]) === test && String(r[2]).toLowerCase() === name && String(r[7]) === key) {
+        sh.deleteRow(i + 2);
+        removed++;
+      }
+    }
+    return { ok: true, removed: removed };
+  } finally {
+    lock.releaseLock();
+  }
 }
