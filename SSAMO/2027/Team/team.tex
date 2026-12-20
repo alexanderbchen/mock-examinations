@@ -1,0 +1,301 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+% Logo: included automatically if logo.png / logo.pdf / logo.jpg sits next to this file
+\newcommand{\ssamologo}{%
+  \IfFileExists{logo.png}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.pdf}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpeg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{}}}}}
+
+%-----------------------------------------------
+% PROBLEM-WRITER NOTES (not printed)
+%    1) gimme     2027^2 = 4108729
+%    2) gimme     9
+%    3) gimme     2025
+%    4) gettable  123
+%    5) gettable  9/64
+%    6) gettable  15/4
+%    7) hard      C(2027,1013)
+%    8) hard      20
+%    9) hard      sqrt(129)
+%   10) super hard 20000000
+%-----------------------------------------------
+
+\begin{document}
+\title{\textcolor[rgb]{184,134,11}{2027 Shady Side Academy Mathematics Olympiad: SSAMO \\ \textcolor[rgb]{128,128,128}{TEAM ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{center}
+	\ssamologo
+    \textsc{\textcolor{platinum}{2nd Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\begin{enumerate}
+
+    \item For the team round, teams will have {\bf 30 minutes} to solve {\bf 10 short-answer questions}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. Students may collaborate with their own teammates, but not with other teams. Teams will be seated apart from one another, and two testing sites on campus will be used to give everyone more space.
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+
+    \medskip
+
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+
+    \item {\bf SCORING:} For each problem a team answers correctly, the team will be awarded
+    \[
+\left\lfloor
+\frac{\pi}{e}\!\left(
+e^{\frac{n}{e^{\,e/\pi}}}
+\cdot \frac{\pi}{\ln\!\bigl(N + \tfrac{\pi e}{n}\bigr)}
++ \max\!\left( 10 + \left\lfloor 20\sin\!\left(\frac{\pi n}{40}\right) \right\rfloor ,\, 25 \right)
+- \frac{\,n! \bmod 7\,}{\sqrt{N}}
+\right)
+\right\rfloor
+\]
+points, where $n$ denotes the problem number and $N$ is the number of teams that solve the problem correctly. There is no penalty for guessing.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vspace{1.75cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2027 SSAMO:} \quad \textcolor{blue}{Team Round}}}
+\end{center}
+
+\vspace{1.75cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your team name, individual names, and ID numbers on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+\begin{enumerate}
+	\item[1.] Compute
+	\[
+		1 + 2 + 3 + \cdots + 2026 + 2027 + 2026 + \cdots + 3 + 2 + 1.
+	\] % 2027^2 = 4108729 [gimme]
+
+	\bigskip
+	\bigskip
+
+	\item[2.] Square $ABCD$ and regular pentagon $ABEFG$ lie on opposite sides of their common side $AB$, as shown. Find the measure of $\angle ADG$, in degrees. % 9 [gimme]
+
+	\begin{center}
+\begin{tikzpicture}[x=1.250cm, y=1.250cm, line cap=round, line join=round]
+\useasboundingbox (-1.6000,-2.6000) rectangle (3.3000,3.5500);
+\begin{scope}
+\clip (-1.6000,-2.6000) rectangle (3.3000,3.5500);
+\draw[black, line width=1.60pt] (0.0000,0.0000) -- (2.0000,0.0000) -- (2.0000,-2.0000) -- (0.0000,-2.0000) -- (0.0000,0.0000);
+\draw[blue!75!black, line width=1.60pt] (0.0000,0.0000) -- (2.0000,0.0000) -- (2.6180,1.9021) -- (1.0000,3.0777) -- (-0.6180,1.9021) -- (0.0000,0.0000);
+\draw[red!70!black, densely dashed, line width=1.30pt] (0.0000,-2.0000) -- (-0.6180,1.9021);
+\draw[red!70!black, line width=1.0pt] (0.0000,-2.0000) ++(90:0.62) arc (90:99.000:0.62);
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (2.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (2.0000,-2.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.0000,-2.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (2.6180,1.9021) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (1.0000,3.0777) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.6180,1.9021) {};
+\node[inner sep=0pt, text=black, font=\large] at (0.2340,-0.2340) {$A$};
+\node[inner sep=0pt, text=black, font=\large] at (2.2919,-0.0782) {$B$};
+\node[inner sep=0pt, text=black, font=\large] at (2.2340,-2.2340) {$C$};
+\node[inner sep=0pt, text=black, font=\large] at (-0.2340,-2.2340) {$D$};
+\node[inner sep=0pt, text=black, font=\large] at (2.8860,1.9021) {$E$};
+\node[inner sep=0pt, text=black, font=\large] at (1.2340,3.3117) {$F$};
+\node[inner sep=0pt, text=black, font=\large] at (-0.8860,1.9021) {$G$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+
+	\bigskip
+	\bigskip
+
+	\item[3.] What is the remainder when $2025^{2027}$ is divided by $2026$? % 2025 [gimme]
+
+	\bigskip
+	\bigskip
+
+	\item[4.] A real number $x$ satisfies $x + \dfrac{1}{x} = 3$. Compute $x^5 + \dfrac{1}{x^5}$. % 123 [gettable]
+
+	\bigskip
+	\bigskip
+
+	\item[5.] Alex flips a fair coin $10$ times. What is the probability that he never flips two heads in a row? % 9/64 [gettable]
+	
+	\bigskip
+	\bigskip
+
+	\item[6.] Square $ABCD$ has side length $6$. Point $P$ lies inside the square so that $PA = PB$, and $PA$ is also equal to the distance from $P$ to line $CD$. Find $PA$. % 15/4 [gettable]
+
+	\begin{center}
+\begin{tikzpicture}[x=0.720cm, y=0.720cm, line cap=round, line join=round]
+\useasboundingbox (-0.9000,-0.9000) rectangle (6.9000,6.9000);
+\begin{scope}
+\clip (-0.9000,-0.9000) rectangle (6.9000,6.9000);
+\draw[black, line width=1.60pt] (0.0000,0.0000) -- (6.0000,0.0000) -- (6.0000,6.0000) -- (0.0000,6.0000) -- (0.0000,0.0000);
+\draw[gold, line width=1.30pt] (3.0000,2.2500) -- (0.0000,0.0000);
+\draw[gold, line width=1.30pt] (3.0000,2.2500) -- (6.0000,0.0000);
+\draw[gold, densely dashed, line width=1.30pt] (3.0000,2.2500) -- (3.0000,6.0000);
+\draw[black, line width=0.70pt] (3.0000,5.6800) -- (3.3200,5.6800) -- (3.3200,6.0000);
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (6.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (6.0000,6.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.0000,6.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (3.0000,2.2500) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (3.0000,6.0000) {};
+\node[inner sep=0pt, text=black, font=\large] at (-0.4063,-0.4063) {$A$};
+\node[inner sep=0pt, text=black, font=\large] at (6.4063,-0.4063) {$B$};
+\node[inner sep=0pt, text=black, font=\large] at (6.4063,6.4063) {$C$};
+\node[inner sep=0pt, text=black, font=\large] at (-0.4063,6.4063) {$D$};
+\node[inner sep=0pt, text=black, font=\large] at (3.4063,2.6563) {$P$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+
+	\bigskip
+	\bigskip
+
+	\item[7.] The integers $1, 2, 3, \dots, 2027$ are written in a row in increasing order. A \emph{move} consists of swapping two adjacent numbers whose sum is odd. How many different arrangements of the $2027$ numbers can be produced by a sequence of zero or more moves? % C(2027,1013) [hard]
+
+	\bigskip
+	\bigskip
+
+	\item[8.] In how many ways can $2027$ be written as a sum of powers of $2$ (that is, $1, 2, 4, 8, \dots$) if each power of $2$ may be used at most twice? The order of the terms does not matter. For example, there are exactly two ways to write $5$, namely $5 = 4 + 1 = 2 + 2 + 1$. % 20 [hard]
+
+	\bigskip
+	\bigskip
+
+	\item[9.] Point $P$ lies inside equilateral triangle $ABC$ with $PA = 5$, $PB = 7$, and $PC = 8$. Find the side length of triangle $ABC$. % sqrt(129) [hard]
+
+	\begin{center}
+\begin{tikzpicture}[x=0.560cm, y=0.560cm, line cap=round, line join=round]
+\useasboundingbox (-1.3000,-1.2500) rectangle (12.9000,11.0000);
+\begin{scope}
+\clip (-1.3000,-1.2500) rectangle (12.9000,11.0000);
+\draw[black, line width=1.60pt] (0.0000,0.0000) -- (11.3578,0.0000) -- (5.6789,9.8362) -- (0.0000,0.0000);
+\draw[blue!75!black, line width=1.40pt] (4.6224,1.9062) -- (0.0000,0.0000);
+\draw[red!70!black, line width=1.40pt] (4.6224,1.9062) -- (11.3578,0.0000);
+\draw[gold, line width=1.40pt] (4.6224,1.9062) -- (5.6789,9.8362);
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (11.3578,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (5.6789,9.8362) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (4.6224,1.9062) {};
+\node[inner sep=0pt, text=black, font=\large] at (-0.5224,-0.5224) {$A$};
+\node[inner sep=0pt, text=black, font=\large] at (11.8802,-0.5224) {$B$};
+\node[inner sep=0pt, text=black, font=\large] at (5.6789,10.4344) {$C$};
+\node[inner sep=0pt, text=black, font=\large] at (4.1000,2.4286) {$P$};
+\node[inner sep=0pt, text=blue!75!black, font=\normalsize] at (2.1549,1.5365) {$5$};
+\node[inner sep=0pt, text=red!70!black, font=\normalsize] at (7.9901,1.5067) {$7$};
+\node[inner sep=0pt, text=gold, font=\normalsize] at (4.6506,5.8712) {$8$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+
+	\bigskip
+	\bigskip
+
+	\item[10.] Eight SSAMO finalists drive to the Library one at a time and park in a row of nine parking spaces, numbered $1$ through $9$ in the direction of traffic. Each finalist has a favorite space. When a finalist arrives, they drive to their favorite space and park there if it is empty; otherwise, they keep driving in the direction of traffic and park in the first empty space they reach. If they drive past space $9$ without finding an empty space, they leave without parking. Listing the favorite spaces of the finalists in the order in which they arrive, there are $9^8$ possible lists. For how many of these lists do all eight finalists park? % 20000000 [super hard]
+	
+	\bigskip
+
+	\begin{center}
+\begin{tikzpicture}[line cap=round]
+\draw[black, line width=1.1pt, fill=black!3] (0.000,0) rectangle (1.150,1.700);
+\node[font=\large\bfseries] at (0.575,0.850) {1};
+\draw[black, line width=1.1pt, fill=black!3] (1.270,0) rectangle (2.420,1.700);
+\node[font=\large\bfseries] at (1.845,0.850) {2};
+\draw[black, line width=1.1pt, fill=black!3] (2.540,0) rectangle (3.690,1.700);
+\node[font=\large\bfseries] at (3.115,0.850) {3};
+\draw[black, line width=1.1pt, fill=black!3] (3.810,0) rectangle (4.960,1.700);
+\node[font=\large\bfseries] at (4.385,0.850) {4};
+\draw[black, line width=1.1pt, fill=black!3] (5.080,0) rectangle (6.230,1.700);
+\node[font=\large\bfseries] at (5.655,0.850) {5};
+\draw[black, line width=1.1pt, fill=black!3] (6.350,0) rectangle (7.500,1.700);
+\node[font=\large\bfseries] at (6.925,0.850) {6};
+\draw[black, line width=1.1pt, fill=black!3] (7.620,0) rectangle (8.770,1.700);
+\node[font=\large\bfseries] at (8.195,0.850) {7};
+\draw[black, line width=1.1pt, fill=black!3] (8.890,0) rectangle (10.040,1.700);
+\node[font=\large\bfseries] at (9.465,0.850) {8};
+\draw[black, line width=1.1pt, fill=black!3] (10.160,0) rectangle (11.310,1.700);
+\node[font=\large\bfseries] at (10.735,0.850) {9};
+\draw[-{Stealth[length=9pt]}, black!70, line width=1.4pt] (-0.9,-0.55) -- (12.210,-0.55);
+\node[font=\small, text=black!70] at (5.655,-0.95) {direction of traffic};
+\node[font=\small, text=black!70, anchor=east] at (-1.0,-0.55) {entrance};
+\node[font=\small, text=black!70, anchor=west] at (12.310,-0.55) {exit};
+\end{tikzpicture}
+	\end{center}
+\end{enumerate}
+
+\end{document}
