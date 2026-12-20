@@ -82,8 +82,10 @@
 \begin{center}
     \par\noindent\rule{0.8\textwidth}{0.4pt}
 \end{center}
-\vspace{1.5cm}
+\vspace{2.5cm}
+\begin{center}
 {\Huge \textbf{2027 AIME Mock: 1$^{\text{st}}$ SSAIMME}}\\
+\end{center}
 \smallskip
 \ifsolutions
 \begin{center}
@@ -94,7 +96,7 @@
     {\Huge \textbf{PROBLEMS}}
 \end{center}
 \fi
-\vspace{1.25cm}
+\vspace{2.25cm}
 \begin{center}
     \par\noindent\rule{0.8\textwidth}{0.4pt}
 \end{center}
@@ -107,57 +109,163 @@
 \bigskip
 \begin{enumerate}
     %==================== PROBLEM 1 ====================
-    \item[1.] The incircle of right triangle $ABC$ is tangent to the hypotenuse $\overline{AB}$ at $D$. Given that $AD = 20$ and $BD = 27$, find the area of triangle $ABC$.
+    \item[1.] The incircle of right triangle $ABC$, with right angle at $C$, is tangent to the hypotenuse $\overline{AB}$ at $D$. Given that $AD = 20$ and $BD = 27$, find the area of triangle $ABC$.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.12]
+        \coordinate (C) at (0,0); \coordinate (B) at (36.549,0); \coordinate (A) at (0,29.549);
+        \coordinate (D) at ($(A)!0.42553!(B)$);
+        \draw[thick] (A) -- (B) -- (C) -- cycle;
+        \draw (9.549,9.549) circle[radius=9.549];
+        \draw (0,2.4) -- (2.4,2.4) -- (2.4,0);
+        \fill (D) circle[radius=0.45];
+        \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[below left] at (C) {$C$};
+        \node at ($(D)+(3.2,4.0)$) {$D$};
+        \node at ($(A)!0.5!(D)+(2.6,3.2)$) {$20$};
+        \node at ($(D)!0.5!(B)+(2.6,3.2)$) {$27$};
+    \end{tikzpicture}
+    \end{center}
     \ifsolutions
 
     \medskip
-    \sol Let the inradius be $r$. The tangent segments from the right-angle vertex $C$ both have length $r$, so the legs are $20 + r$ and $27 + r$ and the hypotenuse is $20 + 27 = 47$. By the Pythagorean theorem,
+    \sol Note that $AE = AD = 20,$ $BF = BD = 27$, $CE = CF = r$, as shown:
+    \begin{center}
+    \begin{tikzpicture}[scale=0.12]
+        \coordinate (C) at (0,0); \coordinate (B) at (36.549,0); \coordinate (A) at (0,29.549);
+        \coordinate (I) at (9.549,9.549); \coordinate (E) at (0,9.549); \coordinate (F) at (9.549,0);
+        \coordinate (D) at ($(A)!0.42553!(B)$);
+        \draw[thick] (A) -- (B) -- (C) -- cycle;
+        \draw (I) circle[radius=9.549];
+        \draw[densely dashed] (E) -- (I) -- (F); \draw[densely dashed] (I) -- (D);
+        \foreach \p in {D,E,F,I} \fill (\p) circle[radius=0.45];
+        \node[left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[below left] at (C) {$C$};
+        \node at ($(D)+(3.2,4.0)$) {$D$}; \node[left] at (E) {$E$}; \node[below] at (F) {$F$};
+        \node at ($(I)+(2.4,-1.8)$) {$I$};
+        \node[left] at (0,19.5) {$20$}; \node[left] at (0,4.8) {$r$};
+        \node[below] at (23.05,0) {$27$}; \node[below] at (4.8,0) {$r$};
+        \node at ($(A)!0.5!(D)+(2.6,3.2)$) {$20$}; \node at ($(D)!0.5!(B)+(2.6,3.2)$) {$27$};
+    \end{tikzpicture}
+    \end{center}
+    Therefore, by the Pythagorean theorem,
+    \begin{align*}
+        (20 + r)^2 + (27 + r)^2 = 47^2 \quad&\Longrightarrow\quad 2r^2 + 94r + 1129 = 2209 \\
+        &\Longrightarrow\quad r^2 + 47r = 540.
+    \end{align*}
+    We never need $r$ itself, because the area is
     \[
-        (20 + r)^2 + (27 + r)^2 = 47^2 \qquad\Longrightarrow\qquad r^2 + 47r = 20 \cdot 27 = 540.
+        [ABC] = \frac{(20 + r)(27 + r)}{2} = \frac{540 + 47r + r^2}{2} = \frac{540 + 540}{2} = \boxed{540}.
     \]
-    There is no need to solve for $r$: the area is
-    \[
-        \frac{(20 + r)(27 + r)}{2} = \frac{540 + 47r + r^2}{2} = \frac{540 + 540}{2} = \boxed{540}.
-    \]
-    \remark The same computation shows that in every right triangle, the area equals $AD \cdot BD$.
+    \remark The same computation shows that every right triangle has area $AD \cdot BD$.
     \fi
     \bigskip
     \bigskip
     %==================== PROBLEM 2 ====================
-    \item[2.] How many right triangles with positive integer side lengths have a leg of length $2028$?
+    \item[2.] Five points lie in the plane, no three on a line, and each of the ten segments joining two of them is colored red or blue. Call a triangle whose vertices are three of the points \emph{monochromatic} if its three sides all have the same color. In how many of the $2^{10}$ colorings is there no monochromatic triangle?
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+        \foreach \i in {0,...,4} \coordinate (P\i) at (90+72*\i:1.35);
+        \foreach \i in {0,...,4} \foreach \j in {0,...,4} { \ifnum\i<\j \draw[black!45] (P\i) -- (P\j); \fi }
+        \foreach \i in {0,...,4} \fill (P\i) circle[radius=0.06];
+    \end{tikzpicture}
+    \end{center}
     \ifsolutions
 
     \medskip
-    \sol Let the other leg be $b$ and the hypotenuse $c$. Then $(c - b)(c + b) = 2028^2$. The two factors have the same parity and their product is even, so both are even; write $c - b = 2u$ and $c + b = 2v$ with $uv = 1014^2$ and $u < v$. Conversely, every such pair $(u, v)$ gives the triangle with $b = v - u$ and $c = u + v$. Since $1014^2 = 2^2 \cdot 3^2 \cdot 13^4$ has $3 \cdot 3 \cdot 5 = 45$ divisors, one of which is $u = v = 1014$, the number of pairs with $u < v$ is $\frac{45 - 1}{2} = \boxed{22}$.
+    \sol No point can have three segments of the same color. Indeed, suppose a point $P$ had red segments to $X$, $Y$, and $Z$. Any red side of triangle $XYZ$ would complete a red triangle with $P$, so all three sides of $XYZ$ would be blue, which is a blue triangle. Swapping the colors handles three blue segments. Since each point has four segments,
+    \begin{center}
+        \textbf{every point has exactly two red segments and exactly two blue segments.}
+    \end{center}
+    
+    \medskip
+    
+    \noindent
+    \begin{minipage}{0.65\textwidth}
+    
+    So every point has red degree $2$, and the red segments form disjoint cycles that pass through all five points. A cycle needs at least three points and $5$ cannot be split into two parts of size at least $3$, so the red segments form a single $5$-cycle. The blue segments then form the ``star'' $5$-cycle shown below, and neither cycle contains a triangle, so every such coloring works.
+    
+    \medskip
+    
+    The colorings therefore correspond to the $5$-cycles on five labeled points. Fixing one point and listing the other four in cyclic order gives $4!$ sequences, and each cycle arises from exactly two of them (one for each direction), so the answer is
+    \[
+        \frac{4!}{2} = \boxed{012}.
+    \]
+    \end{minipage}
+    \begin{minipage}{0.32\textwidth}
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+        \foreach \i in {0,...,4} \coordinate (P\i) at (90+72*\i:1.35);
+        \draw[very thick, red!75!black] (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+        \draw[thick, dashed, blue!75!black] (P0) -- (P2) -- (P4) -- (P1) -- (P3) -- cycle;
+        \foreach \i in {0,...,4} \fill (P\i) circle[radius=0.06];
+    \end{tikzpicture}
+
+    \smallskip
+    {\small Red segments solid,}\\
+    {\small blue segments dashed.}
+    \end{center}
+    \end{minipage}
     \fi
     \bigskip
     \bigskip
     %==================== PROBLEM 3 ====================
-    \item[3.] Real numbers $x$, $y$, $z$ satisfy
-    \[
-        x + y + z = 6, \qquad x^2 + y^2 + z^2 = 18, \qquad x^3 + y^3 + z^3 = 60.
-    \]
-    Find $x^5 + y^5 + z^5$.
+    \item[3.] A staircase is built from unit squares: from left to right, its columns have heights $8, 7, 6, \dots, 1$, with their bottoms on a common line, as shown. How many rectangles, with sides along the grid lines, lie entirely inside the staircase?
+    \begin{center}
+    \begin{tikzpicture}[scale=0.38]
+        \foreach \i in {1,...,8} { \pgfmathtruncatemacro{\h}{9-\i} \foreach \j in {1,...,\h} { \draw (\i-1,\j-1) rectangle (\i,\j); } }
+    \end{tikzpicture}
+    \end{center}
     \ifsolutions
 
     \medskip
-    \sol Let $e_1 = x + y + z$, $e_2 = xy + yz + zx$, $e_3 = xyz$, and $p_k = x^k + y^k + z^k$. Then $e_1 = 6$, and $e_2 = \frac{e_1^2 - p_2}{2} = 9$. Newton's identity $p_3 = e_1 p_2 - e_2 p_1 + 3e_3$ reads $60 = 108 - 54 + 3e_3$, so $e_3 = 2$. Since $x$, $y$, $z$ are the roots of $t^3 - 6t^2 + 9t - 2$, every power sum satisfies $p_k = 6p_{k-1} - 9p_{k-2} + 2p_{k-3}$. Therefore
+    \sol Number the columns $1, \dots, 8$ from left to right and the rows $1, \dots, 8$ from bottom to top, so the cell in column $i$ and row $j$ belongs to the staircase exactly when $i + j \le 9$. A rectangle occupies columns $a$ through $b$ and rows $c$ through $d$, with $a \le b$ and $c \le d$. Whenever a cell is in the staircase, so is every cell below it or to its left, so the rectangle fits exactly when its top-right cell fits:
     \[
-        p_4 = 6 \cdot 60 - 9 \cdot 18 + 2 \cdot 6 = 210, \qquad p_5 = 6 \cdot 210 - 9 \cdot 60 + 2 \cdot 18 = \boxed{756}.
+        \text{the rectangle lies in the staircase} \iff b + d \le 9.
     \]
-    (The numbers are $2$ and $2 \pm \sqrt3$, but we never needed them.)
+    \begin{center}
+    \begin{tikzpicture}[scale=0.38]
+        \fill[blue!15] (1,1) rectangle (4,4);
+        \fill[blue!40] (3,3) rectangle (4,4);
+        \foreach \i in {1,...,8} { \pgfmathtruncatemacro{\h}{9-\i} \foreach \j in {1,...,\h} { \draw (\i-1,\j-1) rectangle (\i,\j); } }
+    \end{tikzpicture}
+
+    \smallskip
+    {\small The rectangle with $a = c = 2$ and $b = d = 4$; its top-right cell is darker.}
+    \end{center}
+    Now encode the rectangle by four numbers:
+    \[
+        x_1 = a, \qquad x_2 = b + 1, \qquad x_3 = b + 1 + c, \qquad x_4 = b + d + 2.
+    \]
+    The conditions $a \le b$, $c \ge 1$, $c \le d$, and $b + d \le 9$ say exactly that
+    \[
+        1 \le x_1 < x_2 < x_3 < x_4 \le 11,
+    \]
+    and $a, b, c, d$ can be read back from $x_1, x_2, x_3, x_4$. So the rectangles correspond exactly to the $4$-element subsets of $\{1, 2, \dots, 11\}$, and the answer is
+    \[
+        \binom{11}{4} = \boxed{330}.
+    \]
+    \remark Counting directly also works: for fixed $b$ and $d$ there are $bd$ choices of $a$ and $c$, and $$\sum_{b + d \le 9} bd = 36 + 56 + 63 + 60 + 50 + 36 + 21 + 8 = 330.$$
     \fi
     \bigskip
     \bigskip
     %==================== PROBLEM 4 ====================
-    \item[4.] Find the number of positive integers $n \le 1000$ for which $\dbinom{2n}{n}$ is not divisible by $3$.
+    \item[4.] For how many positive integers $n < 10^4$ is the sum of the digits of $n$ equal to the sum of the digits of $2n$?
     \ifsolutions
 
     \medskip
-    \sol By Kummer's theorem, the exponent of $3$ in $\binom{2n}{n}$ equals the number of carries when $n$ is added to itself in base $3$. A digit $d$ produces no carry exactly when $2d \le 2$, so $3 \nmid \binom{2n}{n}$ exactly when every base-$3$ digit of $n$ is $0$ or $1$.
-
-    \medskip
-    In base $3$, $1000 = 1101001_3$. The numbers with digits in $\{0,1\}$ and at most six digits are $2^6 = 64$, including $0$. Those with seven digits and value at most $1101001_3$ start with $1$, and then either have second digit $0$ ($2^5 = 32$ ways), or have second digit $1$, third digit $0$, and fourth digit $0$ ($2^3 = 8$ ways), or $1$ ($2$ ways, namely $1101000_3$ and $1101001_3$). That gives $64 + 32 + 8 + 2 = 106$, and removing $n = 0$ leaves $\boxed{105}$.
+    \sol Let $S(m)$ be the digit sum of $m$, and write $n$ with exactly four digits, allowing leading zeros. When we double $n$ by hand, a carry leaves a digit $d$ exactly when $d \ge 5$, because $2d + 1 \le 9$ for $d \le 4$ while $2d \ge 10$ for $d \ge 5$. Each carry turns a $10$ in one place into a $1$ in the next, lowering the digit sum by $9$. So if $c$ is the number of digits of $n$ that are at least $5$,
+    \[
+        S(2n) = 2S(n) - 9c, \qquad\text{hence}\qquad S(2n) = S(n) \iff S(n) = 9c.
+    \]
+    Call a digit \emph{big} if it is at least $5$ and \emph{small} otherwise, and write each big digit as $5 + x$. Then all unknowns below lie in $\{0, 1, 2, 3, 4\}$, and we count with stars and bars. The case $c = 0$ forces $n = 0$, which is excluded.
+    \[
+        \begin{array}{c|c|c|c}
+            c & \text{condition} & \text{solutions} & \text{with positions of big digits} \\ \hline
+            1 & x + s_1 + s_2 + s_3 = 4 & \binom{7}{3} = 35 & \binom{4}{1} \cdot 35 = 140 \\[3pt]
+            2 & x_1 + x_2 + s_1 + s_2 = 8 & \binom{11}{3} - 4\binom{6}{3} = 85 & \binom{4}{2} \cdot 85 = 510 \\[3pt]
+            3 & x_1 + x_2 + x_3 + s = 12 & \binom{7}{3} = 35 & \binom{4}{3} \cdot 35 = 140 \\[3pt]
+            4 & x_1 + x_2 + x_3 + x_4 = 16 & 1 & \binom{4}{4}\cdot 1 = 1
+        \end{array}
+    \]
+    For $c = 2$, we subtract the solutions in which one unknown is at least $5$ (two such unknowns would already exceed $8$). For $c = 3$, replacing each unknown $u$ by $4 - u$ turns the condition into a sum equal to $4$. In total, $140 + 510 + 140 + 1 = \boxed{791}.$
     \fi
     \bigskip
     \bigskip
@@ -173,46 +281,63 @@
     In $[0, \pi]$ the first family has $2^{n-1}$ members and the second has $2^{n-1} + 1$. They share only $\theta = 0$, because $2^n - 1$ and $2^n + 1$ are coprime. So $f^{(n)}(x) = x$ has exactly $2^n$ real solutions.
 
     \medskip
-    A point with $f^{(10)}(x) = x$ has exact period $1$, $2$, $5$, or $10$. By inclusion--exclusion over the divisors of $10$, the number with exact period $10$ is
+    A point with $f^{(10)}(x) = x$ has exact period $1$, $2$, $5$, or $10$. By inclusion-exclusion over the divisors of $10$, the number with exact period $10$ is
     \[
         2^{10} - 2^{5} - 2^{2} + 2^{1} = \boxed{990}.
     \]
     \fi
     \bigskip
     \bigskip
+
     %==================== PROBLEM 6 ====================
-    \item[6.] In how many ways can seven kings be placed on a $7 \times 7$ chessboard so that every row and every column contains exactly one king, and no two kings attack each other? (Two kings attack each other if their squares share a side or a corner.)
-
+    \item[6.] Square $ABCD$ has side length $12$. Points $E$ and $F$ lie on sides $\overline{BC}$ and $\overline{CD}$, respectively, so that $\angle EAF = 45^\circ$. The area of triangle $CEF$ is $24$. Find the area of triangle $AEF$.
     \begin{center}
-    \begin{tikzpicture}[scale=0.5]
-        \foreach \i in {0,...,6} \foreach \j in {0,...,6} {
-            \pgfmathparse{mod(\i+\j,2)==0 ? "black!12" : "white"}
-            \fill[\pgfmathresult] (\i,\j) rectangle ++(1,1);
-        }
-        \draw[black!70] (0,0) grid (7,7);
-        \draw[thick] (0,0) rectangle (7,7);
-        \foreach \r/\c in {0/1, 1/3, 2/5, 3/0, 4/2, 5/4, 6/6}
-            \node[font=\large] at (\c+0.5, 6.5-\r) {$\blacksquare$};
+    \begin{tikzpicture}[scale=0.3]
+        \coordinate (A) at (0,12); \coordinate (B) at (0,0); \coordinate (C) at (12,0); \coordinate (D) at (12,12);
+        \coordinate (E) at (6,0); \coordinate (F) at (12,8);
+        \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+        \draw (A) -- (E) -- (F) -- cycle;
+        \draw ($(A)+(-63.43:1.7)$) arc[start angle=-63.43, end angle=-18.43, radius=1.7];
+        \node at ($(A)+(-40.9:3.8)$) {\small $45^\circ$};
+        \node[above left] at (A) {$A$}; \node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[above right] at (D) {$D$};
+        \node[below] at (E) {$E$}; \node[right] at (F) {$F$};
     \end{tikzpicture}
-
-    \smallskip
-    {\small One valid placement.}
     \end{center}
     \ifsolutions
 
     \medskip
-    \sol Read the board row by row: the placement is a permutation $\sigma$ of $\{1, \dots, 7\}$, with the king of row $i$ in column $\sigma(i)$. Kings in different rows and columns attack only diagonally, and only from consecutive rows, so the condition is $|\sigma(i) - \sigma(i+1)| \ne 1$ for $1 \le i \le 6$. Equivalently, no two consecutive integers appear next to each other in the sequence $\sigma(1), \dots, \sigma(7)$.
-
-    \medskip
-    Call the pair $\{m, m+1\}$ a \emph{bond} if $m$ and $m + 1$ are adjacent in the sequence; there are six potential bonds. We use inclusion--exclusion over sets of bonds. Fix a set of $k$ bonds that splits into $j$ maximal runs of consecutive bonds. A run of $r$ bonds glues $r + 1$ consecutive integers into a block, which must appear in increasing or decreasing order, so it has $2$ arrangements. Hence exactly $2^j(7 - k)!$ permutations contain all $k$ bonds. The number of ways to choose $k$ of the $6$ bonds forming $j$ runs is $\binom{k-1}{j-1}\binom{7-k}{j}$. So the answer is
+    \sol Rotate triangle $ADF$ by $90^\circ$ about $A$ so that $D$ lands on $B$, and let $G$ be the image of $F$. Since $\angle ABC = \angle ADF = 90^\circ$, the point $G$ lies on line $BC$, on the other side of $B$ from $E$, with $BG = DF$ and $AG = AF$.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.3]
+        \coordinate (A) at (0,12); \coordinate (B) at (0,0); \coordinate (C) at (12,0); \coordinate (D) at (12,12);
+        \coordinate (E) at (6,0); \coordinate (F) at (12,8); \coordinate (G) at (-4,0);
+        \fill[blue!12] (A) -- (G) -- (B) -- cycle; \fill[blue!12] (A) -- (D) -- (F) -- cycle;
+        \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+        \draw (A) -- (E) -- (F) -- cycle;
+        \draw[dashed] (A) -- (G) -- (B);
+        \node[above left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[above right] at (D) {$D$};
+        \node[below] at (E) {$E$}; \node[right] at (F) {$F$}; \node[below left] at (G) {$G$};
+    \end{tikzpicture}
+    \end{center}
+    Then
     \[
-        \sum_{k=0}^{6} (-1)^k (7 - k)! \sum_{j} \binom{k-1}{j-1}\binom{7-k}{j}2^j.
+        \angle GAE = \angle GAB + \angle BAE = \angle FAD + \angle BAE = 90^\circ - 45^\circ = 45^\circ = \angle FAE,
     \]
-    The values of $(7-k)!\sum_j(\cdots)$ for $k = 0, 1, \dots, 6$ are $5040$, $8640$, $6000$, $2112$, $396$, $40$, and $2$. For example, at $k = 3$ the three bonds form one, two, or three runs in $4$, $12$, $4$ ways, giving $4!\,(4 \cdot 2 + 12 \cdot 4 + 4 \cdot 8) = 2112$. The alternating sum is
+    so triangles $GAE$ and $FAE$ are congruent by SAS (they share $AE$, and $AG = AF$). Therefore
     \[
-        5040 - 8640 + 6000 - 2112 + 396 - 40 + 2 = \boxed{646}.
+        EF = EG = BE + DF.
     \]
-    \remark This is Hertzsprung's problem. The sequence of answers for $n \times n$ boards begins $1, 0, 0, 2, 14, 90, 646, 5242$.
+    Let $u = CE$ and $v = CF$, so that $BE = 12 - u$, $DF = 12 - v$, and $EF = 24 - u - v$. The right triangle $CEF$ gives
+    \[
+        \tfrac12 uv = 24 \qquad\text{and}\qquad u^2 + v^2 = (24 - u - v)^2.
+    \]
+    Expanding the second equation gives $0 = 576 - 48(u + v) + 2uv = 672 - 48(u + v)$, so $u + v = 14$ and $EF = 10$. Finally, triangle $AEF$ is congruent to triangle $AEG$, whose base $EG = 10$ lies on line $BC$ and whose height is $AB = 12$. Hence
+    \[
+        [AEF] = [AEG] = \frac12 \cdot 10 \cdot 12 = \boxed{060}.
+    \]
+    
+    \newpage
+    
     \fi
     \bigskip
     \bigskip
@@ -240,32 +365,36 @@
     \fi
     \bigskip
     \bigskip
+
     %==================== PROBLEM 8 ====================
-    \item[8.] Seven teams play a round-robin tournament in which every two teams play exactly once and there are no ties. Three teams form a \emph{cyclic trio} if each of them beats exactly one of the other two. Let $N$ be the number of possible tournament outcomes (that is, assignments of a winner to each of the $21$ games) with exactly two cyclic trios. Find the remainder when $N$ is divided by $1000$.
+    \item[8.] Alex and Ryan each flip a fair coin once per second, at the same moments. Alex stops as soon as his two most recent flips are both heads, and Ryan stops as soon as his two most recent flips are a head followed by a tail. The probability that Alex stops strictly before Ryan is $\frac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
     \ifsolutions
 
     \medskip
-    \sol Write $x \to y$ when $x$ beats $y$. Group the teams into \emph{strong components}: $x$ and $y$ are in the same component if each can reach the other along a chain of wins. The components can be lined up so that every team in an earlier component beats every team in a later one, and a cyclic trio always lies inside one component. A component with $2$ teams is impossible, a component with $3$ teams is a cyclic trio, and a direct check of the $64$ tournaments on $4$ labeled teams shows that $24$ of them are strong and each of those has exactly $2$ cyclic trios. The heart of the problem is to rule out bigger components.
+    \sol At any moment, all that matters is whether each player's most recent flip was a head. Let $p_{ar}$ be the probability that Alex stops strictly first, where $a = 1$ if Alex's last flip was a head and $a = 0$ otherwise, and $r$ is defined the same way for Ryan. We start at $(a, r) = (0, 0)$, and each second the four combinations of flips are equally likely.
 
     \medskip
-    \noindent\textbf{Claim.} {\it If a team $a$ outside a cyclic trio $\{x, y, z\}$ beats one of $x, y, z$ and loses to another, then $a$ forms a cyclic trio with two of them.}
-
-    \medskip
-    \noindent Indeed, go around the trio in the direction $x \to y \to z \to x$, marking each vertex $+$ if $a$ beats it and $-$ otherwise. Both marks occur, so some edge $u \to v$ of the trio goes from a $+$ to a $-$. Then $a \to u \to v \to a$ is a cyclic trio.
-
-    \medskip
-    Now suppose a strong component has $k \ge 5$ teams but at most two cyclic trios. In a strong component every team lies in some cyclic trio: it beats some team $u$ and loses to some team $w$ of its component, and some chain of wins leads from the teams it beats to the teams it loses to, so some team it beats beats some team it loses to. Two cyclic trios cover at most $6$ teams, so $k \in \{5, 6\}$, and there are exactly two cyclic trios $\{a, b, c\}$ and $\{x, y, z\}$ that together cover the component.
-
-    \medskip
-    By the claim, each team outside a trio beats all of it or loses to all of it. If $k = 6$, the trios are disjoint. Strongness gives a team of the first trio that beats the second trio and a team of the first trio that loses to it. Then any team of the second trio beats one member of the first trio and loses to another, which contradicts the claim. If $k = 5$, the trios share one team, say $c = x$, and the other two members $a$, $b$ of the first trio both lie outside the second. Since $a \to b \to c \to a$ (up to relabeling), $a$ loses to $c$ and so loses to all of $\{c, y, z\}$, while $b$ beats $c$ and so beats all of $\{c, y, z\}$. Then $y$ beats $a$ and loses to $b$, again contradicting the claim.
-
-    \medskip
-    So the strong components have sizes $1$, $3$, or $4$, contributing $0$, $1$, or $2$ cyclic trios. Exactly two cyclic trios means one component of size $4$ and three singletons, or two components of size $3$ and one singleton:
+    From $(1, 1)$, Alex wins at once on (heads, heads), loses on (heads, tails), where both stop together, and on (tails, tails), and moves to $(0, 1)$ on (tails, heads). From $(0, 1)$, Ryan stops on tails, and otherwise we move to $(1, 1)$ or $(0, 1)$. Hence
     \[
-        N = \binom74 \cdot 24 \cdot 4! + \frac{\binom73\binom43}{2}\cdot 2^2 \cdot 3! = 20160 + 1680 = 21840.
+        p_{11} = \frac14 + \frac14\, p_{01}, \qquad p_{01} = \frac14\left(p_{11} + p_{01}\right).
     \]
-    The remainder is $\boxed{840}$.
-    \remark More generally, a strong tournament on $k$ teams always has at least $k - 2$ cyclic trios, a theorem of Moon.
+    The second equation gives $p_{11} = 3p_{01}$, and then the first gives
+    \[
+        p_{01} = \frac{1}{11}, \qquad p_{11} = \frac{3}{11}.
+    \]
+    From $(1, 0)$, Alex stops on heads (Ryan cannot stop from $r = 0$), and otherwise we move to $(0, 1)$ or $(0, 0)$. From $(0, 0)$ nobody can stop. So
+    \[
+        p_{10} = \frac12 + \frac14\left(p_{01} + p_{00}\right) = \frac{23}{44} + \frac{p_{00}}{4}, \qquad p_{00} = \frac14\left(p_{11} + p_{10} + p_{01} + p_{00}\right).
+    \]
+    The second equation says $3p_{00} = \frac{4}{11} + p_{10} = \frac{39}{44} + \frac{p_{00}}{4}$, so
+    \[
+        \frac{11}{4}\, p_{00} = \frac{39}{44} \qquad\Longrightarrow\qquad p_{00} = \frac{39}{121},
+    \]
+    and the answer is $39 + 121 = \boxed{160}$.
+    
+    \vfill
+    
+    \remark Alone, a player waits $6$ flips on average for two heads but only $4$ for a head followed by a tail, so it is no surprise that Alex is the underdog.
     \fi
 \end{enumerate}
 \ifsolutions\else
@@ -298,74 +427,218 @@
     \fi
     \bigskip
     \bigskip
+
     %==================== PROBLEM 10 ====================
-    \item[10.] Consider the $100$ points $(x, y)$ with $x, y \in \{1, 2, \dots, 10\}$. How many squares have all four of their vertices among these points? (The squares need not have sides parallel to the axes.)
+    \item[10.] In triangle $ABC$, $AB = 13$, $BC = 16$, and $CA = 17$. The incircle of $ABC$ touches $\overline{BC}$, $\overline{CA}$, and $\overline{AB}$ at $D$, $E$, and $F$, respectively. Line $EF$ meets line $BC$ at $P$. Find $PD$.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.27]
+        \coordinate (B) at (0,0); \coordinate (C) at (16,0); \coordinate (A) at (4.25,12.2856);
+        \coordinate (D) at (6,0); \coordinate (E) at (9.0882,7.2268); \coordinate (F) at (1.9615,5.6703); \coordinate (P) at (-24,0);
+        \draw (P) -- (B);
+        \draw[thick] (A) -- (B) -- (C) -- cycle;
+        \draw (6,4.2733) circle[radius=4.2733];
+        \draw (P) -- ($(P)!1.08!(E)$);
+        \foreach \p in {D,E,F,P} \fill (\p) circle[radius=0.22];
+        \node[above] at (A) {$A$}; \node[below] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[below] at (D) {$D$};
+        \node[above] at ($(E)+(0,0.25)$) {$E$}; \node[above left] at (F) {$F$}; \node[below] at (P) {$P$};
+    \end{tikzpicture}
+    \end{center}
     \ifsolutions
 
     \medskip
-    \sol Every such square, tilted or not, sits inside a unique smallest axis-parallel square, its \emph{bounding square}, and each vertex of the square lies on a different side of the bounding square. If the bounding square has side $s$, the vertices of the inscribed square sit at the same offset $t$ along each side, measured in the same rotational direction, with $t \in \{0, 1, \dots, s - 1\}$. The case $t = 0$ is the bounding square itself, and $t = s$ would repeat it. So each bounding square of side $s$ contains exactly $s$ squares.
-
-    \medskip
-    An axis-parallel square of side $s$ with vertices among our points can be placed in $(10 - s)^2$ ways. Hence the total is
+    \sol Let $s = \frac{13 + 16 + 17}{2} = 23$. The tangent lengths from the vertices are
     \[
-        \sum_{s=1}^{9} s\,(10 - s)^2 = 81 + 128 + 147 + 144 + 125 + 96 + 63 + 32 + 9 = \boxed{825}.
+        \qquad \quad AE = AF = s - BC = 7, \qquad BF = BD = s - CA = 6, \qquad CD = CE = s - AB = 10.
     \]
+    The line through $F$, $E$, and $P$ crosses all three side lines of triangle $ABC$, so Menelaus's theorem gives
+    \[
+        \frac{AF}{FB} \cdot \frac{BP}{PC} \cdot \frac{CE}{EA} = 1 \quad\Longrightarrow\quad \frac{7}{6} \cdot \frac{BP}{PC} \cdot \frac{10}{7} = 1 \quad\Longrightarrow\quad \frac{BP}{PC} = \frac{3}{5}.
+    \]
+    Since $BP < PC$, the point $P$ lies on the extension of $\overline{CB}$ beyond $B$, as in the figure, so $PC = BP + 16$. Then $5\,BP = 3\,(BP + 16)$ gives $BP = 24$, and
+    \[
+        PD = PB + BD = 24 + 6 = \boxed{030}.
+    \]
+    \remark The points $P$ and $D$ divide $\overline{BC}$ harmonically, which leads to the formula $$PD = \dfrac{2\,BD \cdot DC}{|BD - DC|} = \dfrac{2 \cdot 6 \cdot 10}{4}.$$
     \fi
     \bigskip
     \bigskip
     %==================== PROBLEM 11 ====================
-    \item[11.] The decimal expansion of $\dfrac{1}{9801}$ is purely periodic. Find the sum of the digits in its shortest repeating block.
+    \item[11.] Each of the $12$ edges of a regular octahedron is given a direction. In how many ways can this be done so that at each of the six vertices, exactly two edges point in and two edges point out?
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+        \coordinate (N) at (0,2); \coordinate (S) at (0,-2);
+        \coordinate (V1) at (-1.9,-0.15); \coordinate (V2) at (-0.55,-0.7); \coordinate (V3) at (1.9,0.15); \coordinate (V4) at (0.55,0.7);
+        \draw[dashed, black!55] (V3) -- (V4) -- (V1); \draw[dashed, black!55] (N) -- (V4) -- (S);
+        \draw[thick] (V1) -- (V2) -- (V3);
+        \foreach \q in {V1,V2,V3} { \draw[thick] (N) -- (\q); \draw[thick] (S) -- (\q); }
+        \foreach \p in {N,S,V1,V2,V3,V4} \fill (\p) circle[radius=0.05];
+        \node[above] at (N) {$N$}; \node[below] at (S) {$S$};
+    \end{tikzpicture}
+    \end{center}
     \ifsolutions
 
     \medskip
-    \sol Work in base $b = 100$, where each ``digit'' is a two-digit block of the decimal expansion. Differentiating the geometric series gives $\sum_{m \ge 0} m q^m = \frac{q}{(1-q)^2}$, so with $q = \frac{1}{100}$,
-    \[
-        \sum_{m \ge 0} \frac{m}{100^{m+1}} = \frac{1}{100}\cdot\frac{1/100}{(99/100)^2} = \frac{1}{100}\cdot\frac{100}{9801} = \frac{1}{9801}, \qquad\text{so}\qquad \frac{1}{9801} = 0.00\,01\,02\,03\,04\cdots
-    \]
-    The blocks $00, 01, 02, \dots$ march upward, but at $m = 100$ the blocks start to carry, so we should pin down the true period exactly. Let $B$ be the integer whose base-$100$ digits are $0, 1, 2, \dots, 97, 99$, so $B$ is written with $99$ base-$100$ digits, that is, $198$ decimal digits; the block $98$ is skipped. Using the standard identity $\sum_{m=0}^{n-1} m\, b^{\,n-1-m} = \frac{b^n - 1 - n(b - 1)}{(b-1)^2}$ with $n = 98$,
-    \[
-        B = b \sum_{m=0}^{97} m\, b^{\,97-m} + 99 = \frac{b\left(b^{98} - 1 - 98(b - 1)\right)}{(b-1)^2} + 99,
-    \]
-    so
-    \[
-        (b-1)^2 B = b^{99} - b - 98\,b\,(b - 1) + 99\,(b - 1)^2 = 100^{99} - 100 - 970200 + 970299 = 100^{99} - 1.
-    \]
-    Hence $\frac{1}{9801} = \frac{B}{10^{198} - 1}$, which says precisely that the decimal expansion repeats the $198$-digit block $000102\cdots969799$. No shorter block works, because the pair $00$ appears only once in this block (at the start), while a shorter period would repeat it.
+    
+    \sol Call two opposite vertices $N$ and $S$ the poles, and call the other four vertices, which form a square, the equator. Each equator vertex has two \emph{equator edges} and two \emph{pole edges}, one to $N$ and one to $S$.
 
     \medskip
-    The digits of all two-digit blocks $00, 01, \dots, 99$ sum to $2 \cdot 10 \cdot 45 = 900$. Our block omits $98$, so its digit sum is $900 - 17 = \boxed{883}$.
+    First direct the four equator edges, in one of $2^4 = 16$ ways. If an equator vertex has $k$ equator edges pointing out, it needs exactly $2 - k$ pole edges pointing out. Let $a$ be the number of equator vertices with $k = 0$ (both pole edges point out, one into $N$ and one into $S$), and let $b$ be the number with $k = 1$ (one pole edge points out, toward $N$ or toward $S$). The pole edges pointing out of the equator number
+    \[
+        2a + b = \sum (2 - k) = 8 - 4 = 4.
+    \]
+    The pole $N$ is satisfied exactly when two pole edges point into it, so we choose $2 - a$ of the $b$ vertices to send their outgoing pole edge to $N$; the rest send it to $S$, which is then satisfied automatically. This gives $\binom{b}{2 - a}$ completions:
+    \[
+        \begin{array}{l|c|c|c}
+            \text{equator directions} & \text{number} & (a, b) & \text{completions} \\ \hline
+            \text{a directed cycle} & 2 & (0, 4) & \binom42 = 6 \\[3pt]
+            \text{alternating: two sources, two sinks} & 2 & (2, 0) & \binom00 = 1 \\[3pt]
+            \text{one source and one sink} & 12 & (1, 2) & \binom21 = 2
+        \end{array}
+    \]
+    The last row has $16 - 2 - 2 = 12$ members. In total, $$2 \cdot 6 + 2 \cdot 1 + 12 \cdot 2 = \boxed{038}.$$
+    
+    \vspace{-0.25cm}
+    
     \fi
     \bigskip
     \bigskip
     %==================== PROBLEM 12 ====================
-    \item[12.] How many planes pass through at least three vertices of a regular icosahedron?
+    \item[12.] How many planes pass through at least three vertices of a regular icosahedron (a 3D polyhedron with 20 equilateral triangle faces)?
+    \begin{center}
+    \begin{tikzpicture}[scale=0.95]
+        \draw[thick] (-0.974,0.385) -- (0.563,1.520);
+        \draw[thick] (-0.974,0.385) -- (0.888,-0.343);
+        \draw[thick] (-0.974,0.385) -- (-1.870,-0.343);
+        \draw[thick] (-0.974,0.385) -- (-0.615,-1.494);
+        \draw[thick] (-0.974,0.385) -- (-1.143,1.520);
+        \draw[thick] (0.563,1.520) -- (0.888,-0.343);
+        \draw[thick] (0.563,1.520) -- (0.615,1.494);
+        \draw[thick] (0.563,1.520) -- (-1.143,1.520);
+        \draw[thick] (0.563,1.520) -- (1.870,0.343);
+        \draw[thick] (0.888,-0.343) -- (1.143,-1.520);
+        \draw[thick] (0.888,-0.343) -- (-0.615,-1.494);
+        \draw[thick] (0.888,-0.343) -- (1.870,0.343);
+        \draw[densely dashed, black!40] (0.615,1.494) -- (-1.143,1.520);
+        \draw[thick] (0.615,1.494) -- (1.870,0.343);
+        \draw[densely dashed, black!40] (0.615,1.494) -- (0.974,-0.385);
+        \draw[densely dashed, black!40] (0.615,1.494) -- (-0.888,0.343);
+        \draw[thick] (1.143,-1.520) -- (-0.615,-1.494);
+        \draw[thick] (1.143,-1.520) -- (1.870,0.343);
+        \draw[densely dashed, black!40] (1.143,-1.520) -- (0.974,-0.385);
+        \draw[thick] (1.143,-1.520) -- (-0.563,-1.520);
+        \draw[thick] (-1.870,-0.343) -- (-0.615,-1.494);
+        \draw[thick] (-1.870,-0.343) -- (-1.143,1.520);
+        \draw[densely dashed, black!40] (-1.870,-0.343) -- (-0.563,-1.520);
+        \draw[densely dashed, black!40] (-1.870,-0.343) -- (-0.888,0.343);
+        \draw[thick] (-0.615,-1.494) -- (-0.563,-1.520);
+        \draw[densely dashed, black!40] (-1.143,1.520) -- (-0.888,0.343);
+        \draw[densely dashed, black!40] (1.870,0.343) -- (0.974,-0.385);
+        \draw[densely dashed, black!40] (0.974,-0.385) -- (-0.563,-1.520);
+        \draw[densely dashed, black!40] (0.974,-0.385) -- (-0.888,0.343);
+        \draw[densely dashed, black!40] (-0.563,-1.520) -- (-0.888,0.343);
+        \fill (-0.974,0.385) circle[radius=0.045];
+        \fill (0.563,1.520) circle[radius=0.045];
+        \fill (0.888,-0.343) circle[radius=0.045];
+        \fill (0.615,1.494) circle[radius=0.045];
+        \fill (1.143,-1.520) circle[radius=0.045];
+        \fill (-1.870,-0.343) circle[radius=0.045];
+        \fill (-0.615,-1.494) circle[radius=0.045];
+        \fill (-1.143,1.520) circle[radius=0.045];
+        \fill (1.870,0.343) circle[radius=0.045];
+        \fill (0.974,-0.385) circle[radius=0.045];
+        \fill (-0.563,-1.520) circle[radius=0.045];
+        \fill (-0.888,0.343) circle[radius=0.045];
+    \end{tikzpicture}
+    \end{center}
     \ifsolutions
 
     \medskip
-    \sol Call two vertices \emph{neighbors} if they are joined by an edge, and \emph{antipodal} if the segment joining them passes through the center $O$. Each vertex has five neighbors, one antipodal vertex, and five other vertices. Every set of three vertices spans exactly one plane, so we will sort the $\binom{12}{3} = 220$ triples according to the plane they span, and count how many triples each plane receives. The heart of the problem is to pin down exactly how many vertices each of these planes contains.
+    
+    \sol Call two vertices \emph{neighbors} if they are joined by an edge, and \emph{antipodal} if the segment joining them passes through the center $O$. Each vertex has 5 neighbors, 1 antipodal vertex, and 5 other vertices. 
+    
+    Every set of three vertices spans exactly one plane, so we will sort the $\binom{12}{3} = 220$ triples according to the plane they span, and count how many triples each plane receives. The heart of the problem is to pin down exactly how many vertices each of these planes contains.
 
     \medskip
-    We use two facts. First, place the vertices at the cyclic permutations of $(0, \pm 1, \pm\varphi)$, where $\varphi = \frac{1+\sqrt5}{2}$. Then $|v|^2 = \varphi + 2$ for every vertex $v$, and any two vertices on different axes have dot product $\pm\varphi$, so any two of the six axes (the lines through antipodal pairs) meet at the same angle $\arccos\frac{\varphi}{\varphi+2} = \arccos\frac{1}{\sqrt5} \approx 63.4^\circ$. Second, by symmetry, along a line through the centers of two opposite faces the vertices sit at four heights with $3$ vertices at each, and along a line through two antipodal vertices they sit at four heights with $1$, $5$, $5$, $1$ vertices. In both cases the rotation about the line permutes the vertices at each height. The two middle groups cannot share a height: that height would be the plane through $O$ perpendicular to the line, which would then contain at least three axes. Three coplanar lines through a point cannot pairwise meet at $63.4^\circ$, because in a plane they would have to split $180^\circ$ into three equal angles of $60^\circ$.
+    
+    We use two facts. First, place the vertices at the cyclic permutations of 
+    \[
+    	(0, \pm 1, \pm\varphi),\qquad \text{where } \varphi = \frac{1+\sqrt5}{2}.
+\]
+ Then $|v|^2 = \varphi + 2$ for every vertex $v$, and any two vertices on different axes have dot product $\pm\varphi$, so any two of the six axes (the lines through antipodal pairs) meet at the same angle $$\arccos\frac{\varphi}{\varphi+2} = \arccos\frac{1}{\sqrt5}.$$ Second, by symmetry, along a line through the centers of two opposite faces the vertices sit at four heights with $3$ vertices at each, and along a line through two antipodal vertices they sit at four heights with $1$, $5$, $5$, $1$ vertices. In both cases the rotation about the line permutes the vertices at each height. The two middle groups cannot share a height: that height would be the plane through $O$ perpendicular to the line, which would then contain at least three axes. Three coplanar lines through a point cannot pairwise meet at $\arccos\frac{1}{\sqrt5}^\circ$, because in a plane they would have to split $180^\circ$ into three equal angles of $60^\circ$.
 
     \medskip
-    \noindent\textbf{Planes through $O$.} Such a plane contains the antipode of each of its vertices, so its vertices are unions of axes. It cannot contain three axes, so a plane through $O$ with at least three vertices contains exactly two axes and exactly $4$ vertices. Each of the $\binom62 = 15$ pairs of axes spans one such plane (these are the famous golden rectangles). A triple spans a plane through $O$ exactly when it contains an antipodal pair, and there are $6 \cdot 10 = 60$ such triples, which matches $15 \cdot \binom43 = 60$.
+    
+    Consider first a plane through $O$. Such a plane contains the antipode of each of its vertices, so its vertices are unions of axes. It cannot contain three axes, so a plane through $O$ with at least three vertices contains exactly two axes and exactly $4$ vertices. Each of the $\binom62 = 15$ pairs of axes spans one such plane (these are the famous golden rectangles). A triple spans a plane through $O$ exactly when it contains an antipodal pair, and there are $6 \cdot 10 = 60$ such triples, which matches $15 \cdot \binom43 = 60$.
 
     \medskip
-    \noindent\textbf{Pentagon planes.} The five neighbors of a vertex form a regular pentagon at one of the middle heights along that vertex's axis, so its plane contains exactly these $5$ vertices. This gives $12$ planes holding $12 \cdot \binom53 = 120$ triples, none of which contains an antipodal pair.
+    Next, the five neighbors of a vertex form a regular pentagon at one of the middle heights along that vertex's axis, so its plane contains exactly these $5$ vertices. This gives $12$ planes holding $12 \cdot \binom53 = 120$ triples, none of which contains an antipodal pair.
 
     \medskip
-    \noindent\textbf{The remaining triples.} So far $60 + 120 = 180$ triples are accounted for, leaving $40$. The $20$ faces are among them: a face has no antipodal pair, and its three mutually adjacent vertices cannot lie in a pentagon of neighbors, which contains no triangle of edges. The plane of a face is a supporting plane of the solid, so it contains no other vertex. The other $20$ come from the middle heights along the $10$ lines through opposite face centers. Each such line gives two middle triangles of $3$ vertices, and their planes contain exactly those $3$ vertices. These $20$ triangles are not faces and contain no antipodal pair, and they are not in pentagon planes (which have $5$ vertices). So the $40$ remaining triples are exactly these $20 + 20$ triangles, and each spans its own plane with exactly $3$ vertices.
+    So far $60 + 120 = 180$ triples are accounted for, leaving $40$. The $20$ faces are among them: a face has no antipodal pair, and its three mutually adjacent vertices cannot lie in a pentagon of neighbors, which contains no triangle of edges. The plane of a face is a supporting plane of the solid, so it contains no other vertex. The other $20$ come from the middle heights along the $10$ lines through opposite face centers. Each such line gives two middle triangles of $3$ vertices, and their planes contain exactly those $3$ vertices. These $20$ triangles are not faces and contain no antipodal pair, and they are not in pentagon planes (which have $5$ vertices). So the $40$ remaining triples are exactly these $20 + 20$ triangles, and each spans its own plane with exactly $3$ vertices.
 
     \medskip
+    \begin{center}
+    \begin{tikzpicture}[scale=0.95]
+        \fill[blue!30, fill opacity=0.45] (-0.615,-1.494) -- (0.974,-0.385) -- (0.615,1.494) -- (-0.974,0.385) -- cycle;
+        \fill[red!30, fill opacity=0.55] (-0.974,0.385) -- (0.888,-0.343) -- (1.870,0.343) -- (0.615,1.494) -- (-1.143,1.520) -- cycle;
+        \draw[thick] (-0.974,0.385) -- (0.563,1.520);
+        \draw[thick] (-0.974,0.385) -- (0.888,-0.343);
+        \draw[thick] (-0.974,0.385) -- (-1.870,-0.343);
+        \draw[thick] (-0.974,0.385) -- (-0.615,-1.494);
+        \draw[thick] (-0.974,0.385) -- (-1.143,1.520);
+        \draw[thick] (0.563,1.520) -- (0.888,-0.343);
+        \draw[thick] (0.563,1.520) -- (0.615,1.494);
+        \draw[thick] (0.563,1.520) -- (-1.143,1.520);
+        \draw[thick] (0.563,1.520) -- (1.870,0.343);
+        \draw[thick] (0.888,-0.343) -- (1.143,-1.520);
+        \draw[thick] (0.888,-0.343) -- (-0.615,-1.494);
+        \draw[thick] (0.888,-0.343) -- (1.870,0.343);
+        \draw[densely dashed, black!40] (0.615,1.494) -- (-1.143,1.520);
+        \draw[thick] (0.615,1.494) -- (1.870,0.343);
+        \draw[densely dashed, black!40] (0.615,1.494) -- (0.974,-0.385);
+        \draw[densely dashed, black!40] (0.615,1.494) -- (-0.888,0.343);
+        \draw[thick] (1.143,-1.520) -- (-0.615,-1.494);
+        \draw[thick] (1.143,-1.520) -- (1.870,0.343);
+        \draw[densely dashed, black!40] (1.143,-1.520) -- (0.974,-0.385);
+        \draw[thick] (1.143,-1.520) -- (-0.563,-1.520);
+        \draw[thick] (-1.870,-0.343) -- (-0.615,-1.494);
+        \draw[thick] (-1.870,-0.343) -- (-1.143,1.520);
+        \draw[densely dashed, black!40] (-1.870,-0.343) -- (-0.563,-1.520);
+        \draw[densely dashed, black!40] (-1.870,-0.343) -- (-0.888,0.343);
+        \draw[thick] (-0.615,-1.494) -- (-0.563,-1.520);
+        \draw[densely dashed, black!40] (-1.143,1.520) -- (-0.888,0.343);
+        \draw[densely dashed, black!40] (1.870,0.343) -- (0.974,-0.385);
+        \draw[densely dashed, black!40] (0.974,-0.385) -- (-0.563,-1.520);
+        \draw[densely dashed, black!40] (0.974,-0.385) -- (-0.888,0.343);
+        \draw[densely dashed, black!40] (-0.563,-1.520) -- (-0.888,0.343);
+        \draw[thick, blue!70!black] (-0.615,-1.494) -- (0.974,-0.385) -- (0.615,1.494) -- (-0.974,0.385) -- cycle;
+        \draw[thick, red!70!black] (-0.974,0.385) -- (0.888,-0.343) -- (1.870,0.343) -- (0.615,1.494) -- (-1.143,1.520) -- cycle;
+        \fill (-0.974,0.385) circle[radius=0.045];
+        \fill (0.563,1.520) circle[radius=0.045];
+        \fill (0.888,-0.343) circle[radius=0.045];
+        \fill (0.615,1.494) circle[radius=0.045];
+        \fill (1.143,-1.520) circle[radius=0.045];
+        \fill (-1.870,-0.343) circle[radius=0.045];
+        \fill (-0.615,-1.494) circle[radius=0.045];
+        \fill (-1.143,1.520) circle[radius=0.045];
+        \fill (1.870,0.343) circle[radius=0.045];
+        \fill (0.974,-0.385) circle[radius=0.045];
+        \fill (-0.563,-1.520) circle[radius=0.045];
+        \fill (-0.888,0.343) circle[radius=0.045];
+    \end{tikzpicture}
+    \end{center}
     In total there are $15 + 12 + 40 = \boxed{067}$ planes.
     \fi
     \bigskip
     \bigskip
+
     %==================== PROBLEM 13 ====================
     \item[13.] The number $2027$ is prime. Find the number of integers $x$ with $1 \le x \le 2025$ such that both $x$ and $x + 1$ are congruent to perfect squares modulo $2027$.
     \ifsolutions
 
-    \medskip
+	\bigskip
+	\bigskip
+	
     \sol Let $p = 2027$ and work modulo $p$. The one thing to notice is that the condition is about the curve $v^2 - u^2 = 1$: an $x$ works exactly when $x \equiv u^2$ and $x + 1 \equiv v^2$ for some $u, v$, and since $1 \le x \le p - 2$, both $u$ and $v$ must be nonzero.
 
     \medskip
@@ -380,113 +653,110 @@
     \[
         \frac{p - 3}{4} = \frac{2024}{4} = \boxed{506}.
     \]
-    \remark With the Legendre symbol $\chi$, the same count is $\frac14\sum_{x=1}^{p-2}(1 + \chi(x))(1 + \chi(x+1))$, and the cross term $\sum \chi(x(x+1))$ equals $-1$ by the substitution $x(x+1) = x^2\,(1 + x^{-1})$.
+    
+    \bigskip
+    
+    \remark With the Legendre symbol $\chi$, the same count is $$\frac14\sum_{x=1}^{p-2}\Big[1 + \chi(x)\Big]\Big[1 + \chi(x+1)\Big],$$ and the cross term $\sum \chi\Big[x(x+1)\Big]$ equals $-1$ by the substitution $x(x+1) = x^2\,(1 + x^{-1})$.
+    
+    \vfill
+    
     \fi
     \bigskip
     \bigskip
+
     %==================== PROBLEM 14 ====================
-    \item[14.] A regular hexagon with side length $3$ is divided into $54$ unit equilateral triangles by lines parallel to its sides, as shown. A \emph{rhombus} is formed by two unit triangles that share a side. In how many ways can the hexagon be tiled by $27$ rhombi?
-
+    \item[14.] Six points lie in the plane, no three on a line, and each of the $15$ segments joining two of them is colored red or blue. A triangle whose vertices are three of the points is \emph{monochromatic} if its three sides all have the same color. Let $N$ be the number of colorings with exactly two monochromatic triangles. Find the remainder when $N$ is divided by $1000$.
     \begin{center}
-    \begin{tikzpicture}[scale=0.62]
-        \coordinate (P0) at (3,0);
-        \coordinate (P1) at (1.5,2.598);
-        \coordinate (P2) at (-1.5,2.598);
-        \coordinate (P3) at (-3,0);
-        \coordinate (P4) at (-1.5,-2.598);
-        \coordinate (P5) at (1.5,-2.598);
-        \begin{scope}
-            \clip (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- cycle;
-            \fill[black!10] (0,0) -- (1,0) -- (1.5,0.866) -- (0.5,0.866) -- cycle;
-            \foreach \k in {-3,...,3} {
-                \draw[black!45] (-4,\k*0.866) -- (4,\k*0.866);
-                \draw[black!45, rotate=60] (-4,\k*0.866) -- (4,\k*0.866);
-                \draw[black!45, rotate=120] (-4,\k*0.866) -- (4,\k*0.866);
-            }
-        \end{scope}
-        \draw[thick] (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- cycle;
+    \begin{tikzpicture}[scale=1]
+        \foreach \i in {0,...,5} \coordinate (P\i) at (90+60*\i:1.4);
+        \foreach \i in {0,...,5} \foreach \j in {0,...,5} { \ifnum\i<\j \draw[black!45] (P\i) -- (P\j); \fi }
+        \foreach \i in {0,...,5} \fill (P\i) circle[radius=0.06];
     \end{tikzpicture}
-
-    \smallskip
-    {\small The shaded region is one rhombus.}
     \end{center}
     \ifsolutions
 
-    \medskip
-    \sol Turn the hexagon so that two of its sides are horizontal, the bottom side and the top side, each of length $3$. A rhombus has four boundary edges in two of the three grid directions. The \emph{tilted} rhombi are the ones with a horizontal bottom edge and a horizontal top edge; the remaining rhombi stand upright and have no horizontal edges at all.
-
-    \medskip
-    Fix a tiling. Start at one of the three unit segments on the bottom side. The rhombus above it must be tilted (an upright rhombus has no horizontal edge to sit on), and it leads to a horizontal unit segment one row higher, shifted half a unit to the left or right. Repeating this, every bottom segment begins a chain of tilted rhombi that climbs the $6$ rows of the hexagon and ends at a segment of the top side. Every tilted rhombus lies on exactly one such chain, since its bottom edge is covered from below by exactly one tile. So a tiling produces three disjoint lattice paths, each with $6$ steps of $\pm\frac12$, from the bottom segments to the top segments.
-
-    \medskip
-    Conversely, three such disjoint paths determine the tiling. The tilted rhombi are exactly the steps of the paths, and the region left between the paths is a union of vertical strips, each of which can be filled by upright rhombi in exactly one way. Also, every path from a bottom segment to a top segment automatically stays inside the hexagon. So we need to count triples of pairwise disjoint paths, and disjoint paths cannot cross, so the $i$th bottom segment (from the left) must connect to the $i$th top segment.
-
-    \medskip
-    The top side is directly above the bottom side, so a path from bottom segment $i$ to top segment $j$ shifts right by $j - i$ overall. Thus it takes $3 + (j - i)$ right steps among its $6$ steps, which can happen in $\binom{6}{3 + j - i}$ ways. The Lindstr\"om--Gessel--Viennot lemma states that the number of families of pairwise disjoint paths, with the $i$th start joined to the $i$th end, equals the determinant of the matrix of single-path counts:
+    \newpage
+    
+    \sol At each point $v$, let $r_v$ and $b_v$ be the numbers of red and blue segments, so $r_v + b_v = 5$. Call two segments at a common point a \emph{mixed angle} if they have different colors. A triangle that is not monochromatic has exactly two mixed angles, and a monochromatic triangle has none. So if $M$ is the number of monochromatic triangles, counting mixed angles point by point gives
     \[
-        \det\begin{pmatrix} \binom63 & \binom64 & \binom65 \\[2pt] \binom62 & \binom63 & \binom64 \\[2pt] \binom61 & \binom62 & \binom63 \end{pmatrix}
-        = \det\begin{pmatrix} 20 & 15 & 6 \\ 15 & 20 & 15 \\ 6 & 15 & 20 \end{pmatrix}.
+        2\left(\binom{6}{3} - M\right) = \sum_v r_v b_v \le 6 \cdot 6 = 36 \qquad\Longrightarrow\qquad M \ge 20 - 18 = 2,
     \]
-    Expanding along the first row gives $20(400 - 225) - 15(300 - 90) + 6(225 - 120) = 3500 - 3150 + 630 = \boxed{980}$.
-    \remark Shading the three rhombus orientations in three tones turns every tiling into a picture of unit cubes stacked in the corner of a $3 \times 3 \times 3$ box, so the answer also counts plane partitions in a box. MacMahon's formula $\prod_{i,j,k=1}^{3} \frac{i+j+k-1}{i+j+k-2} = 980$ confirms the count.
+    because $r_v b_v \le 2 \cdot 3$ whenever $r_v + b_v = 5$. Equality holds exactly when $r_v \in \{2, 3\}$ for every $v$. So $N$ counts the red graphs on six labeled points in which every degree is $2$ or $3$.
+    \begin{center}
+    \begin{tikzpicture}[scale=1]
+        \foreach \i in {0,...,5} \coordinate (P\i) at (90+60*\i:1.4);
+        \draw[thick, dashed, blue!75!black] (P0) -- (P1) (P0) -- (P3) (P0) -- (P5) (P2) -- (P1) (P2) -- (P3) (P2) -- (P5) (P4) -- (P1) (P4) -- (P3) (P4) -- (P5);
+        \draw[very thick, red!75!black] (P0) -- (P2) -- (P4) -- cycle (P1) -- (P3) -- (P5) -- cycle;
+        \foreach \i in {0,...,5} \fill (P\i) circle[radius=0.06];
+    \end{tikzpicture}
+
+    \smallskip
+    {\small Red degrees all equal $2$: the two red triangles (solid) are the only monochromatic ones.}
+    \end{center}
+    The number of points of red degree $3$ is even. If every degree is $2$, the red graph is a $6$-cycle or two disjoint triangles, giving
+    \[
+        \frac{5!}{2} + \frac12\binom63 = 60 + 10 = 70
+    \]
+    graphs; taking complements, there are also $70$ graphs with every degree $3$. Complements also match the graphs with two points of degree $3$ to those with four, so let $X$ be the number with exactly two points $u, v$ of degree $3$.
+
+    \medskip
+    If $u$ and $v$ are adjacent, deleting the segment $uv$ leaves a graph with every degree $2$. Conversely, adding any of the $15 - 6 = 9$ missing segments to one of those $70$ graphs gives such a graph, and different choices give different graphs, so there are $70 \cdot 9 = 630$ of these.
+
+    \medskip
+    If $u$ and $v$ are not adjacent, the graph has $\frac{3 + 3 + 4 \cdot 2}{2} = 7$ segments: three at $u$, three at $v$, and exactly one joining two of the other four points. Each of those four points needs degree $2$, so none can miss both $u$ and $v$; hence $u$ and $v$ have exactly two common neighbors, and the remaining two points (one joined only to $u$, one only to $v$) must be joined by the last segment. Choosing $\{u, v\}$, their common neighbors, and which of the other two goes with $u$ gives $15 \cdot 6 \cdot 2 = 180$ graphs. Therefore $X = 630 + 180 = 810$, and
+    \[
+        N = 70 + 70 + 2 \cdot 810 = 1760, \qquad\text{so the answer is}\quad \boxed{760}.
+    \]
     \fi
     \bigskip
     \bigskip
     %==================== PROBLEM 15 ====================
-    \item[15.] An \emph{alternating sign matrix} is a square matrix whose entries are $0$, $1$, and $-1$, such that in every row and every column, the nonzero entries alternate in sign and both begin and end with $1$. For example, every permutation matrix is an alternating sign matrix, and so is
-    \[
-        \begin{pmatrix}
-            0 & 1 & 0 & 0 & 0 \\
-            1 & -1 & 1 & 0 & 0 \\
-            0 & 1 & -1 & 1 & 0 \\
-            0 & 0 & 1 & -1 & 1 \\
-            0 & 0 & 0 & 1 & 0
-        \end{pmatrix}.
-    \]
-    How many $5 \times 5$ alternating sign matrices are there?
+    \item[15.] The three sides of an equilateral triangle $ABC$ are mirrors. A laser beam is fired from vertex $A$ into the interior of the triangle. Whenever it hits a side, it reflects (the angle of incidence equals the angle of reflection), and it stops as soon as it reaches a vertex. For how many directions does the beam stop at $A$ after exactly $2027$ reflections?
     \ifsolutions
 
     \medskip
-    \sol Every row and every column of an alternating sign matrix sums to $1$. Replace each entry by the sum of the entries above it in its column, including itself. Because the nonzero entries of a column alternate and begin with $1$, these partial sums are always $0$ or $1$. After $k$ rows, the partial sums form a $0$--$1$ row vector with exactly $k$ ones; record the positions of those ones as a strictly increasing $k$-tuple. Stacking these tuples for $k = 1, 2, \dots, 5$ gives a triangular array whose bottom row is $(1, 2, 3, 4, 5)$, and the alternating condition in the rows says exactly that consecutive tuples \emph{interlace}: if $(b_1, \dots, b_{k})$ sits above $(a_1, \dots, a_{k+1})$, then
+    \sol Instead of reflecting the beam, reflect the triangle: each time the beam hits a side, let it continue straight into the mirror image of the triangle across that side. These images tile the plane with equilateral triangles, the beam becomes a straight ray from $A$, each reflection becomes a crossing of a grid line, and the beam stops at the first grid point it meets.
+    \begin{center}
+    \begin{tikzpicture}[scale=0.95]
+        \begin{scope}
+            \clip (0,0) -- (4,0) -- (6.5,4.33) -- (2.5,4.33) -- cycle;
+            \foreach \k in {0,...,5} \draw[black!35] (-2,\k*0.866) -- (9,\k*0.866);
+            \foreach \k in {-6,...,6} \draw[black!35] (\k,0) -- ++(60:7);
+            \foreach \k in {0,...,12} \draw[black!35] (\k,0) -- ++(120:7);
+        \end{scope}
+        \fill[blue!15] (0,0) -- (1,0) -- (0.5,0.866) -- cycle;
+        \draw[thick] (0,0) -- (1,0) -- (0.5,0.866) -- cycle;
+        \draw[very thick, red!75!black] (0,0) -- (3,3.464);
+        \foreach \m/\n in {0/0,0/3,1/1,1/4,2/2,2/5,3/0,3/3,4/1,4/4} \fill ($(\m,0)+\n*(0.5,0.866)$) circle[radius=0.055];
+        \node[below left] at (0,0) {$A$}; \node[below] at (1,0) {$B$}; \node[left] at (0.5,0.866) {$C$};
+        \node[above] at (3,3.464) {$A$};
+    \end{tikzpicture}
+
+    \smallskip
+    {\small The unfolded beam to $(m, n) = (1, 4)$, with $7$ reflections. Dots mark the images of $A$.}
+    \end{center}
+    Put $A$ at the origin, $B$ at $\vec u$, and $C$ at $\vec w$, where $\vec u$ and $\vec w$ are unit vectors $60^\circ$ apart. The grid points are $m\vec u + n\vec w$ with $m, n$ integers, and a beam into the interior heads toward a grid point with $m, n \ge 1$. It reaches that point before any other grid point exactly when $\gcd(m, n) = 1$. On the way, it crosses $m - 1$ grid lines parallel to $\vec w$, $n - 1$ parallel to $\vec u$, and $m + n - 1$ of the third family, so the number of reflections is
     \[
-        a_1 \le b_1 \le a_2 \le b_2 \le \cdots \le b_{k} \le a_{k+1}.
+        (m - 1) + (n - 1) + (m + n - 1) = 2(m + n) - 3.
     \]
-    Such arrays (strictly increasing rows, interlacing neighbors) are called \emph{monotone triangles}, and the construction is reversible, since the matrix is recovered by taking differences. So we must count monotone triangles with bottom row $(1, 2, 3, 4, 5)$.
+    Reflecting a triangle across a side keeps the labels of that side's endpoints, so the grid point $m\vec u + n\vec w$ is an image of $A$, $B$, or $C$ according to whether $m - n \equiv 0$, $1$, or $2 \pmod 3$.
 
     \medskip
-    For a strictly increasing row $r$, let $T(r)$ be the number of monotone triangles with bottom row $r$. Then $T(r)$ is the sum of $T$ over the rows that can sit directly above $r$. Note that $T$ is unchanged by shifting every entry by the same amount, and by the reflection $x \mapsto 6 - x$, which reverses rows. For two entries, $T(a, b) = b - a + 1$, since the single entry above can be any integer in $[a, b]$.
-
-    \medskip
-    The first observation: above the consecutive row $(1, 2, 3, 4, 5)$, the entry $b_i$ is $i$ or $i + 1$, and strictness forbids $b_i = i + 1$ followed by $b_{i+1} = i + 1$. So the rows above are obtained by \emph{deleting one entry} from $(1, 2, 3, 4, 5)$, and
+    We need $2(m + n) - 3 = 2027$, that is, $m + n = 1015$, together with $\gcd(m, n) = 1$ and $m \equiv n \pmod 3$. Writing $n = 1015 - m$, so that $m - n \equiv 2m - 1 \pmod 3$, the conditions become
     \[
-        T(12345) = T(2345) + T(1345) + T(1245) + T(1235) + T(1234) = 2\,T(1234) + 2\,T(1345) + T(1245),
+        1 \le m \le 1014, \qquad \gcd(m, 1015) = 1, \qquad m \equiv 2 \pmod 3.
     \]
-    using the reflection. The same deletion rule gives $T(1234) = T(234) + T(134) + T(124) + T(123)$.
-
-    \medskip
-    Each three-entry value is a short sum over pairs $(x, y)$ with $a \le x \le b \le y \le c$ and $x < y$ of $T(x, y) = y - x + 1$. For example, $T(1,3,5) = 3 + 4 + 5 + 2 + 3 + 4 + 2 + 3 = 26$. The values we need are
+    Different values of $m$ give different directions. Since $1015 = 5 \cdot 7 \cdot 29$, we use inclusion--exclusion over the divisors $d$ of $1015$; for each $d$, the multiples $m = dk \le 1014$ with $m \equiv 2 \pmod 3$ come from a single residue class of $k$ modulo $3$:
     \[
-        \begin{array}{c|ccccccccc}
-            r & 123 & 124 & 125 & 134 & 135 & 145 & 234 & 235 & 245 \\ \hline
-            T(r) & 7 & 14 & 23 & 14 & 26 & 23 & 7 & 14 & 14
+        \begin{array}{c|cccccccc}
+            d & 1 & 5 & 7 & 29 & 35 & 145 & 203 & 1015 \\ \hline
+            \#\{m \le 1014 : d \mid m,\ m \equiv 2\} & 338 & 68 & 48 & 12 & 10 & 2 & 2 & 0
         \end{array}
     \]
-    with $T(345) = T(234) = T(123) = 7$ by shifting. Hence $T(1234) = 7 + 14 + 14 + 7 = 42$.
-
-    \medskip
-    The rows that fit above $(1, 3, 4, 5)$ have $b_1 \in \{1, 2, 3\}$, $b_2 \in \{3, 4\}$, $b_3 \in \{4, 5\}$, and are strictly increasing; these are $134$, $135$, $234$, $235$, $145$, $245$, and $345$. So
+    Hence the number of directions is
     \[
-        T(1345) = 14 + 26 + 7 + 14 + 23 + 14 + 7 = 105.
+        338 - (68 + 48 + 12) + (10 + 2 + 2) - 0 = \boxed{224}.
     \]
-    The rows that fit above $(1, 2, 4, 5)$ are $124$, $125$, $134$, $135$, $234$, $235$, $145$, and $245$, so
-    \[
-        T(1245) = 14 + 23 + 14 + 26 + 7 + 14 + 23 + 14 = 135.
-    \]
-    Therefore the number of $5 \times 5$ alternating sign matrices is
-    \[
-        T(12345) = 2 \cdot 42 + 2 \cdot 105 + 135 = \boxed{429}.
-    \]
-    \remark The counts for $n = 1, 2, 3, 4, 5$ are $1, 2, 7, 42, 429$. Mills, Robbins, and Rumsey conjectured the formula $\prod_{k=0}^{n-1}\frac{(3k+1)!}{(n+k)!}$, and Zeilberger proved it in 1996, after the conjecture had resisted experts for over a decade.
     \fi
 \end{enumerate}
 \ifsolutions
@@ -502,13 +772,13 @@
 \multicolumn{2}{c}{\textbf{Section I}} & \multicolumn{2}{c}{\textbf{Section II}} \\
 \midrule
 1 & 540 & 9 & 156 \\
-2 & 022 & 10 & 825 \\
-3 & 756 & 11 & 883 \\
-4 & 105 & 12 & 067 \\
+2 & 012 & 10 & 030 \\
+3 & 330 & 11 & 038 \\
+4 & 791 & 12 & 067 \\
 5 & 990 & 13 & 506 \\
-6 & 646 & 14 & 980 \\
-7 & 231 & 15 & 429 \\
-8 & 840 & & \\
+6 & 060 & 14 & 760 \\
+7 & 231 & 15 & 224 \\
+8 & 160 & & \\
 \bottomrule
 \end{tabular}
 \end{center}
