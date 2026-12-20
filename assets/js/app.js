@@ -1,12 +1,11 @@
 /* SSA Mock Exams: timed mock competitions that run on GitHub Pages. Plain JavaScript, no build step. */
-leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE03HBm31shcypVtcQJbKxgHF7TliaJ8f1Grx_zh6EkoqzHZS95U/exec',
 (() => {
   'use strict';
 
   // ------------------------------------------------------------------ settings
   const CONFIG = {
     autoSubmitAfterViolations: 5,  // recorded exits before the test submits itself; 0 = never
-    leaderboardEndpoint: '',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
+    leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbxPOKpK5-6I0Xt9VlDKanNqQkE4DjM-q_Yz3pg5-DAWDuWGI1aZSU2a0ydXzWKpmRnP/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
     olympiadEndpoint: '',          // optional URL that accepts multipart POSTs of uploaded solutions
     maxUploadMB: 20,
     authorUrl: 'https://alexanderbchen.github.io',
@@ -287,6 +286,13 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
       if (!this.shared()) return null;
       try { const r = await this.jsonp(Object.assign({ action: 'submit' }, entry)); return !!(r && r.ok); } catch (e) { return false; }
     },
+    async remove(test, name, key) {
+      const local = this.local(test), who = name.trim().toLowerCase();
+      const keep = local.filter((x) => !(String(x.name).trim().toLowerCase() === who && x.key && x.key === key));
+      store.set('board/' + test, keep);
+      if (!this.shared()) return { ok: true, removed: local.length - keep.length };
+      try { const r = await this.jsonp({ action: 'remove', test, name, key }); return r && r.ok ? r : { ok: false, removed: 0 }; } catch (e) { return { ok: false, error: 'network' }; }
+    },
     async board(test) {
       if (this.shared()) {
         try {
@@ -462,17 +468,50 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
           el('p', { class: 'subtitle' }, 'Timed practice tests in the style of the AMC, AIME, and USA(J)MO, and past rounds of our own SSAMO.'),
           el('p', { class: 'meta' }, alexify('Written by Alex Chen, Ryan Gong, and the 2026–27 math team')),
           el('p', { class: 'abstract' }, el('span', { class: 'abs-label' }, 'How it works.'),
-            'Choose a test and press Start. The problems open in full screen with a timer. When you submit, answers are graded right away, and you can put your score on the leaderboard or take the test anonymously.'),
-          el('p', { class: 'meta' }, alexify("Hihi! :] Welcome to SSA Mock Exams! A collection of timed practice tests inspired by the AMC, AIME, USA(J)MO, and our very own SSAMO. Whether you're warming up, challenging yourself, or preparing for competition season, there's something here for every math enthusiast. Pick a test, press Start, and see how you do! Happy problem-solving!")),
-          el('p', { class: 'meta' }, alexify("We hope this is a wonderful resource for people to do extra practice, with mock tests hand-made by our team! We hope the problems are interesting and creative!"))),
+            'Choose a test and press Start. The problems open in full screen with a timer. When you submit, answers are graded right away, and you can put your score on the leaderboard or take the test anonymously.')),
         el('aside', { class: 'toc', 'aria-label': 'Contents' }, el('h3', {}, 'Contents'),
           el('ol', {}, CAT.competitions.map((c) => el('li', {}, el('div', {}, el('a', { href: `#/c/${c.id}` }, `${c.short} - ${c.name}`), el('span', { class: 'toc-desc' }, c.about)))),
             el('li', {}, el('div', {}, el('a', { href: '#/l' }, 'Leaderboards'))))))))),
       band('Competitions', comps),
-      recent.length ? band('Your recent results', el('ul', { class: 'entries' }, recent.map((h) => el('li', {}, el('a', { class: 'entry', href: `#/r/${h.id}` },
+      recent.length ? band('Your recent results', [el('ul', { class: 'entries' }, recent.map((h) => el('li', { class: 'entry-row' }, el('a', { class: 'entry', href: `#/r/${h.id}` },
         el('span', { class: 'entry-head' }, el('span', { class: 'entry-title' }, h.label), el('span', { class: 'tag' }, dateText(h.when))),
-        el('span', { class: 'entry-desc' }, h.scoreText || ''))))), true) : null);
+        el('span', { class: 'entry-desc' }, h.scoreText || '')),
+        el('span', { class: 'linkrow' }, el('button', { class: 'chip', type: 'button', 'aria-label': `Remove ${h.label} from your recent results`, onclick: () => forgetResult(h.id) }, 'Remove'))))),
+        el('p', { class: 'fine' }, el('button', { class: 'chip', type: 'button', onclick: () => forgetResult(null) }, 'Clear all recent results'))], true) : null);
     app.focus({ preventScroll: true });
+  }
+
+  async function passHash(pw) {
+    const text = 'ssa-mocks:' + String(pw);
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 + c, 2246822519) >>> 0; }
+    return 'f' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  }
+  function forgetResult(id) {
+    const hist = store.get('history', []);
+    (id ? hist.filter((h) => h.id === id) : hist).forEach((h) => store.del('result/' + h.id));
+    store.set('history', id ? hist.filter((h) => h.id !== id) : []);
+    renderHome();
+  }
+  function removeForm(t, refresh) {
+    const nm = el('input', { type: 'text', maxlength: '40', placeholder: 'The name you used', autocomplete: 'name' });
+    const pw = el('input', { type: 'password', maxlength: '40', placeholder: 'Your leaderboard password', autocomplete: 'off' });
+    const msg = el('p', { class: 'fine' }, 'Enter the name and password you used on the test. The password is printed on your score report.');
+    const go = el('button', { class: 'btn ghost', type: 'button' }, 'Remove my score');
+    go.addEventListener('click', async () => {
+      const name = nm.value.trim().replace(/\s+/g, ' '), pass = pw.value.trim();
+      if (!name || pass.length < 4) { msg.textContent = 'Enter your name and your password (at least 4 characters).'; return; }
+      go.disabled = true;
+      const res = await LB.remove(t.id, name, await passHash(pass));
+      go.disabled = false;
+      if (res.ok && res.removed) { msg.textContent = res.removed === 1 ? 'Your score was removed from the leaderboard.' : `${res.removed} scores were removed from the leaderboard.`; pw.value = ''; setTimeout(refresh, 1200); }
+      else msg.textContent = res.error === 'network' ? 'The leaderboard could not be reached. Try again in a moment.' : 'No score matched that name and password.';
+    });
+    return el('div', { class: 'remove-form' }, el('label', { class: 'field' }, el('span', {}, 'Name'), nm), el('label', { class: 'field' }, el('span', {}, 'Password'), pw), go, msg);
   }
 
   function trackEntry(c, tr) {
@@ -579,15 +618,21 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
     const named = el('input', { type: 'radio', name: 'who', value: 'named', checked: true });
     const anon = el('input', { type: 'radio', name: 'who', value: 'anon' });
     const nameField = el('label', { class: 'field', for: 'cand' }, el('span', {}, 'Your name'), name);
-    const sync = () => { nameField.hidden = anon.checked; };
+    const pass = el('input', { id: 'cand-pass', type: 'text', autocomplete: 'off', maxlength: '40', placeholder: 'At least 4 characters' });
+    const passField = el('label', { class: 'field', for: 'cand-pass' }, el('span', {}, 'Leaderboard password'), pass,
+      el('small', { class: 'field-note' }, 'You need it to remove your score from the leaderboard later. It is printed on your score report.'));
+    const sync = () => { nameField.hidden = anon.checked; passField.hidden = anon.checked || !boardable; };
     named.addEventListener('change', sync);
     anon.addEventListener('change', sync);
+    sync();
     const start = el('button', { class: 'btn', type: 'button' }, t.preview ? 'Start the preview' : 'Start the test');
     start.addEventListener('click', () => {
       const isAnon = anon.checked;
       const nm = name.value.trim().replace(/\s+/g, ' ');
+      const pw = pass.value.trim();
       if (!isAnon && !nm) { toast('Enter your name, or choose to take the test anonymously.'); name.focus(); return; }
-      beginAttempt(id, isAnon ? '' : nm, isAnon, start);
+      if (!isAnon && boardable && pw.length < 4) { toast('Choose a leaderboard password of at least 4 characters.'); pass.focus(); return; }
+      beginAttempt(id, isAnon ? '' : nm, isAnon, start, isAnon || !boardable ? '' : pw);
     });
     const trail = [{ label: 'Home', href: '#/' }, { label: c.short, href: `#/c/${c.id}` }];
     if (tr && c.tracks.length > 1) trail.push({ label: tr.name, href: `#/c/${c.id}/${tr.id}` });
@@ -600,7 +645,7 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
           el('small', {}, boardable ? 'Your score goes on the leaderboard under this name.' : 'Your name appears on your score report.'))),
         el('label', { class: 'opt' }, anon, el('span', {}, el('b', {}, 'Anonymously'),
           el('small', {}, boardable ? 'Your score stays private and does not go on the leaderboard.' : 'Your score report says Anonymous.')))),
-      nameField, start,
+      nameField, passField, start,
       el('p', { class: 'fine' }, 'The problems appear only after you press Start.'));
     setPage(
       pageHead({ trail, eyebrow: c.short, title: t.label, subtitle: t.note || (tr ? tr.about : c.about), meta: credit }),
@@ -656,14 +701,15 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
     setPage(
       pageHead({ trail: [{ label: 'Home', href: '#/' }, { label: 'Leaderboards', href: '#/l' }, { label: t.label }], eyebrow: f.comp.short, title: t.label, subtitle: 'Leaderboard',
         meta: el('a', { href: `#/t/${t.id}` }, 'Take this test') }),
-      band('Rankings', holder));
+      band('Rankings', holder),
+      band('Remove your score', removeForm(t, () => renderBoard(id)), true));
     const res = await LB.board(id);
     if (location.hash !== '#/l/' + id) return;
     holder.replaceChildren(...[].concat(boardTable(res, t, null)));
   }
 
   // ------------------------------------------------------------------ attempt lifecycle
-  async function beginAttempt(id, name, anonymous, button) {
+  async function beginAttempt(id, name, anonymous, button, pass) {
     fs.enter(); // must run inside the click
     button.disabled = true;
     button.textContent = 'Loading the test…';
@@ -672,7 +718,7 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
       if (!anonymous) store.set('name', name);
       const now = Date.now();
       const a = {
-        id: uid(), testId: id, name, anonymous, startedAt: now, section: 0, round: 0, status: 'active',
+        id: uid(), testId: id, name, anonymous, pass: pass || '', startedAt: now, section: 0, round: 0, status: 'active',
         endsAt: now + t.sections[0].minutes * 60000, sectionStarts: [now], answers: {}, flags: {}, violations: []
       };
       store.set('attempt/' + a.id, a);
@@ -1193,7 +1239,7 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
   function grade(a, t) {
     const base = {
       id: a.id, testId: t.id, title: t.title, comp: t.comp, compName: t.compName, format: t.format, name: a.name,
-      anonymous: !!a.anonymous, leaderboard: !!t.leaderboard, preview: !!t.preview,
+      anonymous: !!a.anonymous, leaderboard: !!t.leaderboard, preview: !!t.preview, pass: a.pass || '',
       startedAt: a.startedAt, submittedAt: a.submittedAt, reason: a.reason, violations: a.violations, pdf: t.pdf,
       sections: t.sections.map((s) => ({ title: s.title, from: s.from, to: s.to }))
     };
@@ -1253,8 +1299,8 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
     store.set('history', hist.slice(0, 25));
     if (t.format === 'olympiad') await deliverOlympiad(r);
     if (t.leaderboard && !a.anonymous && a.name) {
-      pendingSubmit = LB.submit({ test: t.id, name: a.name, score: r.score, max: r.max,
-        seconds: Math.round((a.submittedAt - a.startedAt) / 1000), attempt: a.id, at: a.submittedAt });
+      pendingSubmit = (a.pass ? passHash(a.pass) : Promise.resolve('')).then((key) => LB.submit({ test: t.id, name: a.name, score: r.score, max: r.max,
+        seconds: Math.round((a.submittedAt - a.startedAt) / 1000), attempt: a.id, at: a.submittedAt, key }));
     }
     store.del('active');
     store.del('attempt/' + a.id);
@@ -1379,6 +1425,7 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
         el('p', { class: 'eyebrow' }, 'Leaderboard'),
         el('p', { class: 'pl-label' }, r.anonymous ? 'Not ranked' : 'Your place'),
         el('p', { class: 'pl-score' }, big), sub, rows,
+        r.pass ? el('p', { class: 'fine' }, `Your leaderboard password is ${r.pass}. It is also on your score report.`) : null,
         el('p', { class: 'fine' }, el('a', { href: `#/l/${r.testId}` }, 'Open the full leaderboard'))));
     let data = null, seen = false, played = false;
     function play() {
@@ -1493,7 +1540,7 @@ td{padding:6px 10px 6px 0;border-bottom:1px dotted #d9dace}tbody tr:last-child t
 tr.correct td:last-child{color:#2f6b3a}tr.wrong td:last-child{color:#9b2c2c}tr.blank td:last-child{color:#767869}
 h2{font-weight:600;font-size:20px;margin:28px 0 6px}a{color:#2e3a8c}</style></head><body>
 <h1>${esc(r.title)}</h1><p class="sub">${esc(r.compName)}</p>
-<p><b>Name:</b> ${esc(r.anonymous || !r.name ? 'Anonymous' : r.name)}<br><b>Started:</b> ${esc(dateText(r.startedAt))}<br><b>Submitted:</b> ${esc(dateText(r.submittedAt))} (${esc(r.reason)})<br><b>Time used:</b> ${esc(clock(r.submittedAt - r.startedAt))}</p>
+<p><b>Name:</b> ${esc(r.anonymous || !r.name ? 'Anonymous' : r.name)}<br><b>Started:</b> ${esc(dateText(r.startedAt))}<br><b>Submitted:</b> ${esc(dateText(r.submittedAt))} (${esc(r.reason)})<br><b>Time used:</b> ${esc(clock(r.submittedAt - r.startedAt))}${r.pass ? `<br><b>Leaderboard password:</b> ${esc(r.pass)} (you need it to remove this score from the leaderboard)` : ''}</p>
 <p class="big">${summary}</p>${split}
 <table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
 <h2>Recorded exits from full screen or the test window</h2>${vio}
