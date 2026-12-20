@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019) (preloaded format=pdflatex 2019.5.8)  20 SEP 2026 13:53
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019) (preloaded format=pdflatex 2019.5.8)  19 DEC 2026 21:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -829,7 +829,7 @@ Package: enumitem 2019/02/04 v3.8 Customized lists
 \c@theo=\count158
 \c@definition=\count159
 
-No file P_2026ssamc-10b.aux.
+(./P_2026ssamc-10b.aux)
 \openout1 = `P_2026ssamc-10b.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 70.
@@ -847,6 +847,7 @@ LaTeX Font Info:    ... okay on input line 70.
 LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 70.
 LaTeX Font Info:    ... okay on input line 70.
 LaTeX Font Info:    Try loading font information for T1+lmr on input line 70.
+
 (/usr/local/texlive/2019/texmf-dist/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
@@ -973,6 +974,8 @@ Package: gettitlestring 2016/05/16 v1.5 Cleanup title references (HO)
 LaTeX Info: Redefining \ref on input line 70.
 LaTeX Info: Redefining \pageref on input line 70.
 LaTeX Info: Redefining \nameref on input line 70.
+
+(./P_2026ssamc-10b.out) (./P_2026ssamc-10b.out)
 \@outlinefile=\write4
 \openout4 = `P_2026ssamc-10b.out'.
 
@@ -982,8 +985,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <20.74> on input line 117.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <17.28> on input line 117.
-
-[1{/usr/local/texlive/2019/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+ [1{/usr/local/texlive/2019/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 140.
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -992,32 +994,22 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 257.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 257.
-
-[2] [3] [4] [5] [6] [7]
+ [2] [3] [4] [5] [6] [7]
 Package atveryend Info: Empty hook `BeforeClearDocument' on input line 1545.
 Package atveryend Info: Empty hook `AfterLastShipout' on input line 1545.
- (./P_2026ssamc-10b.aux)
+
+(./P_2026ssamc-10b.aux)
 Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 1545.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 1545.
 
-
-
-Package rerunfilecheck Warning: File `P_2026ssamc-10b.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `P_2026ssamc-10b.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  D41D8CD98F00B204E9800998ECF8427E;0.
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
+Package rerunfilecheck Info: File `P_2026ssamc-10b.out' has not changed.
+(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 1545.
  ) 
 Here is how much of TeX's memory you used:
- 29565 strings out of 492616
- 694264 string characters out of 6129482
- 864000 words of memory out of 5000000
+ 29571 strings out of 492616
+ 694384 string characters out of 6129482
+ 864104 words of memory out of 5000000
  32815 multiletter control sequences out of 15000+600000
  126677 words of font info for 111 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
@@ -1039,7 +1031,7 @@ sr/local/texlive/2019/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/tex
 live/2019/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2019/
 texmf-dist/fonts/type1/public/lm/lmri7.pfb></usr/local/texlive/2019/texmf-dist/
 fonts/type1/public/lm/lmsy10.pfb>
-Output written on P_2026ssamc-10b.pdf (7 pages, 275691 bytes).
+Output written on P_2026ssamc-10b.pdf (7 pages, 275712 bytes).
 PDF statistics:
  118 PDF objects out of 1000 (max. 8388607)
  94 compressed objects within 1 object stream

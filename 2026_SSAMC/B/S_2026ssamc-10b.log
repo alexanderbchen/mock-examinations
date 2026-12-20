@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019) (preloaded format=pdflatex 2019.5.8)  22 SEP 2026 09:23
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019) (preloaded format=pdflatex 2019.5.8)  19 DEC 2026 21:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1012,10 +1012,6 @@ Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 1597.
 
 Package rerunfilecheck Info: File `S_2026ssamc-10b.out' has not changed.
 (rerunfilecheck)             Checksum: 78E5EFB71DF46C2B6656F7A7BA9CED86;46.
-
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 1597.
  ) 
 Here is how much of TeX's memory you used:
@@ -1051,7 +1047,7 @@ al/texlive/2019/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive
 -dist/fonts/type1/public/lm/lmsy8.pfb></usr/local/texlive/2019/texmf-dist/fonts
 /type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2019/texmf-dist/f
 onts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on S_2026ssamc-10b.pdf (24 pages, 438162 bytes).
+Output written on S_2026ssamc-10b.pdf (24 pages, 438189 bytes).
 PDF statistics:
  240 PDF objects out of 1000 (max. 8388607)
  189 compressed objects within 2 object streams
