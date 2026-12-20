@@ -1,0 +1,482 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+% Logo: included automatically if logo.png / logo.pdf / logo.jpg sits next to this file
+\newcommand{\ssamologo}{%
+  \IfFileExists{logo.png}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.pdf}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpeg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{}}}}}
+
+%-----------------------------------------------
+% PROBLEM-WRITER NOTES (not printed)
+%   Round 1.1  gimme       0
+%   Round 1.2  gimme       1
+%   Round 1.3  gimme       18243
+%   Round 2.1  gettable    5
+%   Round 2.2  gettable    1/2
+%   Round 2.3  gettable    7/2
+%   Round 3.1  gettable    5+sqrt(2)
+%   Round 3.2  gettable    1013
+%   Round 3.3  gettable    3/2
+%   Round 4.1  hard        36 pi
+%   Round 4.2  hard        18
+%   Round 4.3  hard        6300
+%   Round 5.1  super hard  1/2
+%   Round 5.2  super hard  507
+%   Round 5.3  super hard  12162
+%-----------------------------------------------
+
+\begin{document}
+\title{\textcolor[rgb]{184,134,11}{2027 Shady Side Academy Mathematics Olympiad: SSAMO \\ \textcolor[rgb]{128,128,128}{GUTS ROUND ANSWER SHEET}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{center}
+	\ssamologo
+    \textsc{\textcolor{platinum}{2nd Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\begin{enumerate}
+
+    \item For the guts round, teams will have {\bf 45 minutes} to solve {\bf 15 short-answer questions}, divided into {\bf 5 rounds of 3 questions each} with increasing difficulty. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. This round is competed by teams: students may collaborate with their own teammates, but not with other teams. Teams will be seated apart from one another, and two testing sites on campus will be used to give everyone more space. Points are awarded as {\bf 1, 3, 6, 10, 15 per correct question in each respective round}, with no penalty for incorrect answers.
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+
+    \medskip
+
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+
+    \item {\bf SCORING:} For each problem a team answers correctly in Round 1, the team will be awarded 1 point. For each problem a team answers correctly in Round 2, the team will be awarded 3 points. For each problem a team answers correctly in Round 3, the team will be awarded 6 points. For each problem a team answers correctly in Round 4, the team will be awarded 10 points. For each problem a team answers correctly in Round 5, the team will be awarded 15 points.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vspace{2.15cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2027 SSAMO:} \quad \textcolor{blue}{Guts Round}}}
+\end{center}
+
+\vspace{2.15cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your team name, individual names, and ID numbers on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+
+	\item[ ]
+
+	\begin{enumerate}
+
+	\item[ ]
+
+    \item[\textbf{Name 1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Team Name.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ \ } \textbf{Event.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\end{enumerate}
+\end{enumerate}
+
+    \vspace{5cm}
+
+    \begin{center}
+{\Large \textbf{\textcolor{gold}{Round 1}} \quad {\normalsize (1 points each)}}
+
+\bigskip
+
+\begin{tabular}{c c c c c c c c c c c c c c c}
+\arrayrulecolor{blue}
+\toprule
+\textbf{\textcolor{silver}{Problem}} & \hspace{3cm} & \textbf{\textcolor{gold}{Answer}} \\
+\arrayrulecolor{gold}
+\bottomrule
+\addlinespace[0.75em]
+1/1 && \\ \addlinespace[0.75em] \arrayrulecolor{black}\hline
+\addlinespace[0.75em]
+1/2 && \\\addlinespace[0.75em] \hline
+\addlinespace[0.75em]
+1/3 && \\\addlinespace[0.75em]
+\arrayrulecolor{blue}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+\begin{enumerate}
+
+	\item[ ]
+
+	\begin{enumerate}
+
+	\item[ ]
+
+    \item[\textbf{Name 1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Team Name.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ \ } \textbf{Event.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\end{enumerate}
+\end{enumerate}
+
+    \vspace{5cm}
+
+    \begin{center}
+{\Large \textbf{\textcolor{gold}{Round 2}} \quad {\normalsize (3 points each)}}
+
+\bigskip
+
+\begin{tabular}{c c c c c c c c c c c c c c c}
+\arrayrulecolor{blue}
+\toprule
+\textbf{\textcolor{silver}{Problem}} & \hspace{3cm} & \textbf{\textcolor{gold}{Answer}} \\
+\arrayrulecolor{gold}
+\bottomrule
+\addlinespace[0.75em]
+2/1 && \\ \addlinespace[0.75em] \arrayrulecolor{black}\hline
+\addlinespace[0.75em]
+2/2 && \\\addlinespace[0.75em] \hline
+\addlinespace[0.75em]
+2/3 && \\\addlinespace[0.75em]
+\arrayrulecolor{blue}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+\begin{enumerate}
+
+	\item[ ]
+
+	\begin{enumerate}
+
+	\item[ ]
+
+    \item[\textbf{Name 1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Team Name.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ \ } \textbf{Event.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\end{enumerate}
+\end{enumerate}
+
+    \vspace{5cm}
+
+    \begin{center}
+{\Large \textbf{\textcolor{gold}{Round 3}} \quad {\normalsize (6 points each)}}
+
+\bigskip
+
+\begin{tabular}{c c c c c c c c c c c c c c c}
+\arrayrulecolor{blue}
+\toprule
+\textbf{\textcolor{silver}{Problem}} & \hspace{3cm} & \textbf{\textcolor{gold}{Answer}} \\
+\arrayrulecolor{gold}
+\bottomrule
+\addlinespace[0.75em]
+3/1 && \\ \addlinespace[0.75em] \arrayrulecolor{black}\hline
+\addlinespace[0.75em]
+3/2 && \\\addlinespace[0.75em] \hline
+\addlinespace[0.75em]
+3/3 && \\\addlinespace[0.75em]
+\arrayrulecolor{blue}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+\begin{enumerate}
+
+	\item[ ]
+
+	\begin{enumerate}
+
+	\item[ ]
+
+    \item[\textbf{Name 1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Team Name.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ \ } \textbf{Event.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\end{enumerate}
+\end{enumerate}
+
+    \vspace{5cm}
+
+    \begin{center}
+{\Large \textbf{\textcolor{gold}{Round 4}} \quad {\normalsize (10 points each)}}
+
+\bigskip
+
+\begin{tabular}{c c c c c c c c c c c c c c c}
+\arrayrulecolor{blue}
+\toprule
+\textbf{\textcolor{silver}{Problem}} & \hspace{3cm} & \textbf{\textcolor{gold}{Answer}} \\
+\arrayrulecolor{gold}
+\bottomrule
+\addlinespace[0.75em]
+4/1 && \\ \addlinespace[0.75em] \arrayrulecolor{black}\hline
+\addlinespace[0.75em]
+4/2 && \\\addlinespace[0.75em] \hline
+\addlinespace[0.75em]
+4/3 && \\\addlinespace[0.75em]
+\arrayrulecolor{blue}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+\begin{enumerate}
+
+	\item[ ]
+
+	\begin{enumerate}
+
+	\item[ ]
+
+    \item[\textbf{Name 1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Name 5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{ID \#5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+    \bigskip
+    \medskip
+
+    \item[\textbf{Team Name.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ \ } \textbf{Event.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\end{enumerate}
+\end{enumerate}
+
+    \vspace{5cm}
+
+    \begin{center}
+{\Large \textbf{\textcolor{gold}{Round 5}} \quad {\normalsize (15 points each)}}
+
+\bigskip
+
+\begin{tabular}{c c c c c c c c c c c c c c c}
+\arrayrulecolor{blue}
+\toprule
+\textbf{\textcolor{silver}{Problem}} & \hspace{3cm} & \textbf{\textcolor{gold}{Answer}} \\
+\arrayrulecolor{gold}
+\bottomrule
+\addlinespace[0.75em]
+5/1 && \\ \addlinespace[0.75em] \arrayrulecolor{black}\hline
+\addlinespace[0.75em]
+5/2 && \\\addlinespace[0.75em] \hline
+\addlinespace[0.75em]
+5/3 && \\\addlinespace[0.75em]
+\arrayrulecolor{blue}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

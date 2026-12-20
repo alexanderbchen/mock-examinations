@@ -1,0 +1,283 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+% Logo: included automatically if logo.png / logo.pdf / logo.jpg sits next to this file
+\newcommand{\ssamologo}{%
+  \IfFileExists{logo.png}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.pdf}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpeg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{}}}}}
+
+%-----------------------------------------------
+% PROBLEM-WRITER NOTES (not printed)
+%   Round 1.1  gimme       0
+%   Round 1.2  gimme       1
+%   Round 1.3  gimme       18243
+%   Round 2.1  gettable    5
+%   Round 2.2  gettable    1/2
+%   Round 2.3  gettable    7/2
+%   Round 3.1  gettable    5+sqrt(2)
+%   Round 3.2  gettable    1013
+%   Round 3.3  gettable    3/2
+%   Round 4.1  hard        36 pi
+%   Round 4.2  hard        18
+%   Round 4.3  hard        6300
+%   Round 5.1  super hard  1/2
+%   Round 5.2  super hard  507
+%   Round 5.3  super hard  12162
+%-----------------------------------------------
+
+\begin{document}
+\title{\textcolor[rgb]{184,134,11}{2027 Shady Side Academy Mathematics Olympiad: SSAMO \\ \textcolor[rgb]{128,128,128}{GUTS ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{center}
+	\ssamologo
+    \textsc{\textcolor{platinum}{2nd Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\begin{enumerate}
+
+    \item For the guts round, teams will have {\bf 45 minutes} to solve {\bf 15 short-answer questions}, divided into {\bf 5 rounds of 3 questions each} with increasing difficulty. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. This round is competed by teams: students may collaborate with their own teammates, but not with other teams. Teams will be seated apart from one another, and two testing sites on campus will be used to give everyone more space. Points are awarded as {\bf 1, 3, 6, 10, 15 per correct question in each respective round}, with no penalty for incorrect answers.
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+
+    \medskip
+
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+
+    \item {\bf SCORING:} For each problem a team answers correctly in Round 1, the team will be awarded 1 point. For each problem a team answers correctly in Round 2, the team will be awarded 3 points. For each problem a team answers correctly in Round 3, the team will be awarded 6 points. For each problem a team answers correctly in Round 4, the team will be awarded 10 points. For each problem a team answers correctly in Round 5, the team will be awarded 15 points.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vspace{1.75cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2027 SSAMO:} \quad \textcolor{blue}{Guts Round}}}
+\end{center}
+
+\vspace{1.75cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your team name, individual names, and ID numbers on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\section*{\LARGE \underline{Round 1}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+	\item[1.] Compute $(1^2 - 2025)(2^2 - 2025)(3^2 - 2025)\cdots(100^2 - 2025)$. % 0 [gimme]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[2.] A belt is wrapped tightly around a circular wheel of radius $2027$. The belt is then lengthened by $2\pi$ and pulled away from the wheel so that it forms a circle concentric with the wheel. How far is the belt from the wheel? % 1 [gimme]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[3.] Let $N$ be the integer whose decimal representation consists of $2027$ nines. What is the sum of the digits of $N^2$? % 18243 [gimme]
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 2}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+	\item[1.] In how many ways can $2028$ be written as a sum of two or more consecutive positive integers? (For example, $2028 = 675 + 676 + 677$ is one way.) % 5 [gettable]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[2.] Real numbers $a$, $b$, $c$ satisfy $a + b + c = 0$ and $a^2 + b^2 + c^2 = 1$. What is the largest possible value of $a^4 + b^4 + c^4$? % 1/2 [gettable]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[3.] A triangle has side lengths $\sqrt5$, $\sqrt{10}$, and $\sqrt{13}$. What is its area? % 7/2 [gettable]
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 3}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+	\item[1.] Find the minimum value of
+	\[
+		\sqrt{x^2 + y^2} + \sqrt{(x-1)^2 + y^2} + \sqrt{x^2 + (y-1)^2} + \sqrt{(x-3)^2 + (y-4)^2}
+	\]
+	over all real numbers $x$ and $y$. % 5+sqrt(2) [gettable]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[2.] Compute
+	\[
+		\sum_{k=1}^{2026} \frac{1}{1 + \left(\tan \frac{k\pi}{4054}\right)^{2027}}.
+	\] % 1013 [gettable]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[3.] Alex rolls a fair six-sided die repeatedly until he rolls a $6$. Given that every number he rolled was even, what is the expected number of times he rolled the die? % 3/2 [gettable]
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 4}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+	\item[1.] A cylindrical hole is drilled along a diameter of a solid ball, all the way through. The solid that remains is $6$ units tall; that is, the hole is $6$ units long. What is the volume of the remaining solid? % 36 pi [hard]
+
+	\begin{center}
+\begin{tikzpicture}[x=0.500cm, y=0.500cm, line cap=round, line join=round]
+\useasboundingbox (-6.3000,-6.0000) rectangle (6.3000,6.0000);
+\begin{scope}
+\clip (-6.3000,-6.0000) rectangle (6.3000,6.0000);
+\draw[black!35, densely dashed, line width=0.80pt] (0.0000,0.0000) circle (5.0000);
+\filldraw[fill=gold!30, draw=black, line width=1.4pt] (4,-3) arc[start angle=-36.8699, end angle=36.8699, radius=5] -- cycle;
+\filldraw[fill=gold!30, draw=black, line width=1.4pt] (-4,3) arc[start angle=143.1301, end angle=216.8699, radius=5] -- cycle;
+\draw[black!45, densely dotted, line width=0.80pt] (-4.0000,3.0000) -- (4.0000,3.0000);
+\draw[black!45, densely dotted, line width=0.80pt] (-4.0000,-3.0000) -- (4.0000,-3.0000);
+\draw[-{Stealth[length=8pt, width=6pt]}, black!75, line width=1.10pt] (0.0000,-2.9200) -- (0.0000,2.9200);
+\draw[-{Stealth[length=8pt, width=6pt]}, black!75, line width=1.1pt] (0,2.92) -- (0,-2.92);
+\node[inner sep=0pt, text=black, font=\large] at (0.6600,0.0000) {$6$};
+\end{scope}
+\end{tikzpicture}
+
+	{\small Cross-section through the axis of the hole. The radius of the ball is not given.}
+	\end{center}
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[2.] How many positive integers $n$ have the property that $n + 2027$ divides $n^2 + 2027$? % 18 [hard]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[3.] What is the sum of the first $700$ digits after the decimal point in the decimal expansion of $\left(1 + \sqrt2\right)^{2028}$? % 6300 [hard]
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 5}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+	\item[1.] A regular tetrahedron has edge length $1$. Sunlight shines on it in parallel rays perpendicular to the ground, so its shadow on the ground is its orthogonal projection onto a plane. Over all ways of positioning the tetrahedron, what is the largest possible area of its shadow? % 1/2 [super hard]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[2.] Real numbers $x_1, x_2, \dots, x_{2028}$ each lie in the interval $[-1, 1]$, and $x_1 + x_2 + \cdots + x_{2028} = 0$. What is the largest possible value of $x_1^3 + x_2^3 + \cdots + x_{2028}^3$? % 507 [super hard]
+
+	\bigskip
+	\bigskip
+	\bigskip
+
+	\item[3.] Find the largest positive integer $d$ such that $d$ divides $n^{2027} - n$ for every integer $n$. % 12162 [super hard]
+\end{enumerate}
+
+\end{document}

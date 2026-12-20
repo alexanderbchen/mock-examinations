@@ -1,0 +1,628 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+% Logo: included automatically if logo.png / logo.pdf / logo.jpg sits next to this file
+\newcommand{\ssamologo}{%
+  \IfFileExists{logo.png}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.pdf}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpeg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{}}}}}
+
+%-----------------------------------------------
+% PROBLEM-WRITER NOTES (not printed)
+%   Round 1.1  gimme       0
+%   Round 1.2  gimme       1
+%   Round 1.3  gimme       18243
+%   Round 2.1  gettable    5
+%   Round 2.2  gettable    1/2
+%   Round 2.3  gettable    7/2
+%   Round 3.1  gettable    5+sqrt(2)
+%   Round 3.2  gettable    1013
+%   Round 3.3  gettable    3/2
+%   Round 4.1  hard        36 pi
+%   Round 4.2  hard        18
+%   Round 4.3  hard        6300
+%   Round 5.1  super hard  1/2
+%   Round 5.2  super hard  507
+%   Round 5.3  super hard  12162
+%-----------------------------------------------
+
+\begin{document}
+\title{\textcolor[rgb]{184,134,11}{2027 Shady Side Academy Mathematics Olympiad: SSAMO \\ \textcolor[rgb]{128,128,128}{GUTS ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{center}
+	\ssamologo
+    \textsc{\textcolor{platinum}{2nd Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\begin{enumerate}
+
+    \item For the guts round, teams will have {\bf 45 minutes} to solve {\bf 15 short-answer questions}, divided into {\bf 5 rounds of 3 questions each} with increasing difficulty. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. This round is competed by teams: students may collaborate with their own teammates, but not with other teams. Teams will be seated apart from one another, and two testing sites on campus will be used to give everyone more space. Points are awarded as {\bf 1, 3, 6, 10, 15 per correct question in each respective round}, with no penalty for incorrect answers.
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+
+    \medskip
+
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+
+    \item {\bf SCORING:} For each problem a team answers correctly in Round 1, the team will be awarded 1 point. For each problem a team answers correctly in Round 2, the team will be awarded 3 points. For each problem a team answers correctly in Round 3, the team will be awarded 6 points. For each problem a team answers correctly in Round 4, the team will be awarded 10 points. For each problem a team answers correctly in Round 5, the team will be awarded 15 points.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2027 SSAMO:} \quad \textcolor{blue}{Guts Round} \\[0.5em] \textcolor{silver}{SOLUTIONS}}}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your team name, individual names, and ID numbers on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\section*{\LARGE \underline{Round 1}}
+
+\bigskip
+
+\begin{enumerate}
+	\item[1.] Compute $(1^2 - 2025)(2^2 - 2025)(3^2 - 2025)\cdots(100^2 - 2025)$.
+
+	\bigskip
+
+	\ans $\boxed{0}$
+
+	\bigskip
+
+	\sol Since $45^2 = 2025$, the factor $45^2 - 2025$ equals $0$, so the whole product is $\boxed{0}$. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[2.] A belt is wrapped tightly around a circular wheel of radius $2027$. The belt is then lengthened by $2\pi$ and pulled away from the wheel so that it forms a circle concentric with the wheel. How far is the belt from the wheel?
+
+	\bigskip
+
+	\ans $\boxed{1}$
+
+	\bigskip
+
+	\sol If the belt now has radius $r$, then $2\pi r = 2\pi \cdot 2027 + 2\pi$, so $r = 2028$ and the gap is $2028 - 2027 = \boxed{1}$. \hfill$\blacksquare$
+
+	
+	\bigskip
+	
+	\noindent\textbf{\emph{Remark.}} The answer does not depend on the radius at all: adding $2\pi$ to a rope wrapped around the Earth lifts it by $1$ unit everywhere, which surprises most people.
+
+	\bigskip
+	\bigskip
+
+	\item[3.] Let $N$ be the integer whose decimal representation consists of $2027$ nines. What is the sum of the digits of $N^2$?
+
+	\bigskip
+
+	\ans $\boxed{18243}$
+
+	\bigskip
+
+	\sol Since $N = 10^{2027} - 1$,
+	\[
+		N^2 = 10^{4054} - 2\cdot 10^{2027} + 1 = \underbrace{99\cdots9}_{2026}\,8\,\underbrace{00\cdots0}_{2026}\,1,
+	\]
+	matching $9^2 = 81$, $99^2 = 9801$, and $999^2 = 998001$. The digit sum is $$9 \cdot 2026 + 8 + 1 = 9 \cdot 2027 = \boxed{18243}.$$ \hfill$\blacksquare$
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 2}}
+
+\bigskip
+
+\begin{enumerate}
+	\item[1.] In how many ways can $2028$ be written as a sum of two or more consecutive positive integers? (For example, $2028 = 675 + 676 + 677$ is one way.)
+
+	\bigskip
+
+	\ans $\boxed{5}$
+
+	\bigskip
+
+	\sol If $2028 = a + (a+1) + \cdots + (a+k-1)$ with $k \ge 2$ terms, then
+	\[
+		2 \cdot 2028 = k\,(2a + k - 1).
+	\]
+	The two factors $k$ and $2a + k - 1$ have opposite parity, and $k < 2a + k - 1$. Conversely, every factorization $4056 = k \cdot m$ with $k < m$ of opposite parity gives a solution with $a = \frac{m-k+1}{2}$. Since $4056 = 2^3 \cdot 507$, such factorizations correspond to the odd divisors of $507 = 3 \cdot 13^2$ (the odd factor is one of them, and the other factor absorbs $2^3$). There are $2 \cdot 3 = 6$ odd divisors, but the divisor $1$ gives the one-term ``sum'' $k = 1$. So there are $6 - 1 = \boxed{5}$ ways:
+	\[
+		675{+}\cdots{+}677, \quad 250{+}\cdots{+}257, \quad 150{+}\cdots{+}162, \quad 73{+}\cdots{+}96, \quad 33{+}\cdots{+}71. 
+	\]
+	\hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[2.] Real numbers $a$, $b$, $c$ satisfy $a + b + c = 0$ and $a^2 + b^2 + c^2 = 1$. What is the largest possible value of $a^4 + b^4 + c^4$?
+
+	\bigskip
+
+	\ans $\boxed{\dfrac12}$
+
+	\bigskip
+
+	\sol Squaring $a + b + c = 0$ gives $ab + bc + ca = -\frac12$. Squaring again,
+	\[
+		\tfrac14 = (ab+bc+ca)^2 = a^2b^2 + b^2c^2 + c^2a^2 + 2abc\,(a+b+c) = a^2b^2 + b^2c^2 + c^2a^2.
+	\]
+	Hence
+	\[
+		a^4 + b^4 + c^4 = \left(a^2+b^2+c^2\right)^2 - 2\left(a^2b^2 + b^2c^2 + c^2a^2\right) = 1 - \tfrac12 = \boxed{\tfrac12}.
+	\]
+	The trick: $a^4 + b^4 + c^4$ is \emph{constant} under these conditions, so its largest value is simply $\frac12$. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[3.] A triangle has side lengths $\sqrt5$, $\sqrt{10}$, and $\sqrt{13}$. What is its area?
+
+	\bigskip
+
+	\ans $\boxed{\dfrac72}$
+
+	\bigskip
+
+	\sol Heron's formula with these radicals is painful, so instead we draw the triangle on graph paper. The vectors $(2,-1)$, $(1,3)$, and $(3,2)$ have lengths $\sqrt5$, $\sqrt{10}$, and $\sqrt{13}$, so the triangle with vertices $(0,1)$, $(2,0)$, $(3,3)$ has the given side lengths.
+	
+	It sits inside a $3 \times 3$ square, and removing the three right triangles (shaded blue) gives
+	\[
+		9 - \frac12(2\cdot 1) - \frac12(1 \cdot 3) - \frac12(3 \cdot 2) = 9 - 1 - \frac32 - 3 = \boxed{\frac72}. \qquad\blacksquare
+	\]
+
+	\begin{center}
+\begin{tikzpicture}[x=2.000cm, y=2.000cm, line cap=round, line join=round]
+\useasboundingbox (-0.7500,-0.7500) rectangle (3.7500,3.7500);
+\begin{scope}
+\clip (-0.7500,-0.7500) rectangle (3.7500,3.7500);
+\fill[blue!10] (0,0) -- (2,0) -- (0,1) -- cycle;
+\fill[blue!10] (2,0) -- (3,0) -- (3,3) -- cycle;
+\fill[blue!10] (3,3) -- (0,3) -- (0,1) -- cycle;
+\fill[gold!28] (0.0000,1.0000) -- (2.0000,0.0000) -- (3.0000,3.0000) -- cycle;
+\draw[black!25, line width=0.50pt] (0.0000,0.0000) -- (0.0000,3.0000);
+\draw[black!25, line width=0.50pt] (0.0000,0.0000) -- (3.0000,0.0000);
+\draw[black!25, line width=0.50pt] (1.0000,0.0000) -- (1.0000,3.0000);
+\draw[black!25, line width=0.50pt] (0.0000,1.0000) -- (3.0000,1.0000);
+\draw[black!25, line width=0.50pt] (2.0000,0.0000) -- (2.0000,3.0000);
+\draw[black!25, line width=0.50pt] (0.0000,2.0000) -- (3.0000,2.0000);
+\draw[black!25, line width=0.50pt] (3.0000,0.0000) -- (3.0000,3.0000);
+\draw[black!25, line width=0.50pt] (0.0000,3.0000) -- (3.0000,3.0000);
+\draw[black!55, line width=0.90pt] (0.0000,0.0000) -- (3.0000,0.0000) -- (3.0000,3.0000) -- (0.0000,3.0000) -- (0.0000,0.0000);
+\draw[black, line width=1.70pt] (0.0000,1.0000) -- (2.0000,0.0000) -- (3.0000,3.0000) -- (0.0000,1.0000);
+\node[circle, fill=black, inner sep=0pt, minimum size=4.6pt] at (0.0000,1.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.6pt] at (2.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.6pt] at (3.0000,3.0000) {};
+\node[inner sep=0pt, text=red!70!black, font=\normalsize] at (0.8184,0.3184) {$\sqrt5$};
+\node[inner sep=0pt, text=red!70!black, font=\normalsize] at (2.7587,1.4307) {$\sqrt{10}$};
+\node[inner sep=0pt, text=red!70!black, font=\normalsize] at (1.3711,2.2232) {$\sqrt{13}$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 3}}
+
+\bigskip
+
+\begin{enumerate}
+	\item[1.] Find the minimum value of
+	\[
+		\sqrt{x^2 + y^2} + \sqrt{(x-1)^2 + y^2} + \sqrt{x^2 + (y-1)^2} + \sqrt{(x-3)^2 + (y-4)^2}
+	\]
+	over all real numbers $x$ and $y$.
+
+	\begin{minipage}{0.5\textwidth}
+
+	\ans $\boxed{5 + \sqrt2}$
+
+	\bigskip
+
+	\sol The expression is $PA + PB + PD + PC$, where $P = (x,y)$ and
+	\[
+		A = (0,0), \quad B = (1,0), \quad D = (0,1), \quad C = (3,4).
+	\]
+	These four points form a convex quadrilateral $ABCD$ with diagonals $AC = 5$ and $BD = \sqrt2$. By the triangle inequality,
+	\[
+		PA + PC \ge AC = 5 \qquad\text{and}\qquad PB + PD \ge BD = \sqrt2,
+	\]
+	with equality exactly when $P$ lies on both diagonals, that is, at their intersection $P = \left(\frac37, \frac47\right)$. So the minimum is $\boxed{5 + \sqrt2}$. \hfill$\blacksquare$
+	
+	\end{minipage}
+	\begin{minipage}{0.45\textwidth}
+		\begin{center}
+\begin{tikzpicture}[x=1.500cm, y=1.500cm, line cap=round, line join=round]
+\useasboundingbox (-0.8500,-0.7500) rectangle (3.8500,4.7500);
+\begin{scope}
+\clip (-0.8500,-0.7500) rectangle (3.8500,4.7500);
+\fill[gold!14] (0.0000,0.0000) -- (1.0000,0.0000) -- (3.0000,4.0000) -- (0.0000,1.0000) -- cycle;
+\draw[black!60, line width=0.90pt] (0.0000,0.0000) -- (1.0000,0.0000) -- (3.0000,4.0000) -- (0.0000,1.0000) -- (0.0000,0.0000);
+\draw[blue!75!black, line width=1.60pt] (0.0000,0.0000) -- (3.0000,4.0000);
+\draw[red!70!black, line width=1.60pt] (1.0000,0.0000) -- (0.0000,1.0000);
+\node[circle, fill=black, inner sep=0pt, minimum size=4.8pt] at (0.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.8pt] at (1.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.8pt] at (3.0000,4.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.8pt] at (0.0000,1.0000) {};
+\node[circle, fill=gold, inner sep=0pt, minimum size=5.6pt] at (0.4286,0.5714) {};
+\draw[black!50, line width=0.45pt] (1.8146,2.3863) -- (2.1113,2.1078);
+\draw[black!50, line width=0.45pt] (0.1800,0.8000) -- (-0.0800,0.8000);
+\node[inner sep=0pt, text=black, font=\large] at (-0.2336,-0.1348) {$A$};
+\node[inner sep=0pt, text=black, font=\large] at (1.1348,-0.2336) {$B$};
+\node[inner sep=0pt, text=black, font=\large] at (3.2336,4.1348) {$C$};
+\node[inner sep=0pt, text=black, font=\large] at (-0.1348,1.2336) {$D$};
+\node[inner sep=0pt, text=gold!80!black, font=\large] at (0.7986,0.5714) {$P$};
+\node[inner sep=0pt, text=blue!75!black, font=\normalsize] at (2.2192,1.9808) {$5$};
+\node[inner sep=0pt, text=red!70!black, font=\normalsize] at (-0.2733,0.8000) {$\sqrt2$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+	\end{minipage}
+
+	\item[2.] Compute
+	\[
+		\sum_{k=1}^{2026} \frac{1}{1 + \left(\tan \frac{k\pi}{4054}\right)^{2027}}.
+	\]
+
+	\bigskip
+
+	\ans $\boxed{1013}$
+
+	\bigskip
+
+	\sol Let $\theta_k = \frac{k\pi}{4054}$. Then $\theta_k + \theta_{2027-k} = \frac{\pi}{2}$, so $\tan\theta_{2027-k} = \dfrac{1}{\tan\theta_k}$. Writing $t = (\tan\theta_k)^{2027}$, the terms for $k$ and $2027 - k$ add up to
+	\[
+		\frac{1}{1+t} + \frac{1}{1 + \frac1t} = \frac{1}{1+t} + \frac{t}{t+1} = 1.
+	\]
+	Since $2027$ is odd, the $2026$ terms split into $1013$ such pairs, and the sum is $\boxed{1013}$. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[3.] Alex rolls a fair six-sided die repeatedly until he rolls a $6$. Given that every number he rolled was even, what is the expected number of times he rolled the die?
+
+	\bigskip
+
+	\ans $\boxed{\dfrac32}$
+
+	\bigskip
+
+	\sol Stop the process at the first roll that is either odd or a $6$; the condition says this stopping roll is a $6$. The number of rolls $N$ until such a roll is geometric with success probability $\frac46 = \frac23$. The value of the stopping roll is equally likely to be $1$, $3$, $5$, or $6$, \emph{independently} of $N$. So conditioning on it being a $6$ does not change the distribution of $N$, and
+	\[
+		\mathbb{E}[N \mid \text{all rolls even}] = \mathbb{E}[N] = \frac{1}{2/3} = \boxed{\frac32}.
+	\]
+	
+	\vspace{-1.75em}
+	
+	\hfill$\blacksquare$
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 4}}
+
+\bigskip
+
+\begin{enumerate}
+	\item[1.] A cylindrical hole is drilled along a diameter of a solid ball, all the way through. The solid that remains is $6$ units tall; that is, the hole is $6$ units long. What is the volume of the remaining solid?
+
+	\bigskip
+
+	\ans $\boxed{36\pi}$
+
+	\bigskip
+
+	\sol The ball's radius is not given, so (if the problem makes sense) the answer cannot depend on it. Shrinking the hole to radius $0$ leaves a ball of diameter $6$, with volume $\frac43\pi\cdot 3^3 = 36\pi$.
+	
+	\medskip
+	
+	SO! Here's how you actually solve this problem.
+
+	\medskip
+	
+	Let the ball have radius $R$ and the hole radius $r$. Half the length of the hole is $3$, so $R^2 - r^2 = 9$. At height $t$ (with $-3 \le t \le 3$), the remaining solid has a cross-section that is an annulus with outer radius $\sqrt{R^2 - t^2}$ and inner radius $r$, so its area is
+	\[
+		\pi\left(R^2 - t^2 - r^2\right) = \pi\left(9 - t^2\right),
+	\]
+	which is exactly the area of the cross-section of a ball of radius $3$ at height $t$. By Cavalieri's principle the two solids have the same volume, namely $\frac43 \pi \cdot 3^3 = \boxed{36\pi}$. \hfill$\blacksquare$
+
+	\begin{center}
+\begin{tikzpicture}[x=0.500cm, y=0.500cm, line cap=round, line join=round]
+\useasboundingbox (-6.3000,-6.0000) rectangle (6.3000,6.0000);
+\begin{scope}
+\clip (-6.3000,-6.0000) rectangle (6.3000,6.0000);
+\draw[black!35, densely dashed, line width=0.80pt] (0.0000,0.0000) circle (5.0000);
+\filldraw[fill=gold!30, draw=black, line width=1.4pt] (4,-3) arc[start angle=-36.8699, end angle=36.8699, radius=5] -- cycle;
+\filldraw[fill=gold!30, draw=black, line width=1.4pt] (-4,3) arc[start angle=143.1301, end angle=216.8699, radius=5] -- cycle;
+\draw[black!45, densely dotted, line width=0.80pt] (-4.0000,3.0000) -- (4.0000,3.0000);
+\draw[black!45, densely dotted, line width=0.80pt] (-4.0000,-3.0000) -- (4.0000,-3.0000);
+\draw[-{Stealth[length=8pt, width=6pt]}, black!75, line width=1.10pt] (0.0000,-2.9200) -- (0.0000,2.9200);
+\draw[-{Stealth[length=8pt, width=6pt]}, black!75, line width=1.1pt] (0,2.92) -- (0,-2.92);
+\draw[red!70!black, line width=2.40pt] (4.0000,1.6000) -- (4.7371,1.6000);
+\draw[red!70!black, line width=2.40pt] (-4.0000,1.6000) -- (-4.7371,1.6000);
+\draw[red!70!black, line width=2.40pt] (-4.7371,1.6000) -- (-4.0000,1.6000);
+\node[inner sep=0pt, text=black, font=\large] at (0.6600,0.0000) {$6$};
+\node[inner sep=0pt, text=red!70!black, font=\large] at (5.3971,1.6000) {$t$};
+\end{scope}
+\end{tikzpicture}
+	\qquad\qquad
+\begin{tikzpicture}[x=0.500cm, y=0.500cm, line cap=round, line join=round]
+\useasboundingbox (-4.2000,-6.0000) rectangle (4.2000,6.0000);
+\begin{scope}
+\clip (-4.2000,-6.0000) rectangle (4.2000,6.0000);
+\fill[gold!30] (0,0) circle (3);
+\draw[black, line width=1.40pt] (0.0000,0.0000) circle (3.0000);
+\draw[red!70!black, line width=2.40pt] (-2.5377,1.6000) -- (2.5377,1.6000);
+\draw[black!70, line width=1.00pt] (0.0000,0.0000) -- (2.4575,-1.7207);
+\node[circle, fill=black, inner sep=0pt, minimum size=3.6pt] at (0.0000,0.0000) {};
+\node[inner sep=0pt, text=black, font=\large] at (1.6322,-0.1980) {$3$};
+\node[inner sep=0pt, text=red!70!black, font=\large] at (3.2504,1.7910) {$t$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+	\begin{center}
+	{\small Both red slices at height $t$ have area $\pi(9 - t^2)$: an annulus on the left, a disk on the right.}
+	\end{center}
+
+	\bigskip
+	\bigskip
+
+	\item[2.] How many positive integers $n$ have the property that $n + 2027$ divides $n^2 + 2027$?
+
+	\bigskip
+
+	\ans $\boxed{18}$
+
+	\bigskip
+
+	\sol Since $n^2 + 2027 = (n + 2027)(n - 2027) + 2027^2 + 2027$, we have
+	\[
+		n + 2027 \mid n^2 + 2027 \iff n + 2027 \mid 2027^2 + 2027 = 2027 \cdot 2028.
+	\]
+	So we need the divisors $d$ of $M = 2027 \cdot 2028$ with $d > 2027$ (and then $n = d - 2027$). Here is the punchline: $2027^2 < M < 2028^2$, so $\sqrt M$ lies strictly between $2027$ and $2028$, and the divisors larger than $2027$ are exactly the divisors larger than $\sqrt M$. Since $M$ is not a perfect square, divisors pair up as $d \leftrightarrow M/d$, and exactly half of them exceed $\sqrt M$. As $M = 2^2 \cdot 3 \cdot 13^2 \cdot 2027$ has $3 \cdot 2 \cdot 3 \cdot 2 = 36$ divisors, the answer is $\boxed{18}$. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[3.] What is the sum of the first $700$ digits after the decimal point in the decimal expansion of $\left(1 + \sqrt2\right)^{2028}$?
+
+	\bigskip
+
+	\ans $\boxed{6300}$
+
+	\bigskip
+
+	\sol Let $x = (1+\sqrt2)^{2028}$ and $y = (1-\sqrt2)^{2028} = (\sqrt2 - 1)^{2028}$. In the binomial expansions of $x$ and $y$, the odd powers of $\sqrt2$ cancel in $x + y$, so $x + y$ is an integer. Since $0 < y < 1$, the fractional part of $x$ is $1 - y$.
+
+	\medskip
+	Now $(\sqrt2-1)^2 = 3 - 2\sqrt2 < \frac15$ (because $2\sqrt2 > 2.8$), so $y < 5^{-1014}$. Also $5^{10} = 9765625 > 8388608 = 2^{23}$, so
+	\[
+		5^{1014} = 5^{700}\cdot 5^{314} > 5^{700} \cdot 5^{310} > 5^{700}\cdot 2^{713} > 10^{700}.
+	\]
+	So $y < 10^{-700}$, and $1 - y = 0.\underbrace{99\cdots9}_{700}\cdots$. The first $700$ digits after the decimal point are all $9$s, so their sum is $9 \cdot 700 = \boxed{6300}$. \hfill$\blacksquare$
+
+	\medskip
+	\noindent\textbf{\emph{Remark.}} In fact there are $776$ nines in a row. With an odd exponent the same idea gives a long run of $0$s instead.
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 5}}
+
+\bigskip
+
+\begin{enumerate}
+	\item[1.] A regular tetrahedron has edge length $1$. Sunlight shines on it in parallel rays perpendicular to the ground, so its shadow on the ground is its orthogonal projection onto a plane. Over all ways of positioning the tetrahedron, what is the largest possible area of its shadow?
+
+	\bigskip
+
+	\ans $\boxed{\dfrac12}$
+
+	\bigskip
+
+	\sol The shadow is the convex hull of the shadows of the four vertices, so there are two cases.
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+		\item \textbf{The shadow is a triangle.} Then one vertex lands inside the triangle formed by the other three, so the shadow is the projection of one face. A projection never increases area, so the shadow has area at most $\frac{\sqrt3}{4} \approx 0.433$.
+		\item \textbf{The shadow is a quadrilateral.} Any two vertices of a tetrahedron are joined by an edge, so the two diagonals of the quadrilateral are shadows of two \emph{opposite} edges, and each has length at most $1$. Hence the area is $\frac12\,d_1 d_2 \sin\phi \le \frac12$.
+	\end{itemize}
+	The value $\frac12$ is attained: opposite edges of a regular tetrahedron are perpendicular, so lay two opposite edges parallel to the ground. Then the shadow is a square whose diagonals both have length $1$. A neat way to see this is to inscribe the tetrahedron in a cube of side $\frac{1}{\sqrt2}$, with one vertex at every other corner. Its shadow on the bottom face is the entire face, of area $\frac12$.
+
+	\begin{center}
+\begin{tikzpicture}[x=6.600cm, y=6.600cm, line cap=round, line join=round]
+\useasboundingbox (-0.1500,-0.1600) rectangle (1.1800,1.0500);
+\begin{scope}
+\clip (-0.1500,-0.1600) rectangle (1.1800,1.0500);
+\fill[gold!35] (0.0000,0.0000) -- (0.7071,0.0000) -- (1.0041,0.1909) -- (0.2970,0.1909) -- cycle;
+\draw[black!55, line width=0.80pt] (0.0000,0.0000) -- (0.7071,0.0000);
+\draw[black!55, line width=0.80pt] (0.7071,0.0000) -- (1.0041,0.1909);
+\draw[black!55, line width=0.80pt] (1.0041,0.1909) -- (0.2970,0.1909);
+\draw[black!45, densely dashed, line width=0.80pt] (0.2970,0.1909) -- (0.0000,0.0000);
+\draw[black!55, line width=0.80pt] (0.0000,0.7071) -- (0.7071,0.7071);
+\draw[black!55, line width=0.80pt] (0.7071,0.7071) -- (1.0041,0.8980);
+\draw[black!55, line width=0.80pt] (1.0041,0.8980) -- (0.2970,0.8980);
+\draw[black!55, line width=0.80pt] (0.2970,0.8980) -- (0.0000,0.7071);
+\draw[black!55, line width=0.80pt] (0.0000,0.0000) -- (0.0000,0.7071);
+\draw[black!55, line width=0.80pt] (0.7071,0.0000) -- (0.7071,0.7071);
+\draw[black!55, line width=0.80pt] (1.0041,0.1909) -- (1.0041,0.8980);
+\draw[black!45, densely dashed, line width=0.80pt] (0.2970,0.1909) -- (0.2970,0.8980);
+\draw[black!60, densely dotted, line width=1.00pt] (0.7071,0.7071) -- (0.7071,0.0000);
+\draw[black!60, densely dotted, line width=1.00pt] (0.2970,0.8980) -- (0.2970,0.1909);
+\draw[blue!75!black, line width=1.90pt] (0.0000,0.0000) -- (1.0041,0.1909);
+\draw[blue!75!black, line width=1.90pt] (0.0000,0.0000) -- (0.7071,0.7071);
+\draw[blue!75!black, line width=1.90pt] (0.0000,0.0000) -- (0.2970,0.8980);
+\draw[blue!75!black, line width=1.90pt] (1.0041,0.1909) -- (0.7071,0.7071);
+\draw[blue!75!black, line width=1.90pt] (1.0041,0.1909) -- (0.2970,0.8980);
+\draw[blue!75!black, line width=1.90pt] (0.7071,0.7071) -- (0.2970,0.8980);
+\draw[red!70!black, densely dashed, line width=1.60pt] (0.7071,0.0000) -- (0.2970,0.1909);
+\draw[red!70!black, line width=2.20pt] (0.0000,0.0000) -- (1.0041,0.1909);
+\node[circle, fill=blue!75!black, inner sep=0pt, minimum size=5.2pt] at (0.0000,0.0000) {};
+\node[circle, fill=blue!75!black, inner sep=0pt, minimum size=5.2pt] at (1.0041,0.1909) {};
+\node[circle, fill=blue!75!black, inner sep=0pt, minimum size=5.2pt] at (0.7071,0.7071) {};
+\node[circle, fill=blue!75!black, inner sep=0pt, minimum size=5.2pt] at (0.2970,0.8980) {};
+\draw[black!50, line width=0.45pt] (0.5886,0.0573) -- (0.6501,0.0573);
+\node[inner sep=0pt, text=red!70!black, font=\normalsize] at (0.3145,0.1068) {$1$};
+\node[inner sep=0pt, text=red!70!black, font=\normalsize] at (0.6744,0.0815) {$1$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+
+	\noindent So the largest shadow is $\boxed{\tfrac12}$, larger than the area of a face, which is everyone's first guess. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[2.] Real numbers $x_1, x_2, \dots, x_{2028}$ each lie in the interval $[-1, 1]$, and $x_1 + x_2 + \cdots + x_{2028} = 0$. What is the largest possible value of $x_1^3 + x_2^3 + \cdots + x_{2028}^3$?
+
+	\bigskip
+
+	\ans $\boxed{507}$
+
+	\bigskip
+
+	\sol For $-1 \le x \le 1$ we have
+	\[
+		4x^3 - 3x - 1 = (x - 1)(2x + 1)^2 \le 0, \qquad\text{that is,}\qquad x^3 \le \frac{3x + 1}{4}.
+	\]
+	Geometrically, the line $y = \frac{3x+1}{4}$ is tangent to $y = x^3$ at $x = -\frac12$, crosses it at $x = 1$, and stays above it on all of $[-1,1]$:
+
+	\begin{center}
+\begin{tikzpicture}[x=3.100cm, y=3.100cm, line cap=round, line join=round]
+\useasboundingbox (-1.3800,-1.3000) rectangle (1.5000,1.3200);
+\begin{scope}
+\clip (-1.3800,-1.3000) rectangle (1.5000,1.3200);
+\fill[black!5] (-1,-1.3) rectangle (1,1.32);
+\draw[black!55, line width=0.70pt] (-1.3500,0.0000) -- (1.4500,0.0000);
+\draw[black!55, line width=0.70pt] (0.0000,-1.2700) -- (0.0000,1.2800);
+\draw[black!35, densely dashed, line width=0.60pt] (-1.0000,-1.2800) -- (-1.0000,1.3000);
+\draw[black!35, densely dashed, line width=0.60pt] (1.0000,-1.2800) -- (1.0000,1.3000);
+\draw[blue!75!black, line width=1.80pt] (-1.0750,-1.2423) -- (-1.0508,-1.1604) -- (-1.0267,-1.0822) -- (-1.0025,-1.0076) -- (-0.9784,-0.9365) -- (-0.9542,-0.8688) -- (-0.9301,-0.8045) -- (-0.9059,-0.7434) -- (-0.8817,-0.6855) -- (-0.8576,-0.6307) -- (-0.8334,-0.5789) -- (-0.8093,-0.5300) -- (-0.7851,-0.4839) -- (-0.7610,-0.4406) -- (-0.7368,-0.4000) -- (-0.7126,-0.3619) -- (-0.6885,-0.3263) -- (-0.6643,-0.2932) -- (-0.6402,-0.2624) -- (-0.6160,-0.2338) -- (-0.5919,-0.2073) -- (-0.5677,-0.1830) -- (-0.5435,-0.1606) -- (-0.5194,-0.1401) -- (-0.4952,-0.1215) -- (-0.4711,-0.1045) -- (-0.4469,-0.0893) -- (-0.4228,-0.0756) -- (-0.3986,-0.0633) -- (-0.3744,-0.0525) -- (-0.3503,-0.0430) -- (-0.3261,-0.0347) -- (-0.3020,-0.0275) -- (-0.2778,-0.0214) -- (-0.2537,-0.0163) -- (-0.2295,-0.0121) -- (-0.2053,-0.0087) -- (-0.1812,-0.0059) -- (-0.1570,-0.0039) -- (-0.1329,-0.0023) -- (-0.1087,-0.0013) -- (-0.0846,-0.0006) -- (-0.0604,-0.0002) -- (-0.0362,-0.0000) -- (-0.0121,-0.0000) -- (0.0121,0.0000) -- (0.0362,0.0000) -- (0.0604,0.0002) -- (0.0846,0.0006) -- (0.1087,0.0013) -- (0.1329,0.0023) -- (0.1570,0.0039) -- (0.1812,0.0059) -- (0.2053,0.0087) -- (0.2295,0.0121) -- (0.2537,0.0163) -- (0.2778,0.0214) -- (0.3020,0.0275) -- (0.3261,0.0347) -- (0.3503,0.0430) -- (0.3744,0.0525) -- (0.3986,0.0633) -- (0.4228,0.0756) -- (0.4469,0.0893) -- (0.4711,0.1045) -- (0.4952,0.1215) -- (0.5194,0.1401) -- (0.5435,0.1606) -- (0.5677,0.1830) -- (0.5919,0.2073) -- (0.6160,0.2338) -- (0.6402,0.2624) -- (0.6643,0.2932) -- (0.6885,0.3263) -- (0.7126,0.3619) -- (0.7368,0.4000) -- (0.7610,0.4406) -- (0.7851,0.4839) -- (0.8093,0.5300) -- (0.8334,0.5789) -- (0.8576,0.6307) -- (0.8817,0.6855) -- (0.9059,0.7434) -- (0.9301,0.8045) -- (0.9542,0.8688) -- (0.9784,0.9365) -- (1.0025,1.0076) -- (1.0267,1.0822) -- (1.0508,1.1604) -- (1.0750,1.2423);
+\draw[red!70!black, line width=1.60pt] (-1.2500,-0.6875) -- (1.2500,1.1875);
+\node[circle, fill=black, inner sep=0pt, minimum size=5.4pt] at (-0.5000,-0.1250) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=5.4pt] at (1.0000,1.0000) {};
+\draw[black!50, line width=0.45pt] (-1.1403,-0.6125) -- (-0.7565,-0.6125);
+\draw[black!50, line width=0.45pt] (-0.5000,-0.0911) -- (-0.5000,0.2992);
+\node[inner sep=0pt, text=blue!75!black, font=\large] at (0.7991,1.1792) {$y = x^3$};
+\node[inner sep=0pt, text=red!70!black, font=\large] at (-0.5129,-0.6125) {$y = \tfrac{3x+1}{4}$};
+\node[inner sep=0pt, text=black, font=\normalsize] at (-0.5000,0.3766) {tangent at $x=-\tfrac12$};
+\node[inner sep=0pt, text=black, font=\normalsize] at (1.2039,0.8823) {$x = 1$};
+\node[inner sep=0pt, text=black, font=\small] at (-0.8763,-1.1086) {$-1$};
+\node[inner sep=0pt, text=black, font=\small] at (1.0669,-1.1621) {$1$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+
+	Adding this inequality over all $2028$ numbers and using $\sum x_i = 0$ gives
+	\[
+		\sum_{i=1}^{2028} x_i^3 \le \frac{3 \cdot 0 + 2028}{4} = 507.
+	\]
+	Equality holds when every $x_i$ is $1$ or $-\frac12$; to have sum $0$ we need $676$ ones and $1352$ copies of $-\frac12$. That gives $676 - \frac{1352}{8} = 507$. So the answer is $\boxed{507}$. \hfill$\blacksquare$
+
+	\medskip
+	\noindent\textbf{\emph{Remark.}} How would one find the magic line? An extremal configuration should use as few distinct values as possible, so try $k$ ones and $2028 - k$ copies of one negative number; the best choice turns out to be $k = 676$, with the negative number $-\frac12$. The line through $(1,1)$ tangent to $y = x^3$ at $x = -\frac12$ then certifies optimality.
+
+	\bigskip
+	\bigskip
+
+	\item[3.] Find the largest positive integer $d$ such that $d$ divides $n^{2027} - n$ for every integer $n$.
+
+	\bigskip
+
+	\ans $\boxed{12162}$
+
+	\bigskip
+
+	\sol Let $D$ be the largest such integer.
+	\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+		\item \textbf{$D$ is squarefree.} For a prime $p$, we have $p^{2027} - p = p\,(p^{2026} - 1)$ and $p \nmid p^{2026} - 1$, so $p^2 \nmid p^{2027} - p$.
+		\item \textbf{Which primes divide every $n^{2027} - n$?} If $(p-1) \mid 2026$, then Fermat's little theorem gives $n^{2026} \equiv 1 \pmod p$ for $p \nmid n$, so $p \mid n^{2027} - n$ for every $n$. Conversely, if $g$ is a primitive root modulo $p$ and $p \mid g^{2027} - g$, then $g^{2026} \equiv 1$, so $(p - 1) \mid 2026$.
+	\end{itemize}
+	Now $2026 = 2 \cdot 1013$ has only the divisors $1, 2, 1013, 2026$, so $p \in \{2, 3, 1014, 2027\}$. Since $1014$ is not prime and $2027$ is, the primes are $2$, $3$, and $2027$, and
+	\[
+		D = 2 \cdot 3 \cdot 2027 = \boxed{12162}. \qquad\blacksquare
+	\]
+
+	\noindent\textbf{\emph{Remark.}} For comparison, the same argument gives $30$ for $n^5 - n$ and $2730$ for $n^{13} - n$. The year $2027$ is unusually stingy because $2026 = 2\cdot 1013$ has so few divisors.
+\end{enumerate}
+
+\end{document}
