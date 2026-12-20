@@ -1,12 +1,11 @@
 /* SSA Mock Exams: timed mock competitions that run on GitHub Pages. Plain JavaScript, no build step. */
-leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE03HBm31shcypVtcQJbKxgHF7TliaJ8f1Grx_zh6EkoqzHZS95U/exec',
 (() => {
   'use strict';
 
   // ------------------------------------------------------------------ settings
   const CONFIG = {
     autoSubmitAfterViolations: 5,  // recorded exits before the test submits itself; 0 = never
-    leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbxPOKpK5-6I0Xt9VlDKanNqQkE4DjM-q_Yz3pg5-DAWDuWGI1aZSU2a0ydXzWKpmRnP/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
+    leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE03HBm31shcypVtcQJbKxgHF7TliaJ8f1Grx_zh6EkoqzHZS95U/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
     olympiadEndpoint: '',          // optional URL that accepts multipart POSTs of uploaded solutions
     maxUploadMB: 20,
     authorUrl: 'https://alexanderbchen.github.io',
