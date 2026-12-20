@@ -287,6 +287,10 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
       if (!this.shared()) return null;
       try { const r = await this.jsonp(Object.assign({ action: 'submit' }, entry)); return !!(r && r.ok); } catch (e) { return false; }
     },
+    forgetLocal(test, name) {
+      const who = String(name).trim().toLowerCase();
+      store.set('board/' + test, this.local(test).filter((x) => String(x.name).trim().toLowerCase() !== who));
+    },
     async remove(test, name, key) {
       const local = this.local(test), who = name.trim().toLowerCase();
       const keep = local.filter((x) => !(String(x.name).trim().toLowerCase() === who && x.key && x.key === key));
@@ -484,6 +488,24 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
     app.focus({ preventScroll: true });
   }
 
+  const EYE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a10.4 10.4 0 0 0 5.4-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function passwordInput(attrs) {
+    const input = el('input', Object.assign({ type: 'password', autocomplete: 'off', maxlength: '40', style: 'padding-right:2.7rem' }, attrs));
+    const eye = el('button', { type: 'button', 'aria-label': 'Show password', title: 'Show password', html: EYE,
+      style: 'position:absolute;right:.45rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;padding:.2rem;border:0;background:none;color:var(--muted);cursor:pointer' });
+    eye.addEventListener('click', (e) => {
+      e.preventDefault();
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      eye.innerHTML = show ? EYE_OFF : EYE;
+      eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      eye.title = eye.getAttribute('aria-label');
+      input.focus();
+    });
+    const wrap = el('span', { style: 'position:relative;display:block;margin:0;font:inherit;letter-spacing:normal;color:inherit' }, input, eye);
+    return { input, wrap };
+  }
   async function passHash(pw) {
     const text = 'ssa-mocks:' + String(pw);
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -502,7 +524,8 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
   }
   function removeForm(t, refresh) {
     const nm = el('input', { type: 'text', maxlength: '40', placeholder: 'The name you used', autocomplete: 'name' });
-    const pw = el('input', { type: 'password', maxlength: '40', placeholder: 'Your leaderboard password', autocomplete: 'off' });
+    const pwBox = passwordInput({ placeholder: 'Your leaderboard password' });
+    const pw = pwBox.input;
     const msg = el('p', { class: 'fine' }, 'Enter the name and password you used on the test. The password is printed on your score report.');
     const go = el('button', { class: 'btn ghost', type: 'button' }, 'Remove my score');
     go.addEventListener('click', async () => {
@@ -514,7 +537,7 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
       if (res.ok && res.removed) { msg.textContent = res.removed === 1 ? 'Your score was removed from the leaderboard.' : `${res.removed} scores were removed from the leaderboard.`; pw.value = ''; setTimeout(refresh, 1200); }
       else msg.textContent = res.error === 'network' ? 'The leaderboard could not be reached. Try again in a moment.' : 'No score matched that name and password.';
     });
-    return el('div', { class: 'remove-form' }, el('label', { class: 'field' }, el('span', {}, 'Name'), nm), el('label', { class: 'field' }, el('span', {}, 'Password'), pw), go, msg);
+    return el('div', { class: 'remove-form' }, el('label', { class: 'field' }, el('span', {}, 'Name'), nm), el('label', { class: 'field' }, el('span', {}, 'Password'), pwBox.wrap), go, msg);
   }
 
   function trackEntry(c, tr) {
@@ -621,8 +644,9 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
     const named = el('input', { type: 'radio', name: 'who', value: 'named', checked: true });
     const anon = el('input', { type: 'radio', name: 'who', value: 'anon' });
     const nameField = el('label', { class: 'field', for: 'cand' }, el('span', {}, 'Your name'), name);
-    const pass = el('input', { id: 'cand-pass', type: 'text', autocomplete: 'off', maxlength: '40', placeholder: 'At least 4 characters' });
-    const passField = el('label', { class: 'field', for: 'cand-pass' }, el('span', {}, 'Leaderboard password'), pass,
+    const passBox = passwordInput({ id: 'cand-pass', placeholder: 'At least 4 characters' });
+    const pass = passBox.input;
+    const passField = el('label', { class: 'field', for: 'cand-pass' }, el('span', {}, 'Leaderboard password'), passBox.wrap,
       el('small', { class: 'field-note' }, 'You need it to remove your score from the leaderboard later. It is printed on your score report.'));
     const sync = () => { nameField.hidden = anon.checked; passField.hidden = anon.checked || !boardable; };
     named.addEventListener('change', sync);
@@ -678,21 +702,23 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
     app.focus({ preventScroll: true });
   }
 
-  function boardTable(res, t, me) {
+  function boardTable(res, t, me, onChange) {
+    const free = !res.shared && !!onChange;
     if (!res.rows.length) return el('p', { class: 'note' }, res.shared ? 'No scores yet. Take the test with your name to be the first.' : 'No scores saved on this device yet.');
     const rows = res.rows.slice(0, 100).map((r, i) => el('tr', { class: me && r.attempt === me ? 'me' : null },
       el('td', { class: 'mono' }, String(i + 1)),
       el('td', {}, alexify(r.name)),
       el('td', { class: 'mono' }, `${t.format === 'mc' ? fmtScore(Number(r.score)) : r.score} / ${r.max}`),
       el('td', { class: 'mono' }, clock(Number(r.seconds) * 1000)),
-      el('td', { class: 'mono' }, r.at ? new Date(Number(r.at)).toLocaleDateString() : '')));
+      el('td', { class: 'mono' }, r.at ? new Date(Number(r.at)).toLocaleDateString() : ''),
+      free ? el('td', {}, el('button', { class: 'chip', type: 'button', 'aria-label': 'Remove ' + r.name, onclick: () => { LB.forgetLocal(t.id, r.name); onChange(); } }, 'remove')) : null));
     return [
       el('div', { class: 'tablewrap' }, el('table', { class: 'booktabs' },
-        el('thead', {}, el('tr', {}, ['Rank', 'Name', 'Score', 'Time', 'Date'].map((h) => el('th', {}, h)))),
+        el('thead', {}, el('tr', {}, ['Rank', 'Name', 'Score', 'Time', 'Date'].concat(free ? [''] : []).map((h) => el('th', {}, h)))),
         el('tbody', {}, rows))),
       el('p', { class: 'fine' }, res.shared ? 'Best score per person. Ties go to the faster time.'
         : res.failed ? 'The shared leaderboard could not be reached, so this shows scores saved on this device.'
-          : 'This shows scores saved in this browser.')];
+          : free ? 'The leaderboard isn\u2019t connected, so this shows scores saved in this browser, and any of them can be removed.' : 'This shows scores saved in this browser.')];
   }
 
   async function renderBoard(id) {
@@ -705,10 +731,10 @@ leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE0
       pageHead({ trail: [{ label: 'Home', href: '#/' }, { label: 'Leaderboards', href: '#/l' }, { label: t.label }], eyebrow: f.comp.short, title: t.label, subtitle: 'Leaderboard',
         meta: el('a', { href: `#/t/${t.id}` }, 'Take this test') }),
       band('Rankings', holder),
-      band('Remove your score', removeForm(t, () => renderBoard(id)), true));
+      LB.shared() ? band('Remove your score', removeForm(t, () => renderBoard(id)), true) : null);
     const res = await LB.board(id);
     if (location.hash !== '#/l/' + id) return;
-    holder.replaceChildren(...[].concat(boardTable(res, t, null)));
+    holder.replaceChildren(...[].concat(boardTable(res, t, null, () => renderBoard(id))));
   }
 
   // ------------------------------------------------------------------ attempt lifecycle
