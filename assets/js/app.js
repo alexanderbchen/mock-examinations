@@ -4,7 +4,7 @@
 
   // ------------------------------------------------------------------ settings
   const CONFIG = {
-    autoSubmitAfterViolations: 5,  // recorded exits before the test submits itself; 0 = never
+    autoSubmitAfterViolations: 3,  // recorded exits before the test submits itself; 0 = never
     leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE03HBm31shcypVtcQJbKxgHF7TliaJ8f1Grx_zh6EkoqzHZS95U/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
     olympiadEndpoint: '',          // optional URL that accepts multipart POSTs of uploaded solutions
     maxUploadMB: 20,
