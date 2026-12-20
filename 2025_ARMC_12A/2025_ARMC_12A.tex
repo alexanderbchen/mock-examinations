@@ -1,0 +1,456 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2025 AMC 12A Mock Test Solutions: ARMC}
+\author{Alex Chen \qquad \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+    \textsc{1st Annual Alex and Ryan Mathematics Competition}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\bigskip
+
+\begin{enumerate}
+    \item This is a twenty-five question multiple choice test. Each question is followed by answers marked A, B, C, D and E. Only one of these is correct.
+
+    \medskip
+    
+    \item Mark your answer to each problem on the \href{https://alexanderbchen.github.io/mock-examinations/#/t/armc-2025-12a}{ARMC 12A Answer Form} with the letter corresponding to your chosen answer choice. Use ``blank'' to indicate the option of not answering.
+
+    \medskip
+
+    \item  SCORING: You will receive 6 points for each correct answer, 1.5 points for each problem left unanswered, and 0 points for each incorrect answer.
+
+    \medskip
+    
+    \item  No aids are permitted other than scratch paper, graph paper, rulers, compass, protractors, and erasers. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problems on the test will require the use of a calculator.
+
+    \medskip
+    
+    \item Figures are not necessarily drawn to scale.
+
+    \medskip
+    
+    \item When you are ready, begin working on the problems. You will have 75 minutes to complete the test.
+
+    \medskip
+    
+    \item Good luck! Remember not to spend too much time on any problem, and don't be discouraged if you cannot solve them. Remember that this is simply a Mock Test and is likely to be significantly more difficult than the actual AMC 12.
+\end{enumerate}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{2.25cm}
+
+{\Huge \textbf{2025 AMC 12A Mock: 1$^{\text{st}}$ ARMC 12A}}\\
+\medskip
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen and Ryan Gong alone. All problems were created by themselves. This mock test is free of charge to everyone and it is for the purposes of individual study only. We would like to encourage students to discuss the problems in private and/or public domains and forums. However, \textbf{commercial use of any kind is strictly prohibited.}}}
+
+\newpage
+
+\begin{enumerate}
+    \item[1.] What is the largest prime factor of $2025+67$?
+        
+    \begin{align*}
+        \text{(A)} \quad 2 \qquad\qquad \text{(B)} \quad 3 \qquad\qquad \text{(C)} \quad 5 \qquad\qquad \text{(D)} \quad 67 \qquad\qquad \text{(E)} \quad 523
+    \end{align*} %E
+    
+    \bigskip
+    \bigskip
+    
+    
+    \item[2.] The units digit of $67^{2025}$ is
+        
+    \begin{align*}
+        \text{(A)} \quad 1 \qquad\qquad \text{(B)} \quad 3 \qquad\qquad \text{(C)} \quad 5 \qquad\qquad \text{(D)} \quad 7 \qquad\qquad \text{(E)} \quad 9
+    \end{align*} %D
+    
+   
+    
+    \bigskip
+    \bigskip
+    
+    \item[3.] Let $a$ be the number of positive integers less than $2025$ that are coprime to $67$, and $b$ be the number of positive integers less than $67$ that are coprime to $2025$. Find $a+b$.
+    
+    \begin{align*}
+        \text{(A)} \quad 2025 \qquad\qquad \text{(B)} \quad 2026 \qquad\qquad \text{(C)} \quad 2027 \qquad\qquad \text{(D)} \quad 2028 \qquad\qquad \text{(E)} \quad 2029
+    \end{align*} %E
+    
+      
+    \bigskip
+    \bigskip
+    
+    \item[4.] The product of all real roots of $x^3 - 3x^2 + 9x - 27$ is
+        
+    \begin{align*}
+        \text{(A)} \quad -27 \qquad\qquad \text{(B)} \quad -3 \qquad\qquad \text{(C)} \quad 1 \qquad\qquad \text{(D)} \quad 3 \qquad\qquad \text{(E)} \quad 27
+    \end{align*} %D
+    
+        \bigskip
+    \bigskip
+    
+    \item[5.] What is the remainder when $5^{2025}$ is divided by $13$?
+        
+    \begin{align*}
+        \text{(A)} \quad 1 \qquad\qquad \text{(B)} \quad 3 \qquad\qquad \text{(C)} \quad 5 \qquad\qquad \text{(D)} \quad 8 \qquad\qquad \text{(E)} \quad 10
+    \end{align*} %C
+    
+    
+    \bigskip
+    \bigskip
+
+    \item[6.]  On an island, there are three types of inhabitants: knights who always tell the truth, knaves who always lie, and normals who sometimes tell the truth and sometimes lie. You meet three inhabitants, A, B, and C. A says, ``B is a knight.'' B says, ``C is a knave.'' C says, ``A is a normal.'' Which of the following is possible?
+
+    \bigskip
+
+    \begin{itemize}
+        \item[(A)] \quad A is a normal, B is a knave, C is a knight,
+
+        \medskip
+        
+        \item[(B)] \quad A is a knave, B is a normal, C is a knight,
+        
+        \medskip
+        
+        \item[(C)] \quad A is a normal, B is a knight, C is a knave,
+        
+        \medskip
+        
+        \item[(D)] \quad A is a knight, B is a normal, C is a knave,
+        
+        \medskip
+        
+        \item[(E)] \quad A is a knight, B is a knave, C is a normal.
+    \end{itemize} %A
+
+    \bigskip
+    \vspace{0.15cm}
+    
+        \bigskip
+    \bigskip
+    
+    \item[7.] Let $a,b$ be positive real numbers satisfying
+    \[
+        a+\frac{1}{b}=1, \qquad b+\frac{1}{a}=4.
+    \]
+    Find the value $a^2+b^2$.
+    
+    \begin{align*}
+        \text{(A)} \quad 1 \qquad\qquad \text{(B)} \quad 4 \qquad\qquad \text{(C)} \quad \frac{13}{4} \qquad\qquad \text{(D)} \quad \frac{17}{4} \qquad\qquad \text{(E)} \quad 4
+    \end{align*}%D
+
+    \bigskip
+    
+   
+
+    \item[8.] There are 6 married couples (12 people). A committee of 4 is chosen from these 12 people. After the committee is chosen, a chairman is selected from among the committee members. How many possible choices of committee-and-chair are there if the chairman must be a member of a couple whose both spouses are on the committee? (In other words, the committee must contain at least one married pair, and the chair must be one of the people in a married pair on the committee.)
+
+    \begin{align*}
+        \text{(A)} \quad 480 \qquad\qquad \text{(B)} \quad 540 \qquad\qquad \text{(C)} \quad 600 \qquad\qquad \text{(D)} \quad 660 \qquad\qquad \text{(E)} \quad 720
+    \end{align*}%B
+
+    
+
+    \bigskip
+    \bigskip
+
+  
+
+    \item[10.] A train of length 120 meters moves at constant speed. Alex runs along the track at a constant speed.
+
+    \medskip
+
+    \begin{itemize}
+        \item When Alex runs toward the train (opposite direction), it takes him 6 seconds to run from the front of the train to the back.
+
+        \medskip
+        
+        \item When Alex runs in the same direction as the train, starting at the front, it takes 10 seconds for the train to completely pass him.
+    \end{itemize}
+
+    \medskip
+    
+    \noindent Compute the product of Alex’s speed and the train’s speed.
+
+    \begin{align*}
+        \text{(A)} \quad 50 \qquad\qquad \text{(B)} \quad 64 \qquad\qquad \text{(C)} \quad 81 \qquad\qquad \text{(D)} \quad 100 \qquad\qquad \text{(E)} \quad 128
+    \end{align*}%B
+
+        \bigskip
+
+
+    \item[11.] In the game of ``hidden bishop,'' each of two players obtain one bishop, which can move diagonally across a $3\times 3$ chessboard. The game begins with each player secretly placing their bishop on one of the board's cells, without knowing the opponent's placement. If both bishops occupy the same cell or if one can directly attack the other from their starting positions, the game results in a draw.
+
+    If the game does not end in a draw, play proceeds with each player making one move with their bishop. A player wins by checking their opponent's bishop (they are on the same diagonal as the opposing bishop after their move) or by correctly announcing that the game will definitely end without a check.
+
+    Alex and Ryan engaged in this game, both acting with perfect logic and selecting moves that maximize their probability of winning immediately following their action.
+    
+    \medskip
+
+    \begin{enumerate}
+        \item[\textbf{Alex}:] Announced that the game will definitely end without a check (failed).
+        \medskip 
+    \end{enumerate}
+
+    Given the current information, how many possible starting positions of the game exist?
+    
+    \begin{align*}
+        \text{(A)} \quad 0 \qquad\qquad \text{(B)} \quad 4 \qquad\qquad \text{(C)} \quad 8 \qquad\qquad \text{(D)} \quad 12 \qquad\qquad \text{(E)} \quad 16
+    \end{align*}%D
+
+        \bigskip
+    \bigskip
+
+    \item[12.] Let $a,b,c$ be real numbers (not necessarily distinct) satisfying
+    \[
+        a+b+c = 1,\qquad ab+bc+ca = -1,\qquad abc = 1.
+    \]
+    Compute the value of
+    \[
+        S = a^{6} + b^{6} + c^{6}.
+    \]
+
+    \begin{align*}
+        \text{(A)} \quad 35 \qquad\qquad \text{(B)} \quad 37 \qquad\qquad \text{(C)} \quad 39 \qquad\qquad \text{(D)} \quad 41 \qquad\qquad \text{(E)} \quad 43
+    \end{align*}%C
+
+        \bigskip
+    \bigskip
+
+    \item[13.] The sequence $ a_1, a_2, a_3, \dots $ is defined by $ a_1 = 1 $, $ a_2 = 3 $, and for $ n \geq 3 $, $ a_n = 2a_{n-1} - a_{n-2} + 4 $. What is the value of $ a_{100}$?
+    \begin{align*}
+        \text{(A)} \quad 19,603 \qquad\quad \text{(B)} \quad 19,604 \qquad\quad \text{(C)} \quad 19,605 \qquad\quad \text{(D)} \quad 19,606 \qquad\quad \text{(E)} \quad 19,607
+    \end{align*}%A: key: use difference
+
+        \bigskip
+    \bigskip
+
+    \item[14.] Find the sum of all positive real solutions to the equation
+    $$2\cos 2x \left(\cos 2x - \cos \dfrac{8\pi^{2}}{x}\right) = \cos 4x - 1.$$
+
+    \begin{align*}
+        \text{(A)} \quad 3\pi \qquad\qquad \text{(B)} \quad 4\pi \qquad\qquad \text{(C)} \quad 5\pi \qquad\qquad \text{(D)} \quad 6\pi \qquad\qquad \text{(E)} \quad 7\pi
+    \end{align*}%E
+
+    \bigskip
+    \bigskip
+
+    \item[15.] A frog, initially at cell $A$ in the figure below wishes to travel to cell $B$. It only moves to the right, jumping to exactly one cell in each column. If the frog cannot land on a poisonous cell and there is a $\displaystyle \frac{1}{4}$ chance that both the top and bottom cells in each column are poisonous, what is the expected value of the number of possible paths the frog can take to travel from $A$ to $B$?
+
+    \begin{center}
+        \includegraphics[scale=1]{ev}
+    \end{center}
+
+    \begin{align*}
+        \text{(A)} \quad 8 \qquad\qquad \text{(B)} \quad \frac{125}{16} \qquad\qquad \text{(C)} \quad \frac{625}{16} \qquad\qquad \text{(D)} \quad \frac{625}{8} \qquad\qquad \text{(E)} \quad 82
+    \end{align*} %C
+
+    \bigskip
+    \bigskip
+
+    \item[16.] Let $x$, $y$, and $z$ be positive real numbers. What is the minimum value of $$\left(x + \dfrac{1}{y}\right)\left(y + \dfrac{1}{z}\right)\left(z + \dfrac{1}{x}\right)?$$
+
+    \begin{align*}
+        \text{(A)} \quad 4 \qquad\qquad \text{(B)} \quad 5 \qquad\qquad \text{(C)} \quad 6 \qquad\qquad \text{(D)} \quad 7 \qquad\qquad \text{(E)} \quad 8
+    \end{align*}%E
+
+    \bigskip
+    \bigskip
+
+  
+    \item[17.] Let $x > 0,\; x \ne 1,$ satisfy
+    \[
+    \log_{x} 27 + \log_{3} x = 4.
+    \]
+    Find the product of all possible values of $x^{\log_{3} x}.$
+
+    \begin{align*}
+        \text{(A)} \quad 3^8 \qquad\qquad \text{(B)} \quad 3^9 \qquad\qquad \text{(C)} \quad 3^{10} \qquad\qquad \text{(D)} \quad 3^{11} \qquad\qquad \text{(E)} \quad 3^{12}
+    \end{align*}%C
+
+    \bigskip
+    \bigskip
+
+    
+
+    \item[18.] Triangle $ABC$ has incircle area $9\pi$ and circumcircle area $144\pi$. The three angles of the triangle form an arithmetic progression. Find the area of $\triangle ABC$.
+
+    \begin{align*}
+        \text{(A)} \quad 30\sqrt{3} \qquad\qquad \text{(B)} \quad 45\sqrt{3} \qquad\qquad \text{(C)} \quad 54\sqrt{3} \qquad\qquad \text{(D)} \quad 72 \qquad\qquad \text{(E)} \quad 81
+    \end{align*}%B
+
+        \bigskip
+    \bigskip
+
+    \item[19.] Let
+    \[
+        f(x)=|x-1|+|x-2|+|x-4|+|x-8|+|x-16|.
+    \]
+    The equation $f(x)=31$ has finitely many real solutions. Find the sum of all such real solutions.
+
+    \begin{align*}
+        \text{(A)} \quad 5 \qquad\qquad \text{(B)} \quad 10 \qquad\qquad \text{(C)} \quad 15 \qquad\qquad \text{(D)} \quad 20 \qquad\qquad \text{(E)} \quad 25
+    \end{align*}%B
+
+       \bigskip
+    \bigskip
+
+    %20 Complex + Counting
+    %21 Polynomial
+    %22 Complex
+    %23 Counting/Probability
+    %24 Number Theory
+
+    \item[20.] Let \(\omega=e^{\pi i/6}\) be a primitive 12th root of unity, and let
+    \[
+        S=\{\omega^k : k=0,1,2,\dots,11\}
+    \]
+    be the 12 vertices of a regular 12-gon in the complex plane. We call an ordered 6-tuple $(z_1,z_2,z_3,z_4,z_5,z_6)$ \emph{skibidi} if $z_1,z_2,\dots,z_6$ are distinct elements of $S$, their vector sum is zero:
+    \[
+    z_1+z_2+z_3+z_4+z_5+z_6=0,
+    \]
+    and their product equals $1$:
+    \[
+    z_1z_2z_3z_4z_5z_6=1.
+    \]
+    How many skibidi ordered 6-tuples are there?
+
+    \begin{align*}
+        \text{(A)} \quad 720 \qquad\quad \text{(B)} \quad 1,440 \qquad\quad \text{(C)} \quad 2,880 \qquad\quad \text{(D)} \quad 5,760 \qquad\quad \text{(E)} \quad 11,520
+    \end{align*}%C
+
+    
+    \bigskip    \bigskip
+
+    \item[21.] Let $P(x)$ be a polynomial with integer coefficients such that $P(1) = 2023$, $P(2) = 2026$, $P(3) = 2027$, and $P(4) = 70$. What is the smallest positive integer that can be the value of $P(5)$?
+
+    \begin{align*}
+        \text{(A)} \quad 4 \qquad\qquad \text{(B)} \quad 5 \qquad\qquad \text{(C)} \quad 6 \qquad\qquad \text{(D)} \quad 7 \qquad\qquad \text{(E)} \quad 8
+    \end{align*}%D
+
+    \bigskip
+
+       \bigskip
+
+    \item[22.] Let $\zeta$ be a primitive 2025th root of unity, so $\zeta^{2025}-1=0$. What is the value of 
+    \[
+        2 \left(\sum_{k=1}^{2024} \left( \Im (\zeta^{k}) \right)^{2}+\sum_{k=1}^{2024} \left( \Re (\zeta^{k}) \right)^{2}\right),
+    \]
+    where $\Im(\zeta^k)$ and $\Re(\zeta^k)$ denotes the imaginary part and real part, respectively, of $\zeta^k$?
+
+    \begin{align*}
+        \text{(A)} \quad 2,024 \qquad\quad \text{(B)} \quad 2,025 \qquad\quad \text{(C)} \quad 2,026 \qquad\quad \text{(D)} \quad 4,047 \qquad\quad \text{(E)} \quad 4,048
+    \end{align*}%E
+
+        \bigskip
+    \bigskip
+
+    \item[23.] Six snooker balls, each of radius 1, are stacked in a triangular pyramid with three layers (one ball on top, two in the middle, three on the bottom). The balls are assigned masses equal to the entries of Pascal’s triangle read row by row: the top ball has mass 1; the middle row has masses 1 and 1; the bottom row has masses 1, 2, 1. So the six masses are
+    \[
+        \{1,\quad 1,1,\quad 1,2,1\}.
+    \]
+    A ball of mass $m$ requires exactly $m$ successful hits to fall into a pocket. A player takes repeated shots; each shot selects one of the six balls uniformly at random. If the chosen ball has not yet fallen, that shot counts as a hit on that ball; when a ball has received as many hits as its mass it falls and is removed. If a shot selects a ball that has already fallen, that shot has no effect. Shots continue until all balls have fallen.
+    
+    Find the expected number of shots required to sink all six balls. Express the expectation in lowest terms of $\displaystyle\frac{a}{b}$ and find $a+b$.
+
+    \begin{align*}
+        \text{(A)} \quad 67 \qquad\qquad \text{(B)} \quad 69\qquad\qquad \text{(C)} \quad 217 \qquad\qquad \text{(D)} \quad 363 \qquad\qquad \text{(E)} \quad 2,025
+    \end{align*}%C
+
+      \bigskip
+    \bigskip
+
+    \item[24.] For any positive integer $n$, let $d(n)$ denote the number of divisors of $n$. Define the function $s_k(n)=d(s_{k-1}(n))$, and let $s_0(n)=n$. For how many positive integers $n$ less than or equal to 100 is \[\sum_{k=1}^{2024}s_k(n)\] an even number?
+
+    \begin{align*}
+        \text{(A)} \quad 28 \qquad\qquad \text{(B)} \quad 29 \qquad\qquad \text{(C)} \quad 30 \qquad\qquad \text{(D)} \quad 31 \qquad\qquad \text{(E)} \quad 32
+    \end{align*}%A
+
+   \bigskip
+    \bigskip
+
+    \item[25.] In acute triangle $\triangle ABC$, let $D$ be the foot of the perpendicular from $A$ onto $BC$, let $H$ be the orthocenter of $\triangle ABC$ (that is, $H$ be the intersection of all perpendiculars), let $M$ be the midpoint of $BC$. $\angle DHM=60^\circ$ and $\angle DAM=30^\circ$. If the length of $DM=\sqrt{3}$, what is the radius of the circumcircle of $\triangle ABC$?
+
+    \begin{align*}
+        \text{(A)} \quad \sqrt{3} \qquad\qquad \text{(B)} \quad 2\sqrt{2} \qquad\qquad \text{(C)} \quad 2\sqrt{3} \qquad\qquad \text{(D)} \quad \sqrt{7} \qquad\qquad \text{(E)} \quad 2\sqrt{7}
+    \end{align*}%D
+
+    \begin{center}
+        \includegraphics[scale=0.75]{mock_25}
+    \end{center}
+
+    \bigskip
+    \bigskip 
+   \end{enumerate}
+
+    
+%EDEDC ADBCB DCAEC ECBBC DECAD
+
+
+\end{document}

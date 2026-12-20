@@ -1,0 +1,1312 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2025 AMC 12A Mock Test Solutions: ARMC}
+\author{Alex Chen \qquad \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+    \textsc{1st Annual Alex and Ryan Mathematics Competition}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\bigskip
+
+\begin{enumerate}
+    \item This is a twenty-five question multiple choice test. Each question is followed by answers marked A, B, C, D and E. Only one of these is correct.
+
+    \medskip
+    
+    \item Mark your answer to each problem on the \href{https://alexanderbchen.github.io/mock-examinations/#/t/armc-2025-12a}{ARMC 12A Answer Form} with the letter corresponding to your chosen answer choice. Use ``blank'' to indicate the option of not answering.
+
+    \medskip
+
+    \item  SCORING: You will receive 6 points for each correct answer, 1.5 points for each problem left unanswered, and 0 points for each incorrect answer.
+
+    \medskip
+    
+    \item  No aids are permitted other than scratch paper, graph paper, rulers, compass, protractors, and erasers. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problems on the test will require the use of a calculator.
+
+    \medskip
+    
+    \item Figures are not necessarily drawn to scale.
+
+    \medskip
+    
+    \item When you are ready, begin working on the problems. You will have 75 minutes to complete the test.
+
+    \medskip
+    
+    \item Good luck! Remember not to spend too much time on any problem, and don't be discouraged if you cannot solve them. Remember that this is simply a Mock Test and is likely to be significantly more difficult than the actual AMC 12.
+\end{enumerate}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{1.5cm}
+
+{\Huge \textbf{2025 AMC 12A Mock: 1$^{\text{st}}$ ARMC 12A}}\\
+\medskip
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen and Ryan Gong alone. All problems were created by themselves. This mock test is free of charge to everyone and it is for the purposes of individual study only. We would like to encourage students to discuss the problems in private and/or public domains and forums. However, \textbf{commercial use of any kind is strictly prohibited.}}}
+
+\newpage
+
+\begin{enumerate}
+    \item[1.] What is the largest prime factor of $2025+67$?
+        
+    \begin{align*}
+        \text{(A)} \quad 2 \qquad\qquad \text{(B)} \quad 3 \qquad\qquad \text{(C)} \quad 5 \qquad\qquad \text{(D)} \quad 67 \qquad\qquad \text{(E)} \quad 523
+    \end{align*} %E
+    
+    \bigskip
+    \bigskip
+    
+    \sol Compute $2025 + 67 = 2092$. Factorize:
+    \[
+    2092 = 2 \times 1046 = 2^2 \times 523.
+    \]
+    We check if $523$ is prime. Since $\sqrt{523} < 23$, test divisibility by primes 
+    \[2, 3, 5, 7, 11, 13, 17, 19, 23,
+    \] none of which divided $523$. Thus, $\boxed{\text{(E)}\ 523}$ is the largest prime divisor.
+    
+    \bigskip
+    \bigskip
+    
+    \item[2.] The units digit of $67^{2025}$ is
+        
+    \begin{align*}
+        \text{(A)} \quad 1 \qquad\qquad \text{(B)} \quad 3 \qquad\qquad \text{(C)} \quad 5 \qquad\qquad \text{(D)} \quad 7 \qquad\qquad \text{(E)} \quad 9
+    \end{align*} %D
+    
+    \bigskip
+    \bigskip
+    
+    \sol The units digit of $67^{2025}$ depends only on $7^{2025}$. The pattern of units digits for powers of $7$ repeats every $4$:
+    \[
+    7^1 \equiv 7,\qquad 7^2 \equiv 9,\qquad 7^3 \equiv 3,\qquad 7^4 \equiv 1 \qquad \pmod{10.}
+    \]
+    Since $2025 \equiv 1 \pmod{4}$, the units digit is the same as $7^1$, which is $\boxed{\text{(D)}\ 7.}$
+    
+    \bigskip
+    \bigskip
+    
+    \item[3.] Let $a$ be the number of positive integers less than $2025$ that are coprime to $67$, and $b$ be the number of positive integers less than $67$ that are coprime to $2025$. Find $a+b$.
+    
+    \begin{align*}
+        \text{(A)} \quad 2025 \qquad\qquad \text{(B)} \quad 2026 \qquad\qquad \text{(C)} \quad 2027 \qquad\qquad \text{(D)} \quad 2028 \qquad\qquad \text{(E)} \quad 2029
+    \end{align*} %E
+    
+    \bigskip
+    \bigskip
+    
+    \sol We compute $a,b$ separately as follows:
+    
+    \textbf{Count \(a\):} Since \(67\) is prime, the only numbers not coprime to \(67\) are the positive multiples of \(67\). The number of positive multiples of \(67\) less than \(2025\) is
+    \[
+    \left\lfloor\frac{2024}{67}\right\rfloor = 30,
+    \]
+    so
+    \[
+    a = 2024 - 30 = 1994.
+    \]
+    
+    \medskip
+    
+    \textbf{Count \(b\):} We factor $2025 = 3^4\cdot 5^2,$ so an integer is not coprime to \(2025\) exactly when it is not divisible by \(3\) or by \(5\). We count integers from \(1\) to \(66\) that are not divisible by \(3\) or \(5\) using inclusion-exclusion:
+    \[
+    b = 66 - \left\lfloor\frac{66}{3}\right\rfloor - \left\lfloor\frac{66}{5}\right\rfloor + \left\lfloor\frac{66}{15}\right\rfloor
+    = 66 - 22 - 13 + 4 = 35.
+    \]
+    
+    \medskip
+    
+    Therefore
+    \[
+    a+b = 1994 + 35 = \boxed{\text{(E)}\ 2029.}
+    \]
+    
+    \bigskip
+    \bigskip
+    
+    \item[4.] The product of all real roots of $x^3 - 3x^2 + 9x - 27$ is
+        
+    \begin{align*}
+        \text{(A)} \quad -27 \qquad\qquad \text{(B)} \quad -3 \qquad\qquad \text{(C)} \quad 1 \qquad\qquad \text{(D)} \quad 3 \qquad\qquad \text{(E)} \quad 27
+    \end{align*} %D
+    
+    \bigskip
+    \bigskip
+    
+    \sol Using the Rational Root Test and trying simple roots yields $x = 3$ is a solution: \[27 - 27 + 27 - 27 = 0.\]
+    
+    Divide the polynomial by $(x-3)$:
+    \[
+    x^3 - 3x^2 + 9x - 27 = (x-3)(x^2 + 9).
+    \]
+    The quadratic $x^2 + 9 = 0$ has no real roots. Hence the only real root is $x = 3$, and the product of all real roots is $\boxed{\text{(D)}\ 3.}$
+
+    \medskip
+    
+    \textbf{Note:} This problem is a trap! If one directly uses Vieta's Formula, the answer is $(E) \quad 27$, however, the problem statement asks for the product of all \emph{real} roots.
+    
+    \bigskip
+    \bigskip
+    
+    \item[5.] What is the remainder when $5^{2025}$ is divided by $13$?
+        
+    \begin{align*}
+        \text{(A)} \quad 1 \qquad\qquad \text{(B)} \quad 3 \qquad\qquad \text{(C)} \quad 5 \qquad\qquad \text{(D)} \quad 8 \qquad\qquad \text{(E)} \quad 10
+    \end{align*} %C
+    
+    \bigskip
+    \bigskip
+    
+    \sol It can easily be seen that $5^2=25 \equiv -1 \pmod{13}$, so $5^4 \equiv 1 \pmod{13}$. Since $2025 \equiv 1 \pmod 4$, it is clear that
+    \[
+    5^{2025} \equiv \boxed{\text{(C)}\ 5} \pmod{13}.
+    \]
+
+    \bigskip
+    \bigskip
+
+    \item[6.]  On an island, there are three types of inhabitants: knights who always tell the truth, knaves who always lie, and normals who sometimes tell the truth and sometimes lie. You meet three inhabitants, A, B, and C. A says, ``B is a knight.'' B says, ``C is a knave.'' C says, ``A is a normal.'' Which of the following is possible?
+
+    \bigskip
+
+    \begin{itemize}
+        \item[(A)] \quad A is a normal, B is a knave, C is a knight,
+
+        \medskip
+        
+        \item[(B)] \quad A is a knave, B is a normal, C is a knight,
+        
+        \medskip
+        
+        \item[(C)] \quad A is a normal, B is a knight, C is a knave,
+        
+        \medskip
+        
+        \item[(D)] \quad A is a knight, B is a normal, C is a knave,
+        
+        \medskip
+        
+        \item[(E)] \quad A is a knight, B is a knave, C is a normal.
+    \end{itemize} %A
+
+    \bigskip
+    \vspace{0.15cm}
+    
+    \sol We test each option as folows:
+    
+    \vspace{0.25cm}
+    
+    \noindent\textbf{(A)} \(A\) normal, \(B\) knave, \(C\) knight.
+
+    \medskip
+    
+    \begin{itemize}
+        \item \(A\) says ``\(B\) is a knight.'' This statement is false (since \(B\) is a knave): works.
+        \item \(B\) (knave) says ``\(C\) is a knave.'' This is false (since \(C\) is a knight): works
+        \item \(C\) (knight) says ``\(A\) is a normal.'' This is true: works.
+    \end{itemize}
+
+    \medskip
+    
+    \noindent All three statements can be satisfied, so (A) is possible.
+    
+    \newpage
+    
+    \noindent\textbf{(B)} \(A\) knave, \(B\) normal, \(C\) knight.
+
+    \medskip
+    
+    \begin{itemize}
+        \item \(A\) (knave) says ``\(B\) is a knight.'' This is false: works.
+        \item \(B\) (normal) says ``\(C\) is a knave.'' This is false: works.
+        \item \(C\) (knight) says ``\(A\) is a normal.'' This is false (contradiction: knight cannot lie).
+    \end{itemize}
+
+    \medskip
+    
+    \noindent So (B) is impossible.
+    
+    \bigskip
+    
+    \noindent\textbf{(C)} \(A\) normal, \(B\) knight, \(C\) knave.
+
+    \medskip
+    
+    \begin{itemize}
+        \item \(A\) says ``\(B\) is a knight.'' True (normal may tell truth): works.
+        \item \(B\) (knight) says ``\(C\) is a knave.'' True: works.
+        \item \(C\) (knave) says ``\(A\) is a normal.'' True: contradiction (knave cannot tell the truth).
+    \end{itemize}
+
+    \medskip
+    
+    \noindent So (C) is impossible.
+    
+    \medskip
+    
+    \noindent\textbf{(D)} \(A\) knight, \(B\) normal, \(C\) knave.
+    
+    \[
+    A\text{ says ``}B\text{ is a knight.'' This is false (contradiction: }A\text{ cannot lie).}
+    \]
+    
+    \noindent So (D) is impossible.
+    
+    \medskip
+    
+    \noindent \textbf{(E)} \(A\) knight, \(B\) knave, \(C\) normal.
+    
+    \[
+    A\text{ says ``}B\text{ is a knight.'' This is false (contradiction for a knight).}
+    \]
+    
+    \noindent So (E) is impossible.
+    
+    \medskip
+    
+    Hence the only possible assignment is \(\boxed{\text{(A)}.}\)
+    
+    \bigskip
+    \bigskip
+    
+    \item[7.] Let $a,b$ be positive real numbers satisfying
+    \[
+        a+\frac{1}{b}=1, \qquad b+\frac{1}{a}=4.
+    \]
+    Find the value $a^2+b^2$.
+    
+    \begin{align*}
+        \text{(A)} \quad 1 \qquad\qquad \text{(B)} \quad 4 \qquad\qquad \text{(C)} \quad \frac{13}{4} \qquad\qquad \text{(D)} \quad \frac{17}{4} \qquad\qquad \text{(E)} \quad 4
+    \end{align*}%D
+
+    \bigskip
+    \bigskip
+    
+    \sol From the first equation
+    \[
+    a = 1 - \frac{1}{b} = \frac{b-1}{b},
+    \]
+    and from the second
+    \[
+    a = \frac{1}{4-b} 
+    \]
+    Equate the two expressions for \(a\):
+    \[
+    \frac{b-1}{b}=\frac{1}{4-b} \qquad \Longrightarrow \qquad
+    (b-1)(4-b)=b.
+    \]
+    Expand and simplify:
+    \begin{align*}
+        -b^2 +4b -4 =0 \quad \Longrightarrow \quad  -(b-2)^2=0,
+    \end{align*}
+    so \(b=2\). Then \(a=\dfrac{1}{4-b}=\dfrac{1}{2}.\)
+    
+    Therefore
+    \[
+    a^2+b^2 = \left(\frac{1}{2}\right)^2 + 2^2 = \frac{1}{4} + 4 = \boxed{\text{(D)}\ \frac{17}{4}.}
+    \]
+
+    \bigskip
+
+    \textbf{\emph{Alternative Solution.}} We multiply the two equations:
+    \begin{align*}
+    \left(a + \frac{1}{b}\right)\left(b + \frac{1}{a}\right) &= ab+\frac{1}{ab}+2 = 4.
+    \end{align*}
+    
+    Let \(x = ab > 0\). Then
+    \[
+    x + \frac{1}{x} = 2 \quad\Longrightarrow\quad x^2 - 2x + 1 = 0 \quad\Longrightarrow\quad (x-1)^2=0.
+    \]
+    
+    Thus
+    \[
+    ab = 1.
+    \]
+    
+    \medskip
+    
+    Then, adding them up:
+    \begin{align*}
+        a+\frac{1}{b}+b+\frac{1}{a} &= a+b+\frac{a+b}{ab}\\
+        &= 2(a+b) = 1+4=5.
+    \end{align*}
+    Thus, $a+b=\displaystyle \frac{5}{2}$. Finally, we have
+    \[
+        a^2+b^2=(a+b)^2-2ab=\frac{25}{4}-2=\boxed{\text{(D)} \, \frac{17}{4}.}
+    \]
+    
+    \bigskip
+    \bigskip
+
+    \item[8.] There are 6 married couples (12 people). A committee of 4 is chosen from these 12 people. After the committee is chosen, a chairman is selected from among the committee members. How many possible choices of committee-and-chair are there if the chairman must be a member of a couple whose both spouses are on the committee? (In other words, the committee must contain at least one married pair, and the chair must be one of the people in a married pair on the committee.)
+
+    \begin{align*}
+        \text{(A)} \quad 480 \qquad\qquad \text{(B)} \quad 540 \qquad\qquad \text{(C)} \quad 600 \qquad\qquad \text{(D)} \quad 660 \qquad\qquad \text{(E)} \quad 720
+    \end{align*}%B
+
+    \bigskip
+    \bigskip
+
+    \sol This question is relatively straightforward. Note that each valid committees have at least one couple, so we select that couple first: $\displaystyle \binom{6}{1}$. To appoint one member of the couple as chair, it simply becomes $\displaystyle \binom{2}{1}$. The remaining two people can be selected at random from the remaining 10 options, so our final answer is
+    \[
+        \binom{6}{1}\binom{2}{1}\binom{10}{2}=6\cdot2\cdot45 = \boxed{\text{(B)}\, 540.}
+    \]
+    
+    \bigskip
+    \bigskip
+
+    \item[9.] In triangle $\triangle ABC$, $AB=9, AC=7$, and the median from $A$ to $BC$ (that is, from $A$ to the midpoint of $BC$) has length 7. Find the length $BC$.
+
+    \begin{align*}
+        \text{(A)} \quad 4 \qquad\qquad \text{(B)} \quad 6 \qquad\qquad \text{(C)} \quad 8 \qquad\qquad \text{(D)} \quad 10 \qquad\qquad \text{(E)} \quad 12
+    \end{align*}%C
+
+    \bigskip
+    \bigskip
+
+    \sol This is a direct application of \href{https://artofproblemsolving.com/wiki/index.php/Stewart%27s_Theorem?srsltid=AfmBOopWq_fxM_0X4OdddVzCBbsF5RsSDnC8yE8Uqo6F7FNXqOMNc9M9}{Stewart's Theorem}:
+    \begin{center}
+        \includegraphics[scale=0.75]{stewart.pdf}
+    \end{center}
+    which states
+    \[
+        amn+ad^2=b^2m+c^2n.
+    \]
+    Since we have a special case where $a=2m=2n$, we have:
+    \[
+        2n^3+(2n)\cdot7^2=9^2n+7^2n \quad \Longrightarrow \quad 2n^3-32n=0,
+    \]
+    so $n=0, \pm4$. Since $n>0$, $n$ must be 4, so $BC = \boxed{\text{(C)} \, 8.}$
+
+    \bigskip
+    \bigskip
+
+    \item[10.] A train of length 120 meters moves at constant speed. Alex runs along the track at a constant speed.
+
+    \medskip
+
+    \begin{itemize}
+        \item When Alex runs toward the train (opposite direction), it takes him 6 seconds to run from the front of the train to the back.
+
+        \medskip
+        
+        \item When Alex runs in the same direction as the train, starting at the front, it takes 10 seconds for the train to completely pass him.
+    \end{itemize}
+
+    \medskip
+    
+    \noindent Compute the product of Alex’s speed and the train’s speed.
+
+    \begin{align*}
+        \text{(A)} \quad 50 \qquad\qquad \text{(B)} \quad 64 \qquad\qquad \text{(C)} \quad 81 \qquad\qquad \text{(D)} \quad 100 \qquad\qquad \text{(E)} \quad 128
+    \end{align*}%B
+
+    \bigskip
+    \bigskip
+
+    \sol Let \(v_a\) be Alex's speed and \(v_t\) the train's speed (both in meters per second). When they move in opposite directions, the rate at which Alex moves relative to the train is \(v_a+v_t\), so
+    \[
+    \frac{120}{v_a+v_t}=6 \quad\Longrightarrow\quad v_a+v_t=\frac{120}{6}=20.
+    \]
+    When they move in the same direction and the train passes Alex, the relative speed is \(v_t-v_a\), so
+    \[
+    \frac{120}{v_t-v_a}=10 \quad\Longrightarrow\quad v_t-v_a=\frac{120}{10}=12.
+    \]
+    Solve the linear system:
+    \[
+    v_a+v_t=20,\qquad v_t-v_a=12.
+    \]
+    Add the equations: \(2v_t=32\Rightarrow v_t=16.\) Then \(v_a=20-16=4.\) Thus the product is
+    \[
+    v_a v_t = 4\times 16 = \boxed{\text{(B) \, 64.}}
+    \]
+
+    \bigskip
+    \bigskip
+
+    \item[11.] In the game of ``hidden bishop,'' each of two players obtain one bishop, which can move diagonally across a $3\times 3$ chessboard. The game begins with each player secretly placing their bishop on one of the board's cells, without knowing the opponent's placement. If both bishops occupy the same cell or if one can directly attack the other from their starting positions, the game results in a draw.
+
+    If the game does not end in a draw, play proceeds with each player making one move with their bishop. A player wins by checking their opponent's bishop (they are on the same diagonal as the opposing bishop after their move) or by correctly announcing that the game will definitely end without a check.
+
+    Alex and Ryan engaged in this game, both acting with perfect logic and selecting moves that maximize their probability of winning immediately following their action.
+    
+    \medskip
+
+    \begin{enumerate}
+        \item[\textbf{Alex}:] Announced that the game will definitely end without a check (failed).
+        \medskip 
+    \end{enumerate}
+
+    Given the current information, how many possible starting positions of the game exist?
+    
+    \begin{align*}
+        \text{(A)} \quad 0 \qquad\qquad \text{(B)} \quad 4 \qquad\qquad \text{(C)} \quad 8 \qquad\qquad \text{(D)} \quad 12 \qquad\qquad \text{(E)} \quad 16
+    \end{align*}%D
+
+    \bigskip
+    \bigskip
+    
+    \sol The 3$\times$3 board has 5 dark squares (center and corners) and 4 light squares (edge middles). Alex announces if the probability of the announcement being correct (fraction of possible opponent positions on opposite color) exceeds the best move's immediate win probability. This holds for the 4 light positions (5/6 > 1/6) and 4 corner dark positions (2/3 > 1/3), but not the center where it always succeeds. We split into two cases:
+
+    \begin{itemize}
+        \item[\textbf{Case 1.}] Alex is on a corner:
+        \begin{center}
+            \includegraphics[scale=1]{ev1.pdf}
+        \end{center}
+        Since there are 4 corners and Ryan has 2 choices to place his bishop for every corner Alex chooses, this case yields $4\cdot 2 = 8$ possibilities.
+
+        \item[\textbf{Case 2.}] Alex is on an edge:
+        \begin{center}
+            \includegraphics[scale=1]{ev2.pdf}
+        \end{center}
+        Since there are 4 edges and Ryan has 1 choice per edge, this case gives $4 \cdot 1 = 4$ possibilities.
+    \end{itemize}
+
+    \medskip
+    
+    If Alex chooses a center square, Ryan's placement either directly attacks Alex or ultimately results in a draw. Thus, the only two valid cases are described above, yielding
+    \[
+    8+4=\boxed{\text{(D)}\ 12} \text{ possibilities.}
+    \]
+    
+
+    \bigskip
+    \bigskip
+
+    \item[12.] Let $a,b,c$ be real numbers (not necessarily distinct) satisfying
+    \[
+        a+b+c = 1,\qquad ab+bc+ca = -1,\qquad abc = 1.
+    \]
+    Compute the value of
+    \[
+        S = a^{6} + b^{6} + c^{6}.
+    \]
+
+    \begin{align*}
+        \text{(A)} \quad 35 \qquad\qquad \text{(B)} \quad 37 \qquad\qquad \text{(C)} \quad 39 \qquad\qquad \text{(D)} \quad 41 \qquad\qquad \text{(E)} \quad 43
+    \end{align*}%C
+
+    \bigskip
+    \bigskip
+
+    \sol The numbers $a,b,c$ are roots of $x^3 - x^2 - x - 1 = 0$. Let 
+    \[ p_k = a^k + b^k + c^k.\] Then $p_0 = 3$, $p_1 = 1$, $p_2 = 3$. Since we have the generating function 
+    \[
+    x^3-x^2-x-1=0 \iff x^3=x^2+x+1,
+    \] we can define this recursively for $k \geq 3$: 
+    \[p_k = p_{k-1} + p_{k-2} + p_{k-3}.\] 
+    Thus $p_3 = 7$, $p_4 = 11$, $p_5 = 21$, $p_6 = \boxed{\text{(C)}\ 39.}$
+
+    \bigskip
+
+    \textbf{\emph{Alternative Solution:}} Let $e_1 = a+b+c=1$, $e_2=ab+bc+ca=-1$, $e_3=abc=1$. Let $p_k = a^k + b^k + c^k$. Using Newton's identities:
+
+    For $k=1$: $p_1 - e_1 = 0 \implies p_1 = 1$.
+    
+    For $k=2$: $p_2 - e_1 p_1 + 2 e_2 = 0 \implies p_2 = e_1 p_1 - 2 e_2 = 1 \cdot 1 - 2(-1) = 3$.
+    
+    For $k=3$: $p_3 - e_1 p_2 + e_2 p_1 - 3 e_3 = 0 \implies p_3 = e_1 p_2 - e_2 p_1 + 3 e_3 = 1 \cdot 3 - (-1) \cdot 1 + 3 \cdot 1 = 7$.
+    
+    For $k=4$: $p_4 - e_1 p_3 + e_2 p_2 - e_3 p_1 = 0 \implies p_4 = 1 \cdot 7 - (-1) \cdot 3 + 1 \cdot 1 = 11$.
+    
+    For $k=5$: $p_5 - e_1 p_4 + e_2 p_3 - e_3 p_2 = 0 \implies p_5 = 1 \cdot 11 - (-1) \cdot 7 + 1 \cdot 3 = 21$.
+    
+    For $k=6$: $p_6 - e_1 p_5 + e_2 p_4 - e_3 p_3 = 0 \implies p_6 = 1 \cdot 21 - (-1) \cdot 11 + 1 \cdot 7 = \boxed{\text{(C)}\ 39.}$
+    
+    \bigskip
+    \bigskip
+
+    \item[13.] The sequence $ a_1, a_2, a_3, \dots $ is defined by $ a_1 = 1 $, $ a_2 = 3 $, and for $ n \geq 3 $, $ a_n = 2a_{n-1} - a_{n-2} + 4 $. What is the value of $ a_{100}$?
+    \begin{align*}
+        \text{(A)} \quad 19,603 \qquad\quad \text{(B)} \quad 19,604 \qquad\quad \text{(C)} \quad 19,605 \qquad\quad \text{(D)} \quad 19,606 \qquad\quad \text{(E)} \quad 19,607
+    \end{align*}%A: key: use difference
+
+    \bigskip
+    \bigskip
+
+    \sol Let $d_n = a_n - a_{n-1}$ for $n \geq 2$. Then from the recurrence,
+    \[
+    d_n = a_n - a_{n-1} = a_{n-1} - a_{n-2} + 4 = d_{n-1} + 4.
+    \]
+    Thus, the sequence $\{d_n\}_{n=2}^\infty$ is arithmetic with common difference 4. Since 
+    \[ d_2 = a_2 - a_1 = 3 - 1 = 2,
+    \]we have
+    \[
+    d_n = 2 + 4(n-2) = 4n - 6
+    \]
+    for $n \geq 2$. Now,
+    \[
+    a_n = a_1 + \sum_{k=2}^n d_k = 1 + \sum_{k=2}^n (4k - 6) = 1 + 4 \sum_{k=2}^n k - 6(n-1).
+    \]
+    The sum $\displaystyle \sum_{k=2}^n k = \frac{n(n+1)}{2} - 1$, so
+    \begin{align*}
+    4 \left( \frac{n(n+1)}{2} - 1 \right) - 6(n-1) &= 2n(n+1) - 4 - 6n + 6 \\
+    &= 2n^2 + 2n - 6n + 2 = 2n^2 - 4n + 2.
+    \end{align*}
+    Thus,
+    \[
+    a_n = 1 + 2n^2 - 4n + 2 = 2n^2 - 4n + 3.
+    \]
+    For $n=100$,
+    \[
+    a_{100} = 2(100)^2 - 4(100) + 3 = 20{,}000 - 400 + 3 = \boxed{\text{(A)}\ 19{,}603}.
+    \]
+
+    \bigskip
+    \bigskip
+
+    \item[14.] Find the sum of all positive real solutions to the equation
+    $$2\cos 2x \left(\cos 2x - \cos \dfrac{8\pi^{2}}{x}\right) = \cos 4x - 1.$$
+
+    \begin{align*}
+        \text{(A)} \quad 3\pi \qquad\qquad \text{(B)} \quad 4\pi \qquad\qquad \text{(C)} \quad 5\pi \qquad\qquad \text{(D)} \quad 6\pi \qquad\qquad \text{(E)} \quad 7\pi
+    \end{align*}%E
+
+    \bigskip
+    \bigskip
+
+    \sol Let $\theta = 2x$ and $\phi = \dfrac{8\pi^2}{x}$. The equation becomes
+    \begin{align*}
+    2 \cos \theta (\cos \theta - \cos \phi) &= 2\cos^2 \theta - 2 \cos \theta \cos \phi\\
+    &= \cos 2\theta - 1\\
+    &=2\cos^2 \theta - 1 - 1 = 2\cos^2 \theta - 2.
+    \end{align*}
+    Simplifying yields
+    \[
+    \cos \theta \cos \phi = 1.
+    \]
+    Since $|\cos \theta| \leq 1$ and $|\cos \phi| \leq 1$, the product equals 1 if and only if $\cos \theta = \cos \phi = 1$ or $\cos \theta = \cos \phi = -1$.
+    
+    \medskip
+    
+    \noindent\textbf{Case 1:} $\cos \theta = 1$ and $\cos \phi = 1$.
+    
+    This implies $\theta = 2k\pi$ for integer $k$, so $2x = 2k\pi$ and $x = k\pi$.
+    
+    Also, $\phi = 2m\pi$ for integer $m \neq 0$, so $\dfrac{8\pi^2}{x} = 2m\pi$ and $x = \dfrac{4\pi}{m}$.
+    
+    Equating, $k\pi = \dfrac{4\pi}{m}$, so $k = \dfrac{4}{m}$. For positive integers $k, m$ (since $x > 0$), $m$ divides 4: $m=1,2,4$.
+    \begin{itemize}
+        \item $m=1$: $k=4$, $x=4\pi$
+        \item $m=2$: $k=2$, $x=2\pi$
+        \item $m=4$: $k=1$, $x=\pi$
+    \end{itemize}
+    
+    \medskip
+    
+    \noindent\textbf{Case 2:} $\cos \theta = -1$ and $\cos \phi = -1$.
+    
+    This implies $\theta = (2k+1)\pi$, so $x = \dfrac{(2k+1)\pi}{2}$.
+    
+    Also, $\phi = (2m+1)\pi$, so $x = \dfrac{8\pi}{2m+1}$.
+    
+    Equating, $\dfrac{(2k+1)\pi}{2} = \dfrac{8\pi}{2m+1}$, so $(2k+1)(2m+1) = 16$.
+    
+    But $2k+1$ and $2m+1$ are odd integers, and their product is even, which is impossible.
+    
+    Thus, no solutions in this case.
+    
+    \medskip
+    
+    The positive real solutions are $x = \pi, 2\pi, 4\pi$, and their sum is $\boxed{\text{(E)}\ 7\pi.}$
+
+    \bigskip
+    \bigskip
+
+    \item[15.] A frog, initially at cell $A$ in the figure below wishes to travel to cell $B$. It only moves to the right, jumping to exactly one cell in each column. If the frog cannot land on a poisonous cell and there is a $\displaystyle \frac{1}{4}$ chance that both the top and bottom cells in each column are poisonous, what is the expected value of the number of possible paths the frog can take to travel from $A$ to $B$?
+
+    \begin{center}
+        \includegraphics[scale=1]{ev}
+    \end{center}
+
+    \begin{align*}
+        \text{(A)} \quad 8 \qquad\qquad \text{(B)} \quad \frac{125}{16} \qquad\qquad \text{(C)} \quad \frac{625}{16} \qquad\qquad \text{(D)} \quad \frac{625}{8} \qquad\qquad \text{(E)} \quad 82
+    \end{align*} %C
+
+    \bigskip
+    \bigskip
+
+    \sol The frog starts at $A$, selects one non-poisonous cell in each of the 4 columns, and reaches $B$. For each column independently, there is a $\displaystyle \frac{1}{4}$ probability that both the top and bottom cells are poisonous, in which case only the middle cell is safe. With probability $\displaystyle \frac{3}{4}$, neither the top nor bottom is poisonous, so all 3 cells are safe. The middle cell is always safe.
+
+    Since the middle is always safe (contributing 1) and each of the top and bottom is safe with probability $\displaystyle\frac{3}{4}$ (contributing $\displaystyle2 \times \frac{3}{4} = \frac{3}{2}$), we have \[\mathbb{E}[X_i] = 1 + \frac{3}{2} = \frac{5}{2}.\]
+    
+    The total number of paths is $\displaystyle\prod_{i=1}^4 X_i$. Since the columns are independent,
+    \[
+    \mathbb{E}\left[ \prod_{i=1}^4 X_i \right] = \prod_{i=1}^4 \mathbb{E}[X_i] = \left( \frac{5}{2} \right)^4 = \boxed{\text{(C)}\ \frac{625}{16}.}
+    \]
+
+    \bigskip
+    \bigskip
+
+    \item[16.] Let $x$, $y$, and $z$ be positive real numbers. What is the minimum value of $$\left(x + \dfrac{1}{y}\right)\left(y + \dfrac{1}{z}\right)\left(z + \dfrac{1}{x}\right)?$$
+
+    \begin{align*}
+        \text{(A)} \quad 4 \qquad\qquad \text{(B)} \quad 5 \qquad\qquad \text{(C)} \quad 6 \qquad\qquad \text{(D)} \quad 7 \qquad\qquad \text{(E)} \quad 8
+    \end{align*}%E
+
+    \bigskip
+    \bigskip
+
+    \sol Use the AM-GM inequality directly to each factor:
+    \[
+    x + \frac{1}{y} \ge 2\sqrt{x \cdot \frac{1}{y}} = 2\sqrt{\frac{x}{y}}, \quad
+    y + \frac{1}{z} \ge 2\sqrt{\frac{y}{z}}, \quad
+    z + \frac{1}{x} \ge 2\sqrt{\frac{z}{x}}.
+    \]
+    Multiplying these three inequalities:
+    \[
+    \left(x + \frac{1}{y}\right)\left(y + \frac{1}{z}\right)\left(z + \frac{1}{x}\right) \ge 2^3 \sqrt{\frac{x}{y} \cdot \frac{y}{z} \cdot \frac{z}{x}} = 8.
+    \]
+    Equality occurs when
+    \[
+    x = \frac{1}{y}, \quad y = \frac{1}{z}, \quad z = \frac{1}{x},
+    \]
+    which is satisfied if $x = y = z = 1$. Hence the minimum value is $\boxed{\text{(E)}\ 8.}$
+
+    \bigskip
+    \bigskip
+
+    \item[17.] Let $x > 0,\; x \ne 1,$ satisfy
+    \[
+    \log_{x} 27 + \log_{3} x = 4.
+    \]
+    Find the product of all possible values of $x^{\log_{3} x}.$
+
+    \begin{align*}
+        \text{(A)} \quad 3^8 \qquad\qquad \text{(B)} \quad 3^9 \qquad\qquad \text{(C)} \quad 3^{10} \qquad\qquad \text{(D)} \quad 3^{11} \qquad\qquad \text{(E)} \quad 3^{12}
+    \end{align*}%C
+
+    \bigskip
+    \bigskip
+
+    \sol Let $y = \log_3 x$, so $x = 3^y$. Then
+    \[
+    \log_x 27 = \frac{\log_3 27}{\log_3 x} = \frac{3}{y}.
+    \]
+    The equation becomes
+    \[
+    \frac{3}{y} + y = 4 \quad \Longrightarrow \quad y^2 - 4y + 3 = 0.
+    \]
+    Clearly, $y=1$ or 3 after factoring. Thus $x = 3^y$ gives $x = 3^1 = 3$ or $x = 3^3 = 27$. The product of the two values is
+    \[
+    3^1 \cdot 3^9 = \boxed{\text{(C)}\ 3^{10}.}
+    \]
+    \bigskip
+    \bigskip
+
+    \item[18.] Triangle $ABC$ has incircle area $9\pi$ and circumcircle area $144\pi$. The three angles of the triangle form an arithmetic progression. Find the area of $\triangle ABC$.
+
+    \begin{align*}
+        \text{(A)} \quad 30\sqrt{3} \qquad\qquad \text{(B)} \quad 45\sqrt{3} \qquad\qquad \text{(C)} \quad 54\sqrt{3} \qquad\qquad \text{(D)} \quad 72 \qquad\qquad \text{(E)} \quad 81
+    \end{align*}%B
+
+    \bigskip
+    \bigskip
+
+    \sol The area of the incircle is $9\pi$, so the inradius $r=3$. The area of the circumcircle is $144\pi$, so the circumradius $R=12$.
+
+    The angles are in arithmetic progression and sum to $180^\circ$, so they are $60^\circ - d$, $60^\circ$, and $60^\circ + d$ for some $d$ with $0<d<60^\circ$.
+
+    Using the circumradius, we know that
+    \[
+        2R = \frac{a}{\sin A}=\frac{b}{\sin B} = \frac{c}{\sin C}.
+    \]
+    where $a$, $b$, and $c$ are the side lengths opposite angles $A$, $B$, and $C$, respectively. To find the area, we use the formula relating $r$ and $R$:
+    \[
+    r = 4R \sin\left(\frac{A}{2}\right) \sin\left(\frac{B}{2}\right) \sin\left(\frac{C}{2}\right).
+    \]
+    This formula derives from expressing $\displaystyle r = \frac{\Delta}{s}$, where $\Delta$ is the area and $s$ is the semiperimeter, combined with trigonometric identities for the half-angles.
+    
+    Substitute the known values:
+    \begin{align*}
+    3 &= 4 \cdot 12 \cdot \sin\left(\frac{60^\circ - d}{2}\right) \sin\left(\frac{60^\circ}{2}\right) \sin\left(\frac{60^\circ + d}{2}\right) \\
+    &= 48 \cdot \sin(30^\circ - \phi) \cdot \sin 30^\circ \cdot \sin(30^\circ + \phi),
+    \end{align*}
+    where $\phi = d/2$, so $0 < \phi < 30^\circ$. Since $\sin 30^\circ = 1/2$,
+    \[
+    3 = 48 \cdot \sin(30^\circ - \phi) \cdot \sin(30^\circ + \phi) \cdot \frac{1}{2},
+    \]
+    which simplifies to
+    \[
+    \sin(30^\circ - \phi) \sin(30^\circ + \phi) = \frac{3}{24} = \frac{1}{8}.
+    \]
+    Using the product-to-difference identity,
+    \[
+    \sin(30^\circ - \phi) \sin(30^\circ + \phi) = \sin^2 30^\circ - \sin^2 \phi = \frac{1}{4} - \sin^2 \phi,
+    \]
+    so
+    \[
+    \frac{1}{4} - \sin^2 \phi = \frac{1}{8} \implies \sin^2 \phi = \frac{1}{4} - \frac{1}{8} = \frac{1}{8}.
+    \]
+    Thus, $\sin \phi = \sqrt{1/8} = \displaystyle \frac{\sqrt{2}}{4}$ (taking the positive root since $\phi > 0$). Then,
+    \[
+    \cos \phi = \sqrt{1 - \sin^2 \phi} = \sqrt{1 - \frac{1}{8}} = \sqrt{\frac{7}{8}} = \frac{\sqrt{14}}{4}.
+    \]
+    Now, \begin{align*} \sin d &= \sin(2\phi) = 2 \sin \phi \cos \phi \\
+    &= 2 \cdot \frac{\sqrt{2}}{4} \cdot \frac{\sqrt{14}}{4} = \frac{2 \sqrt{28}}{16} \\
+    &= \frac{4 \sqrt{7}}{16} = \frac{\sqrt{7}}{4},\end{align*}
+    so $\sin^2 d = 7/16$.
+    
+    The area $\Delta$ of the triangle is given by
+    \begin{align*}
+    \Delta &= 2 R^2 \sin A \sin B \sin C = 2R^2\sin(60^\circ - d) \sin 60^\circ \sin(60^\circ + d) \\
+    &= 2R^2\sin 60^\circ \cdot [\sin(60^\circ - d) \sin(60^\circ + d)]\\
+    &= 2R^2\frac{\sqrt{3}}{2} \left(\frac{3}{4} - \sin^2 d\right) = 288\cdot\frac{5\sqrt{3}}{32}\\
+    &=\boxed{\text{(B)}\ 45\sqrt{3}}.
+    \end{align*}
+
+    \begin{center}
+        \includegraphics[scale=0.6]{p18.pdf}
+    \end{center}
+
+    \textbf{\emph{Alternative Solution:}} Let the three interior angles of the triangles be $\angle A, \angle B, \angle C$. WLOG assume $\angle A \leq \angle B \leq \angle C$. Since $\angle A, \angle B, \angle C$ form an arithmetic progression, we have $2\angle B=\angle A+\angle C$. From the property of the triangle we also have $\angle A+\angle B+\angle C=180^\circ$. Therefore, $\angle B = 60^\circ$. 
+
+    Let the incenter and circumcenter of $\triangle ABC$ be $I$ and $O$, respectively. Since the incircle area is $9\pi$ and circumcircle area is $144\pi$, we have the incircle radius $r=3$ and circumcircle radius $R=12$.
+    
+    Drop the perpendicular from $O$ to $AC$, meeting $AC$ at $O'$. Drop the perpendicular from $I$ to three sides of the triangle, meeting the sides at $I_1, I_2, I_3$, as shown.
+
+    Let the side length of $BC,AC,AB$ be $a,b,c$, respectively. From the extended law of sines: 
+    \[
+    \frac{a}{\sin(\angle A)}=\frac{b}{\sin(\angle B)}=\frac{c}{\sin(\angle C)}=2R=24
+    \]
+    Since $\angle B = 60^\circ$, we have $b=12\sqrt{3}$. $O'$ is the midpoint of $AC$, so $O'A=O'C=6\sqrt{3}$. From the Euler's theorem in geometry we know that $IO^2=R(R-2r)=72$. Using the Pythagorean Theorem, we know that \[I_1O'=\sqrt{IO^2-(II_1-OO')^2}=3\sqrt{7}.\] By definition of incenter, $I_1C=I_3C=6\sqrt{3}-3\sqrt{7}$, and $I_1A=I_2A=6\sqrt{3}+3\sqrt{7}$. Also, since $\angle B=60^\circ$, $\angle ABI=\angle CBI=30^\circ$, so \[\displaystyle I_2B=I_3B=\frac{r}{\tan{30^\circ}}=3\sqrt{3}.\] $AB=9\sqrt{3}+3\sqrt{7}$, $BC=9\sqrt{3}-3\sqrt{7}$. So \[S_{\triangle ABC}=\frac{1}{2}\sin(\angle B)\cdot AB\cdot BC= \boxed{\text{(B)}\ 45\sqrt{3}.}\]
+
+    \bigskip
+
+    \textbf{\emph{Alternative Solution.}} We first note that the radii of the circumcenter and incenter are $R=12, r=3$, respectively. Let $a=BC,b=AC,c=AB$. From the extended Law of Sines, we have
+    \[
+        \frac{b}{\sin B} = 2R \Longrightarrow b=12\sqrt{3}.
+    \]
+    We also have the incenter-area relation $A=rs=3s$ where $s$ denotes the semiperimeter $\displaystyle \frac{a+b+c}{2}$. Note that $a+c=2s-b=2s-12\sqrt{3}$, and from
+    \[
+        A=\frac{1}{2}ac\sin B = 3s \Longrightarrow ac=4s\sqrt{3}.
+    \]
+    Finally, from the Law of Cosines:
+    \begin{align*}
+        432 &= a^2+c^2-2ac\sin B = a^2+c^2-ac\\
+        &=(a+c)^2-3ac = (2s-12\sqrt{3})^2-12s\sqrt{3}\\
+        &= 4s^2-48s\sqrt{3}+432-12s\sqrt{3}\\
+        &=4s(s-15\sqrt{3})+432.
+    \end{align*}
+    Thus, it can be seen that 
+    \[
+        4s(s-15\sqrt{3}) = 0 \Longrightarrow s=15\sqrt{3}
+    \]
+    and thus $A=rs=3(15\sqrt{3}) = \boxed{\text{(B)}\ 45\sqrt{3}.}$
+
+    
+    
+    \bigskip
+    \bigskip
+
+    \item[19.] Let
+    \[
+        f(x)=|x-1|+|x-2|+|x-4|+|x-8|+|x-16|.
+    \]
+    The equation $f(x)=31$ has finitely many real solutions. Find the sum of all such real solutions.
+
+    \begin{align*}
+        \text{(A)} \quad 5 \qquad\qquad \text{(B)} \quad 10 \qquad\qquad \text{(C)} \quad 15 \qquad\qquad \text{(D)} \quad 20 \qquad\qquad \text{(E)} \quad 25
+    \end{align*}%B
+
+    \bigskip
+    \bigskip
+
+    \sol The function $f(x)$ is piecewise linear with slope changing by $+1$ or $-1$ at each point $x = 1,2,4,8,16$. 
+
+    \medskip
+    
+    \begin{itemize}
+        \item For $x < 1$, all terms contribute negatively to slope: slope $= -5$.  
+        \item Between consecutive points, slope increases by 2 at each absolute value. For example:  
+
+        \medskip
+        
+        \begin{enumerate}
+            \item $1 < x < 2$: slope $= -3$  
+            \item $2 < x < 4$: slope $= -1$  
+            \item $4 < x < 8$: slope $= +1$  
+            \item $8 < x < 16$: slope $= +3$  
+            \item $x > 16$: slope $= +5$  
+        \end{enumerate}
+    \end{itemize}
+
+    The minimum value occurs at the median $x=4$, where $f(4)=21$. Since $31>21$, there are two solutions, one to the left of $4$ and one to the right.
+
+    \begin{itemize}
+        \item[$x<1$:] $f(x)=-5x+31$. Setting $-5x+31=31$ gives $\boxed{x=0}$, which is a solution.
+    
+        \item[$1\leq x<2$:] $f(x)=-3x+29$. Setting $-3x+29=31$ gives $-3x=2$, $x=-2/3$, which isn't in the original range. No solution.
+        
+        \item[$2\leq x<4$:] $f(x)=-x+25$. Setting $-x+25=31$ gives $x=-6$. No solution.
+        
+        \item[$4\leq x<8$:] $f(x)=x+17$. Setting $x+17=31$ gives $x=14$. Again, no solution.
+        
+        \item[$8\leq x<16$:] $f(x)=3x+1$. $3x+1=31$ gives $3x=30$, $x=10$. $10 \in [8,16)$, so $\boxed{x=10}$ works.
+        
+        \item[$x\geq16$:] $f(x)=5x-31$. Setting $5x-31=31$ gives $5x=62$, $x=62/5$, which isn't in the range. No solution.
+    \end{itemize}
+
+    \medskip
+    
+    Thus, the desired value is $0+10=\boxed{\text{(B)}\ 10.}$
+    
+    \medskip
+    
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        axis lines=middle,
+        xlabel=$x$, ylabel=$f(x)$,
+        xtick={1,2,4,8,16}, ytick={0,10,20,30,40},
+        width=12cm, height=7cm,
+        domain=-2:18,
+        samples=200,
+    ]
+    \addplot[blue, thick] {abs(x-1)+abs(x-2)+abs(x-4)+abs(x-8)+abs(x-16)};
+    \addplot[dashed, red] coordinates {(-2,31) (18,31)};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+
+    \bigskip
+    \bigskip
+
+    %20 Complex + Counting
+    %21 Polynomial
+    %22 Complex
+    %23 Counting/Probability
+    %24 Number Theory
+
+    \item[20.] Let \(\omega=e^{\pi i/6}\) be a primitive 12th root of unity, and let
+    \[
+        S=\{\omega^k : k=0,1,2,\dots,11\}
+    \]
+    be the 12 vertices of a regular 12-gon in the complex plane. We call an ordered 6-tuple $(z_1,z_2,z_3,z_4,z_5,z_6)$ \emph{skibidi} if $z_1,z_2,\dots,z_6$ are distinct elements of $S$, their vector sum is zero:
+    \[
+    z_1+z_2+z_3+z_4+z_5+z_6=0,
+    \]
+    and their product equals $1$:
+    \[
+    z_1z_2z_3z_4z_5z_6=1.
+    \]
+    How many skibidi ordered 6-tuples are there?
+
+    \begin{align*}
+        \text{(A)} \quad 720 \qquad\quad \text{(B)} \quad 1,440 \qquad\quad \text{(C)} \quad 2,880 \qquad\quad \text{(D)} \quad 5,760 \qquad\quad \text{(E)} \quad 11,520
+    \end{align*}%C
+
+    \bigskip
+    \bigskip
+
+    \sol The set $S$ consists of the 12th roots of unity, where each element is \(\omega^k\) for \(k = 0, 1, \dots, 11\), and \(\omega^{0} = 1\). A skibidi 6-tuple is an ordered selection of six distinct elements from $S$ whose sum is zero and whose product is 1.
+
+    First, consider the product condition: \(z_1 z_2 z_3 z_4 z_5 z_6 = 1\). Since each \(z_j = \omega^{k_j}\) for distinct integers \(k_j\) modulo 12, the product is \(\omega^{k_1 + k_2 + k_3 + k_4 + k_5 + k_6}\). For this to equal 1, which is \(\omega^0\), the exponent sum must be congruent to 0 modulo 12:
+    \[
+    k_1 + k_2 + k_3 + k_4 + k_5 + k_6 \equiv 0 \pmod{12}.
+    \]
+    
+    Next, the sum condition: \(z_1 + z_2 + z_3 + z_4 + z_5 + z_6 = 0\). This means the selected points form a balanced set in the complex plane, where their vector sum (centroid) is at the origin.
+    
+    To find such sets, note that the 12th roots of unity can be paired into six antipodal pairs: \(\{\omega^k, \omega^{k+6}\}\) for \(k = 0, 1, 2, 3, 4, 5\), since \(\omega^{k+6} = -\omega^k\), and their sum is zero. A set summing to zero with six points must consist exactly of three such antipodal pairs, because each pair sums to zero, and three pairs will sum to zero overall. If fewer or more pairs were included or if unpaired points were selected, the sum would not be zero due to the symmetry of the regular 12-gon.
+    
+    Thus, the subsets of six points that sum to zero are precisely the unions of three antipodal pairs. There are \(\displaystyle \binom{6}{3} = 20\) ways to choose which three pairs to include, but not all will satisfy the product condition.
+    
+    Note that for a pair \(\{k, k+6\}\), the exponent sum is \(k + (k+6) = 2k + 6\). For three pairs with labels \(a, b, c\) (where labels are 0 to 5, and each pair is \(\{j, j+6\}\)), the total exponent sum is \((2a + 6) + (2b + 6) + (2c + 6) = 2(a + b + c) + 18 = 2(a + b + c) + 6 \pmod{12}\), since $18 \equiv 6 \pmod {12}$.
+    
+    For the product to be 1, we need $2(a + b + c) + 6 \equiv 0 \pmod{12}.$ Simplifying yields
+    \[2(a + b + c + 3) \equiv 0 \pmod{12},\] so $a + b + c + 3 \equiv 0 \pmod 6$. Thus, $a + b + c \equiv 3 \pmod 6$.
+    
+    Now, we need to count the number of triples $\{a, b, c\}$ from $\{0,1,2,3,4,5\}$ with $a < b < c$, such that $a + b + c \equiv 3 \pmod 6$. The only triples with sum $\equiv 3 \pmod 6$ are: 
+    \[
+        \{ 0,1,2\}, \quad \{0,4,5\}, \quad \{1,3,5\} \quad \{2,3,4\}.
+    \] So there are exactly 4 such subsets.
+    
+    For each such subset of six points, any ordering of them forms a skibidi 6-tuple, since the sum and product conditions depend only on the set, not the order. The number of ordered 6-tuples per subset is $6! = 720$.
+    
+    Therefore, the total number is $4 \cdot 720 = \boxed{\text{(C)}\ 2,880.}$
+
+    \bigskip
+
+    \item[21.] Let $P(x)$ be a polynomial with integer coefficients such that $P(1) = 2023$, $P(2) = 2026$, $P(3) = 2027$, and $P(4) = 70$. What is the smallest positive integer that can be the value of $P(5)$?
+
+    \begin{align*}
+        \text{(A)} \quad 4 \qquad\qquad \text{(B)} \quad 5 \qquad\qquad \text{(C)} \quad 6 \qquad\qquad \text{(D)} \quad 7 \qquad\qquad \text{(E)} \quad 8
+    \end{align*}%D
+
+    \bigskip
+
+    \sol Write $P(x) = Q(x)(x-1)(x-2)(x-3)(x-4) + R(x)$, where $Q(x)$ and $R(x)$ have integer coefficients and $\deg R(x) < 4$. This holds by the division algorithm in $\mathbb{Z}[x]$, since the divisor is monic. Thus, $R(k) = P(k)$ for $k = 1,2,3,4$, and $R(x)$ is the unique degree-at-most-3 interpolant.
+    
+    The fact that $R(x)$ has integer coefficients follows from the property that for distinct integers $m,n \in {1,2,3,4}$, $m-n$ divides $P(m)-P(n)$ in $\mathbb{Z}$, as $x-n$ divides $P(x)-P(n)$ in $\mathbb{Z}[x]$. The given values satisfy these divisibilities (e.g., $P(3)-P(1)=4$, divisible by 2; $P(4)-P(1)=-1953$, by 3).
+    
+    We now express $\displaystyle R(x) = \sum_{k=1}^4 P(k) \ell_k(x)$, where
+    $$\ell_k(x) = \prod_{\substack{j=1 \\ j \neq k}}^4 \frac{x-j}{k-j}.$$
+    
+    Next, we evaluate at $x=5$:
+    \begin{align*}
+    \ell_1(5) &= \frac{(5-2)(5-3)(5-4)}{(1-2)(1-3)(1-4)} = \frac{3\cdot2\cdot1}{(-1)(-2)(-3)} = -1, \\
+    \ell_2(5) &= \frac{(5-1)(5-3)(5-4)}{(2-1)(2-3)(2-4)} = \frac{4\cdot2\cdot1}{1\cdot(-1)(-2)} = 4, \\
+    \ell_3(5) &= \frac{(5-1)(5-2)(5-4)}{(3-1)(3-2)(3-4)} = \frac{4\cdot3\cdot1}{2\cdot1\cdot(-1)} = -6, \\
+    \ell_4(5) &= \frac{(5-1)(5-2)(5-3)}{(4-1)(4-2)(4-3)} = \frac{4\cdot3\cdot2}{3\cdot2\cdot1} = 4.
+    \end{align*}
+    So,
+    \begin{align*}R(5) &= 2023(-1) + 2026(4) + 2027(-6) + 70(4) \\ &= -2023 + 8104 - 12162 + 280 = -5801.\end{align*}
+    Now, remember that \[ P(x) = Q(x)(x-1)(x-2)(x-3)(x-4)+R(x)\] and since $(5-1)(5-2)(5-3)(5-4) = 24$, we have $P(5) = 24m - 5801$ for some integer $m = Q(5)$.
+    
+    The values of $P(5)$ are integers $\equiv -5801 \pmod{24}$. Since $5801 = 24\cdot242 - 7$, it can be seen that $-5801 \equiv7 \pmod{24}$. Thus, the smallest positive value is $\boxed{\text{(D)}\, 7,}$ achieved when $Q(5) = 242$.
+
+    \bigskip
+
+    \textbf{\emph{Alternative Solution.}} To find an explicit form for the $R(x)$ term of degree at most 3, we first match the values at $x=2$ and $x=3$ with a linear correction term:
+    \[
+    R(x) = (ax + b)(x-2)(x-3) + x + 2024.
+    \]
+    Now impose $R(1) = 2023$:
+    \begin{align*}
+    R(1) &= (a + b)(-1)(-2) + 1 + 2024 \\ 
+    &= 2(a + b) + 2025 = 2023 \implies 2(a + b) = -2 \implies a + b = -1.
+    \end{align*}
+    Impose $R(4) = 70$:
+    \begin{align*}
+    R(4) &= (4a + b)(2)(1) + 4 + 2024 \\
+    &= 2(4a + b) + 2028 = 70 \implies 2(4a + b) = -1958 \implies 4a + b = -979.
+    \end{align*}
+    Solve the system: subtract $a + b = -1$ from $4a + b = -979$ to get $3a = -978$, so $a = -326$. Then $b = -1 - a = 325$.
+    
+    Thus,
+    \[
+    R(x) = (-326x + 325)(x-2)(x-3) + x + 2024,
+    \]
+    which has integer coefficients, as required. Now evaluate at $x=5$:
+    \begin{align*}
+    R(5) &= (-326 \cdot 5 + 325)(3)(2) + 5 + 2024 \\
+    &= (-1630 + 325) \cdot 6 + 2029 = (-1305) \cdot 6 + 2029 \\
+    &= -7830 + 2029 = -5801.
+    \end{align*}
+    By the division algorithm, $P(x) = Q(x)(x-1)(x-2)(x-3)(x-4) + R(x)$, so
+    \[
+    P(5) = Q(5) \cdot 24 - 5801 = 24m - 5801, \quad m = Q(5) \in \mathbb{Z}.
+    \]
+    As before, $P(5) \equiv 7 \pmod{24}$, and the smallest positive value is $\boxed{\text{(D)} \ 7}$ at $m=242$.
+
+    %\textbf{\emph{Alternative Solution.}}
+
+    \bigskip
+    \bigskip
+
+    \item[22.] Let $\zeta$ be a primitive 2025th root of unity, so $\zeta^{2025}-1=0$. What is the value of 
+    \[
+        2 \left(\sum_{k=1}^{2024} \left( \Im (\zeta^{k}) \right)^{2}+\sum_{k=1}^{2024} \left( \Re (\zeta^{k}) \right)^{2}\right),
+    \]
+    where $\Im(\zeta^k)$ and $\Re(\zeta^k)$ denotes the imaginary part and real part, respectively, of $\zeta^k$?
+
+    \begin{align*}
+        \text{(A)} \quad 2,024 \qquad\quad \text{(B)} \quad 2,025 \qquad\quad \text{(C)} \quad 2,026 \qquad\quad \text{(D)} \quad 4,047 \qquad\quad \text{(E)} \quad 4,048
+    \end{align*}%E
+
+    \bigskip
+    \bigskip
+
+    \sol The powers $\zeta^k$ for $k = 0, 1, \dots, 2024$ are the $2025$th roots of unity, each satisfying $|\zeta^k| = 1$. Thus, for each $k$,
+    \[
+    \left( \Re(\zeta^k) \right)^2 + \left( \Im(\zeta^k) \right)^2 = |\zeta^k|^2 = 1.
+    \]
+    The given expression simplifies as
+    \begin{align*}
+    &2 \left( \sum_{k=1}^{2024} \left( \Im(\zeta^k) \right)^2 + \sum_{k=1}^{2024} \left( \Re(\zeta^k) \right)^2 \right) \\
+    &= 2 \sum_{k=1}^{2024} \left[ \left( \Im(\zeta^k) \right)^2 + \left( \Re(\zeta^k) \right)^2 \right] = 2 \sum_{k=1}^{2024} 1 = 2 \cdot 2024 = \boxed{\text{(E) \ 4048.}}
+    \end{align*}
+
+    \bigskip
+
+    \textbf{\emph{Alternate Solution.}} First, $\displaystyle \Re(\zeta^k) = \frac{\zeta^k + \zeta^{-k}}{2}$, so
+    \[
+    \Re(\zeta^k)^2 = \frac{1}{4} \left( \zeta^{2k} + 2 + \zeta^{-2k} \right).
+    \]
+    Summing over $k=0$ to $2024$,
+    \[
+    \sum_{k=0}^{2024} \Re(\zeta^k)^2 = \frac{1}{4} \left( \sum \zeta^{2k} + 2 \cdot 2025 + \sum \zeta^{-2k} \right).
+    \]
+    Since $\gcd(2,2025)=1$, $\zeta^2$ is primitive, so $\sum \zeta^{2k} = 0$ and $\sum \zeta^{-2k} = 0$. Thus,
+    \[
+    \sum_{k=0}^{2024} \Re(\zeta^k)^2 = \frac{1}{4} (0 + 4050 + 0) = \frac{4050}{4} = \frac{2025}{2}.
+    \]
+    Excluding $k=0$ ($\Re^2=1$),
+    \[
+    \sum_{k=1}^{2024} \Re(\zeta^k)^2 = \frac{2025}{2} - 1 = \frac{2025 - 2}{2} = \frac{2023}{2}.
+    \]
+    
+    For the imaginary part, $\displaystyle \Im(\zeta^k) = \frac{\zeta^k - \zeta^{-k}}{2i}$, so
+    \[
+    \Im(\zeta^k)^2 = -\frac{1}{4} \left( \zeta^{2k} - 2 + \zeta^{-2k} \right) = \frac{1}{4} \left( 2 - \zeta^{2k} - \zeta^{-2k} \right),
+    \]
+    since $i^2 = -1$. Summing,
+    \[
+    \sum_{k=0}^{2024} \Im(\zeta^k)^2 = \frac{1}{4} \left( 2 \cdot 2025 - \sum \zeta^{2k} - \sum \zeta^{-2k} \right) = \frac{1}{4} (4050 - 0 - 0) = \frac{2025}{2}.
+    \]
+    Here, we don't need to exclude $k=0$ as $\Im^2=0$, so the expression is
+    \[
+    2 \left( \sum_{k=1}^{2024} \Im(\zeta^k)^2 + \sum_{k=1}^{2024} \Re(\zeta^k)^2 \right) = 2 \left( \frac{2025}{2} + \frac{2023}{2} \right) = 2 \cdot \frac{4048}{2} = \boxed{\text{(E) \ 4048.}}
+    \]
+
+    \bigskip
+    \bigskip
+
+    \item[23.] Six snooker balls, each of radius 1, are stacked in a triangular pyramid with three layers (one ball on top, two in the middle, three on the bottom). The balls are assigned masses equal to the entries of Pascal’s triangle read row by row: the top ball has mass 1; the middle row has masses 1 and 1; the bottom row has masses 1, 2, 1. So the six masses are
+    \[
+        \{1,\quad 1,1,\quad 1,2,1\}.
+    \]
+    A ball of mass $m$ requires exactly $m$ successful hits to fall into a pocket. A player takes repeated shots; each shot selects one of the six balls uniformly at random. If the chosen ball has not yet fallen, that shot counts as a hit on that ball; when a ball has received as many hits as its mass it falls and is removed. If a shot selects a ball that has already fallen, that shot has no effect. Shots continue until all balls have fallen.
+    
+    Find the expected number of shots required to sink all six balls. Express the expectation in lowest terms of $\displaystyle\frac{a}{b}$ and find $a+b$.
+
+    \begin{align*}
+        \text{(A)} \quad 67 \qquad\qquad \text{(B)} \quad 69\qquad\qquad \text{(C)} \quad 217 \qquad\qquad \text{(D)} \quad 363 \qquad\qquad \text{(E)} \quad 2,025
+    \end{align*}%C
+
+    \bigskip
+    \bigskip
+
+    \sol There are six balls: five need $1$ hit each, and one needs $2$ hits. Each shot hits one of the $6$ balls at random. Let $T$ be the total number of shots needed.
+    
+    \medskip
+    \noindent
+    For any $n \ge 0$, 
+    \[
+    \Pr(T>n)=\Pr(\text{after }n\text{ shots, not all balls are sunk}).
+    \]
+    Then
+    \[
+    \mathbb{E}[T]=\sum_{n\ge0}\Pr(T>n).
+    \]
+    
+    \medskip
+    \noindent
+    Let $S_1,\dots,S_5$ be the single-hit balls and $D$ the double-hit ball.
+    Define:
+    \[
+    A_i=\text{``ball }S_i\text{ gets }0\text{ hits''}, \qquad
+    B=\text{``ball }D\text{ gets }\le1\text{ hit''}.
+    \]
+    From inclusion–exclusion, for each $n \ge 0$,
+    \[
+    \Pr(T>n)
+    = \sum_{s=1}^{5}\binom{5}{s}(-1)^{s+1}\left(\frac{6-s}{6}\right)^n
+    + \sum_{s=0}^{5}\binom{5}{s}(-1)^s
+    \sum_{j=0}^{1}\binom{n}{j}\left(\frac{1}{6}\right)^j
+    \left(\frac{5-s}{6}\right)^{n-j}.
+    \]
+    To find $\mathbb{E}[T]=\sum_{n\ge0}\Pr(T>n)$, we sum the above over $n$.
+    
+    \medskip
+    \noindent
+    \textbf{First sum:}
+    \[
+    \sum_{n\ge0}\left(\frac{6-s}{6}\right)^n=\frac{1}{1-(6-s)/6}=\frac{6}{s}.
+    \]
+    Hence
+    \[
+    \sum_{n\ge0}\sum_{s=1}^{5}\binom{5}{s}(-1)^{s+1}\Big(\frac{6-s}{6}\Big)^n
+    =6\sum_{s=1}^{5}\binom{5}{s}\frac{(-1)^{s+1}}{s}.
+    \]
+    Compute directly:
+    \[
+    6\left(\frac{5}{1}-\frac{10}{2}+\frac{10}{3}-\frac{5}{4}+\frac{1}{5}\right)
+    =6\left(5-5+\frac{10}{3}-\frac{5}{4}+\frac{1}{5}\right)
+    =6\cdot\frac{163}{60}=\frac{163}{10}.
+    \]
+    
+    \medskip
+    \noindent
+    \textbf{Second sum:}
+    Let $\displaystyle r=\frac{5-s}{6}$. Then
+    \[
+    \sum_{n\ge0}\sum_{j=0}^{1}\binom{n}{j}\left(\frac{1}{6}\right)^j r^{\,n-j}
+    = \frac{1}{1-r} + \frac{1}{6}\cdot\frac{1}{(1-r)^2}.
+    \]
+    Since $\displaystyle 1-r=\frac{s+1}{6}$, this equals
+    \[
+    6\left(\frac{1}{s+1}+\frac{1}{(s+1)^2}\right)
+    =6\cdot\frac{s+2}{(s+1)^2}.
+    \]
+    So the second term in (1) gives
+    \[
+    6\sum_{s=0}^{5}\binom{5}{s}(-1)^s\frac{s+2}{(s+1)^2}
+    =6\Big(2-\frac{15}{4}+\frac{40}{9}-\frac{10}{4}+\frac{7}{5}-\frac{1}{6}\Big)
+    =\frac{100}{9}.
+    \]
+    
+    \medskip
+    \noindent
+    Adding (2) and (3):
+    \[
+    \mathbb{E}[T]=\frac{163}{10}+\frac{100}{9}
+    =\frac{1467+1000}{90}
+    =\frac{343}{20}.
+    \]
+    Thus the answer is
+    $
+    a+b=343+20=\boxed{\text{(D) }363.}
+    $
+
+    \bigskip
+    \bigskip
+
+    \item[24.] For any positive integer $n$, let $d(n)$ denote the number of divisors of $n$. Define the function $s_k(n)=d(s_{k-1}(n))$, and let $s_0(n)=n$. For how many positive integers $n$ less than or equal to 100 is \[\sum_{k=1}^{2024}s_k(n)\] an even number?
+
+    \begin{align*}
+        \text{(A)} \quad 28 \qquad\qquad \text{(B)} \quad 29 \qquad\qquad \text{(C)} \quad 30 \qquad\qquad \text{(D)} \quad 31 \qquad\qquad \text{(E)} \quad 32
+    \end{align*}%A
+
+    \bigskip
+    \bigskip
+
+    \sol We first collect a few elementary facts: $d(1)=1$, $d(p)=2$ for a prime $p$, and $d(m)=1$ only for $m=1$. For any fixed $n\le100$ we have $s_1(n)=d(n)\le d(100)=9$, hence
+    \[
+    s_2(n)=d(s_1(n))\le d(9)=3,\qquad s_3(n)=d(s_2(n))\le d(3)=2.
+    \]
+    Thus for every $n\le100$ the sequence $s_1,s_2,\dots$ reaches the value $2$ by the third or fourth term and remains $2$ thereafter. In particular the tail of the sum consisting of all terms equal to $2$ contributes an even amount, so the parity of
+    \[
+    S(n):=\sum_{k=1}^{2024}s_k(n)
+    \]
+    equals the parity of the finite block of terms that appear before the first $2$ in the sequence.
+    
+    It therefore suffices to determine, for each possible value $m=s_1(n)=d(n)$ with $1\le m\le9$, whether the partial sum of terms occurring before the first $2$ is even or odd. The relevant short chains (starting at $m$ and iterating $d$ until the first $2$) are:
+    \[
+    \begin{array}{c|c|c}
+    m & \text{chain until first }2 & \text{sum before first }2 \pmod 2\\\hline
+    1 & (1,\ldots) & 0\ (\text{even})\\
+    2 & (2,\ldots) & 0\ (\text{empty pre-}2\text{ sum})\\
+    3 & (3,2,\ldots) & 1\ (\text{odd})\\
+    4 & (4,3,2,\ldots) & 1\ (\text{odd})\\
+    5 & (5,2,\ldots) & 1\ (\text{odd})\\
+    6 & (6,4,3,2,\ldots) & 1\ (\text{odd})\\
+    7 & (7,2,\ldots) & 1\ (\text{odd})\\
+    8 & (8,4,3,2,\ldots) & 1\ (\text{odd})\\
+    9 & (9,3,2,\ldots) & 0\ (\text{even})
+    \end{array}
+    \]
+    Hence $S(n)$ is even exactly when $d(n)\in\{1,2,9\}$.
+    
+    Now count $n\le100$ with these divisor counts.
+    
+    \begin{itemize}
+    \item $d(n)=1$ occurs only for $n=1$; that gives $1$ value.
+    \item $d(n)=2$ occurs exactly for primes $\le100$. There are $25$ primes $\le100$.
+    \item $d(n)=9$. Writing $9=(e_1+1)(e_2+1)\cdots$ forces either $n=p^8$ or $n=p^2q^2$ with distinct primes $p,q$. Since $2^8=256>100$ there are no $p^8\le100$. For $p^2q^2\le100$ we need $pq\le10$, and the only distinct prime pairs with product $\le10$ are $(2,3)$ and $(2,5)$, giving $36$ and $100$. Thus there are $2$ such $n$.
+    \end{itemize}
+    
+    Thus, the total is $1+25+2=\boxed{\text{(A) } 28.}$ integers $n\le100$ for which $S(n)$ is even.
+
+    \bigskip
+    \bigskip
+
+    \item[25.] In acute triangle $\triangle ABC$, let $D$ be the foot of the perpendicular from $A$ onto $BC$, let $H$ be the orthocenter of $\triangle ABC$ (that is, $H$ be the intersection of all perpendiculars), let $M$ be the midpoint of $BC$. $\angle DHM=60^\circ$ and $\angle DAM=30^\circ$. If the length of $DM=\sqrt{3}$, what is the radius of the circumcircle of $\triangle ABC$?
+
+    \begin{align*}
+        \text{(A)} \quad \sqrt{3} \qquad\qquad \text{(B)} \quad 2\sqrt{2} \qquad\qquad \text{(C)} \quad 2\sqrt{3} \qquad\qquad \text{(D)} \quad \sqrt{7} \qquad\qquad \text{(E)} \quad 2\sqrt{7}
+    \end{align*}%D
+
+    \begin{center}
+        \includegraphics[scale=0.75]{mock_25}
+    \end{center}
+
+    \bigskip
+    \bigskip 
+
+    \sol We first draw the diameter of circle $O$ through $A$:
+    \begin{center}
+        \includegraphics[scale=0.75]{mock_25s1.pdf}
+    \end{center}
+    Now, since $AH'$ is the diameter, we know $\angle AH'C = \angle ABH' = 90^\circ$. Hence, it can be seen that $BHCH'$ is a parallelogram since $CH \parallel BH'$ and $BH \parallel CH'$. Since a parallelogram has properties that its diagonals bisect each other, we now know that $HM=H'M=2$. Since $\angle AMH' = 120^\circ$ and $AM = 2\sqrt{3}$, we can use the Law of Cosines to find $AH' = 2\sqrt{7}$, so $OA = \boxed{\text{(D) }\sqrt{7}.}$
+
+    \bigskip
+
+    \textbf{\emph{Alternate Solution.}} This solution uses similar triangles. We label the foot of the perpendicular from $O$ to $AC$ as $P$. It can be seen that
+    \[
+        OP \parallel BH, \qquad OM \parallel AH, \qquad PM \parallel AB
+    \]
+    so $\triangle ABH \sim \triangle HPO$ with a $2:1$ side length ratio since $M, P$ are midpoints of $BC$ and $AC$, respectively (definition of circumcenter).
+
+    \begin{center}
+        \includegraphics[scale=0.75]{mock_25s2.pdf}
+    \end{center}
+
+    Thus, $HD = MO = 1$ and $HDMO$ is a rectangle. Since $HO = \sqrt{3}$ and $AH = 2$, we simply use the Pythagorean Theorem to compute:
+    \[
+        AO = \sqrt{3+4}= \boxed{\text{(D) }\sqrt{7}.}
+    \]
+\end{enumerate}
+
+%EDEDC ADBCB DCAEC ECBBC DECAD
+
+
+\end{document}
