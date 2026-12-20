@@ -1,4 +1,5 @@
 /* SSA Mock Exams: timed mock competitions that run on GitHub Pages. Plain JavaScript, no build step. */
+leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE03HBm31shcypVtcQJbKxgHF7TliaJ8f1Grx_zh6EkoqzHZS95U/exec',
 (() => {
   'use strict';
 
@@ -468,7 +469,9 @@
           el('p', { class: 'subtitle' }, 'Timed practice tests in the style of the AMC, AIME, and USA(J)MO, and past rounds of our own SSAMO.'),
           el('p', { class: 'meta' }, alexify('Written by Alex Chen, Ryan Gong, and the 2026–27 math team')),
           el('p', { class: 'abstract' }, el('span', { class: 'abs-label' }, 'How it works.'),
-            'Choose a test and press Start. The problems open in full screen with a timer. When you submit, answers are graded right away, and you can put your score on the leaderboard or take the test anonymously.')),
+            'Choose a test and press Start. The problems open in full screen with a timer. When you submit, answers are graded right away, and you can put your score on the leaderboard or take the test anonymously.'),
+          el('p', { class: 'meta' }, "Hihi! :] Welcome to SSA Mock Exams! A collection of timed practice tests inspired by the AMC, AIME, USA(J)MO, and our very own SSAMO. Whether you're warming up, challenging yourself, or preparing for competition season, there's something here for every math enthusiast. Happy problem-solving!"),
+          el('p', { class: 'meta' }, "We hope these mocks help you discover a few new favorite problems, sharpen your problem-solving, and have fun along the way. Good luck, and thanks for stopping by!")),
         el('aside', { class: 'toc', 'aria-label': 'Contents' }, el('h3', {}, 'Contents'),
           el('ol', {}, CAT.competitions.map((c) => el('li', {}, el('div', {}, el('a', { href: `#/c/${c.id}` }, `${c.short} - ${c.name}`), el('span', { class: 'toc-desc' }, c.about)))),
             el('li', {}, el('div', {}, el('a', { href: '#/l' }, 'Leaderboards'))))))))),
