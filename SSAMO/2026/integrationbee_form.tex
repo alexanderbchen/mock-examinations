@@ -1,0 +1,199 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}\fbox{\phantom{\Huge Answer Here}}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INTEGRATION BEE SCORE/ANSWER SHEET}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the mini-events integration bee, you will have {\bf 60 minutes} to solve {\bf 20 integrals}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be fully simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. Any indefinite integrals without a $+C$ will be marked wrong, and remember to fully simplify the final answers for definite integrals.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem you score correctly, you will be awarded {\bf 10 points}. For each problem left blank, you will be awarded {\bf 2 points}. For each problem solved incorrectly, you will be awarded {\bf 0 points}. Good luck!
+    
+    \medskip
+    
+    \item {\bf Remember to $+C$!}
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{2.5cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Integration Bee}}}
+\end{center}
+
+\vspace{2.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+
+	\item[ ]
+
+    \item[\textbf{Name.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Team Name.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \bigskip
+    
+    \bigskip
+    
+    \item[\textbf{ID \#.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \qquad {\tiny \ \ \ \ } \textbf{Event.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \end{enumerate}
+    
+    \vspace{1cm}
+    
+    \begin{center}
+\begin{tabular}{c| c c c c c c c c c c c c c c}
+\arrayrulecolor{blue}
+\toprule
+\textbf{\textcolor{silver}{Problem}} & \hspace{6.5cm} & \textbf{\textcolor{gold}{Answer}} & \hspace{6cm} &\\
+\arrayrulecolor{gold}
+\bottomrule
+\addlinespace[0.65em]
+1 &&&& \\ \addlinespace[0.65em] \arrayrulecolor{black}\hline
+\addlinespace[0.65em]
+2 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+3 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+4 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+5 &&&& \\
+\addlinespace[0.65em]
+\arrayrulecolor{blue}
+\toprule
+\addlinespace[0.65em]
+6 &&&& \\\addlinespace[0.65em] \arrayrulecolor{black}\hline
+\addlinespace[0.65em]
+7 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+8 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+9 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+10 &&&& \\
+\addlinespace[0.65em]
+\arrayrulecolor{gold}
+\toprule
+\addlinespace[0.65em]
+11 &&&& \\\addlinespace[0.65em] \arrayrulecolor{black}\hline
+\addlinespace[0.65em]
+12 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+13 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+14 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+15 &&&& \\
+\addlinespace[0.65em]
+\arrayrulecolor{blue}
+\toprule
+\addlinespace[0.65em]
+16 &&&& \\\addlinespace[0.65em] \arrayrulecolor{black}\hline
+\addlinespace[0.65em]
+17 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+18 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+19 &&&& \\\addlinespace[0.65em] \hline
+\addlinespace[0.65em]
+20 &&&& \\
+\addlinespace[0.65em]
+\arrayrulecolor{gold}
+\bottomrule
+\end{tabular}
+\end{center}
+
+%EDEDC ADBCB DCAEC ECBBC DEDAD
+
+
+\end{document}

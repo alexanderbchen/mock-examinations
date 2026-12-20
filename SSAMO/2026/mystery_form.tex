@@ -1,0 +1,318 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}\fbox{\phantom{\Huge Answer Here}}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{MYSTERY ROUND SOLUTION SHEET}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+    \item Congratulations on reaching the SSAMO {\bf Mystery Round}! This round consists of a single, complex problem broken down into {\bf six sequential parts}. You will have {\bf 75 minutes} to complete all parts. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round as a team.
+
+    \medskip
+
+    \item Write legibly. The Mystery Round is designed as a guided proof; your work must show a clear logical progression from Lemma 1 through the Final Synthesis. Any work that cannot be read will be marked as a 0. While you are allowed to cite well-known theorems without proof (e.g., Fermat's Little Theorem, LTE Lemma), you {\bf must} provide the full proof for each specific Lemma as it pertains to the problem. Unjustified leaps in logic or skipping the proof of a lemma will result in significant point deductions.
+
+    \medskip
+    
+    \item {\bf SCORING:} This round is worth a total of {\bf 42 points}. Each of the six parts is worth a maximum of {\bf 7 points}. 
+    
+    \smallskip
+    
+    \begin{itemize}
+        \item For Parts 1--5 (Lemmas), points are awarded for the rigour and correctness of the proof of that specific step.
+        \item For Part 6 (Synthesis), points are awarded for correctly applying the previous lemmas to reach the final conclusion. 
+    \end{itemize}
+    
+    \smallskip
+    
+    \noindent Partial credit will be determined for each part by our problem graders based on the progress made toward that specific lemma.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Mystery Round}}}
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the provided scratch paper. Write legibly and organize your scratch paper and final submission sheets. Partial credit will be given. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+
+	\item[ ]
+	
+	\begin{enumerate}
+
+	\item[ ]
+
+    \item[\textbf{Name 1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \bigskip
+    
+    \bigskip
+    
+    \item[\textbf{ID \#1.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#2.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \bigskip
+    
+    \bigskip
+    
+    \item[\textbf{Name 3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \bigskip
+    
+    \bigskip
+    
+    \item[\textbf{ID \#3.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#4.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \bigskip
+    \bigskip
+    
+    \item[\textbf{Name 5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad \textbf{Name 6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \bigskip
+    
+    \bigskip
+    
+    \item[\textbf{ID \#5.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ } \textbf{ID \#6.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \bigskip
+    \bigskip
+    
+    \item[\textbf{Team Name.}] \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_ \qquad \qquad {\tiny \ \ \ } \textbf{Event.} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+      
+\end{enumerate}
+\end{enumerate}
+
+
+\vspace{3cm}
+
+\noindent\textbf{Sign the following below:}
+
+\bigskip
+\bigskip
+
+\noindent{\fontfamily{pzc}\fontsize{.5cm}{0cm}\selectfont I certify that I did not receive any help from other people or from external sources while working on this competition, and that all solutions submitted are entirely my own work.}
+
+\bigskip
+\bigskip
+
+\hfill \textbf{Team:} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+\noindent{\fontfamily{pzc}\fontsize{.5cm}{0cm}\selectfont I certify that, to the best of my knowledge, I am not aware of any instances of cheating related to this competition.}
+
+\bigskip
+\bigskip
+
+\hfill \textbf{Team:} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\vfill
+
+\noindent \textbf{Date:} \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\newpage
+
+\bigskip
+
+\section*{\LARGE \underline{Lemma 1}}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 1.}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 1.}
+
+\newpage
+
+\bigskip
+
+\section*{\LARGE \underline{Lemma 2}}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 2.}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 2.}
+
+\newpage
+
+\bigskip
+
+\section*{\LARGE \underline{Lemma 3}}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 3.}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 3.}
+
+\newpage
+
+\bigskip
+
+\section*{\LARGE \underline{Lemma 4}}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 4.}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 4.}
+
+\newpage
+
+\bigskip
+
+\section*{\LARGE \underline{Lemma 5}}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 5.}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Lemma 5.}
+
+\newpage
+
+\bigskip
+
+\section*{\LARGE \underline{Problem Statement}}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Problem Statement.}
+
+\newpage
+
+\medskip
+
+\noindent\textbf{\Large Problem Statement.}
+
+
+
+
+
+
+
+%EDEDC ADBCB DCAEC ECBBC DEDAD
+
+
+\end{document}

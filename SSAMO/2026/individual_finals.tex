@@ -1,0 +1,138 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INDIVIDUAL ROUND FINALS}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item Congratulations on reaching the individual final round! For the individual finals, you will have {\bf 75 minutes} to solve {\bf 2 proofs} and {\bf 1 short answer problem}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Write legibly. Any work that cannot be read will be marked as a 0. Additionally, organize your scratch work and your solution. Points will be taken off if our problem graders are unable to follow your logic. That being said, you will lose points for any unclear logic jumps (such as skipping the entire computation process or skipping the proof of a lemma), but you are allowed to cite or state well-known theorems without proof. If a problem calls for a list (e.g. “Find, with proof, all solutions $x$...”), you will be awarded full credit for (1), a complete list in any order, and (2), a correct justification. Partial credit will be given for an incomplete list, as well as a list with extra elements, with proper justification. No credit will be given for an unjustified answer.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem, you will be awarded a maximum of 7 points: 2 points for a correct answer and 5 points for justification. Partial credit will be determined for each problem by our problem graders.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Individual Finals}}}
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the provided scratch paper. Write legibly and organize your scratch paper and final submission sheets. Partial credit will be given. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+    	\item[1.] Find, (no proof needed), {\bf all} perfect squares in the sequence
+	\[
+		6, \quad 67, \quad 676, \quad 6767, \quad 67676, \quad 676767, \quad 6767676,\dots.
+	\]
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[2.] Let $ABC$ be a triangle with altitude $AD$ ($D$ is the foot of the perpendicular from $A$ to $BC$). Let $I_1$ and $I_2$ be the incenters of triangles $ABD$ and $ACD$ respectively. Let $\Omega_1$ and $\Omega_2$ be the circumcircles of triangles $\triangle AI_1D$ and $\triangle AI_2D$. Prove that the line connecting the centers of $\Omega_1$ and $\Omega_2$ is parallel to $BC$.
+		
+	\bigskip
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[3.] Let $a, b, c$ be positive real numbers such that $a+b+c=1$. Prove that $$\frac{a}{\sqrt{a+2b}} + \frac{b}{\sqrt{b+2c}} + \frac{c}{\sqrt{c+2a}} \ge 1.$$
+	
+\end{enumerate}
+
+
+%A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+
+% Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+
+%Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2
+
+
+\end{document}

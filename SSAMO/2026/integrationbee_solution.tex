@@ -1,0 +1,804 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage[many]{tcolorbox}    	% for COLORED BOXES (tikz and xcolor included)
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+\definecolor{main}{HTML}{5989cf}    % setting main color to be used
+\definecolor{sub}{HTML}{cde4ff}     % setting sub color to be used
+
+\definecolor{ssub}{RGB}{221,221,221} % Darker silver gray (from 192,192,192)
+
+\tcbset{
+    sharp corners,
+    colback = white,
+    before skip = 0.5cm,    % add extra space before the box
+    after skip = 0.5cm      % add extra space after the box
+}                           % setting global options for tcolorbox
+
+% You can copy any following box you like to your code.
+\newtcolorbox{boxA}{
+    fontupper = \bf,
+    boxrule = 1.5pt,
+    colframe = black % frame color
+}
+
+\newtcolorbox{boxB}{
+    fontupper = \bf\color{main}, % font color
+    boxrule = 1.5pt,
+    colframe = main,
+    rounded corners,
+    arc = 5pt   % corners roundness
+}
+
+\newtcolorbox{boxC}{
+    colback = sub, % background color
+    boxrule = 0pt  % no borders
+}
+
+\newtcolorbox{boxD}{
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    toprule = 3pt, % top rule weight
+    bottomrule = 3pt % bottom rule weight
+}
+
+\newtcolorbox{boxE}{
+    enhanced, % for a fancier setting,
+    boxrule = 0pt, % clearing the default rule
+    borderline = {0.75pt}{0pt}{main}, % outer line
+    borderline = {0.75pt}{2pt}{sub} % inner line
+}
+
+\newtcolorbox{boxF}{
+    colback = sub,
+    enhanced,
+    boxrule = 1.5pt, 
+    colframe = white, % making the base for dash line
+    borderline = {1.5pt}{0pt}{main, dashed} % add "dashed" for dashed line
+}
+
+\newtcolorbox{boxG}{
+    enhanced,
+    boxrule = 0pt,
+    colback = sub,
+    borderline west = {1pt}{0pt}{main}, 
+    borderline west = {0.75pt}{2pt}{main}, 
+    borderline east = {1pt}{0pt}{main}, 
+    borderline east = {0.75pt}{2pt}{main}
+}
+
+\newtcolorbox{boxH}{
+    colback = ssub, 
+    colframe = gold, 
+    boxrule = 0pt, 
+    leftrule = 6pt % left rule weight
+}
+
+\newtcolorbox{boxHH}{
+    colback = ssub, 
+    colframe = gold, 
+    boxrule = 0pt, 
+    rightrule = 6pt % left rule weight
+}
+
+\newtcolorbox{boxI}{
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    toprule = 6pt % top rule weight
+}
+
+\newtcolorbox{boxJ}{
+    sharpish corners, % better drop shadow
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    toprule = 4.5pt, % top rule weight
+    enhanced,
+    fuzzy shadow = {0pt}{-2pt}{-0.5pt}{0.5pt}{black!35} % {xshift}{yshift}{offset}{step}{options} 
+}
+
+\newtcolorbox{boxK}{
+    sharpish corners, % better drop shadow
+    boxrule = 0pt,
+    toprule = 4.5pt, % top rule weight
+    enhanced,
+    fuzzy shadow = {0pt}{-2pt}{-0.5pt}{0.5pt}{black!35} % {xshift}{yshift}{offset}{step}{options} 
+}
+
+\newtcolorbox{boxL}{
+    fontupper = \color{main},
+    rounded corners,
+    arc = 6pt,
+    colback = sub, 
+    colframe = main!50, 
+    boxrule = 0pt, 
+    bottomrule = 4.5pt 
+}
+
+\newtcolorbox{boxM}{
+    fontupper = \color{white},
+    rounded corners,
+    arc = 6pt,
+    colback = main!80, 
+    colframe = main, 
+    boxrule = 0pt, 
+    bottomrule = 4.5pt,
+    enhanced,
+    fuzzy shadow = {0pt}{-3pt}{-0.5pt}{0.5pt}{black!35}
+}
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INTEGRATION BEE}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the mini-events integration bee, you will have {\bf 60 minutes} to solve {\bf 20 integrals}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be fully simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. Any indefinite integrals without a $+C$ will be marked wrong, and remember to fully simplify the final answers for definite integrals.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem you score correctly, you will be awarded {\bf 10 points}. For each problem left blank, you will be awarded {\bf 2 points}. For each problem solved incorrectly, you will be awarded {\bf 0 points}. Good luck!
+    
+    \medskip
+    
+    \item {\bf Remember to $+C$!}
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Integration Bee} \\[0.5em] \textcolor{silver}{SOLUTIONS}}}
+\end{center}
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+    
+    % Problem 1: King's Property
+    \item[1.] $ \displaystyle \int_0^{\pi/2} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos x}} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{\pi}{4}.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol We introduce a new lemma:
+    
+    \begin{boxH}
+    \textbf{King's Property}
+    
+For any continuous function $f$ on $[0, a]$,
+\[ \int_0^a f(x) \, dx = \int_0^a f(a-x) \, dx. \]
+\end{boxH}
+\begin{proof}
+Let $u = a - x$. Then $du = -dx$. When $x=0, u=a$; when $x=a, u=0$.
+\[ \int_0^a f(x) \, dx = \int_a^0 f(a-u) (-du) = \int_0^a f(a-u) \, du = \int_0^a f(a-x) \, dx .\]
+\end{proof}
+
+We now apply King's Property with $a = \pi/2$. We substitute $\displaystyle x \to \frac{\pi}{2} - x$. Note that $$\displaystyle \sin\left(\frac{\pi}{2}-x\right) = \cos x \quad \text{ and } \quad \cos\left(\frac{\pi}{2}-x\right) = \sin x.$$ Thus, it follows that 
+\[ I = \int_0^{\pi/2} \frac{\sqrt{\cos x}}{\sqrt{\cos x} + \sqrt{\sin x}} \, dx \]
+Adding the original integral and the transformed integral:
+\[ 2I = \int_0^{\pi/2} \frac{\sqrt{\sin x} + \sqrt{\cos x}}{\sqrt{\sin x} + \sqrt{\cos x}} \, dx = \int_0^{\pi/2} 1 \, dx = \frac{\pi}{2} \]
+Therefore,
+\[ I = \boxed{\frac{\pi}{4}.}\]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+
+    
+    % Problem 2: Classic indefinite
+    \item[2.] $ \displaystyle \int \sqrt{\tan x} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{1}{\sqrt{2}}\arctan(\sqrt{2}\tan x - 1) + \frac{1}{\sqrt{2}}\arctan(\sqrt{2}\tan x + 1) + C.}$ 
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let $u = \sqrt{\tan x}$, implying $u^2 = \tan x$ and $x = \arctan(u^2)$. Then $\displaystyle dx = \frac{2u}{1+u^4} \, du$.
+    \[ I = \int u \cdot \frac{2u}{1+u^4} \, du = \int \frac{2u^2}{1+u^4} \, du .\]
+    We decompose the numerator $2u^2 = (u^2+1) + (u^2-1)$:
+    \[ I = \int \frac{u^2+1}{u^4+1} \, du + \int \frac{u^2-1}{u^4+1} \, du = \int \frac{1 + \frac{1}{u^2}}{u^2 + \frac{1}{u^2}} \, du + \int \frac{1 - \frac{1}{u^2}}{u^2 + \frac{1}{u^2}} \, du .\]
+    Recognizing algebraic forms for substitution:
+    \[ u^2 + \frac{1}{u^2} = \left(u - \frac{1}{u}\right)^2 + 2 = \left(u + \frac{1}{u}\right)^2 - 2 .\]
+    For the first integral, let $\displaystyle w = u - \frac{1}{u}$; for the second, let $v = u + \frac{1}{u}$.
+    \[ I = \int \frac{dw}{w^2 + (\sqrt{2})^2} + \int \frac{dv}{v^2 - (\sqrt{2})^2} \]
+    \[ I = \frac{1}{\sqrt{2}}\arctan\left(\frac{u^2-1}{u\sqrt{2}}\right) + \frac{1}{2\sqrt{2}}\ln\left| \frac{u^2 - u\sqrt{2} + 1}{u^2 + u\sqrt{2} + 1} \right| + C .\]
+    (Note: The arctan form is equivalent to the boxed answer using arctan addition formulas).
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 3: Feynman's Trick (differentiation under integral)
+    \item[3.] $ \displaystyle \int_0^1 \frac{x-1}{\ln x} \, dx $
+    
+   \bigskip
+    \bigskip
+    
+    \ans $\boxed{\ln 2}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol We use differentiation under the integral sign (Feynman's Trick). Define:
+    \[ I(\alpha) = \int_0^1 \frac{x^\alpha - 1}{\ln x} \, dx \quad \text{for } \alpha \geq 0. \]
+    Differentiating with respect to $\alpha$:
+    \begin{align*} I'(\alpha) &= \int_0^1 \frac{\partial}{\partial \alpha} \left( \frac{x^\alpha - 1}{\ln x} \right) \, dx = \int_0^1 \frac{x^\alpha \ln x}{\ln x} \, dx \\& = \int_0^1 x^\alpha \, dx =  \left[ \frac{x^{\alpha+1}}{\alpha+1} \right]_0^1 \\&= \frac{1}{\alpha+1}.\end{align*}
+    Integrating back with respect to $\alpha$:
+    \[ I(\alpha) = \ln(\alpha+1) + C. \]
+    Since $\displaystyle I(0) = \int_0^1 0 \, dx = 0$, we have $C=0$. The original problem corresponds to $\alpha=1$:
+    \[ I(1) = \ln(1+1) = \boxed{\ln 2.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 4: Reverse Product Rule
+    \item[4.] $ \displaystyle \int x^x (1 + \ln x) \, dx $
+    
+   \bigskip
+    \bigskip
+    
+    \ans $\boxed{x^x + C.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Recall the derivative of $y = x^x$. Using logarithmic differentiation $\ln y = x \ln x$:
+    \[ \frac{y'}{y} = 1 \cdot \ln x + x \cdot \frac{1}{x} = \ln x + 1 \implies y' = x^x(1+\ln x) .\]
+    The integrand is exactly the derivative of $x^x$.
+    \[ \int \frac{d}{dx}(x^x) \, dx = \boxed{x^x + C} .\]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 5: Symmetry/Odd Functions
+    \item[5.] $ \displaystyle \int_{-20}^{20} (x^3 \cos x + \tan^5 x + 7) \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{280.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let $f(x) = x^3 \cos x + \tan^5 x$. We check for parity:
+    \[ f(-x) = (-x)^3 \cos(-x) + (\tan(-x))^5 = -x^3 \cos x + (-\tan x)^5 = -f(x). \]
+    Note that this is evident as $x^3$ is odd and $\tan x$ is odd.
+    
+    \medskip
+    
+    Since $f(x)$ is odd, its integral over $[-20, 20]$ is 0.
+    The integral simplifies to the constant term:
+    \[ \int_{-20}^{20} 7 \, dx = 7 \cdot [20 - (-20)] = 7(40) = \boxed{280.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 6: Gaussian Integral
+    \item[6.] $ \displaystyle \int_0^{\infty} e^{-x^2} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{\sqrt{\pi}}{2}.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let $\displaystyle I = \int_0^{\infty} e^{-x^2} \, dx$. Squaring the integral:
+    \[ I^2 = \int_0^{\infty} \int_0^{\infty} e^{-(x^2+y^2)} \, dx \, dy. \]
+    Switch to polar coordinates: $x = r \cos \theta, y = r \sin \theta, dx dy = r dr d\theta$.
+    \[ I^2 = \int_0^{\pi/2} d\theta \int_0^{\infty} e^{-r^2} r \, dr. \]
+    Let $u = r^2, du = 2r dr$:
+    \[ I^2 = \frac{\pi}{2} \int_0^{\infty} e^{-u} \frac{1}{2} \, du = \frac{\pi}{4} \Big[ -e^{-u} \Big]_0^{\infty} = \frac{\pi}{4}. \]
+    \[ I = \boxed{\frac{\sqrt{\pi}}{2}.}\]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 7: Algebraic manipulation
+    \item[7.] $ \displaystyle \int \frac{1}{1 + e^x} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{x - \ln(1+e^x) + C.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Multiply numerator and denominator by $e^{-x}$:
+    \[ \int \frac{e^{-x}}{e^{-x} + 1} \, dx. \]
+    Let $u = e^{-x} + 1$, then $du = -e^{-x} \, dx$:
+    \[ \int \frac{-du}{u} = -\ln(1+e^{-x}) + C = x - \ln(1+e^x) + C. \]
+    Thus, 
+    \[ I = \boxed{x - \ln(1+e^x) + C.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 8: Log-Sine Integral
+    \item[8.] $ \displaystyle \int_0^{\pi/2} \ln(\sin x) \, dx $
+    
+   \bigskip
+    \bigskip
+    
+    \ans $\boxed{-\frac{\pi}{2} \ln 2.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let $\displaystyle I = \int_0^{\pi/2} \ln(\sin x) \, dx$. By King's Property, $\displaystyle I = \int_0^{\pi/2} \ln(\cos x) \, dx$.
+    \begin{align*} 2I &= \int_0^{\pi/2} \ln(\sin x \cos x) \, dx = \int_0^{\pi/2} \ln\left(\frac{\sin 2x}{2}\right) \, dx \\ &=  \int_0^{\pi/2} \ln(\sin 2x) \, dx - \frac{\pi}{2} \ln 2.\end{align*}
+    Using $u=2x$, we find $\displaystyle \int_0^{\pi/2} \ln(\sin 2x) dx = I$.
+    \[ 2I = I - \frac{\pi}{2} \ln 2 \implies I = \boxed{-\frac{\pi}{2} \ln 2.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 9: Rationalizing substitution
+    \item[9.] $ \displaystyle \int \frac{dx}{\sqrt{x} + \sqrt[3]{x}} $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{2\sqrt{x} - 3\sqrt[3]{x} + 6\sqrt[6]{x} - 6\ln(\sqrt[6]{x}+1) + C.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let $x = u^6, dx = 6u^5 du$:
+    \[ \int \frac{6u^5}{u^3 + u^2} \, du = 6 \int \frac{u^3}{u+1} \, du = 6 \int \left( u^2 - u + 1 - \frac{1}{u+1} \right) \, du. \]
+    \[ I = 2u^3 - 3u^2 + 6u - 6\ln(u+1) + C = \boxed{2\sqrt{x} - 3\sqrt[3]{x} + 6\sqrt[6]{x} - 6\ln(\sqrt[6]{x}+1) + C.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 10: Symmetry removal of x
+    \item[10.] $ \displaystyle \int_0^{\pi} \frac{x \sin x}{1 + \cos^2 x} \, dx $
+    
+   \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{\pi^2}{4}.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let the given integral be $I$. We apply King's Property, substituting $x \to \pi - x$. Note that $$\sin(\pi - x) = \sin x \quad \text{ and } \quad \cos(\pi - x) = -\cos x,$$ which implies $\cos^2(\pi - x) = (-\cos x)^2 = \cos^2 x$. The integral becomes:
+    \begin{align*} I &= \int_0^{\pi} \frac{(\pi - x) \sin(\pi - x)}{1 + \cos^2(\pi - x)} \, dx = \int_0^{\pi} \frac{(\pi - x) \sin x}{1 + \cos^2 x} \, dx \\&= \int_0^{\pi} \frac{\pi \sin x}{1 + \cos^2 x} \, dx - \int_0^{\pi} \frac{x \sin x}{1 + \cos^2 x} \, dx \\ &= \pi \int_0^{\pi} \frac{\sin x}{1 + \cos^2 x} \, dx - I.\end{align*}
+
+     Adding $I$ to both sides yields:
+    \[ 2I = \pi \int_0^{\pi} \frac{\sin x}{1 + \cos^2 x} \, dx. \]
+    To evaluate this integral, we use the substitution $u = \cos x$, which gives $du = -\sin x \, dx$, or $-du = \sin x \, dx$. We also change the limits of integration: when $x = 0$, $u = \cos(0) = 1$; when $x = \pi$, $u = \cos(\pi) = -1$.
+    \begin{align*} 2I &= \pi \int_{1}^{-1} \frac{-du}{1 + u^2} = \pi \int_{-1}^{1} \frac{du}{1 + u^2}\\ &= \pi \Big[ \arctan u \Big]_{-1}^1 = \pi \Big( \arctan(1) - \arctan(-1) \Big) \\ &= \pi \left( \frac{\pi}{4} - \left( -\frac{\pi}{4} \right) \right) = \pi \left( \frac{\pi}{2} \right) = \frac{\pi^2}{2}.  \end{align*}
+    Dividing by 2, we find:
+    \[ I = \boxed{\frac{\pi^2}{4}.}\]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+        
+    % Problem 11: U-sub
+    \item[11.] $ \displaystyle \int e^{\sqrt{x}} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{2e^{\sqrt{x}}(\sqrt{x}-1) + C.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let $t = \sqrt{x}, dx = 2t dt$:
+    \[ \int 2t e^t \, dt = 2(te^t - e^t) + C = \boxed{2e^{\sqrt{x}}(\sqrt{x}-1) + C} \] by integration by parts.
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 12: Series/Beta function
+    \item[12.] $ \displaystyle \int_0^1 \ln(x) \ln(1-x) \, dx $
+    
+   \bigskip
+    \bigskip
+    
+    \ans $\boxed{2 - \frac{\pi^2}{6}.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol We expand $\ln(1-x)$ as the Taylor series $\displaystyle -\sum_{n=1}^{\infty} \frac{x^n}{n}$. Substituting this into the integral and swapping the order of integration and summation:
+\[ 
+\sum_{n=1}^{\infty} \frac{1}{n} \int_0^1 -x^n \ln x \, dx 
+\]
+Using integration by parts, $\displaystyle \int_0^1 -x^n \ln x \, dx = \frac{1}{(n+1)^2}$. This yields the sum:
+\[ 
+\sum_{n=1}^{\infty} \frac{1}{n(n+1)^2} 
+\]
+Using partial fraction decomposition, we rewrite the term as:
+\[ 
+\sum_{n=1}^{\infty} \left(\frac{1}{n} - \frac{1}{n+1} - \frac{1}{(n+1)^2}\right). 
+\]
+The first part is a telescoping sum $\displaystyle \sum (\frac{1}{n} - \frac{1}{n+1}) = 1$. The second part is the Basel series shifted by one index: $\displaystyle \sum_{n=1}^\infty \frac{1}{(n+1)^2} = \frac{\pi^2}{6} - 1$.
+\[ 
+I = 1 - \left(\frac{\pi^2}{6} - 1\right) = \boxed{2 - \frac{\pi^2}{6}.}
+\]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 13: Slightly easier variation involving substitution and factoring
+    \item[13.] $ \displaystyle \int \frac{x}{x^4 + x^2 + 1} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{1}{\sqrt{3}} \arctan\left(\frac{2x^2+1}{\sqrt{3}}\right) + C.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol We begin by applying the substitution $u = x^2$, which implies $du = 2x \, dx$.The integral transforms as follows:
+    \[ \frac{1}{2} \int \frac{1}{u^2 + u + 1} \, du. \]
+    To evaluate this, we complete the square for the quadratic expression in the denominator:
+    \[ u^2 + u + 1 = \left(u + \frac{1}{2}\right)^2 + \frac{3}{4}. \]
+    Substituting this back into the integral, we get:
+    \[ \frac{1}{2} \int \frac{du}{\left(u + \frac{1}{2}\right)^2 + \left(\frac{\sqrt{3}}{2}\right)^2}. \]
+    Using the standard integral formula $\displaystyle \int \frac{dt}{t^2 + a^2} = \frac{1}{a} \arctan\left(\frac{t}{a}\right) + C$, where $\displaystyle t = u + \frac{1}{2}$ and $\displaystyle a = \frac{\sqrt{3}}{2}$:
+    \[ \frac{1}{2} \cdot \frac{1}{\frac{\sqrt{3}}{2}} \arctan\left(\frac{u + \frac{1}{2}}{\frac{\sqrt{3}}{2}}\right) + C = \frac{1}{\sqrt{3}} \arctan\left(\frac{2u + 1}{\sqrt{3}}\right) + C. \]
+    Finally, replacing $u$ with $x^2$:
+    \[ I = \boxed{\frac{1}{\sqrt{3}} \arctan\left(\frac{2x^2+1}{\sqrt{3}}\right) + C.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+        
+    % Problem 14: Dirichlet Integral
+    \item[14.] $ \displaystyle \int_0^{\infty} \frac{\sin x}{x} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{\pi}{2}.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol We define a parametric integral $I(\alpha)$ for $\alpha \geq 0$ such that:
+    \[ I(\alpha) = \int_0^{\infty} e^{-\alpha x} \frac{\sin x}{x} \, dx. \]
+    To evaluate this, we use Leibniz's Rule for differentiating under the integral sign:
+    \begin{align*} I'(\alpha)&= \frac{d}{d\alpha} \int_0^{\infty} e^{-\alpha x} \frac{\sin x}{x} \, dx = \int_0^{\infty} \frac{\partial}{\partial \alpha} \left( e^{-\alpha x} \right) \frac{\sin x}{x} \, dx\\&=\int_0^{\infty} -x e^{-\alpha x} \frac{\sin x}{x} \, dx \\&= -\int_0^{\infty} e^{-\alpha x} \sin x \, dx. \end{align*}
+    The resulting integral can be evaluated via integration by parts:
+    \[ \int_0^{\infty} e^{-\alpha x} \sin x \, dx = \left[ \frac{-e^{-\alpha x}(\alpha \sin x + \cos x)}{\alpha^2 + 1} \right]_0^{\infty} = 0 - \left( \frac{-1}{\alpha^2 + 1} \right) = \frac{1}{1 + \alpha^2}. \]
+    Thus, we have the differential equation $\displaystyle I'(\alpha) = -\frac{1}{1 + \alpha^2}$. Integrating with respect to $\alpha$ yields:
+    \[ I(\alpha) = -\int \frac{1}{1 + \alpha^2} \, d\alpha = -\arctan \alpha + C. \]
+    To determine the constant $C$, we examine the limit as $\alpha \to \infty$:
+    \[ \lim_{\alpha \to \infty} I(\alpha) = \lim_{\alpha \to \infty} \int_0^{\infty} e^{-\alpha x} \frac{\sin x}{x} \, dx = 0. \]
+    Substituting this limit into our expression for $I(\alpha)$:
+    \[ 0 = -\arctan(\infty) + C \implies 0 = -\frac{\pi}{2} + C \implies C = \frac{\pi}{2}. \]
+    Therefore, $\displaystyle I(\alpha) = \frac{\pi}{2} - \arctan \alpha$. The original integral is equivalent to $I(0)$:
+    \[ I(0) = \frac{\pi}{2} - \arctan(0) = \boxed{\frac{\pi}{2}.}\]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 15: IBP on Arcsinh
+    % Problem 15
+    \item[15.] $ \displaystyle \int \frac{dx}{x\sqrt{x^6 + 1}} $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{1}{6} \ln \left| \frac{\sqrt{x^6+1}-1}{\sqrt{x^6+1}+1} \right| + C.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol We begin by using the substitution $u = \sqrt{x^6+1}$. Squaring both sides gives $u^2 = x^6+1$, which implies $x^6 = u^2 - 1$.
+    Differentiating both sides of $u^2 = x^6+1$ with respect to $x$:
+    \[ 2u \, du = 6x^5 \, dx \implies dx = \frac{u}{3x^5} \, du. \]
+    Substituting these into the original integral, we have:
+    \[ \int \frac{1}{x \cdot u} \cdot \frac{u}{3x^5} \, du = \frac{1}{3} \int \frac{1}{x^6} \, du. \]
+    Since we found that $x^6 = u^2 - 1$, the integral becomes:
+    \[ \frac{1}{3} \int \frac{1}{u^2 - 1} \, du. \]
+    To evaluate this, we use partial fraction decomposition on the integrand:
+    \[ \frac{1}{(u-1)(u+1)} = \frac{A}{u-1} + \frac{B}{u+1}. \]
+    Multiplying by the common denominator gives $1 = A(u+1) + B(u-1)$. Setting $u=1$ gives $A=1/2$, and setting $u=-1$ gives $B=-1/2$. Thus:
+    \[ \frac{1}{3} \int \left( \frac{1/2}{u-1} - \frac{1/2}{u+1} \right) \, du = \frac{1}{6} \left( \int \frac{du}{u-1} - \int \frac{du}{u+1} \right). \]
+    Integrating yields:
+    \[ \frac{1}{6} \left( \ln|u-1| - \ln|u+1| \right) + C = \frac{1}{6} \ln \left| \frac{u-1}{u+1} \right| + C. \]
+    Finally, substituting back $u = \sqrt{x^6+1}$ gives the final result:
+    \[ I = \boxed{\frac{1}{6} \ln \left| \frac{\sqrt{x^6+1}-1}{\sqrt{x^6+1}+1} \right| + C.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 16: Inverse Function Symmetry
+       \item[16.] $ \displaystyle \int_0^1 \left( \sqrt[3]{1-x^7} - \sqrt[7]{1-x^3} \right) \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{0.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let $f(x) = \sqrt[3]{1-x^7}$. We observe that this function is strictly decreasing on the interval $[0, 1]$, with $f(0) = 1$ and $f(1) = 0$. 
+    To find the inverse function $f^{-1}(y)$, we set $y = \sqrt[3]{1-x^7}$:
+    \[ y^3 = 1 - x^7 \implies x^7 = 1 - y^3 \implies x = \sqrt[7]{1-y^3}. \]
+    Thus, $f^{-1}(x) = \sqrt[7]{1-x^3}$.
+    We apply the fundamental property relating the integral of a function and its inverse:
+    \[ \int_a^b f(x) \, dx + \int_{f(a)}^{f(b)} f^{-1}(y) \, dy = b f(b) - a f(a). \]
+    Substituting our specific values $a=0$ and $b=1$:
+    \[ \int_0^1 \sqrt[3]{1-x^7} \, dx + \int_{f(0)}^{f(1)} \sqrt[7]{1-y^3} \, dy = (1)f(1) - (0)f(0). \]
+    Since $f(1) = 0$ and $f(0) = 1$, the right side becomes $0 - 0 = 0$. 
+    For the second integral on the left side, the limits are from $f(0)=1$ to $f(1)=0$:
+    \[ \int_0^1 \sqrt[3]{1-x^7} \, dx + \int_1^0 \sqrt[7]{1-y^3} \, dy = 0. \]
+    Using the property $\displaystyle \int_1^0 g(y) dy = -\int_0^1 g(y) dy$, we rewrite the equation:
+    \[ \int_0^1 \sqrt[3]{1-x^7} \, dx - \int_0^1 \sqrt[7]{1-y^3} \, dy = 0. \]
+    This expression is exactly the original integral. Therefore,
+    \[ I = \boxed{0.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip    
+    
+    % Problem 17: Trig Powers
+    \item[17.] $ \displaystyle \int \sec^5 x \tan^3 x \, dx $
+    
+   \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{1}{7}\sec^7 x - \frac{1}{5}\sec^5 x + C.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol To evaluate this integral, we observe that the power of $\tan x$ is odd. This suggests that we can reserve a factor of $\sec x \tan x$ to serve as the differential $du$ for the substitution $u = \sec x$. 
+    We rewrite the integrand as follows:
+    \[ \int \sec^4 x \cdot \tan^2 x \cdot (\sec x \tan x) \, dx. \]
+    Next, we use the trigonometric identity $\tan^2 x = \sec^2 x - 1$ to express the remaining tangent terms in terms of secant:
+    \[ \int \sec^4 x \cdot (\sec^2 x - 1) \cdot (\sec x \tan x) \, dx. \]
+    Now, we apply the substitution $u = \sec x$. Differentiating both sides gives $du = \sec x \tan x \, dx$. Substituting these into the integral, we get:
+    \[ \int u^4 (u^2 - 1) \, du. \]
+    Distributing the $u^4$ term across the parentheses:
+    \[ \int (u^6 - u^4) \, du. \]
+    We now integrate term-by-step using the power rule $\displaystyle \int u^n du = \frac{u^{n+1}}{n+1}$:
+    \[ \frac{u^7}{7} - \frac{u^5}{5} + C. \]
+    Finally, we substitute $u = \sec x$ back into the expression to obtain the final answer:
+    \[ I = \boxed{\frac{1}{7}\sec^7 x - \frac{1}{5}\sec^5 x + C.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 18: Serret's Integral
+    \item[18.] $ \displaystyle \int_0^{\pi/4} \ln(1 + \tan x) \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{\pi}{8} \ln 2.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol Let the given integral be $I$. We use King's Property, which states that $\displaystyle \int_a^b f(x) \, dx = \int_a^b f(a + b - x) \, dx$. For this integral, $a = 0$ and $b = \pi/4$, so we substitute $x$ with $\displaystyle \frac{\pi}{4} - x$:
+    \[ I = \int_0^{\pi/4} \ln\left(1 + \tan\left(\frac{\pi}{4} - x\right)\right) \, dx. \]
+    Next, we apply the angle subtraction formula for tangent, $\displaystyle \tan(A - B) = \frac{\tan A - \tan B}{1 + \tan A \tan B}$. Since $\displaystyle\tan\left(\frac{\pi}{4}\right) = 1$, we have:
+    \[ \tan\left(\frac{\pi}{4} - x\right) = \frac{1 - \tan x}{1 + \tan x}. \]
+    Substituting this back into the integrand:
+    \[ I = \int_0^{\pi/4} \ln\left(1 + \frac{1 - \tan x}{1 + \tan x}\right) \, dx. \]
+    We simplify the expression inside the natural logarithm by finding a common denominator:
+    \[ 1 + \frac{1 - \tan x}{1 + \tan x} = \frac{(1 + \tan x) + (1 - \tan x)}{1 + \tan x} = \frac{2}{1 + \tan x}. \]
+    The integral now becomes:
+    \[ I = \int_0^{\pi/4} \ln\left(\frac{2}{1 + \tan x}\right) \, dx. \]
+    Using the logarithmic property $\displaystyle \ln\left(\frac{a}{b}\right) = \ln a - \ln b$, we can split the integral:
+    \[ I = \int_0^{\pi/4} \left( \ln 2 - \ln(1 + \tan x) \right) \, dx. \]
+    Distributing the integral over the terms:
+    \[ I = \int_0^{\pi/4} \ln 2 \, dx - \int_0^{\pi/4} \ln(1 + \tan x) \, dx. \]
+    Notice that the second integral is exactly our original integral $I$. Therefore:
+    \[ I = \int_0^{\pi/4} \ln 2 \, dx - I. \]
+    Adding $I$ to both sides yields:
+    \[ 2I = \frac{\pi}{4} \ln 2. \]
+    Finally, dividing by 2 gives the result:
+    \[ I = \boxed{\frac{\pi}{8} \ln 2.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 19: Inverse Trig Sub
+    \item[19.] $ \displaystyle \int \frac{1}{\sqrt{e^{2x} - 1}} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\arctan(\sqrt{e^{2x}-1}) + C.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol We begin by using a substitution to simplify the radicand. Let $u = \sqrt{e^{2x} - 1}$. 
+    Squaring both sides to eliminate the square root gives:
+    \[ u^2 = e^{2x} - 1 \implies e^{2x} = u^2 + 1. \]
+    Taking the natural logarithm of both sides:
+    \[ 2x = \ln(u^2 + 1) \implies x = \frac{1}{2}\ln(u^2 + 1). \]
+    Now, we differentiate $x$ with respect to $u$ to find $dx$:
+    \[ dx = \frac{1}{2} \cdot \frac{1}{u^2 + 1} \cdot (2u) \, du = \frac{u}{u^2 + 1} \, du. \]
+    Substitute $u$ and $dx$ back into the original integral:
+    \[ \int \frac{1}{u} \cdot \left( \frac{u}{u^2 + 1} \right) \, du. \]
+    The $u$ terms in the numerator and denominator cancel out, leaving:
+    \[ \int \frac{1}{u^2 + 1} \, du=\arctan(u) + C. \]
+    Finally, we substitute back the original expression for $u$:
+    \[ I = \boxed{\arctan(\sqrt{e^{2x}-1}) + C.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    % Problem 20: The "Boss" (Putnam 2005 A5 variation)
+    \item [20.]$ \displaystyle \int_0^1 \frac{\ln(1+x)}{1+x^2} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\frac{\pi}{8} \ln 2.}$
+    
+    \bigskip
+    \bigskip
+    
+    \sol To simplify the denominator $1+x^2$, we use the trigonometric substitution $x = \tan \theta$. 
+    Differentiating both sides gives $dx = \sec^2 \theta \, d\theta$. 
+    Next, we determine the new limits of integration for $\theta$:
+    \begin{itemize}
+        \item When $x = 0$, $\tan \theta = 0 \implies \theta = 0$.
+        \item When $x = 1$, $\tan \theta = 1 \implies \theta = \displaystyle \frac{\pi}{4}$.
+    \end{itemize}
+    Substituting these into the integral:
+    \[ \int_0^{\pi/4} \frac{\ln(1 + \tan \theta)}{1 + \tan^2 \theta} \cdot \sec^2 \theta \, d\theta. \]
+    Using the identity $1 + \tan^2 \theta = \sec^2 \theta$, the denominator and the differential term cancel each other out:
+    \[ \int_0^{\pi/4} \frac{\ln(1 + \tan \theta)}{\sec^2 \theta} \cdot \sec^2 \theta \, d\theta = \int_0^{\pi/4} \ln(1 + \tan \theta) \, d\theta = \boxed{\frac{\pi}{8} \ln 2.} \]
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+
+\end{enumerate}
+
+%A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+
+% Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+
+%Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2
+
+
+\end{document}

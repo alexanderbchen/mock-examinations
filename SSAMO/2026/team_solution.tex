@@ -1,0 +1,509 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{mdframed}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\begin{document}
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \\ \textcolor[rgb]{128,128,128}{TEAM ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the team round, teams will have {\bf 30 minutes} to solve {\bf 10 short-answer questions}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. This round may be competed by a team, and students may collaborate with other teammates, but not other teams. Different teams will be asked separated, and two different testing sites on campus will be offered to students for more space.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored. 
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem a team score correctly, the team will be awarded 
+    \[
+\left\lfloor
+\frac{\pi}{e}\!\left(
+e^{\frac{n}{e^{\,e/\pi}}}
+\cdot \frac{\pi}{\ln\!\bigl(N + \tfrac{\pi e}{n}\bigr)}
++ \max\!\left( 10 + \left\lfloor 20\sin\!\left(\frac{\pi n}{40}\right) \right\rfloor ,\, 25 \right)
+- \frac{\,n! \bmod 7\,}{\sqrt{N}}
+\right)
+\right\rfloor
+\]
+points, where $n$ denotes the problem number and $N$ is the number of teams that solve the problem correctly. There is no penalty for guessing.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{1.25cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Team Round} \\[0.5em] \textcolor{silver}{SOLUTIONS}}}
+\end{center}
+
+\vspace{1.25cm}
+
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your team name, individual names, and ID numbers on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+    	\item[1.] A large rectangle is divided into four smaller rectangles by two lines parallel to its sides. Three of the smaller rectangles have areas 12, 18, and 30, and the rectangle with area 30 does not share a side with the rectangle of area 12. What is the area of the fourth small rectangle? %20
+	
+	\bigskip
+	
+	\ans \boxed{20.}
+	
+	\bigskip
+	
+	\sol This is a ratio/prime factorization problem:
+	
+	\begin{center}
+		\includegraphics[scale=1]{p1_team}
+	\end{center}
+	We prime factorize each area of the rectangle:
+	\[
+	\begin{aligned}
+		12 &= 2^2 \cdot 3, \qquad &&18 = 2 \cdot 3^2,\\
+		x, &\hspace{0.25cm}  &&30 = 2 \cdot 3 \cdot 5.
+	\end{aligned}
+	\]
+	Note that $\text{gcd}(12,18)=2 \cdot 3 = 6$ and $\text{gcd}(18,30) = 2 \cdot 3 = 6$. Since $18=3 \cdot 6$, either 12 and 18 share 3 or 30 and 18 share 3. Either way,
+	\[
+		x = \frac{12 \cdot 30}{6 \cdot 3} = \boxed{20.}
+	\]\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[2.] What is the largest prime factor of $2025+67$?
+	
+	\bigskip
+	
+	\ans $\boxed{523.}$
+	
+	\bigskip
+	
+	\sol Compute $2025 + 67 = 2092$. Factorize:
+    \[
+    2092 = 2 \times 1046 = 2^2 \times 523.
+    \]
+    We check if $523$ is prime. Since $\sqrt{523} < 23$, test divisibility by primes 
+    \[2, 3, 5, 7, 11, 13, 17, 19, 23,
+    \] none of which divided $523$. Thus, $\boxed{523}$ is the largest prime divisor.\hfill$\blacksquare$
+	
+		
+	\bigskip
+	\bigskip
+	
+	\item[3.] A weighted coin comes up heads with probability $\displaystyle\frac{2}{3}$ and tails with probability $\displaystyle\frac{1}{3}$. The coin is flipped 5 times. What is the probability that the total number of heads is strictly greater than the total number of tails? %64/81
+	
+	\bigskip
+	
+	\ans $\boxed{\frac{64}{81}.}$
+	
+	\bigskip
+	
+	\sol We want more heads than tails, so with five flips we need \(3,4,\) or \(5\) heads.  
+Write probabilities using the numerator \(2^k 1^{5-k}\) and denominator \(3^5 = 243\).
+
+\[
+P(5H) = \binom{5}{5} 2^5 = 32,
+\qquad
+P(4H) = \binom{5}{4} 2^4 = 80,
+\qquad
+P(3H) = \binom{5}{3} 2^3 = 80.
+\]
+Thus, the probability is
+\[
+\frac{32 + 80 + 80}{243} = \frac{192}{243}=\boxed{\frac{64}{81}.}
+\]\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[4.] Let $ABC$ be a triangle with side lengths $AB=13, BC=14, AC=15$. A semicircle is inscribed in the triangle such that its diameter lies on side $BC$, and the arc is tangent to sides $AB$ and $AC$. Find the radius of this semicircle. %6
+	
+	\bigskip
+	
+	\ans \boxed{6.}
+	
+	\bigskip
+	
+	\sol Let the semicircle have radius \(r\) and center \(O\) on \(BC\):
+	\begin{center}
+		\includegraphics[scale=1]{p4_team}
+	\end{center}
+Let the arc be tangent to \(AB\) and \(AC\) at \(D\) and \(E\), respectively; then \(OD=OE=r\) and \(OD\perp AB,\; OE\perp AC\).  
+Since \(O\) lies on \(BC\), the triangle \(ABC\) is the union of triangles \(ABO\) and \(ACO\). Hence
+\[
+[ABC]=[ABO]+[ACO]
+= \frac12\cdot AB\cdot r+\frac12\cdot AC\cdot r
+=\frac{(AB+AC)r}{2}.
+\]
+Here \(AB=13,\;AC=15\), so \(\displaystyle [ABC]=\frac{28r}{2}=14r\).  
+By Heron's Formula, \(s=\dfrac{13+14+15}{2}=21\) and
+\[
+[ABC]=\sqrt{21\cdot8\cdot7\cdot6}=\sqrt{7056}=84.
+\]
+Thus \(84=14r\), so \(r=\boxed{6.}\)\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[5.] In trapezoid $ABCD$, $AB$ is parallel to $CD$, $AB = 10$, and $CD = 25$. Point $P$ lies on side $DA$ and point $Q$ lies on side $BC$ such that the segment $PQ$ is parallel to the bases and divides the trapezoid into two smaller trapezoids of equal area. Find the length of $PQ$. %5sqrt(58)/2
+	
+	\bigskip
+	
+	\ans $\boxed{\displaystyle \frac{5\sqrt{58}}{2}.}$
+	
+	\bigskip
+	
+	\sol Let trapezoid \(ABCD\) have bases \(AB = b_1 = 10\) and \(CD = b_2 = 25\), and height \(h\).  
+The total area is
+\[
+A = \frac{1}{2}(b_1 + b_2)h = \frac{1}{2}(10+25)h = \frac{35}{2}h:
+\]
+\begin{center}
+\includegraphics[scale=1.1]{p5_team}
+\end{center}
+The segment \(PQ \parallel AB, CD\) divides the trapezoid into two equal areas. Let \(PQ = m\) and let its distance from \(AB\) be \(x\). Then the height of the top trapezoid is \(x\), and its area is
+\[
+A_{\text{top}} = \frac{1}{2}(b_1 + m)x.
+\]
+Since \(\displaystyle A_{\text{top}} = \frac{1}{2}A = \frac{35}{4}h\), we have
+\[
+\frac{1}{2}(b_1 + m)x = \frac{35}{4}h \implies (b_1 + m)x = \frac{35}{2}h.
+\]
+By similar triangles (the top small trapezoid forms a triangle with top base \(AB\) and extended side to \(CD\)), the linear scaling gives
+\[
+\frac{m - b_1}{b_2 - b_1} = \frac{x}{h} \implies x = \frac{h(m-b_1)}{b_2 - b_1}.
+\]
+Substitute \(x\) into the area equation:
+\[
+(b_1 + m)\frac{h(m-b_1)}{b_2 - b_1} = \frac{35}{2}h \implies (b_1 + m)(m - b_1) = \frac{35}{2}(b_2 - b_1).
+\]
+
+Simplify as a difference of squares:
+\begin{align*}
+m &= \sqrt{b_1^2+ \frac{35}{2}(25 - 10)} = \sqrt{100+\frac{35}{2} \cdot 15} \\
+&= \sqrt{100 + \frac{525}{2}} = \sqrt{\frac{725}{2}} = \boxed{\frac{5\sqrt{58}}{2}.}
+\end{align*}\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[6.] Let $N = 100!$. When $N$ is written in base 12, let $k$ be the number of trailing zeros. What is $k$? %48
+	
+	\bigskip
+	
+	\ans \boxed{48.}
+	
+	\bigskip
+	\bigskip
+	
+	\sol Let $N = 100!$ and we want the number of trailing zeros in base 12.  
+Since $12 = 2^2 \cdot 3$, we need the largest $k$ such that $12^k \mid 100!$.  
+
+Use the formula that
+\[
+v_p(n!) = \sum_{i=1}^{\infty} \left\lfloor \frac{n}{p^i} \right\rfloor.
+\]
+
+For 2:
+\begin{align*}
+v_2(100!) &= \left\lfloor \frac{100}{2} \right\rfloor + \left\lfloor \frac{100}{4} \right\rfloor + \left\lfloor \frac{100}{8} \right\rfloor+\left\lfloor \frac{100}{16} \right\rfloor + \left\lfloor \frac{100}{32} \right\rfloor + \left\lfloor \frac{100}{64} \right\rfloor \\ &= 50 + 25 + 12 + 6 + 3 + 1 \\ &= 97.
+\end{align*}
+
+For 3:
+\begin{align*}
+v_3(100!) &= \left\lfloor \frac{100}{3} \right\rfloor + \left\lfloor \frac{100}{9} \right\rfloor + \left\lfloor \frac{100}{27} \right\rfloor + \left\lfloor \frac{100}{81} \right\rfloor \\
+&= 33 + 11 + 3 + 1 \\
+&= 48.
+\end{align*}
+
+Each trailing zero in base 12 requires $2$ twos and $1$ three.  
+Number of zeros is 
+\[
+k = \min\left(\left\lfloor \frac{v_2(100!)}{2} \right\rfloor,\, v_3(100!)\right) = \min\left(\left\lfloor \frac{97}{2} \right\rfloor,\, 48\right) = \min(48,48) = \boxed{48.}
+\]\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[7.] Find the remainder when $2026^{67}+67^{2026}$ is divided by 2027.
+	
+	\bigskip
+	
+	\ans $\boxed{0.}$
+	
+	\bigskip
+	
+	\sol We evaluate the expression modulo 2027 by considering each term separately:
+	
+	\bigskip
+	
+	\begin{itemize}
+		\item For the first term, we observe that $$2026 \equiv -1 \pmod{2027}.$$ 
+		Therefore, $$2026^{67} \equiv (-1)^{67} \pmod{2027} = -1 \pmod{2027}.$$
+		
+		\bigskip
+		
+		\item For the second term, we first verify if 2027 is a prime number. Since $\sqrt{2027} \approx 45.02$ and 2027 is not divisible by any prime numbers up to 43 (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43), we conclude that 2027 is prime.
+		
+		\medskip
+		
+		Applying \textbf{Fermat's Little Theorem}, which states that if $p$ is prime and $\gcd(a, p) = 1$, then $a^{p-1} \equiv 1 \pmod{p}$:
+		
+		\medskip
+		
+		For $a = 67$ and $p = 2027$, we have $67^{2027-1} = 67^{2026} \equiv 1 \pmod{2027}$.
+	\end{itemize}
+	Combining these results, we get:
+	\[ 2026^{67} + 67^{2026} \equiv -1 + 1 \equiv \boxed{0} \pmod{2027}. \]\hfill$\blacksquare$
+		
+	\bigskip
+	\bigskip
+	
+	\item[8.] Steven the scorpion starts at the origin $(0,0)$ on a coordinate plane. In each step, Steven moves one unit right or one unit up. However, Steven is deathly afraid of the numbers 2 and 3, and he cannot pass through the square region defined by $2 \le x \le 3$ and $2 \le y \le 3$. How many valid paths can Steven the scorpion take from $(0,0)$ to $(5,5)$?
+	
+	\bigskip
+	
+	\ans \boxed{52.}
+	
+	\bigskip
+	
+	\sol Since the scorpion moves only right and up, it visits only lattice points. Thus, avoiding the closed square
+\[
+2 \le x \le 3,\qquad 2 \le y \le 3
+\]
+is equivalent to forbidding the four lattice points
+\[
+A=(2,2),\quad B=(2,3),\quad C=(3,2),\quad D=(3,3):
+\]
+\begin{center}
+	\includegraphics[scale=1.5]{p2_team}
+\end{center}
+The total number of monotone paths from $(0,0)$ to $(5,5)$ is
+\[
+\binom{10}{5} = 252.
+\]
+We count the paths that pass through at least one forbidden point and subtract from $252$.
+For a point $(i,j)$, the number of monotone paths from $(0,0)$ to $(i,j)$ is 
+$\displaystyle \binom{i+j}{i}$, and from $(i,j)$ to $(5,5)$ is $\displaystyle \binom{(5-i)+(5-j)}{5-i}$. 
+Thus paths through $(i,j)$ are counted by the product of those two binomial coefficients.
+
+\medskip
+\noindent
+\textbf{Paths through a single forbidden point:}
+\[
+\begin{aligned}
+\#(\text{through }A) &= \binom{4}{2}\binom{6}{3}=6\cdot20=120,\\[2pt]
+\#(\text{through }B) &= \binom{5}{2}\binom{5}{3}=10\cdot10=100,\\[2pt]
+\#(\text{through }C) &= \binom{5}{3}\binom{5}{2}=10\cdot10=100,\\[2pt]
+\#(\text{through }D) &= \binom{6}{3}\binom{4}{2}=20\cdot6=120.
+\end{aligned}
+\]
+Total single counts:
+\[
+120+100+100+120 = 440.
+\]
+
+\medskip
+\noindent
+\textbf{Pair intersections:}  
+A path can only pass through two forbidden points if they occur in increasing order by $x$ and $y$. 
+The feasible ordered pairs and their counts are:
+\[
+\begin{aligned}
+A \to B &: 6 \cdot 1 \cdot 10 = 60, \qquad
+A \to C &: 6 \cdot 1 \cdot 10 = 60,\\
+A \to D &: 6 \cdot 2 \cdot 6 = 72, \qquad \hspace{0.15cm}
+B \to D &: 10 \cdot 1 \cdot 6 = 60,\\
+C \to D &: 10 \cdot 1 \cdot 6 = 60.
+\end{aligned}
+\]
+Total pair counts:
+\[
+60+60+72+60+60 = 312.
+\]
+
+\medskip
+\noindent
+\textbf{Triple intersections:}  
+The only possible triples are $A \to B \to D$ and $A \to C \to D$. Each counts
+\[
+6 \cdot 1 \cdot 1 \cdot 6 = 36,
+\]
+so total triple intersections:
+\[
+36 + 36 = 72.
+\]
+
+\medskip
+\noindent
+\textbf{Quadruple intersections:}  
+No path can visit all four points (since $B$ and $C$ are incomparable), so the count is $0$.
+
+\medskip
+\noindent
+\textbf{Principle of inclusion--exclusion:}
+\[
+\#(\text{blocked paths}) = 440 - 312 + 72 = 200.
+\]
+Thus the number of valid paths is
+\[
+252 - 200 = \boxed{52.}
+\]\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[9.] Let $\triangle ABC$ be an equilateral triangle with side length $14\sqrt{3}$. Let $P$ be a point on side $BC$ such that $BP = 5\sqrt{3}$. Let $Q$ be the point such that the line segment $AB$ is the perpendicular bisector of the segment $PQ$. Let $R$ be the point such that the line segment $AC$ is the perpendicular bisector of the segment $PR$. Find the area of $\triangle AQR$.
+	
+	\begin{center}
+        \includegraphics[scale=0.8]{p13b.pdf}
+    \end{center}
+	
+	\bigskip
+
+\ans $\boxed{\frac{453\sqrt{3}}{4}.}$
+
+\bigskip
+
+\sol 
+Since $AB$ is the perpendicular bisector of $PQ$, $Q$ is the reflection of $P$ across the line $AB$. Similarly, $R$ is the reflection of $P$ across the line $AC$. 
+
+\medskip
+
+By the properties of reflection:
+
+\medskip
+
+\begin{itemize}
+	\item $AQ = AP$ and $AR = AP$. Thus, $\triangle AQR$ is an isosceles triangle with $AQ = AR$.
+	
+	\medskip
+	
+	\item Let $\angle PAB = \alpha$ and $\angle PAC = \beta$. Then $\angle QAB = \alpha$ and $\angle RAC = \beta$. 
+	
+	\medskip
+	
+	\item The angle $\angle QAR = \angle QAB + \angle BAC + \angle CAR = \alpha + 60^\circ + \beta$.
+	
+	\medskip
+	
+	\item Since $P$ lies on $BC$, $\angle BAC = \alpha + \beta = 60^\circ$. Therefore, $\angle QAR = 60^\circ + 60^\circ = 120^\circ$.
+\end{itemize}
+
+To find the length $AP$, we apply the \textbf{Law of Cosines} in $\triangle ABP$. Given $AB = 14\sqrt{3}$, $BP = 5\sqrt{3}$, and $\angle B = 60^\circ$:
+\begin{align*} AP^2 &= AB^2 + BP^2 - 2(AB)(BP)\cos 60^\circ \\
+&= (14\sqrt{3})^2 + (5\sqrt{3})^2 - 2(14\sqrt{3})(5\sqrt{3})\left(\frac{1}{2}\right) \\
+&= 588 + 75 - 210 = 453. \end{align*}
+
+The area of $\triangle AQR$ is given by:
+\begin{align*} \text{Area} &= \frac{1}{2}(AQ)(AR)\sin(\angle QAR) = \frac{1}{2}(AP^2)\sin 120^\circ \\
+&= \frac{1}{2}(453)\left(\frac{\sqrt{3}}{2}\right)\\ &= \boxed{\frac{453\sqrt{3}}{4}.} \end{align*}\hfill$\blacksquare$
+
+\bigskip\bigskip\bigskip
+
+\item[10.] Let $a$ and $b$ be the distinct real roots of the equation $x^2 - 6x + 4 = 0$. Compute the value of$$\frac{a}{b^2} + \frac{b}{a^2}.$$ %9
+	
+	\bigskip
+	
+	\ans \boxed{9.}
+	
+	\bigskip
+	
+	\sol By Vieta's formulas, $a+b=6$ and $ab=4$.
+    \[ \frac{a}{b^2} + \frac{b}{a^2} = \frac{a^3 + b^3}{a^2 b^2} = \frac{(a+b)^3 - 3ab(a+b)}{(ab)^2}. \]
+    Substitute the values:
+    \[ \frac{6^3 - 3(4)(6)}{4^2} = \frac{216 - 72}{16} = \frac{144}{16} = \boxed{9.} \]
+	
+	\bigskip
+	\bigskip
+
+
+\end{enumerate}
+
+
+%The ``digit-product'' of a positive integer is the product of its digits. For example, the digit-product of $25$ is $2 \times 5 = 10$. How many positive integers less than 1,000 have a digit-product equal to 0?
+
+
+\end{document}

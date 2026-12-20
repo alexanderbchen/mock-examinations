@@ -1,0 +1,903 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+%\usepackage{mdframed}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+%\newtheorem{theo}{Theorem}
+%\newtheorem{cor}[theo]{Corollary}
+%\newtheorem{lem}[theo]{Lemma}
+%\newtheorem{prop}[theo]{Proposition}
+%\newtheorem{definition}{Definition}
+%\newtheorem{claim}[theo]{Claim}
+%\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+\definecolor{earthgreen}{RGB}{34,139,34}
+\definecolor{darkblue}{RGB}{0,0,139}
+\definecolor{skyblue}{RGB}{135, 206, 235}
+\definecolor{royalblue}{RGB}{65, 105, 225}
+\definecolor{tred}{RGB}{255,0,0}
+
+\numberwithin{equation}{section}
+
+\newcounter{proj}[section]
+\setcounter{proj}{1}
+
+\newcounter{sec}[section]
+\setcounter{sec}{2}
+
+
+\usepackage[framemethod=TikZ]{mdframed}
+%% the following is commaon for all examples in mdframed manual
+\mdfsetup{skipabove=0.5cm,skipbelow=0.4cm}
+%%% upto here
+\newcounter{theo}[section]
+\newenvironment{theo}[1][]{%
+\stepcounter{theo}%
+\ifstrempty{#1}%
+ {\mdfsetup{%
+   frametitle={%
+    \tikz[baseline=(current bounding box.east),outer sep=0pt]
+    \node[anchor=east,rectangle,fill=royalblue!50]
+         {\strut Theorem~\theproj.\thesec.$\mathbf{\thetheo}$.};}}
+ }%
+{\mdfsetup{%
+  frametitle={%
+   \tikz[baseline=(current bounding box.east),outer sep=0pt]
+   \node[anchor=east,rectangle,fill=royalblue!50]
+        {\strut Theorem~\theproj.\thesec.\thetheo~(#1).};}}%
+ }%
+\mdfsetup{innertopmargin=5pt,linecolor=royalblue!50,%
+       linewidth=2pt,topline=true,
+       frametitleaboveskip=\dimexpr-\ht\strutbox\relax,}
+   \begin{mdframed}[]\relax%
+}
+{\end{mdframed}}
+
+\newcounter{coro}[section]   % new counter for corollaries, resets per section
+\renewcommand{\thecoro}{\thetheo.\arabic{coro}}  % format: section.number
+
+\newenvironment{coro}[1][]{%
+  \stepcounter{coro}%
+  \ifstrempty{#1}%
+    {% no optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=tred!30]
+              {\strut Corollary~\theproj.\thesec.\thetheo.\thecoro};}}%
+    }%
+    {% with optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=tred!30]
+              {\strut Corollary~\theproj.\thesec.\thetheo.\thecoro~(#1).};}}%
+    }%
+  \mdfsetup{%
+    innertopmargin=5pt,
+    linecolor=tred!35,
+    linewidth=2pt,
+    topline=true,
+    frametitleaboveskip=\dimexpr-\ht\strutbox\relax
+  }%
+  \begin{mdframed}[]\relax%
+}{\end{mdframed}}
+
+\newcounter{lemma}[section]   % new counter for corollaries, resets per section
+%\renewcommand{\theclaim}{\thesection.\arabic{claim}}  % format: section.number
+
+\newenvironment{lemma}[1][]{%
+  \stepcounter{lemma}%
+  \ifstrempty{#1}%
+    {% no optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=yellow!60]
+              {\strut Lemma~\thelemma.};}}%
+    }%
+    {% with optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=yellow!60]
+              {\strut Lemma~\theproj.\thesec.\thetheo.\thelemma. #1.};}}%
+    }%
+  \mdfsetup{%
+    innertopmargin=5pt,
+    linecolor=yellow!120,
+    linewidth=2pt,
+    topline=true,
+    frametitleaboveskip=\dimexpr-\ht\strutbox\relax
+  }%
+  \begin{mdframed}[]\relax%
+}{\end{mdframed}}
+
+\newcounter{claim}[section]   % new counter for corollaries, resets per section
+%\renewcommand{\theclaim}{\thesection.\arabic{claim}}  % format: section.number
+
+\newenvironment{claim}[1][]{%
+  \stepcounter{claim}%
+  \ifstrempty{#1}%
+    {% no optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=blue!20]
+              {\strut Claim~\theproj.\thesec.\thetheo.\theclaim.};}}%
+    }%
+    {% with optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=blue!20]
+              {\strut Claim~\theproj.\thesec.\thetheo.\theclaim. #1.};}}%
+    }%
+  \mdfsetup{%
+    innertopmargin=5pt,
+    linecolor=blue!20,
+    linewidth=2pt,
+    topline=true,
+    frametitleaboveskip=\dimexpr-\ht\strutbox\relax
+  }%
+  \begin{mdframed}[]\relax%
+}{\end{mdframed}}
+
+
+
+\newcounter{definition}[section]   % new counter for corollaries, resets per section
+%\renewcommand{\thecoro}{\thetheo.\arabic{def}}  % format: section.number
+
+\newenvironment{definition}[1][]{%
+  \stepcounter{definition}%
+  \ifstrempty{#1}%
+    {% no optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=earthgreen!50]
+              {\strut Definition~\theproj.\thesec.\thedefinition.};}}%
+    }%
+    {% with optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=earthgreen!50]
+              {\strut Definition~\theproj.\thesec.\thedefinition. #1.};}}%
+    }%
+  \mdfsetup{%
+    innertopmargin=5pt,
+    linecolor=earthgreen!50,
+    linewidth=2pt,
+    topline=true,
+    frametitleaboveskip=\dimexpr-\ht\strutbox\relax
+  }%
+  \begin{mdframed}[]\relax%
+}{\end{mdframed}}
+
+\newcounter{problem}[section]   % new counter for corollaries, resets per section
+%\renewcommand{\thecoro}{\thetheo.\arabic{def}}  % format: section.number
+
+\newenvironment{problem}[1][]{%
+  \stepcounter{problem}%
+  \ifstrempty{#1}%
+    {% no optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=orange!50]
+              {\strut Problem~\thesec.\theproblem.};}}%
+    }%
+    {% with optional title
+     \mdfsetup{%
+       frametitle={%
+         \tikz[baseline=(current bounding box.east),outer sep=0pt]
+         \node[anchor=east,rectangle,fill=ora ge!50]
+              {\strut Problem~\thesec.\theproblem. #1.};}}%
+    }%
+  \mdfsetup{%
+    innertopmargin=5pt,
+    linecolor=orange!50,
+    linewidth=2pt,
+    topline=true,
+    frametitleaboveskip=\dimexpr-\ht\strutbox\relax
+  }%
+  \begin{mdframed}[]\relax%
+}{\end{mdframed}}
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\begin{document}
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \\ \textcolor[rgb]{128,128,128}{GUTS ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the guts round, teams will have {\bf 30 minutes} to solve {\bf 15 short-answer questions}, divided into {\bf 5 rounds of 3 questions each} with increasing difficulty. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. This round is competed by teams, and students may collaborate with their teammates, but not with other teams. Different teams will be separated, and two different testing sites on campus will be offered for more space. Points are awarded as {\bf 1, 3, 6, 10, 15 per correct question in each respective round}, with no penalty for incorrect answers.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored. 
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem a team scores correctly in Round 1, the team will be awarded 1 point. For each problem a team scores correctly in Round 2, the team will be awarded 3 points. For each problem a team scores correctly in Round 3, the team will be awarded 6 points. For each problem a team scores correctly in Round 4, the team will be awarded 10 points. For each problem a team scores correctly in Round 5, the team will be awarded 15 points. 
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Guts Round} \\[0.5em] \textcolor{silver}{SOLUTIONS}}}
+\end{center}
+
+\vspace{1cm}
+
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your team name, individual names, and ID numbers on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\section*{\LARGE \underline{Round 1}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+    	\item[1.] Given that $a_n = (6+\sqrt{35})^{n} + (6-\sqrt{35})^{n}$, what is the remainder when $a_{2025}$ is divided by 7?%5
+	
+	\bigskip
+	\bigskip
+	
+	\ans $\boxed{5.}$
+	
+	\bigskip
+	\bigskip
+	
+	\sol Let $\alpha = 6+\sqrt{35}$ and $\beta = 6-\sqrt{35}$. Note that
+    \[
+    \alpha + \beta = 12 \quad \text{and} \quad \alpha\beta = 36 - 35 = 1.
+    \]
+    Thus, $a_n$ satisfies the linear recurrence relation
+    \[
+    a_{n+2} = (\alpha+\beta)a_{n+1} - (\alpha\beta)a_n \implies a_{n+2} = 12a_{n+1} - a_n.
+    \]
+    We work modulo 7. Since $12 \equiv 5 \pmod{7}$, the recurrence becomes:
+    \[
+    a_{n+2} \equiv 5a_{n+1} - a_n \pmod{7}.
+    \]
+    We calculate the first few terms modulo 7:
+    \[
+    \begin{aligned}
+        a_0 &= (6+\sqrt{35})^0 + (6-\sqrt{35})^0 = 1 + 1 = 2, \\
+        a_1 &= (6+\sqrt{35}) + (6-\sqrt{35}) = 12 \equiv 5, \\
+        a_2 &\equiv 5(5) - 2 = 25 - 2 = 23 \equiv 2, \\
+        a_3 &\equiv 5(2) - 5 = 5, \\
+        a_4 &\equiv 5(5) - 2 = 23 \equiv 2.
+    \end{aligned}
+    \]
+    The sequence modulo 7 is periodic with period 2: $2, 5, 2, 5, \dots$. Specifically, $a_n \equiv 2$ when $n$ is even and $a_n \equiv 5$ when $n$ is odd.
+    Since $n=2025$ is odd,
+    \[
+    a_{2025} \equiv \boxed{5} \pmod{7}.
+    \]
+	
+	\bigskip
+	\bigskip
+	
+	\item[2.] Alex started at Shady Side Academy and walks North on a road for $x$ minutes until he enters a forest. Then, he walks South in the forest for $y$ minutes, and find himself exactly at his starting point. Given that Alex walks twice as fast when he is on the road as when he is in the forest, what is the ratio of $x:y$?
+	
+	\bigskip
+	\bigskip
+	
+	\ans $\boxed{1:2.}$
+	
+	\bigskip
+	\bigskip
+	
+	\sol Let Alex's speed in the forest be $v$. Then his speed on the road is $2v$.
+    
+    The distance walked North on the road is:
+    \[
+    d_{\text{North}} = (\text{Speed}_{\text{road}}) \times (\text{Time}_{\text{road}}) = (2v)(x) = 2vx.
+    \]
+    
+    The distance walked South in the forest is:
+    \[
+    d_{\text{South}} = (\text{Speed}_{\text{forest}}) \times (\text{Time}_{\text{forest}}) = (v)(y) = vy.
+    \]
+
+    Since Alex returns exactly to his starting point by walking strictly North then strictly South, the distances must be equal:
+    \[
+    d_{\text{North}} = d_{\text{South}} \implies 2vx = vy.
+    \]
+    
+    Assuming $v > 0$, we can divide by $v$:
+    \[
+    2x = y \implies \frac{x}{y} = \frac{1}{2} \implies x:y = \boxed{1:2.}
+    \]
+	
+	\item[3.] The ``digit-product'' of a positive integer is the product of its digits. For example, the digit-product of $25$ is $2 \times 5 = 10$. How many positive integers less than 1,000 have a digit-product equal to 0?  
+	
+	\bigskip
+	\bigskip
+	
+	\ans $\boxed{180.}$
+	
+	\bigskip
+	\bigskip
+	
+	\sol The digit-product of an integer is 0 if and only if at least one of its digits is 0.
+    Instead of counting these directly, we count the complement: positive integers less than 1,000 (i.e., from 1 to 999) that do \textit{not} contain the digit 0.
+    For a number to have no 0s, all its digits must be in the set $\{1, 2, 3, 4, 5, 6, 7, 8, 9\}$.
+    
+    \medskip
+
+    \begin{itemize}
+        \item \textbf{1-digit numbers:} There are $9$ such numbers ($1, \dots, 9$).
+        \item \textbf{2-digit numbers:} Each of the two digits can be chosen in 9 ways. $9 \times 9 = 81$ numbers.
+        \item \textbf{3-digit numbers:} Each of the three digits can be chosen in 9 ways. $9 \times 9 \times 9 = 729$ numbers.
+    \end{itemize}
+
+    Total integers with no zero digit:
+    \[
+    9 + 81 + 729 = 819.
+    \]
+    The total count of positive integers less than 1,000 is 999.
+    The number of integers with at least one 0 is
+    \[
+    999 - 819 = \boxed{180.}
+    \]
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 2}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+    \item[1.] A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+    
+    \begin{center}
+    	\includegraphics[scale=1.5]{p2-1_guts}
+    \end{center}
+
+    \bigskip\bigskip
+
+    \ans \boxed{\frac{3600}{169}\pi.}
+
+    \bigskip\bigskip
+
+    \sol Let the diagonals be $d_1 = 10$ and $d_2 = 24$. The diagonals of a rhombus bisect each other at right angles, dividing the rhombus into four congruent right triangles with legs $5$ and $12$.
+    
+    The hypotenuse $s$ of each triangle (the side of the rhombus) is:
+    \[
+    s = \sqrt{5^2 + 12^2} = \sqrt{169} = 13.
+    \]
+    The radius $r$ of the inscribed circle is the altitude from the right angle to the hypotenuse in one of these triangles. Using the area of the triangle:
+    \[
+    \text{Area} = \frac{1}{2} \cdot 5 \cdot 12 = \frac{1}{2} \cdot 13 \cdot r \implies 60 = 13r \implies r = \frac{60}{13}.
+    \]
+    The area of the circle is $\pi r^2$:
+    \[
+    \text{Area} = \pi \left(\frac{60}{13}\right)^2 = \boxed{\frac{3600}{169}\pi.}
+    \]
+
+    \bigskip
+    \bigskip
+
+    \item[2.] Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+
+    \bigskip\bigskip
+
+    \ans \boxed{-1.}
+
+    \bigskip\bigskip
+
+    \sol We complete the square for $f(x)$:
+    \[
+    f(x) = (x-2)^2 + c - 4.
+    \]
+    The range of $f(x)$ is $[c-4, \infty)$. Let $u = f(x)$. We want to find the minimum of $f(u)$ for $u \in [c-4, \infty)$.
+    The vertex of $f(u)$ occurs at $u=2$, where $f(2) = c-4$. 
+    
+    \medskip
+
+    \textit{Case 1:} The vertex $u=2$ is in the range of $f(x)$. This happens if $c-4 \le 2$, i.e., $c \le 6$.
+    Then the minimum value is $f(2) = c-4$.
+    \[
+    c - 4 = -5 \implies c = -1.
+    \]
+    Since $-1 \le 6$, this is a valid solution.
+
+    \textit{Case 2:} The vertex $u=2$ is to the left of the range of $f(x)$. This happens if $c-4 > 2$, i.e., $c > 6$.
+    Then $f(u)$ is increasing on the range $[c-4, \infty)$, so the minimum occurs at the boundary $u = c-4$.
+    \[
+    f(c-4) = (c-4)^2 - 4(c-4) + c = -5.
+    \]
+    Let $k = c-4$. Then $k^2 - 4k + (k+4) = -5 \implies k^2 - 3k + 9 = 0$.
+    The discriminant of this quadratic is $D = (-3)^2 - 4(1)(9) = 9 - 36 = -27 < 0$.
+    There are no real solutions for $k$, thus no real solutions for $c$ in this case.
+
+    The only possible value for $c$ is $-1$. Thus, the sum is $\boxed{-1.}$
+
+    \bigskip
+    \bigskip
+
+    \item[3.] Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2
+
+    \bigskip\bigskip
+
+    \ans \boxed{-2.}
+
+    \bigskip\bigskip
+
+    \sol Multiply $\displaystyle z + \frac{1}{z} = 1$ by $z$ to get $z^2 - z + 1 = 0$. 
+    Multiplying by $(z+1)$ gives $$z^3 + 1 = 0 \implies z^3 = -1.$$
+    This implies $z^6 = 1$.
+    
+    \bigskip
+    
+    We evaluate $z^{2025} + z^{-2025}$ by reducing the exponent modulo 6:
+    \[
+    2025 = 6 \times 337 + 3.
+    \]
+    Thus:
+    \[
+    z^{2025} = (z^6)^{337} \cdot z^3 = (1)^{337} \cdot (-1) = -1.
+    \]
+    Similarly,
+    \[
+    \frac{1}{z^{2025}} = \frac{1}{-1} = -1.
+    \]
+    Adding these together:
+    \[
+    z^{2025} + \frac{1}{z^{2025}} = -1 + (-1) = \boxed{-2.}
+    \]
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 3}}
+\bigskip
+\bigskip
+
+\begin{enumerate}
+
+\item[1.] Solve for $x$: $$\sqrt{x+8}+\sqrt{x-5}=13.$$
+
+    	\bigskip
+	\bigskip
+
+\ans $\boxed{41.}$
+
+\bigskip
+\bigskip
+
+\sol Let $a = \sqrt{x+8}$ and $b = \sqrt{x-5}$. We are given $a+b=13$.
+Squaring and subtracting the expressions for $a$ and $b$:
+\[
+a^2 - b^2 = (x+8) - (x-5) = 13.
+\]
+Factoring the difference of squares:
+\[
+(a-b)(a+b) = 13.
+\]
+Since $a+b=13$, we must have $a-b=1$.
+Now we have the system:
+\[
+\begin{cases}
+a + b = 13 \\
+a - b = 1
+\end{cases}
+\]
+Adding the equations gives $2a = 14 \implies a = 7$.
+Substitute back to find $x$:
+\[
+\sqrt{x+8} = 7 \implies x+8 = 49 \implies x = \boxed{41.}
+\]
+
+\bigskip
+\bigskip
+
+\item[2.] Three mutually tangent quarter-circles are inscribed inside a rectangle that is inscribed inside a larger quarter-circle. If the radius of the smallest quarter-circle is 1, compute the sum of areas of the three inscribed quarter-circles.
+
+\bigskip
+
+\begin{center}
+    \includegraphics[scale=1]{p3-2_guts}
+\end{center}
+
+\bigskip
+\bigskip
+
+\ans $\boxed{\frac{7\pi}{2}.}$
+
+\bigskip
+\bigskip
+
+\sol Let the quarter-circle directly below the quarter-circle with radius 1 have radius $x$. Then, the leftmost quarter-circle has radius $x+1$. Computing the diagonal of the rectangle yields $$(x+1)^2+(x+2)^2=(2x+1)^2.$$ Hence, solving for $x$: \begin{align*}2x^2+6x+5=4x^2+4x+1 &\implies 2x^2-2x-4=0 \\&\implies x^2-x-2=0 \\&\implies x=-1,2.\end{align*} Thus, $x=2$. Thus, $x=2$. Summing the areas of the three quarter-circles yields
+\begin{align*}
+\text{Area} &= \frac{1}{4}\pi(1^2) + \frac{1}{4}\pi(2^2) + \frac{1}{4}\pi(3^2) = \frac{\pi}{4}(1 + 4 + 9) \\
+&= \frac{14\pi}{4} = \boxed{\frac{7\pi}{2}.}
+\end{align*}
+
+\bigskip
+
+
+\begin{center}
+    \includegraphics[scale=1]{p3-2_guts-sol}
+\end{center}
+
+\bigskip
+\bigskip
+
+\item[3.] Three circles of radius 1 all intersect at one point. Compute the total area of the mutual intersections between any two circles.
+
+\medskip
+
+\begin{center}
+    \includegraphics[scale=1.25]{p3-3_guts}
+\end{center}
+
+\bigskip
+\bigskip
+
+\ans $\boxed{\pi - \frac{3\sqrt{3}}{2}.}$
+
+\bigskip
+\bigskip
+
+\sol Note that rearranging the shaded region yields this shape:
+
+\medskip
+
+\begin{center}
+    \includegraphics[scale=1.25]{p3-3_guts-sol}
+\end{center}
+
+Here, we have a circle with radius 1 and an inscribed hexagon with side length 1. The area of the circle is $$A_{\text{circle}} = \pi r^2 = \pi.$$ The area of the hexagon is $$A_{\text{hexagon}} = 6 \cdot \frac{1}{2} \cdot 1 \cdot \frac{\sqrt{3}}{2} = \frac{3\sqrt{3}}{2}.$$ Thus, the desired area becomes $$A_{\text{shaded}} = A_{\text{circle}} - A_{\text{hexagon}} = \boxed{\pi - \frac{3\sqrt{3}}{2}.}$$
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 4}}
+
+\bigskip
+
+\begin{enumerate}
+    	\item[1.] Alex lives at point $A$ and Ryan lives at point $B$. To get from Alex's house to Ryan's house, a river 5-foot wide with a horizontal current must be crossed. Alex and Ryan want to design a bridge perpendicular to the current that minimizes the walking distance. If $A$ and $B$ are 40 feet apart horizontally and $A$ is 20 feet vertically away from the river, and $B$ is 10 feet away from the river, what is the minimum walking distance for Alex to walk to Ryan's house?
+	
+	\medskip
+	
+	\begin{center}
+		\includegraphics[scale=0.8]{p4-1_guts}
+	\end{center}
+	
+	\bigskip\medskip
+
+\ans $\boxed{55.}$
+
+\bigskip\bigskip
+
+\sol Let $w=5$ be the width of the river. The problem is minimized by ``removing'' the river width from the vertical distance.
+The vertical distance from $A$ to the river bank is 20, and from the other bank to $B$ is 10. The effective vertical distance to cover is $20 + 10 = 30$.
+The horizontal distance is 40.
+The straight-line distance $d$ required to travel between the shifted points is the hypotenuse of the triangle with legs 30 and 40:
+\[
+d = \sqrt{30^2 + 40^2} = \sqrt{900 + 1600} = \sqrt{2500} = 50.
+\]
+The total walking distance includes the bridge crossing ($w=5$).
+\[
+\text{Total Distance} = 50 + 5 = \boxed{55.}
+\]
+
+\bigskip
+\bigskip
+
+\item[2.] A chord of length 5 is drawn in circle O. A perpendicular of length 2 is drawn from one end of the chord and is inside the circle. Another chord with length 6 parallel to the first chord is drawn at the foot of the perpendicular of length 2. Find the diameter of the circle.
+
+\bigskip
+
+\begin{center}
+    \includegraphics[scale=1.25]{p4-2_guts}
+\end{center}
+
+\bigskip\medskip
+
+\ans $\boxed{5\sqrt{2}.}$
+
+\bigskip\bigskip
+
+\sol We can extend all the lines to chords to obtain such a diagram:
+
+\bigskip
+
+\begin{center}
+    \includegraphics[scale=1.25]{p4-2_guts-sol}
+\end{center}
+
+By the chord-chord product theorem, we have $$2x=6 \cdot 1 \implies x=3.$$ We now have a 45-45-90 right triangle with a leg length of 5 and the diameter as the hypotenuse. Thus, the diameter has length $\boxed{5\sqrt{2}.}$
+
+\bigskip
+\bigskip
+
+\item[3.] Consider a $3\times 4$ rectangle. 7 points are arbitrarily placed inside the rectangle. Find the minimum of the maximum distance between any two points.
+
+\bigskip
+
+\begin{center}
+    \includegraphics[scale=1.25]{p4-3_guts}
+\end{center}
+
+\bigskip
+\bigskip
+
+\ans $\boxed{\frac{\sqrt{145}}{6}.}$
+
+\bigskip
+\bigskip
+
+\sol This uses the Pigeonhole Principle. To minimize the maximum distance between any pair of points guaranteed by the placement of 7 points, we divide the rectangle into $7-1=6$ regions. By the Pigeonhole Principle, at least one region will contain 2 points.
+
+We want to minimize the diameter of these regions. We partition the $3 \times 4$ rectangle into 6 equal smaller rectangles. The most efficient partition for minimizing the diameter is a $2 \times 3$ grid (dividing the side of length 3 into 2 segments of length $1.5$, and the side of length 4 into 3 segments of length $\displaystyle \frac{4}{3}$):
+
+The dimensions of each small rectangle are $\displaystyle 1.5 \times \frac{4}{3}$.
+The diameter $D$ of such a rectangle is the diagonal:
+\[
+D = \sqrt{\left(\frac{3}{2}\right)^2 + \left(\frac{4}{3}\right)^2} = \sqrt{\frac{9}{4} + \frac{16}{9}} = \sqrt{\frac{81 + 64}{36}} = \sqrt{\frac{145}{36}} = \frac{\sqrt{145}}{6}.
+\]
+
+\medskip
+
+\noindent Any other partition into 6 regions yields a larger maximum diameter. Thus, the minimum of the maximum distance is $\boxed{\frac{\sqrt{145}}{6}.}$
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 5}}
+
+\bigskip
+
+\begin{enumerate}
+    	\item[1.] Find two possible factors of $35^4+4^{55}$ that can be written in the form $$a+b^c+d\cdot f^g$$ where $a,b,c,d,f,g \ge 2$.
+	
+	\bigskip
+	\bigskip
+
+\ans $\boxed{1225 + 2^{55} + 35 \cdot 2^{28} \quad \text{and} \quad 1225 + 2^{55} - 35 \cdot 2^{28}.}$
+
+\bigskip
+\bigskip
+
+\sol We use the Sophie Germain Identity:
+\[
+a^4 + 4b^4 = (a^2 + 2b^2 + 2ab)(a^2 + 2b^2 - 2ab).
+\]
+We rewrite the given expression $35^4 + 4^{55}$ to fit this form.
+\begin{align*}
+35^4 + 4^{55} &= 35^4 + 4 \cdot 4^{54} \\&= 35^4 + 4 \cdot (2^2)^{54} \\&= 35^4 + 4 \cdot 2^{108} \\&= 35^4 + 4 \cdot (2^{27})^4.
+\end{align*}
+Hence, we now are able to apply the Sophie Germain Identity as follows:
+\begin{align*}
+35^4 + 4^{55} &= \Big[35^2 + 2(2^{27})^2 + 2(35)(2^{27})\Big]\cdot\Big[35^2 + 2(2^{27})^2 - 2(35)(2^{27})\Big] \\ &= \Big[ 1225 + 2^{55} + 35 \cdot 2^{28} \Big]\cdot\Big[1225 + 2^{55} - 35 \cdot 2^{28}\Big].
+\end{align*}
+Thus, the two factors are:
+\[
+\boxed{1225 + 2^{55} + 35 \cdot 2^{28}} \quad \text{and} \quad \boxed{1225 + 2^{55} - 35 \cdot 2^{28}.}
+\]
+
+\bigskip
+\bigskip
+
+\item[2.] Let $a_1,a_2,a_3,a_4,a_5 \in \R$ be real numbers. We select the numbers as follows: $$a_1 \in [0,1], \qquad a_2 \in [0,2], \qquad a_3 \in [0,3], \qquad a_4 \in [0,4], \qquad a_5 \in [0,5].$$Compute the probability such that$$a_1<a_2<a_3<a_4<a_5.$$
+
+\bigskip
+\bigskip
+
+\ans $\boxed{\frac{9}{100}.}$
+
+\bigskip
+\bigskip
+
+\sol Let $V_n$ be the volume of the region defined by $0 \le a_1 < a_2 < \dots < a_n \le n$ subject to the constraints $a_k \le k$.
+The total volume of the sample space is the product of the lengths of the intervals:
+\[
+V_{\text{total}} = 1 \times 2 \times 3 \times 4 \times 5 = 120.
+\]
+The volume of the favorable region for this specific problem (related to Parking Functions) is given by the formula:
+\[
+\text{Vol}_{\text{favorable}} = \frac{(n+1)^{n-1}}{n!}.
+\]
+For $n=5$:
+\[
+\text{Vol}_{\text{favorable}} = \frac{6^{5-1}}{5!} = \frac{6^4}{120} = \frac{1296}{120} = \frac{54}{5}.
+\]
+The probability is the ratio of the favorable volume to the total volume:
+\[
+P = \frac{54}{5 \cdot 120} = \frac{54}{600} = \boxed{\frac{9}{100}.}
+\]
+
+\bigskip
+\bigskip
+
+\noindent{\bf \emph{Alternative Solution.}} We could set up $n$ nested/iterated integrals for the general case: \begin{align*} \text{Vol}_{\text{favorable}} = \frac{\displaystyle \int_{0}^1 \int_{a_1}^{2}\cdots \int_{a_{n-1}}^n 1 \, da_n \, \cdots da_{2} \, da_{1}}{n!}  \end{align*}
+
+\begin{theo}
+Let $I_n$ be the integral representing the volume of the region $0 \le a_1 \le a_2 \le \dots \le a_n$ such that $a_k \le k$ for $k=1, \dots, n$:
+\[
+I_n = \int_{0}^1 \int_{a_1}^{2} \cdots \int_{a_{n-1}}^n 1 \, da_n \, \dots \, da_1
+\]
+Then $\displaystyle I_n = \frac{(n+1)^{n-1}}{n!}$.
+\end{theo}
+
+\begin{proof}
+Define a more general function $f_n(x)$ which represents the volume when the final upper bound $n$ is replaced by a variable $x$:
+\[
+f_n(x) = \int_{0}^1 \int_{a_1}^{2} \cdots \int_{a_{n-2}}^{n-1} \int_{a_{n-1}}^x 1 \, da_n \, da_{n-1} \, \dots \, da_1
+\]
+where $x \ge n-1$. We claim that for all $n \ge 1$:
+\[
+f_n(x) = \frac{x(x+n)^{n-1} - (n-1)(x+n)^{n-1}}{n!} = \frac{(x-n+1)(x+n)^{n-1}}{n!}
+\]
+
+\textbf{Base Case:} For $n=1$, we use the definition $$f_n(x) = \int_0^1 \dots \int_{a_{n-1}}^x.$$ For $n=1$, $$f_1(x) = \int_0^1 1 \, da_1 = 1.$$ 
+Our formula gives $$\frac{(1-1+1)(1+1)^{1-1}}{1!} = \frac{1 \cdot 2^0}{1} = 1.$$ The base case holds.
+
+\bigskip
+
+\textbf{Inductive Step:} Assume the formula holds for $n-1$. Note that by the Fundamental Theorem of Calculus:
+\[ \frac{d}{dx} f_n(x) = f_{n-1}(x) \]
+provided that $x$ is within the valid integration range for the $(n-1)$-th variable.
+Integrating our hypothesis for $f_{n-1}(x)$:
+\begin{align*} f_n(x) &= C + \int f_{n-1}(x) \, dx \\&= C + \int \frac{(x-(n-1)+1)(x+(n-1))^{(n-1)-1}}{(n-1)!} \, dx 
+\\&= C + \frac{1}{(n-1)!} \int (x-n+2)(x+n-1)^{n-2} \, dx \end{align*}
+Using the substitution $u = x+n-1$, then $dx = du$ and $x-n+2 = u-2n+3$:
+\[ f_n(x) = C + \frac{1}{(n-1)!} \left( \frac{(x+n-1)^n}{n} - \frac{(n-1)(x+n-1)^{n-1}}{n-1} \right) \]
+Evaluating the constant of integration $C$ by the boundary condition $f_n(n-1) = 0$ (since the region vanishes if the top bound equals the previous bound), we find that $f_n(x)$ takes the form:
+\[ f_n(x) = \frac{(x-n+1)(x+n)^{n-1}}{n!} \]
+
+\textbf{Final Evaluation:} 
+To find $I_n$, we evaluate $f_n(x)$ at $x=n$:
+\[ I_n = f_n(n) = \frac{(n-n+1)(n+n)^{n-1}}{n!} = \frac{1 \cdot (n+1)^{n-1}}{n!} \]
+Thus, the volume is verified as $\displaystyle \frac{(n+1)^{n-1}}{n!}$.
+\end{proof}
+
+Then, for $n=5$, it is easily verifiable that the desired volume is $\boxed{\frac{9}{100}.}$
+
+\bigskip
+\bigskip
+
+\item[3.] Ten equally spaced points are placed around a circle. Every second, a frog starts on one of these points and can jump to both adjacent points with equal probability. What is the expected time for the frog to visit all ten points?
+
+\begin{center}
+	\includegraphics[scale=1]{p5-3_guts}
+\end{center}
+
+\bigskip
+\bigskip
+
+\ans $\boxed{45.}$
+
+\bigskip
+\bigskip
+
+\sol Let the points be represented as vertices $\{0, 1, \dots, 9\}$ on a cyclic graph $C_{10}$. Let $T$ be the time at which all vertices have been visited. We decompose $T$ into the sum of times taken to visit each new vertex. Let $T_k$ be the first time that $k$ distinct vertices have been visited. Then:
+    \begin{align*}
+    E[T] &= E[T_2 - T_1] + E[T_3 - T_2] + \dots + E[T_{10} - T_9] \\&= \sum_{k=1}^{9} E[T_{k+1} - T_k].
+    \end{align*}
+    To calculate $E[T_{k+1} - T_k]$, note that when $k$ vertices have been visited, they form a contiguous arc. The frog is necessarily at one of the two endpoints of this arc. To visit a $(k+1)$-th vertex, the frog must reach either the unvisited neighbor adjacent to its current position (distance 1) or the unvisited neighbor at the opposite end of the arc (distance $k$). 
+
+    \bigskip
+    
+    \begin{lemma}
+    For a symmetric 1D random walk starting at $0$, the expected time to hit either boundary $-a$ or $b$ is $E = ab$.
+    \end{lemma}
+
+    \begin{proof} Let $E(x)$ be the expected time starting from position $x \in [-a, b]$. By first-step analysis:
+    \[
+    E(x) = 1 + \frac{1}{2}E(x+1) + \frac{1}{2}E(x-1) \implies E(x+1) - 2E(x) + E(x-1) = -2.
+    \]
+    The homogeneous solution is $E_h(x) = Ax + B$. For the particular solution, we try $E_p(x) = Cx^2$, which yields $C(x+1)^2 - 2Cx^2 + C(x-1)^2 = -2 \implies 2C = -2 \implies C = -1$.
+    Thus, $E(x) = -x^2 + Ax + B$. Using boundary conditions $E(-a) = 0$ and $E(b) = 0$:
+    
+    \medskip
+    
+    \begin{enumerate}
+        \item $-a^2 - Aa + B = 0$
+        \item $-b^2 + Ab + B = 0$
+    \end{enumerate}
+    
+    \medskip
+    
+    Solving for $A$ and $B$, we find $A = b-a$ and $B = ab$. Therefore, $E(x) = -x^2 + (b-a)x + ab$.
+    Starting at $x=0$, we have $E(0) = ab$.
+    \end{proof}
+
+    \bigskip
+    Applying this lemma to the circle: at stage $k$, the frog is distance $1$ from one boundary and distance $k$ from the other. Thus, $E[T_{k+1} - T_k] = 1 \times k = k$.
+    
+    The total expected time is:
+    \[
+    E[T] = \sum_{k=1}^{9} k = 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = \boxed{45.}
+    \]
+
+\end{enumerate}
+
+
+
+%The ``digit-product'' of a positive integer is the product of its digits. For example, the digit-product of $25$ is $2 \times 5 = 10$. How many positive integers less than 1,000 have a digit-product equal to 0?
+
+
+\end{document}

@@ -1,0 +1,284 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{multicol}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INDIVIDUAL ROUND FINALS}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item Congratulations on reaching the individual final round! For the individual finals, you will have {\bf 60 minutes} to solve {\bf 3 proofs}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Write legibly. Any work that cannot be read will be marked as a 0. Additionally, organize your scratch work and your solution. Points will be taken off if our problem graders are unable to follow your logic. That being said, you will lose points for any unclear logic jumps (such as skipping the entire computation process or skipping the proof of a lemma), but you are allowed to cite or state well-known theorems without proof. If a problem calls for a list (e.g. “Find, with proof, all solutions $x$...”), you will be awarded full credit for (1), a complete list in any order, and (2), a correct justification. Partial credit will be given for an incomplete list, as well as a list with extra elements, with proper justification. No credit will be given for an unjustified answer.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem, you will be awarded a maximum of 7 points: 2 points for a correct answer and 5 points for justification. Partial credit will be determined for each problem by our problem graders.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Individual Finals} \\[0.5em] \textcolor{silver}{GRADING RUBRIC}}}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the provided scratch paper. Write legibly and organize your scratch paper and final submission sheets. Partial credit will be given. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+    	\item[1.] Find, with proof, all perfect squares in the sequence
+	\[
+		6, \quad 67, \quad 676, \quad 6767, \quad 67676, \quad 676767, \quad 6767676,\dots.
+	\]
+\end{enumerate}
+
+	\bigskip
+	\bigskip
+\begin{minipage}[t]{0.8\linewidth}
+\begin{flushleft}
+	\sol Any term with an even number of digits ends in $67$. Since
+\[
+67 \equiv 3 \pmod{4},
+\]
+every such term is congruent to $3 \pmod{4}$. However, a perfect square is congruent to either $0$ or $1 \pmod{4}$. Therefore, no even-length term in the sequence can be a perfect square.
+
+\medskip
+
+Any term with an odd number of digits ends in $76$. We now examine the sequence modulo $16$. The block $76$ satisfies
+\[
+76 \equiv 12 \pmod{16}.
+\]
+For odd-length terms with at least five digits, the $n\ge 5$th term of the sequence can be written as 
+\[
+a_n = 76+76 \cdot 10^2+76\cdot 10^4+76\cdot 10^6+\cdots+6 \cdot 10^n.
+\]
+Since $10^{4+2k} \equiv 0 \pmod{16}$ for $n \ge 3$, $$a_n \equiv 76+76 \cdot 10^2\equiv 12+0 \equiv 12 \pmod{16}$$ for $n \ge 5$.
+
+\medskip
+
+Through a quick check, we quickly realize that no perfect square can be written as $16n+12$. The possible remainders (quadratic residues) modulo 16 are 0, 1, 4, and 9. 
+
+\medskip
+
+Now we exhaust all odd-length terms with 1 or 3 digits. 6 is clearly not a perfect square, but $$676=26^2.$$ Hence, our only perfect square in the sequence is $676$. \hfill \qed
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.2\linewidth}
+\begin{flushright}
+	\hspace{1cm} \newline
+	{\bf (1 point)}
+	
+	\vspace{1.25cm} {\bf (1 point)}
+	
+	\vspace{1.3cm} {\bf (1 point)}
+	
+	\vspace{1.3cm} {\bf (1 point)}
+	
+	\vspace{0.7cm} {\bf (1 point)}
+	
+	\vspace{1.2cm} {\bf (1 point)}
+	
+	\vspace{1.3cm} {\bf (1 point)}
+\end{flushright}
+\end{minipage}
+
+\vfill
+\noindent\textbf{\emph{Remarks.}} The parity of digits provides a quick elimination: all even-length terms end in $67$, which is incompatible with squares modulo $4$. That being said, modular arithmetic is a very powerful tool: checking modulo $4$ instantly simplifies the problem and the mod $16$ calculations efficiently excludes infinitely many odd-length terms without exhaustive computation. 
+
+\vspace{0.5cm}
+
+\noindent\textbf{\emph{Remarks.}} It's also quite common to write a number $$\overline{\dots abcd} = \cdots + a\cdot 10^3+b\cdot 10^2+c\cdot 10^1+d.$$ Here, it was important to notice the patterns of blocks: $$\overline{\dots abab} = \cdots + a\cdot 10^3+b\cdot 10^2+a\cdot 10^1+b = \cdots + \overline{ab} \cdot 10^2+\overline{ab}.$$ Recognizing the factors of $10^k$ allows us to easily check the last few digits to determine the square-possibility. 
+
+\vspace{0.5cm}
+
+\noindent\textbf{\emph{Remarks.}} Finally, remember that small cases must be checked. Don't be overconfident and happy that you solved the harder section of a proof: go back to the question and read it. Ask yourself ``what do I know and what do I need to prove $X$?'' For these types of problems, remember that small cases must always be checked separately to ensure completeness. Here, the 1- and 3-digit odd terms give the only candidate square. 
+	
+	\newpage
+	\begin{enumerate}
+	\item[2.] Let $ABC$ be a triangle with altitude $AD$ ($D$ is the foot of the perpendicular from $A$ to $BC$). Let $I_1$ and $I_2$ be the incenters of triangles $ABD$ and $ACD$ respectively. Let $\Omega_1$ and $\Omega_2$ be the circumcircles of triangles $\triangle AI_1D$ and $\triangle AI_2D$. Prove that the line connecting the centers of $\Omega_1$ and $\Omega_2$ is parallel to $BC$.
+	
+	\bigskip
+	\bigskip
+	\sol
+	\begin{center}
+		\includegraphics[scale=1.15]{p2_final}
+	\end{center}
+		\end{enumerate}
+	
+	\bigskip
+	
+	\begin{minipage}[t]{0.8\linewidth}
+\begin{flushleft}
+	We identify the centers of $\Omega_1$ and $\Omega_2$ using properties of incenters and circumcircles.
+
+\medskip
+
+Consider the right triangle $\triangle ABD$, right-angled at $D$. Let $I_1$ be its incenter. The circle $\Omega_1$ passes through $A$, $I_1$, and $D$. By the Incenter/Excenter Lemma, for the triangle $ABD$ with incenter $I_1$, the center of the circle passing through $A$, $I_1$, and $D$ lies on the circumcircle of $\triangle ABD$ and is the midpoint of the arc $AD$ not containing $B$.  
+
+\medskip
+
+Thus, being the midpoint of the arc $AD$, $O_1$ lies on the perpendicular bisector of the chord $AD$.
+
+\medskip
+
+Similarly, consider $\triangle ACD$, right-angled at $D$, with incenter $I_2$. The circle $\Omega_2$ passes through $A$, $I_2$, and $D$. Again by the Incenter/Excenter Lemma, the center of $\Omega_2$, denoted $O_2$, is the midpoint of the arc $AD$ of the circumcircle of $\triangle ACD$. 
+
+Hence, $O_2$ lies on the perpendicular bisector of $AD$ as well.
+
+\medskip
+
+Both $O_1$ and $O_2$ lie on the perpendicular bisector of $AD$. Therefore, the line $O_1O_2$ is the perpendicular bisector of $AD$.  
+
+\medskip
+
+Since $AD$ is the altitude of $\triangle ABC$, we have $AD \perp BC$. The perpendicular bisector of $AD$ is perpendicular to $AD$, and thus parallel to $BC$.  
+
+\medskip
+
+Hence,
+\[
+O_1O_2 \perp AD \perp BC \implies O_1O_2 \parallel BC.
+\]
+\hfill \qed
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.2\linewidth}
+\begin{flushright}
+	\vspace{1.3cm} {\bf (3 points)}
+	
+	\vspace{1.3cm} {\bf (2 points)}
+	
+	\vspace{2.5cm} {\bf (1 point)}
+	
+	\vspace{2cm} {\bf (1 point)}
+\end{flushright}
+\end{minipage}
+
+\vfill
+
+\noindent\textbf{\emph{Remarks.}} The perpendicular bisector of $AD$ being parallel to $BC$ is independent of the shape of the triangle; the key property is that $AD$ is an altitude. This problem illustrates a powerful tool often used in Olympiad geometry: the Incenter/Excenter Lemma allows us to locate centers of circumcircles involving an incenter without coordinates. However, one could also approach this using coordinate geometry by placing $D$ at the origin and $BC$ on the $x$-axis. The same parallelism of $O_1O_2$ to $BC$ follows naturally. 
+	
+		
+	\newpage
+	\begin{enumerate}
+	
+	\item[3.] Let $a, b, c$ be positive real numbers such that $a+b+c=1$. Prove that $$\frac{a}{\sqrt{a+2b}} + \frac{b}{\sqrt{b+2c}} + \frac{c}{\sqrt{c+2a}} \ge 1.$$
+	
+	\end{enumerate}
+	
+	\bigskip
+	
+	\begin{minipage}[t]{0.8\linewidth}
+\begin{flushleft}
+	\sol First, notice that $$\sqrt{\frac{a}{\sqrt{a+2b}}} \cdot \sqrt{a\sqrt{a+2b}} = \sqrt{a^2}=a.$$ Thus, by Cauchy-Schwarz, we have $$(a+b+c)^2 \le \left(\sum_{cyc} \frac{a}{\sqrt{a+2b}}\right) \cdot \left(\sum_{cyc} a\sqrt{a+2b}\right).$$ Since $a+b+c=1$, we have $$\sum_{cyc} \frac{a}{\sqrt{a+2b}} \ge \frac{1}{\sum_{cyc} a\sqrt{a+2b}},$$ and it suffices to show that $$\sum_{cyc} a\sqrt{a+2b} \le 1.$$ Now, we can use Cauchy-Schwarz again on $\displaystyle \sum_{cyc} a\sqrt{a+2b}$ by rewriting as $\displaystyle \sum_{cyc} \sqrt{a}\cdot\sqrt{a^2+2ab}$: 
+	\begin{align*}
+	\left(\sum_{cyc} a\sqrt{a+2b} \right)^2&\le (\underbrace{a+b+c}_{1}) \cdot \Bigg[ \left(a^2+2ab\right) + \left(b^2+2bc\right) + \left(c^2+2ca\right) \Bigg]\\
+	&= 1 \cdot (a+b+c)^2 = 1.
+	\end{align*}
+	This completes the proof. \hfill \qed
+	\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.2\linewidth}
+\begin{flushright}	
+	\vspace{0.5cm} {\bf (2 points)}
+	
+	\vspace{1.5cm} {\bf (2 points)}
+	
+	\vspace{2.5cm} {\bf (1 point)}
+	
+	\vspace{1.5cm} {\bf (1 point)}
+	
+	\vspace{1.85cm} {\bf (1 point)}
+\end{flushright}
+\end{minipage}
+
+
+%A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+
+% Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+
+%Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2
+
+
+\end{document}

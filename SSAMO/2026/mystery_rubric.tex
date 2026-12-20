@@ -1,0 +1,661 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage[many]{tcolorbox}    	% for COLORED BOXES (tikz and xcolor included)
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+\definecolor{main}{HTML}{5989cf}    % setting main color to be used
+\definecolor{sub}{HTML}{cde4ff}     % setting sub color to be used
+
+\definecolor{ssub}{RGB}{221,221,221} % Darker silver gray (from 192,192,192)
+
+\tcbset{
+    sharp corners,
+    colback = white,
+    before skip = 0cm,    % add extra space before the box
+    after skip = 0.2cm      % add extra space after the box
+}                           % setting global options for tcolorbox
+
+% You can copy any following box you like to your code.
+\newtcolorbox{boxA}{
+    fontupper = \bf,
+    boxrule = 1.5pt,
+    colframe = black % frame color
+}
+
+\newtcolorbox{boxB}{
+    fontupper = \bf\color{main}, % font color
+    boxrule = 1.5pt,
+    colframe = main,
+    rounded corners,
+    arc = 5pt   % corners roundness
+}
+
+\newtcolorbox{boxC}{
+    colback = sub, % background color
+    boxrule = 0pt  % no borders
+}
+
+\newtcolorbox{boxD}{
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    toprule = 3pt, % top rule weight
+    bottomrule = 3pt % bottom rule weight
+}
+
+\newtcolorbox{boxE}{
+    enhanced, % for a fancier setting,
+    boxrule = 0pt, % clearing the default rule
+    borderline = {0.75pt}{0pt}{main}, % outer line
+    borderline = {0.75pt}{2pt}{sub} % inner line
+}
+
+\newtcolorbox{boxF}{
+    colback = sub,
+    enhanced,
+    boxrule = 1.5pt, 
+    colframe = white, % making the base for dash line
+    borderline = {1.5pt}{0pt}{main, dashed} % add "dashed" for dashed line
+}
+
+\newtcolorbox{boxG}{
+    enhanced,
+    boxrule = 0pt,
+    colback = sub,
+    borderline west = {1pt}{0pt}{main}, 
+    borderline west = {0.75pt}{2pt}{main}, 
+    borderline east = {1pt}{0pt}{main}, 
+    borderline east = {0.75pt}{2pt}{main}
+}
+
+\newtcolorbox{boxH}{
+    colback = ssub, 
+    colframe = gold, 
+    boxrule = 0pt, 
+    leftrule = 6pt % left rule weight
+}
+
+\newtcolorbox{boxHH}{
+    colback = ssub, 
+    colframe = gold, 
+    boxrule = 0pt, 
+    rightrule = 6pt % left rule weight
+}
+
+\newtcolorbox{boxI}{
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    toprule = 6pt % top rule weight
+}
+
+\newtcolorbox{boxJ}{
+    sharpish corners, % better drop shadow
+    colback = sub, 
+    colframe = main, 
+    boxrule = 0pt, 
+    toprule = 4.5pt, % top rule weight
+    enhanced,
+    fuzzy shadow = {0pt}{-2pt}{-0.5pt}{0.5pt}{black!35} % {xshift}{yshift}{offset}{step}{options} 
+}
+
+\newtcolorbox{boxK}{
+    sharpish corners, % better drop shadow
+    boxrule = 0pt,
+    toprule = 4.5pt, % top rule weight
+    enhanced,
+    fuzzy shadow = {0pt}{-2pt}{-0.5pt}{0.5pt}{black!35} % {xshift}{yshift}{offset}{step}{options} 
+}
+
+\newtcolorbox{boxL}{
+    fontupper = \color{main},
+    rounded corners,
+    arc = 6pt,
+    colback = sub, 
+    colframe = main!50, 
+    boxrule = 0pt, 
+    bottomrule = 4.5pt 
+}
+
+\newtcolorbox{boxM}{
+    fontupper = \color{white},
+    rounded corners,
+    arc = 6pt,
+    colback = main!80, 
+    colframe = main, 
+    boxrule = 0pt, 
+    bottomrule = 4.5pt,
+    enhanced,
+    fuzzy shadow = {0pt}{-3pt}{-0.5pt}{0.5pt}{black!35}
+}
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{MYSTERY/POWER ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+    \item Congratulations on reaching the SSAMO {\bf Mystery Round}! This round consists of a single, complex problem broken down into {\bf six sequential parts}. You will have {\bf 75 minutes} to complete all parts. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round as a team.
+
+    \medskip
+
+    \item Write legibly. The Mystery Round is designed as a guided proof; your work must show a clear logical progression from Lemma 1 through the Final Synthesis. Any work that cannot be read will be marked as a 0. While you are allowed to cite well-known theorems without proof (e.g., Fermat's Little Theorem, LTE Lemma), you {\bf must} provide the full proof for each specific Lemma as it pertains to the problem. Unjustified leaps in logic or skipping the proof of a lemma will result in significant point deductions.
+
+    \medskip
+    
+    \item {\bf SCORING:} This round is worth a total of {\bf 42 points}. Each of the six parts is worth a maximum of {\bf 7 points}. 
+    
+    \smallskip
+    
+    \begin{itemize}
+        \item For Parts 1--5 (Lemmas), points are awarded for the rigour and correctness of the proof of that specific step.
+        \item For Part 6 (Synthesis), points are awarded for correctly applying the previous lemmas to reach the final conclusion. 
+    \end{itemize}
+    
+    \smallskip
+    
+    \noindent Partial credit will be determined for each part by our problem graders based on the progress made toward that specific lemma.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Mystery Round} \\[0.5em] \textcolor{silver}{GRADING RUBRIC}}}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the provided scratch paper. Write legibly and organize your scratch paper and final submission sheets. Partial credit will be given. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{itemize}
+	\item[ ]
+\end{itemize}
+
+\begin{boxJ}
+
+\smallskip
+
+	\noindent \textbf{The Problem.} \\[0.5em]
+	Let $S$ be the set of all positive integers $n$ such that $n$ divides $2^n + 1$. Prove that for any positive integer $k$, there exists an element $n \in S$ such that $n$ has at least $k$ distinct prime factors.
+\end{boxJ}
+
+\vspace{0.1cm}
+
+\hrule
+
+\vspace{1cm}
+
+\begin{boxH}\smallskip
+	\noindent \textbf{Lemma 1.} \\[0.5em]
+	Prove that if $n \in S$ and $n > 1$, then $n$ must be odd and $n$ must be a multiple of $3$.
+\end{boxH}
+
+\smallskip
+
+\begin{minipage}[t]{0.8\textwidth}
+\begin{flushleft}
+\begin{proof}[Proof of Lemma 1.]
+	Let $n \in S,$ and $n > 1$. Since $2^n+1$ is odd, $n$ must be odd. 
+	
+	\medskip
+	
+	Let $p$ be the smallest prime divisor of $n$. Then $$2^n \equiv -1 \pmod p \implies 2^{2n} \equiv 1 \pmod p.$$ Let $d = \text{ord}_p(2)$. In other words, $d$ denotes the {\it multiplicative order} of 2 $\pmod{p}$, which is the smallest positive integer $k$ such that $2^k \equiv 1 \pmod{p}$. Then $$d \mid 2n.$$ Furthermore, since $p$ is a prime and $p \nmid 2$ (because $n$ is odd), Fermat's Little Theorem states $$2^{p-1} \equiv 1 \pmod p \implies d \mid p-1.$$
+	
+	Since $p$ is the smallest prime divisor of $n$, then $n$ cannot have any divisors (other than $1$) that are smaller than $p$. Thus, it follows that $\gcd(n, p-1)=1$ and so $$d \mid \gcd(2n, p-1) = 2.$$ 
+	If $d=1$, $p \mid 2-1$, which is impossible. If $d=2$, $p \mid 2^2-1=3$, so $p=3$. This completes the proof.
+\end{proof}
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.17\textwidth}
+\begin{flushright}
+	{\bf (1 point)}
+	
+	\vspace{0.7cm} {\bf (1 point)}
+	
+	\vspace{1.3cm} {\bf (1 point)}
+	
+	\vspace{1cm} {\bf (1 point)}
+	
+	\vspace{1.3cm} {\bf (2 points)}
+	
+	\vspace{0.5cm} {\bf (1 point)}
+\end{flushright}
+\end{minipage}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{boxHH}\smallskip
+	\noindent \textbf{Lemma 2.} \\[0.5em]
+	Let $x, y$ be integers such that $3 \mid x+y$, but $3 \nmid x, 3 \nmid y$. Prove that if $n$ is odd, then $$v_3(x^n + y^n) = v_3(x+y) + v_3(n),$$ where $v_3(k)$ denotes the highest power of 3 that divides $k$.
+\end{boxHH}
+
+\smallskip
+
+\begin{minipage}[t]{0.8\textwidth}
+\begin{flushleft}
+
+\noindent {\it Proof of Lemma 2.} Let $n$ be odd and $3 \mid x+y$. We wish to show $$v_3(x^n+y^n) = v_3(x+y) + v_3(n).$$
+
+\medskip
+
+\noindent\textbf{Case 1.} $3 \nmid n$. Consider the expansion:
+\[ \frac{x^n + y^n}{x+y} = x^{n-1} - x^{n-2}y + x^{n-3}y^2 - \dots + y^{n-1} = \sum_{i=0}^{n-1} x^{n-1-i}(-y)^i \]
+Since $3 \mid (x+y)$, we have $x \equiv -y \pmod{3}$. Substituting this into the sum:
+\[ \sum_{i=0}^{n-1} x^{n-1-i}(-y)^i \equiv \sum_{i=0}^{n-1} (-y)^{n-1-i}(-y)^i \equiv \sum_{i=0}^{n-1} (-y)^{n-1} \pmod{3} \]
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.17\textwidth}
+\begin{flushright}
+	\vspace{1cm} {\bf (1 point)}
+	
+	\vspace{0.5cm} {\bf (1 point)}
+\end{flushright}
+\end{minipage}
+
+\begin{minipage}[t]{0.8\textwidth}
+\begin{flushleft}
+
+Because $n$ is odd, $n-1$ is even, so $(-y)^{n-1} = y^{n-1}$. Thus:
+\[ \sum_{i=0}^{n-1} y^{n-1} \equiv n \cdot y^{n-1} \pmod{3} \]
+Since $3 \nmid n$ and $3 \nmid y$, the entire sum is not divisible by $3$. Therefore, $$v_3\left(\frac{x^n+y^n}{x+y}\right) = 0, \implies v_3(x^n+y^n) = v_3(x+y).$$ This satisfies the lemma since $v_3(n) = 0$.
+
+\bigskip\medskip
+
+\noindent\textbf{Case 2.} $n=3$. Let $v_3(x+y) = k$ where $k \geq 1$. We can write $x+y = 3^k \cdot m$ for some $m$ where $3 \nmid m$. Thus $x = -y + 3^k m$. We examine the term:
+\[ \frac{x^3 + y^3}{x+y} = x^2 - xy + y^2 \]
+Substituting $x = -y + 3^k m$:
+\begin{align*}
+x^2 - xy + y^2 &= (-y + 3^k m)^2 - y(-y + 3^k m) + y^2 \\
+&= (y^2 - 2y \cdot 3^k m + 3^{2k} m^2) + (y^2 - y \cdot 3^k m) + y^2 \\
+&= 3y^2 - 3y \cdot 3^k m + 3^{2k} m^2 \\
+&= 3(y^2 - y \cdot 3^k m + 3^{2k-1} m^2)
+\end{align*}
+Since $k \geq 1$, the term $y \cdot 3^k m$ is a multiple of $3$. Furthermore, $2k-1 \geq 1$, so $3^{2k-1} m^2$ is a multiple of $3$. Thus,
+\[ y^2 - y \cdot 3^k m + 3^{2k-1} m^2 \equiv y^2 \pmod{3} \]
+Since $3 \nmid y$, $y^2 \equiv 1 \pmod{3}$. Therefore, $v_3(x^2-xy+y^2) = 1$. It follows that:
+\[ v_3(x^3 + y^3) = v_3(x+y) + v_3(x^2-xy+y^2) = v_3(x+y) + 1 \]
+This confirms the lemma for $n=3$, as $v_3(3) = 1$.
+
+\bigskip\medskip
+
+\noindent\textbf{Case 3.} Let $n = 3^t \cdot s$ where $3 \nmid s$. From Case 1, we know $$v_3(x^n + y^n) = v_3\Big((x^s)^{3^t} + (y^s)^{3^t}\Big).$$ Again from Case 1, $v_3(x^s + y^s) = v_3(x+y)$.
+Now, let $A = x^s$ and $B = y^s$. We apply Step 2 repeatedly $t$ times:
+\begin{align*} v_3(A^{3^t} + B^{3^t}) &= v_3(A^{3^{t-1}} + B^{3^{t-1}}) + 1 \\&= \cdots \\&= v_3(A+B) + t \end{align*}
+Since $t = v_3(n)$ and $v_3(A+B) = v_3(x+y)$, we conclude:
+\[ v_3(x^n + y^n) = v_3(x+y) + v_3(n). \] This completes the proof. \vfill \qed
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.17\textwidth}
+\begin{flushright}
+
+\vspace{2.5cm} {\bf (1 point)}
+
+\vspace{9.5cm} {\bf (1 point)}
+
+\vspace{0.5cm} {\bf (1 point)}
+
+\vspace{1.3cm} {\bf (1 point)}
+
+\vspace{3cm} {\bf (1 point)}
+
+\end{flushright}
+\end{minipage}
+
+\bigskip
+\bigskip
+\bigskip
+\bigskip
+
+\begin{boxH}\smallskip
+	\noindent \textbf{Lemma 3.} \\[0.5em]
+	Let $v_3(m)$ denote the exponent of the highest power of $3$ dividing $m$. Prove that for any $n \in S$, $$v_3(n) \leq v_3(2^n + 1).$$ Use this to show that $3^m \in S$ for all integers $m \geq 1$.
+\end{boxH}
+
+\smallskip
+
+\begin{minipage}[t]{0.8\textwidth}
+\begin{flushleft}
+
+\begin{proof}[Proof of Lemma 3.]
+	By Lemma 2, it follows that \begin{align*}v_3(2^{3^m}+1) &= v_3(2+1) + v_3(3^m)\\ &= 1+m\\&> m = v_3(3^m).\end{align*}
+Since $m+1 > m$, $3^m \mid 2^{3^m}+1$, so $3^m \in S$.
+\end{proof}
+
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.17\textwidth}
+\begin{flushright}
+
+{\bf (3 points)}
+
+\vspace{1.4cm} {\bf (2 points)}
+
+\vspace{0.1cm} {\bf (1 point)}
+
+\end{flushright}
+\end{minipage}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{boxHH}\smallskip
+	\noindent \textbf{Lemma 4.} \\[0.5em]
+	Prove that if $n \in S$ and $n > 3$, there exists a prime $q$ such that $q \mid 2^n + 1$ but $q \nmid n$. 
+\end{boxHH}
+
+\smallskip
+
+\begin{minipage}[t]{0.8\textwidth}
+\begin{flushleft}
+
+{\it Proof of Lemma 4.}
+	Let $n \in S$ with $n > 3$. Let $p$ be the largest prime divisor of $n$. We know from Lemma 1 that $p \geq 3$. We examine the expression $2^n + 1$ by partitioning it. Let $x = 2^{n/p}$. Since $n$ is odd, $n/p$ is an odd integer. We can write:$$2^n + 1 = (2^{n/p})^p + 1 = (x+1)(x^{p-1} - x^{p-2} + x^{p-3} - \dots + 1).$$ Let $$Q = \frac{x^p + 1}{x+1} = \sum_{j=0}^{p-1} x^j (-1)^{p-1-j}.$$ We will show that $Q$ must contain a prime factor $q$ such that $q \nmid n$.
+	
+	\bigskip
+	
+	Let $q$ be a prime such that $q \mid \gcd(Q, x+1)$. Then $x \equiv -1 \pmod q$. Substituting this into the summation for $Q$: $$Q = \sum_{j=0}^{p-1} x^j (-1)^{p-1-j} \equiv \sum_{j=0}^{p-1} (-1)^j (-1)^{p-1-j} \equiv \sum_{j=0}^{p-1} (-1)^{p-1} \pmod{q}.$$ Since $p$ is an odd prime, $p-1$ is even, so $(-1)^{p-1} = 1$. Thus:$$Q \equiv \sum_{j=0}^{p-1} 1 \equiv p \pmod q.$$Since $q \mid Q$, it follows that $q \mid p$, which forces $q = p$. Thus, the only possible prime factor that $Q$ can share with $x+1$ is $p$ itself.
+	
+	\bigskip
+	
+	We now determine $v_p(Q)$. Since $p$ is the only potential common prime factor, we use the Lifting The Exponent Lemma. Since $p \geq 3$ and $p \mid x+1$ (if such a common factor exists), we have:$$v_p(x^p + 1) = v_p(x+1) + v_p(p) = v_p(x+1) + 1$$By the definition of $\displaystyle Q = \frac{x^p+1}{x+1}$, we have:$$v_p(Q) = v_p(x^p+1) - v_p(x+1) = (v_p(x+1) + 1) - v_p(x+1) = 1$$This proves that $p^2 \nmid Q$. If $p$ divides $Q$, it does so exactly once.
+	
+	\end{flushleft}
+	\end{minipage}
+	\begin{minipage}[t]{0.17\textwidth}
+		\begin{flushright}
+			\vspace{7.75cm} {\bf (1 point)}
+			
+			\vspace{1.75cm} {\bf (1 point)}
+		\end{flushright}
+	\end{minipage}
+	
+	\bigskip
+	
+	\begin{minipage}[t]{0.8\textwidth}
+		\begin{flushleft}
+	Let $q$ be any prime factor of $Q$. Then $$q \mid x^p + 1 \implies x^{2p} \equiv 1 \pmod q.$$ Let $d = \text{ord}_q(x)$. By the properties of order, $d \mid 2p$. The possible values for $d$ are $\{1, 2, p, 2p\}$.
+	
+	\bigskip
+	
+	\begin{itemize}
+		\item If $d=1$, then $x \equiv 1 \pmod q$. Then $$Q \equiv \sum (-1)^{p-1-j} \equiv 1 \pmod q \quad \text{ (since $p$ is odd)},$$ which contradicts $q \mid Q$.
+		
+		\bigskip
+		
+		\item If $d=p$, then $x^p \equiv 1 \pmod q$. But $$Q \mid x^p+1 \implies x^p \equiv -1 \pmod q.$$ This implies $1 \equiv -1 \pmod q$, so $q=2$, which is impossible as $Q$ is odd.
+		
+		\bigskip
+		
+		\item If $d=2$, then $x^2 \equiv 1 \pmod q$. Since $d \neq 1$, $x \equiv -1 \pmod q$. This means $q \mid x+1$. From the above, this forces $q=p$.
+		
+		\bigskip
+		
+		\item If $d=2p$, then by Fermat's Little Theorem, $d \mid q-1$. This implies $2p \mid q-1$, or $q \equiv 1 \pmod{2p}$.
+	\end{itemize}
+	
+	\bigskip
+	
+	Suppose for contradiction that $Q$ has no prime factors outside of the set of prime factors of $n$. As shown previously, any prime factor $q$ of $Q$ is either $p$ or satisfies $q \equiv 1 \pmod{2p}$. If $q \equiv 1 \pmod{2p}$, then $q > 2p > p$ since $q$ is prime. However, $p$ was defined as the largest prime factor of $n$. Therefore, any such $q$ cannot divide $n$. 
+	
+	\medskip
+	
+	To avoid a prime factor $q \nmid n$, $Q$ must be a power of $p$. But from the above, $v_p(Q) \leq 1$. This leaves only one possibility: $Q = p$. We test $Q = p$: $$\frac{x^p + 1}{x+1} = p.$$ 
+	
+	\bigskip
+	
+	\noindent If $p=3$: $$\frac{x^3 + 1}{x+1} = x^2 - x + 1 = 3 \implies x^2 - x - 2 = 0 \implies (x-2)(x+1) = 0.$$ Since $x = 2^{n/p}$ must be positive, $x=2$. Thus $2^{n/3} = 2^1$, which implies $n=3$. However, our lemma assumes $n > 3$.
+	
+	\bigskip
+	
+	\noindent If $p > 3$: For $x \geq 2$ and $p \geq 5$, we observe the behavior of the sum $Q = x^{p-1} - x^{p-2} + \dots + 1$. Since $x \geq 2$, the terms can be grouped:$$Q = x^{p-2}(x-1) + x^{p-4}(x-1) + \dots + x(x-1) + 1.$$Since $x-1 \geq 1$:$$Q \geq x^{p-2} + x^{p-4} + \dots + x + 1.$$For $p=5$ and $x=2$, $Q = 2^3 + 2^1 + 1 = 11 > 5$. As $x$ or $p$ increases, $Q$ grows significantly faster than $p$. Formally, for $x \geq 2$ and $p \geq 5$:$$x^{p-1} - x^{p-2} + \dots + 1 > p$$Thus, $Q$ cannot equal $p$ for any $n > 3$. Therefore, $Q$ must have at least one prime factor $q \equiv 1 \pmod{2p}$. Since $q > p$ and $p$ is the largest prime factor of $n$, $q \nmid n$. Since $q \mid Q \mid 2^n + 1$, we have found our prime.
+	
+\hfill \qed
+
+\end{flushleft}
+	\end{minipage}
+	\begin{minipage}[t]{0.17\textwidth}
+		\begin{flushright}
+			\vspace{1.5cm} {\bf (1 point)}
+			
+			\vspace{7cm} {\bf (1 point)}
+			
+			\vspace{1.5cm} {\bf (1 point)}
+			
+			\vspace{4.75cm} {\bf (1 point)}
+			
+			\vspace{4cm} {\bf (1 point)}
+		\end{flushright}
+	\end{minipage}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{boxH}\smallskip
+	\noindent \textbf{Lemma 5.} \\[0.5em]
+	Let $n \in S$. Suppose $q$ is a prime factor of $2^n + 1$ such that $q \nmid n$. Prove that $nq \in S$. 
+\end{boxH}
+
+\smallskip
+
+\begin{minipage}[t]{0.8\textwidth}
+\begin{flushleft}
+\begin{proof}[Proof of Lemma 5.]
+	To prove $nq \in S$, we must show by definition that $nq \mid 2^{nq} + 1$. Since $q$ is a prime and $q \nmid n$, we have $\gcd(n, q) = 1$. Therefore, it suffices to show that $n \mid 2^{nq} + 1$ and $q \mid 2^{nq} + 1$ independently.
+
+	\medskip
+
+	First, we observe that $q$ must be an odd prime. Since $2^n + 1$ is always odd for any $n \in \mathbb{Z}^+$, all of its divisors (including $q$) must also be odd. Thus, $q$ is an odd integer.
+
+	\medskip
+
+	\noindent \textbf{Step 1: Show $n \mid 2^{nq} + 1$.} \\
+	Since $n \in S$, we know $n \mid 2^n + 1$, which implies $2^n \equiv -1 \pmod{n}$. We can then write:
+	\[ 2^{nq} + 1 = (2^n)^q + 1. \]
+	Applying the congruence $2^n \equiv -1 \pmod{n}$:
+	\[ (2^n)^q + 1 \equiv (-1)^q + 1 \pmod{n}. \]
+	Because $q$ is an odd prime, $(-1)^q = -1$. Thus:
+	\[ 2^{nq} + 1 \equiv -1 + 1 \equiv 0 \pmod{n}, \]
+	which proves that $n \mid 2^{nq} + 1$.
+
+	\bigskip
+
+	\noindent \textbf{Step 2: Show $q \mid 2^{nq} + 1$.} \\
+	By the definition of $q$, we have $q \mid 2^n + 1$, so $2^n \equiv -1 \pmod{q}$. Similar to the step above:
+	\[ 2^{nq} + 1 = (2^n)^q + 1 \equiv (-1)^q + 1 \pmod{q}. \]
+	Since $q$ is odd, $(-1)^q = -1$, yielding:
+	\[ 2^{nq} + 1 \equiv -1 + 1 \equiv 0 \pmod{q}, \]
+	which proves $q \mid 2^{nq} + 1$.
+
+	\bigskip
+	
+	Since $n \mid 2^{nq} + 1$, $q \mid 2^{nq} + 1$, and $\gcd(n, q) = 1$, it follows that their product $nq$ divides $2^{nq} + 1$. Thus, $nq \in S$ by the definition of the set $S$.
+\end{proof}
+\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.17\textwidth}
+	\begin{flushright}
+		\vspace{0.75cm} {\bf (1 point)}
+		
+		\vspace{0.5cm} {\bf (1 point)}
+		
+		\vspace{1.5cm} {\bf (1 point)}
+		
+		\vspace{2.5cm} {\bf (1 point)}
+		
+		\vspace{1cm} {\bf (1 point)}
+		
+		\vspace{2cm} {\bf (1 point)}
+		
+		\vspace{1cm} {\bf (1 point)}
+	\end{flushright}
+\end{minipage}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{boxHH}\smallskip
+	\noindent \textbf{Problem Statement.} \\[0.5em]
+	Using the results from the previous parts, prove that for every $k \in \mathbb{Z}^+$, there exists $n \in S$ such that $\omega(n) \geq k$, where $\omega(n)$ denotes the number of distinct prime factors of $n$.
+\end{boxHH}
+
+\smallskip
+
+\begin{minipage}[t]{0.8\textwidth}
+\begin{flushleft}
+{\it Proof.}
+	We proceed by induction on $k$.
+
+	\medskip
+
+	\noindent \textbf{Base Case ($k=1$):} \\
+	Let $n_1 = 9 = 3^2$. By Lemma 3, $3^m \in S$ for all $m \geq 1$, so $n_1 \in S$. The number of distinct prime factors is $\omega(n_1) = 1$ (since the only prime factor is 3). Since $n_1 > 3$, the base case holds and the condition for Lemma 4 is satisfied.
+	
+	\medskip
+
+	\noindent \textbf{Inductive Step:} \\
+	Assume that for some $k \in \mathbb{Z}^+$, there exists an element $n_k \in S$ such that $n_k > 3$ and $\omega(n_k) \geq k$. 
+	
+	\medskip
+	
+	Since $n_k \in S$ and $n_k > 3$, Lemma 4 guarantees the existence of a prime $q$ such that $q \mid 2^{n_k} + 1$ and $q \nmid n_k$. 
+	
+	
+	\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.17\textwidth}
+	\begin{flushright}
+		 {\bf (1 point)}
+		 
+		 \vspace{1.5cm} {\bf (1 point)}
+		 
+		 \vspace{1.75cm} {\bf (1 point)}
+	\end{flushright}
+\end{minipage}
+
+\begin{minipage}[t]{0.8\textwidth}
+\begin{flushleft}
+	
+	We now define $n_{k+1} = n_k \cdot q$. By Lemma 5, since $n_k \in S$ and $q$ is a prime divisor of $2^{n_k} + 1$ with $q \nmid n_k$, it follows that $n_{k+1} \in S$. 
+	
+	\medskip
+	
+	Because $q$ is a prime that does not divide $n_k$, the set of distinct prime factors of $n_{k+1}$ is the set of prime factors of $n_k$ plus the new prime $q$. Therefore:
+	\[ \omega(n_{k+1}) = \omega(n_k) + 1. \]
+	By our inductive hypothesis $\omega(n_k) \geq k$, so $\omega(n_{k+1}) \geq k+1$. Furthermore, since $n_k > 3$ and $q$ is a prime factor of an odd number ($2^{n_k} + 1$), $q \geq 3$. Thus $n_{k+1} > 3$, which allows the induction to continue for $k+2$.
+
+	\medskip
+
+	By the principle of mathematical induction, for every $k \in \mathbb{Z}^+$, there exists $n \in S$ such that $\omega(n) \geq k$. \hfill \qed
+	
+	\end{flushleft}
+\end{minipage}
+\begin{minipage}[t]{0.17\textwidth}
+	\begin{flushright}
+		{\bf (1 point)}
+		
+		\vspace{1cm} {\bf (1 point)}
+		
+		\vspace{1cm} {\bf (1 point)}
+		
+		\vspace{1cm} {\bf (1 point)}
+	\end{flushright}
+\end{minipage}
+
+\bigskip
+\bigskip
+\bigskip
+
+\vspace{0.1cm}
+
+\hrule
+
+
+
+
+%A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+
+% Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+
+%Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2
+
+
+\end{document}

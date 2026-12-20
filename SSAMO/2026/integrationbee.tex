@@ -1,0 +1,307 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INTEGRATION BEE}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the mini-events integration bee, you will have {\bf 60 minutes} to solve {\bf 20 integrals}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be fully simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. Any indefinite integrals without a $+C$ will be marked wrong, and remember to fully simplify the final answers for definite integrals.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem you score correctly, you will be awarded {\bf 10 points}. For each problem left blank, you will be awarded {\bf 2 points}. For each problem solved incorrectly, you will be awarded {\bf 0 points}. Good luck!
+    
+    \medskip
+    
+    \item {\bf Remember to $+C$!}
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{2.5cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Integration Bee}}}
+\end{center}
+
+\vspace{2.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+    
+    % Problem 1: King's Property
+    \item[1.] $ \displaystyle \int_0^{\pi/2} \frac{\sqrt{\sin x}}{\sqrt{\sin x} + \sqrt{\cos x}} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    \medskip
+    
+    % Problem 2: Classic indefinite
+    \item[2.] $ \displaystyle \int \sqrt{\tan x} \, dx $
+    
+    \bigskip
+    \bigskip\medskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 3: Feynman's Trick (differentiation under integral)
+    \item[3.] $ \displaystyle \int_0^1 \frac{x-1}{\ln x} \, dx $
+    
+    \bigskip
+    \bigskip\medskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 4: Reverse Product Rule
+    \item[4.] $ \displaystyle \int x^x (1 + \ln x) \, dx $
+    
+    \bigskip
+    \bigskip\medskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 5: Symmetry/Odd Functions
+    \item[5.] $ \displaystyle \int_{-20}^{20} (x^3 \cos x + \tan^5 x + 7) \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \bigskip\medskip
+    \bigskip
+    
+    % Problem 6: Gaussian Integral
+    \item[6.] $ \displaystyle \int_0^{\infty} e^{-x^2} \, dx $
+    
+    \bigskip
+    \bigskip\medskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 7: Algebraic manipulation
+    \item[7.] $ \displaystyle \int \frac{1}{1 + e^x} \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \bigskip
+    \bigskip\medskip
+    
+    % Problem 8: Log-Sine Integral
+    \item[8.] $ \displaystyle \int_0^{\pi/2} \ln(\sin x) \, dx $
+    
+    \bigskip
+    \bigskip
+    
+    \bigskip\medskip
+    \bigskip
+    
+    % Problem 9: Rationalizing substitution
+    \item[9.] $ \displaystyle \int \frac{dx}{\sqrt{x} + \sqrt[3]{x}} $
+    
+    \bigskip\medskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 10: Symmetry removal of x
+    \item[10.] $ \displaystyle \int_0^{\pi} \frac{x \sin x}{1 + \cos^2 x} \, dx $
+    
+    \bigskip\medskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 11: U-sub
+    \item[11.] $ \displaystyle \int e^{\sqrt{x}} \, dx $
+    
+    \bigskip\medskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 12: Series/Beta function
+    \item[12.] $ \displaystyle \int_0^1 \ln(x) \ln(1-x) \, dx $
+    
+    \bigskip
+    \bigskip\medskip
+    
+    \bigskip
+    \bigskip
+    
+    \item[13.] $ \displaystyle \int \frac{x}{x^4 + x^2 + 1} \, dx $
+    
+    \bigskip\medskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 14: Dirichlet Integral
+    \item[14.] $ \displaystyle \int_0^{\infty} \frac{\sin x}{x} \, dx $
+    
+    \bigskip
+    \bigskip\medskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 15: IBP on Arcsinh
+    \item[15.] $ \displaystyle \int \frac{dx}{x\sqrt{x^6 + 1}} $
+    
+    \bigskip\medskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 16: Inverse Function Symmetry
+    \item[16.] $ \displaystyle \int_0^1 ( \sqrt[3]{1-x^7} - \sqrt[7]{1-x^3} ) \, dx $
+    
+    \bigskip\medskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 17: Trig Powers
+    \item[17.] $ \displaystyle \int \sec^5 x \tan^3 x \, dx $
+    
+    \bigskip\medskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 18: Serret's Integral
+    \item[18.] $ \displaystyle \int_0^{\pi/4} \ln(1 + \tan x) \, dx $
+    
+    \bigskip
+    \bigskip\medskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 19: Inverse Trig Sub
+    \item[19.] $ \displaystyle \int \frac{1}{\sqrt{e^{2x} - 1}} \, dx $
+    
+    \bigskip\medskip
+    \bigskip
+    
+    \bigskip
+    \bigskip
+    
+    % Problem 20: The "Boss" (Putnam 2005 A5 variation)
+    \item [20.]$ \displaystyle \int_0^1 \frac{\ln(1+x)}{1+x^2} \, dx $
+    
+    \bigskip
+    \bigskip
+    \medskip
+    \bigskip
+    \bigskip
+
+\end{enumerate}
+
+%A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+
+% Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+
+%Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2
+
+
+\end{document}

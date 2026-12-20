@@ -1,0 +1,198 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{mdframed}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\begin{document}
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \\ \textcolor[rgb]{128,128,128}{TEAM ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the team round, teams will have {\bf 30 minutes} to solve {\bf 10 short-answer questions}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. This round may be competed by a team, and students may collaborate with other teammates, but not other teams. Different teams will be asked separated, and two different testing sites on campus will be offered to students for more space.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored. 
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem a team score correctly, the team will be awarded 
+    \[
+\left\lfloor
+\frac{\pi}{e}\!\left(
+e^{\frac{n}{e^{\,e/\pi}}}
+\cdot \frac{\pi}{\ln\!\bigl(N + \tfrac{\pi e}{n}\bigr)}
++ \max\!\left( 10 + \left\lfloor 20\sin\!\left(\frac{\pi n}{40}\right) \right\rfloor ,\, 25 \right)
+- \frac{\,n! \bmod 7\,}{\sqrt{N}}
+\right)
+\right\rfloor
+\]
+points, where $n$ denotes the problem number and $N$ is the number of teams that solve the problem correctly. There is no penalty for guessing.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{1.75cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Team Round}}}
+\end{center}
+
+\vspace{1.75cm}
+
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your team name, individual names, and ID numbers on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+    	\item[1.] A large rectangle is divided into four smaller rectangles by two lines parallel to its sides. Three of the smaller rectangles have areas 12, 18, and 30, and the rectangle with area 30 does not share a side with the rectangle of area 12. What is the area of the fourth small rectangle? %20
+	
+	\bigskip
+	
+	
+	\bigskip\bigskip
+	
+	\item[2.] What is the largest prime factor of $2025+67$?
+	
+	\bigskip
+	
+	
+	\bigskip\bigskip
+	
+	\item[3.] A weighted coin comes up heads with probability $\displaystyle\frac{2}{3}$ and tails with probability $\displaystyle\frac{1}{3}$. The coin is flipped 5 times. What is the probability that the total number of heads is strictly greater than the total number of tails? %64/81
+	
+	\bigskip
+	
+	
+	\bigskip\bigskip
+	
+	\item[4.] Let $ABC$ be a triangle with side lengths $AB=13, BC=14, AC=15$. A semicircle is inscribed in the triangle such that its diameter lies on side $BC$, and the arc is tangent to sides $AB$ and $AC$. Find the radius of this semicircle. %6
+	
+	\bigskip
+	
+	
+	\bigskip\bigskip
+	
+	\item[5.] In trapezoid $ABCD$, $AB$ is parallel to $CD$, $AB = 10$, and $CD = 25$. Point $P$ lies on side $DA$ and point $Q$ lies on side $BC$ such that the segment $PQ$ is parallel to the bases and divides the trapezoid into two smaller trapezoids of equal area. Find the length of $PQ$. %5sqrt(58)/2
+	
+	\bigskip
+	\bigskip
+	
+	\bigskip
+	
+	\item[6.] Let $N = 100! = 100 \times 99 \times \cdots \times 1$. When $N$ is written in base 12, let $k$ be the number of trailing zeros. What is $k$? %48
+	
+	\bigskip
+	
+	
+	\bigskip\bigskip
+	
+	\item[7.] Find the remainder when $2026^{67}+67^{2026}$ is divided by 2027.
+	
+	\bigskip\bigskip\bigskip
+	
+	\item[8.] Steven the scorpion starts at the origin $(0,0)$ on a coordinate plane. In each step, Steven moves one unit right or one unit up. However, Steven is deathly afraid of the numbers 2 and 3, and he cannot pass through the square region defined by $2 \le x \le 3$ and $2 \le y \le 3$. How many valid paths can Steven the scorpion take from $(0,0)$ to $(5,5)$? %52
+	
+	\bigskip\bigskip\bigskip
+	
+	\item[9.] Let $\triangle ABC$ be an equilateral triangle with side length $14\sqrt{3}$. Let $P$ be a point on side $BC$ such that $BP = 5\sqrt{3}$. Let $Q$ be the point such that the line segment $AB$ is the perpendicular bisector of the segment $PQ$. Let $R$ be the point such that the line segment $AC$ is the perpendicular bisector of the segment $PR$. Find the area of $\triangle AQR$.
+
+    \begin{center}
+        \includegraphics[scale=0.8]{p13b.pdf}
+    \end{center}
+    
+    \bigskip\bigskip\bigskip
+    
+    \item[10.] Let $a$ and $b$ be the distinct real roots of the equation $x^2 - 6x + 4 = 0$. Compute the value of$$\frac{a}{b^2} + \frac{b}{a^2}.$$ %9
+	
+	
+
+
+
+
+\end{enumerate}
+
+
+%The ``digit-product'' of a positive integer is the product of its digits. For example, the digit-product of $25$ is $2 \times 5 = 10$. How many positive integers less than 1,000 have a digit-product equal to 0?
+
+
+\end{document}

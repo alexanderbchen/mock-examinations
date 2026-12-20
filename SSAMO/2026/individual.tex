@@ -1,0 +1,251 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INDIVIDUAL ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the individual round, you will have {\bf 60 minutes} to solve {\bf 15 short-answer questions}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored. 
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem you score correctly, you will be awarded $$\left\lfloor \frac{\pi n^2}{\ln(N + e)} + \max\left(5 - \left\lfloor \log_{\pi} N \right\rfloor, 2\right) + \frac{7}{\sqrt{n}} \sin\left(\frac{\pi n}{30}\right) \right\rfloor$$ points, where $n$ denotes the problem number and $N$ is the number of contestants that solve the problem correctly. There is no penalty for guessing.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Individual Round}}}
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+    	\item[1.] Ryan swims constant speed of $2$ miles per hour for one hour. Alex travels the same distance in $30$ minutes. What is Alex's speed in miles per hour? % 4
+	
+	\bigskip
+	\bigskip
+	
+	\item[2.] In $\triangle ABC$, $\angle A = 40^\circ$ and $\angle B = 60^\circ$. If the internal angle bisector of $\angle C$ meets $AB$ at point $D$, what is the measure of $\angle CDB$ in degrees? %80
+	
+	\bigskip
+	\bigskip
+	
+	\item[3.] Alex is choosing courses for his SSA schedule. If there are 6 total courses he can choose from and he only wants 4 classes in his schedule, how many ways can he order his schedule? %360
+	
+	\bigskip
+	\bigskip
+	
+	\item[4.] Ryan is choosing classes for his SSA schedule. Unlike Alex, Ryan wants to choose two math classes, and both math classes must be placed in consecutive periods. There are four math courses, two science courses, an English course, a Latin course, and a history course and Ryan only wants to take 5 courses. How many ways can Ryan order his schedule? %2880 
+	
+	\bigskip
+	\bigskip
+	
+	\item[5.] The landscape of Shady Side Academy is modeled by rectangle $ABCD$, which has side lengths $AB=8$ and $BC=6$. However, not all areas are accessible to students at SSA. Point $E$ lies on side $AB$ such that $AE=2$, and point $F$ lies on side $BC$ such that $BF=3$. If $\triangle DEF$ represents the region that can be accessed by all SSA students, find the area of that region. %21
+	
+	\bigskip
+
+	\begin{center}
+		\includegraphics[scale=1.5]{p5_ind}
+	\end{center}
+	
+	\bigskip
+	\bigskip
+	
+	\item[6.] Let $a$ and $b$ be the distinct real roots of the equation $x^2 - 6x + 4 = 0$. Compute the value of $2a+2b.$ %9
+	
+	\bigskip
+	\bigskip
+	
+	\item[7.] On an island, there are three types of inhabitants: knights who always tell the truth, knaves who always lie, and normals who sometimes tell the truth and sometimes lie. You meet three inhabitants, A, B, and C. A says, ``B is a knight.'' B says, ``C is a knave.'' C says, ``A is a normal.'' Which of the following is possible?
+
+    \bigskip
+
+    \begin{itemize}
+        \item[(A)] \quad A is a normal, B is a knave, C is a knight,
+
+        \medskip
+        
+        \item[(B)] \quad A is a knave, B is a normal, C is a knight,
+        
+        \medskip
+        
+        \item[(C)] \quad A is a normal, B is a knight, C is a knave,
+        
+        \medskip
+        
+        \item[(D)] \quad A is a knight, B is a normal, C is a knave,
+        
+        \medskip
+        
+        \item[(E)] \quad A is a knight, B is a knave, C is a normal.
+    \end{itemize} %A
+	
+	\bigskip
+	\bigskip
+	
+	\item[8.] Find the product of all real roots of $x^3-3x^2+9x-27$.
+		
+	\bigskip
+	\bigskip
+	
+	\item[9.] In an election for 2026-7 Math Club President, Alex, Ryan, Leon, and Jeff are the candidates. There are four bins, labelled $A, R, L, J$ that Mrs. Boyer must throw identical balls into with equal probability; the bin with the most number of balls wins the election. Define a {\it tally} as an ordered quadruplet $(a,r,l,j)$ of the number of balls in Alex's, Ryan's, Leon's, and Jeff's bin, respectively. If Mrs. Boyer has 6 or 7 balls, compute the difference between the total number of possible tallies of 7 balls and the total number of possible tallies of 6 balls. %36
+	
+	\bigskip
+	\bigskip
+	
+	\item[10.] In a chemical factory, three tanks contain mixtures of acids $A$, $B$, and $C$: 
+
+    \medskip
+    
+    \begin{itemize}\item[]
+    \begin{itemize}
+        \item[\textbf{Tank 1.}]120 liters of a solution that is $40\% \, A$ and $60\% \, B$;
+
+        \medskip
+        
+        \item[\textbf{Tank 2.}] 180 liters of a solution that is $30\% \, B$ and $70\% \, C$;
+
+        \medskip
+        
+        \item[\textbf{Tank 3.}] 240 liters of a solution that is $60\% \, A$ and $40\% \, C$.
+    \end{itemize}
+        \end{itemize}
+    
+    \medskip
+    
+    First, 75 liters from Tank 1 are mixed with 100 liters from Tank 2 to form Mixture $X$. Then, Mixture $X$ is combined with 125 liters from Tank 3, creating Mixture $Y$. Afterward, one-third of Mixture $Y$ is discarded and replaced with pure $A$, forming Mixture $Z$. Finally, Mixture $Z$ is diluted with a solution until the ratio of $A$ to the combined $B$ and $C$ is $17:13$, and the ratio of $B$ to the combined $A$ and $C$ is $1:9$. If the ratio of the final amount of $C$ to the combined $A$ and $B$ can be expressed as $m:n$, find $m+n$.
+	
+	\bigskip
+	\bigskip
+	
+	\item[11.] The Shady Side Academy dining hall is undergoing rennovations in the 2026-2027 school year. Two teams, consisting of Alex and Ryan, Jeff and Leon have been hired to undertake this task. If Alex and Ryan alone take 67 days and Leon and Jeff alone take 6767 days to finish the task, what time will it take for both teams to work together? %6767/102
+	
+	\bigskip
+	\bigskip
+	
+	\item[12.] Alex starts at the main gate of Shady Side Academy facing east. He walks 2026 meters straight. He then turns left and walks 67 meters. He wants to walk to Fox Chapel High School, so he turns left again and walks 2006 meters. After that, he realizes that he left his friend, Ryan behind, so he turns left once more and walks 52 meters. However, at this point, Alex realizes that he doesn't have enough time to walk all the way to FCHS. If Alex walks directly back to the starting point along a straight path, how far does he walk? %25
+
+	
+	\bigskip
+	\bigskip
+	
+	\item[13.] Triangle $ABC$ has side lengths $AB=5$, $BC=6$, and $AC=5$. A circle $\omega$ passes through $A$ and is tangent to $BC$ at its midpoint $M$. Let the intersection of $\omega$ and $AB$ be $P$ (where $P \neq A$) and the intersection of $\omega$ and $AC$ be $Q$ (where $Q \neq A$). Find the length of segment $PQ$. %96/25
+	\bigskip
+	\bigskip
+	
+	\item[14.] What is the sum of the last 6 digits of $81^{\left(10^5\right)}$? %1, K. Hsu 
+	
+	%power 2 use euler, power 5...
+	
+	\bigskip
+	\bigskip
+	
+	\item[15.] In acute triangle $\triangle ABC$, let $D$ be the foot of the perpendicular from $A$ onto $BC$, let $H$ be the orthocenter of $\triangle ABC$ (that is, $H$ be the intersection of all perpendiculars), let $M$ be the midpoint of $BC$. $\angle DHM=60^\circ$ and $\angle DAM=30^\circ$. If the length of $DM=\sqrt{3}$, what is the radius of the circumcircle of $\triangle ABC$?
+	
+	\begin{center}
+        \includegraphics[scale=0.75]{mock_25}
+    \end{center}
+
+    
+\end{enumerate}
+
+
+%A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+
+% Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+
+%Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2
+
+
+\end{document}

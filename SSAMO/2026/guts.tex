@@ -1,0 +1,269 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{mdframed}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\begin{document}
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \\ \textcolor[rgb]{128,128,128}{GUTS ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the guts round, teams will have {\bf 30 minutes} to solve {\bf 15 short-answer questions}, divided into {\bf 5 rounds of 3 questions each} with increasing difficulty. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. This round is competed by teams, and students may collaborate with their teammates, but not with other teams. Different teams will be separated, and two different testing sites on campus will be offered for more space. Points are awarded as {\bf 1, 3, 6, 10, 15 per correct question in each respective round}, with no penalty for incorrect answers.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored. 
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem a team scores correctly in Round 1, the team will be awarded 1 point. For each problem a team scores correctly in Round 2, the team will be awarded 3 points. For each problem a team scores correctly in Round 3, the team will be awarded 6 points. For each problem a team scores correctly in Round 4, the team will be awarded 10 points. For each problem a team scores correctly in Round 5, the team will be awarded 15 points. 
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{1.75cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \qquad \textcolor{blue}{Team Round}}}
+\end{center}
+
+\vspace{1.75cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your team name, individual names, and ID numbers on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\section*{\LARGE \underline{Round 1}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+    	\item[1.] Given that $a_n = (6+\sqrt{35})^{n} + (6-\sqrt{35})^{n}$, what is the remainder when $a_{2025}$ is divided by 7?%5
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[2.] Alex started at Shady Side Academy and walks North on a road for $x$ minutes until he enters a forest. Then, he walks South in the forest for $y$ minutes, and find himself exactly at his starting point. Given that Alex walks twice as fast when he is on the road as when he is in the forest, what is the ratio of $x:y$?
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[3.] The ``digit-product'' of a positive integer is the product of its digits. For example, the digit-product of $25$ is $2 \times 5 = 10$. How many positive integers less than 1,000 have a digit-product equal to 0?  
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 2}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+    	\item[1.] A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+	
+	\begin{center}
+		\includegraphics[scale=1.5]{p2-1_guts}
+	\end{center}
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[2.] Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[3.] Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2  
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 3}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+    	\item[1.] Solve for $x$: $$\sqrt{x+8}+\sqrt{x-5}=13.$$
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[2.] Three mutually tangent quarter-circles are inscribed inside a rectangle that is inscribed inside a larger quarter-circle. If the radius of the smallest quarter-circle is 1, compute the sum of areas of the three inscribed quarter-circles.
+	
+	\bigskip
+	
+	\begin{center}
+		\includegraphics[scale=1]{p3-2_guts}
+	\end{center}
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[3.] Three circles of radius 1 all intersect at one point. Compute the total area of the mutual intersections between any two circles.
+	
+	\medskip
+	
+	\begin{center}
+		\includegraphics[scale=1.25]{p3-3_guts}
+	\end{center}
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 4}}
+
+\bigskip
+
+\begin{enumerate}
+    	\item[1.] Alex lives at point $A$ and Ryan lives at point $B$. To get from Alex's house to Ryan's house, a river 5-foot wide with a horizontal current must be crossed. Alex and Ryan want to design a bridge perpendicular to the current that minimizes the walking distance. If $A$ and $B$ are 40 feet apart horizontally and $A$ is 20 feet vertically away from the river, and $B$ is 10 feet away from the river, what is the minimum walking distance for Alex to walk to Ryan's house?
+	
+	\medskip
+	
+	\begin{center}
+		\includegraphics[scale=0.8]{p4-1_guts}
+	\end{center}
+	
+	\bigskip\medskip
+	
+	\item[2.] A chord of length 5 is drawn in circle O. A perpendicular of length 2 is drawn from one end of the chord and is inside the circle. Another chord with length 6 parallel to the first chord is drawn at the foot of the perpendicular of length 2. Find the diameter of the circle.
+	
+	\bigskip
+	
+	\begin{center}
+		\includegraphics[scale=1.25]{p4-2_guts}
+	\end{center}
+	
+	\bigskip\medskip
+	
+	\item[3.] Consider a $3\times 4$ rectangle. 7 points are arbitrarily placed inside the rectangle. Find the minimum of the maximum distance between any two points.
+	
+	\bigskip
+	
+	\begin{center}
+		\includegraphics[scale=1.25]{p4-3_guts}
+	\end{center}
+\end{enumerate}
+
+\newpage
+
+\section*{\LARGE \underline{Round 5}}
+
+\bigskip
+\bigskip
+\bigskip
+
+\begin{enumerate}
+    	\item[1.] Find two possible factors of $35^4+4^{55}$ that can be written in the form $$a+b^c+d\cdot f^g$$ where $a,b,c,d,f,g \ge 2$.
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[2.] Let $a_1,a_2,a_3,a_4,a_5 \in \R$ be real numbers. We select the numbers as follows: $$a_1 \in [0,1], \qquad a_2 \in [0,2], \qquad a_3 \in [0,3], \qquad a_4 \in [0,4], \qquad a_5 \in [0,5].$$ Compute the probability such that $$a_1<a_2<a_3<a_4<a_5.$$
+	
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[3.] Ten equally spaced points are placed around a circle. Every second, a frog starts on one of these points and can jump to both adjacent points with equal probability. What is the expected time for the frog to visit all ten points?
+	
+	\begin{center}
+		\includegraphics[scale=1]{p5-3_guts}
+	\end{center}
+	
+\end{enumerate}
+
+
+%The ``digit-product'' of a positive integer is the product of its digits. For example, the digit-product of $25$ is $2 \times 5 = 10$. How many positive integers less than 1,000 have a digit-product equal to 0?
+
+
+\end{document}

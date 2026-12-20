@@ -1,0 +1,617 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} 
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{cancel}
+
+%\setlength{\parindent}{0pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2026 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INDIVIDUAL ROUND SOLUTIONS}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\includegraphics[scale=0.25]{logo} \\[0.5em]
+    \textsc{\textcolor{platinum}{1st Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\begin{enumerate}
+
+    \item For the individual round, you will have {\bf 60 minutes} to solve {\bf 15 short-answer questions}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored. 
+    
+    \medskip
+    
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+    
+    \item {\bf SCORING:} For each problem you score correctly, you will be awarded $$\left\lfloor \frac{\pi n^2}{\ln(N + e)} + \max\left(5 - \left\lfloor \log_{\pi} N \right\rfloor, 2\right) + \frac{7}{\sqrt{n}} \sin\left(\frac{\pi n}{30}\right) \right\rfloor$$ points, where $n$ denotes the problem number and $N$ is the number of contestants that solve the problem correctly. There is no penalty for guessing.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2026 SSAMO:} \quad \textcolor{blue}{Individual Round} \\[0.5em] \textcolor{silver}{SOLUTIONS}}}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}    
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+    	\item[1.] Ryan swims constant speed of $2$ miles per hour for one hour. Alex travels the same distance in $30$ minutes. What is Alex's speed in miles per hour?
+    
+    \bigskip
+    
+    \ans \boxed{4.}
+    
+    \bigskip
+    
+    \sol The distance Ryan swims is $d = r \times t = 2 \text{ mph} \times 1 \text{ hr} = 2 \text{ miles}$. Alex travels the same $2$ miles in $30$ minutes ($0.5$ hours). The speed of the car is $$v = \frac{2 \text{ miles}}{0.5 \text{ hr}} = \boxed{4 \text{ mph.}}$$ \hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[2.] In $\triangle ABC$, $\angle A = 40^\circ$ and $\angle B = 60^\circ$. If the internal angle bisector of $\angle C$ meets $AB$ at point $D$, what is the measure of $\angle CDB$ in degrees? %80
+	
+	\bigskip
+	
+	\ans \boxed{80.}
+	
+	\begin{center}
+		\includegraphics[scale=1]{p2_ind}
+	\end{center}
+	
+	\sol First, find $\angle C$ using the triangle sum identity: $$\angle C = 180^\circ - (40^\circ + 60^\circ) = 80^\circ.$$ Since $CD$ bisects $\angle C$, $\displaystyle \angle BCD = \frac{80^\circ}{2} = 40^\circ$.
+	
+    \medskip
+    
+    \noindent Now consider $\triangle CDB$. The sum of angles is $180^\circ$:
+    \[ \angle CDB + \angle B + \angle BCD = 180^\circ \implies \angle CDB + 60^\circ + 40^\circ = 180^\circ. \]
+    Thus, $\angle CDB = 180^\circ - 100^\circ = \boxed{80^\circ.}$\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[3.] Alex is choosing courses for his SSA schedule. If there are 6 total courses he can choose from and he only wants 4 classes in his schedule, how many ways can he order his schedule?
+    
+    \bigskip
+    
+    \ans \boxed{360.}
+    
+    \bigskip
+    
+    \sol Since the order of the classes in the schedule matters, we are looking for the number of permutations of 6 items taken 4 at a time: $$6 \times 5 \times 4 \times 3 = \boxed{360.}$$\hfill$\blacksquare$
+
+    \bigskip
+    \bigskip
+    
+    \item[4.] Ryan is choosing classes for his SSA schedule. Unlike Alex, Ryan wants to choose two math classes, and both math classes must be placed in consecutive periods. There are four math courses, two science courses, an English course, a Latin course, and a history course and Ryan only wants to take 5 courses. How many ways can Ryan order his schedule?
+    
+    \bigskip
+    
+    \ans \boxed{2880.}
+    
+    \bigskip
+    
+    \sol First, Ryan chooses 2 math classes from 4: $$\binom{4}{2} = 6 \text{ ways}.$$ Then he chooses 3 non-math classes from the 5 available (2 Science, 1 English, 1 Latin, 1 History): $$\binom{5}{3} = 10\text{ ways}.$$ 
+    To arrange them, we treat the two consecutive math classes as one ``block.'' This gives us 4 items to arrange (the block and 3 other classes), which is $4! = 24$ ways. Within the block, the 2 math classes can be ordered in $2! = 2$ ways.
+    
+    \medskip
+    
+    \noindent Therefore, the total number of ways is $6 \times 10 \times 24 \times 2 = \boxed{2880.}$\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[5.] The landscape of Shady Side Academy is modeled by rectangle $ABCD$, which has side lengths $AB=8$ and $BC=6$. However, not all areas are accessible to students at SSA. Point $E$ lies on side $AB$ such that $AE=2$, and point $F$ lies on side $BC$ such that $BF=3$. If $\triangle DEF$ represents the region that can be accessed by all SSA students, find the area of that region. %21
+
+	\begin{center}
+		\includegraphics[scale=1]{p5_ind}
+	\end{center}
+	
+	\ans \boxed{21.}
+	
+	\bigskip
+	
+	\sol We subtract the areas of the right triangles at the corners from the area of rectangle $ABCD$. First, note that the area of $ABCD$ is $ 8 \times 6 = 48$. Next, corner 1 ($\triangle DAE$) has an area of $$ \displaystyle \frac{1}{2}(6)(2) = 6.$$ Similarly, corner 2 ($\triangle EBF$) has area $$\displaystyle \frac{1}{2}(6)(3) = 9,$$ and corner 3 ($\triangle FCD$) has area $$\displaystyle \frac{1}{2}(3)(8) = 12.$$ Subtracting gives a total area ($\triangle DEF$) of $$48 - (6 + 9 + 12) = 48 - 27 = \boxed{21.}$$\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[6.] Let $a$ and $b$ be the distinct real roots of the equation $x^2 - 6x + 4 = 0$. Compute the value of $2a+2b.$
+    
+    \bigskip
+    
+    \ans \boxed{12.}
+    
+    \bigskip
+    
+    \sol By Vieta's Formulas, for a quadratic $x^2 + bx + c = 0$, the sum of the roots is $-b$. Here, $a+b = -(-6) = 6$. Therefore, $2a+2b = 2(a+b) = 2(6) = \boxed{12.}$\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[7.] On an island, there are three types of inhabitants: knights who always tell the truth, knaves who always lie, and normals who sometimes tell the truth and sometimes lie. You meet three inhabitants, A, B, and C. A says, ``B is a knight.'' B says, ``C is a knave.'' C says, ``A is a normal.'' Which of the following is possible?
+	
+	\bigskip
+
+    \begin{itemize}
+        \item[(A)] \quad A is a normal, B is a knave, C is a knight,
+
+        \medskip
+        
+        \item[(B)] \quad A is a knave, B is a normal, C is a knight,
+        
+        \medskip
+        
+        \item[(C)] \quad A is a normal, B is a knight, C is a knave,
+        
+        \medskip
+        
+        \item[(D)] \quad A is a knight, B is a normal, C is a knave,
+        
+        \medskip
+        
+        \item[(E)] \quad A is a knight, B is a knave, C is a normal.
+    \end{itemize} %A
+	
+	\bigskip
+	
+	\ans $\boxed{\textbf{(A)} A \text{ is a normal, } B \text{ is a knave, }C \text{ is a knight}.}$
+	
+	\bigskip
+	
+	We test each option as folows:
+    
+    \vspace{0.25cm}
+    
+    \noindent\textbf{(A)} \(A\) normal, \(B\) knave, \(C\) knight.
+
+    \medskip
+    
+    \begin{itemize}
+        \item \(A\) says ``\(B\) is a knight.'' This statement is false (since \(B\) is a knave): works.
+        \item \(B\) (knave) says ``\(C\) is a knave.'' This is false (since \(C\) is a knight): works
+        \item \(C\) (knight) says ``\(A\) is a normal.'' This is true: works.
+    \end{itemize}
+
+    \medskip
+    
+    \noindent All three statements can be satisfied, so (A) is possible.
+    
+    \bigskip
+    
+    \noindent\textbf{(B)} \(A\) knave, \(B\) normal, \(C\) knight.
+
+    \medskip
+    
+    \begin{itemize}
+        \item \(A\) (knave) says ``\(B\) is a knight.'' This is false: works.
+        \item \(B\) (normal) says ``\(C\) is a knave.'' This is false: works.
+        \item \(C\) (knight) says ``\(A\) is a normal.'' This is false (contradiction: knight cannot lie).
+    \end{itemize}
+
+    \medskip
+    
+    \noindent So (B) is impossible.
+    
+    \bigskip
+    
+    \noindent\textbf{(C)} \(A\) normal, \(B\) knight, \(C\) knave.
+
+    \medskip
+    
+    \begin{itemize}
+        \item \(A\) says ``\(B\) is a knight.'' True (normal may tell truth): works.
+        \item \(B\) (knight) says ``\(C\) is a knave.'' True: works.
+        \item \(C\) (knave) says ``\(A\) is a normal.'' True: contradiction (knave cannot tell the truth).
+    \end{itemize}
+
+    \medskip
+    
+    \noindent So (C) is impossible.
+    
+    \bigskip
+    
+    \noindent\textbf{(D)} \(A\) knight, \(B\) normal, \(C\) knave.
+    
+    \[
+    A\text{ says ``}B\text{ is a knight.'' This is false (contradiction: }A\text{ cannot lie).}
+    \]
+    
+    \noindent So (D) is impossible.
+    
+    \bigskip
+    
+    \noindent \textbf{(E)} \(A\) knight, \(B\) knave, \(C\) normal.
+    
+    \[
+    A\text{ says ``}B\text{ is a knight.'' This is false (contradiction for a knight).}
+    \]
+    
+    \noindent So (E) is impossible. Hence the only possible assignment is \(\boxed{\text{(A)}.}\) \hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[8.] Find the product of all real roots of $x^3-3x^2+9x-27$.
+    
+    \bigskip
+    
+    \ans \boxed{3.}
+    
+    \bigskip
+    
+    \sol Using the Rational Root Test and trying simple roots yields $x = 3$ is a solution: \[27 - 27 + 27 - 27 = 0.\]
+    
+    Divide the polynomial by $(x-3)$:
+    \[
+    x^3 - 3x^2 + 9x - 27 = (x-3)(x^2 + 9).
+    \]
+    The quadratic $x^2 + 9 = 0$ has no real roots. Hence the only real root is $x = 3$, and the product of all real roots is $\boxed{\text{(D)}\ 3.}$ \hfill$\blacksquare$
+
+    \medskip
+    
+    \textbf{Note:} This problem is a trap! If one directly uses Vieta's Formula, the answer is $(E) \quad 27$, however, the problem statement asks for the product of all \emph{real} roots.
+    
+    \bigskip
+    \bigskip
+    
+    \item[9.] In an election for 2026-7 Math Club President, Alex, Ryan, Leon, and Jeff are the candidates. There are four bins, labelled $A, R, L, J$ that Mrs. Boyer must throw identical balls into with equal probability; the bin with the most number of balls wins the election. Define a {\it tally} as an ordered quadruplet $(a,r,l,j)$ of the number of balls in Alex's, Ryan's, Leon's, and Jeff's bin, respectively. If Mrs. Boyer has 6 or 7 balls, compute the difference between the total number of possible tallies of 7 balls and the total number of possible tallies of 6 balls. %36
+    
+    \bigskip
+    
+    \ans $\boxed{36.}$
+    
+   \bigskip
+    
+    \sol The balls are identical, so we only care about the \textit{count} in each labeled box ($x_1 + x_2 + x_3 + x_4 = n$).
+    
+    \medskip
+    
+    Imagine $n$ stars ($\star \dots \star$). To divide them into 4 bins, we need \textbf{3 bars} ($|$).
+    For example:
+    \[ \star \star | \star | \star | \star \star \implies \text{Alex: 2, Ryan: 1, Leon: 1, Jeff: 2}. \]
+    The idea is that we want to place bars {\it in between} or at the ends of the stars. Since bins can be empty, we use the adjusted formula:
+    
+    \medskip
+    
+    The solution is to give each box a ball. Then, a box can no longer be empty! For $n$ balls and $k$ bins, we distribute $n+k$ stars and place $k-1$ bars in the $n+k-1$ available spaces.
+    \[ \binom{n+k-1}{k-1} \]
+    For 7 balls and 4 bins: $\binom{7+4-1}{4-1} = \binom{10}{3} = 120$. \\
+    For 6 balls and 4 bins: $\binom{6+4-1}{4-1} = \binom{9}{3} = 84$. \\
+    The difference is $120 - 84 = \boxed{36.}$ \hfill $\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[10.] In a chemical factory, three tanks contain mixtures of acids $A$, $B$, and $C$: 
+
+    \medskip
+    
+    \begin{itemize}\item[]
+    \begin{itemize}
+        \item[\textbf{Tank 1.}]120 liters of a solution that is $40\% \, A$ and $60\% \, B$;
+
+        \medskip
+        
+        \item[\textbf{Tank 2.}] 180 liters of a solution that is $30\% \, B$ and $70\% \, C$;
+
+        \medskip
+        
+        \item[\textbf{Tank 3.}] 240 liters of a solution that is $60\% \, A$ and $40\% \, C$.
+    \end{itemize}
+        \end{itemize}
+    
+    \medskip
+    
+    First, 75 liters from Tank 1 are mixed with 100 liters from Tank 2 to form Mixture $X$. Then, Mixture $X$ is combined with 125 liters from Tank 3, creating Mixture $Y$. Afterward, one-third of Mixture $Y$ is discarded and replaced with pure $A$, forming Mixture $Z$. Finally, Mixture $Z$ is diluted with a solution until the ratio of $A$ to the combined $B$ and $C$ is $17:13$, and the ratio of $B$ to the combined $A$ and $C$ is $1:9$. If the ratio of the final amount of $C$ to the combined $A$ and $B$ can be expressed as $m:n$, find $m+n$.
+	
+	\bigskip
+	
+    \ans \boxed{3.}
+    
+    \bigskip
+    
+    \sol Regardless of the initial mixtures, the final ratios are fixed by the dilution:
+
+    \vspace{0.5cm}
+    
+    \begin{enumerate}
+    	\item $\displaystyle A : (B+C) = 17:13 \implies A = \frac{17}{30}T$ (where $T = A+B+C$).
+	
+	\vspace{0.5cm}
+	
+    	\item $\displaystyle B : (A+C) = 1:9 \implies B = \frac{1}{10}T = \frac{3}{30}T$.
+	
+	\vspace{0.5cm}
+	
+   	\item $\displaystyle C = T - (A+B) = T - \frac{20}{30}T = \frac{10}{30}T$.
+    \end{enumerate}
+    
+    \vspace{0.5cm}
+    
+    The ratio $\displaystyle C : (A+B) = \frac{10}{30} : \frac{20}{30} = 1:2$. Thus $m=1, n=2$, and $m+n = \boxed{3.}$\hfill$\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[11.] The Shady Side Academy dining hall is undergoing rennovations in the 2026-2027 school year. Two teams, consisting of Alex and Ryan, Jeff and Leon have been hired to undertake this task. If Alex and Ryan alone take 67 days and Leon and Jeff alone take 6767 days to finish the task, what time will it take for both teams to work together? %6767/102
+	
+	\bigskip
+	
+    \ans $\boxed{\frac{6767}{102}.}$
+    
+    \bigskip
+    
+    \sol If both teams work together, the total rate becomes the sum of the individual rates: $$\frac{1}{67} + \frac{1}{6767} = \frac{101}{6767} + \frac{1}{6767} = \frac{102}{6767}.$$ The time is simply the reciprocal: $\boxed{\frac{6767}{102}.}$\hfill $\blacksquare$
+	
+	\bigskip
+	\bigskip
+	
+	\item[12.] Peter starts at the main gate of Shady Side Academy facing east. He walks 2026 meters straight. He then turns left and walks 67 meters. He wants to walk to Fox Chapel High School, so he turns left again and walks 2006 meters. After that, he realizes that he left his friend, Jeff behind, so he turns left once more and walks 52 meters. However, at this point, Peter realizes that he doesn't have enough time to walk all the way to FCHS. If Peter walks directly back to the starting point along a straight path, how far does he walk? %25 %25
+	
+	\bigskip
+    \ans \boxed{25.}
+    
+    \bigskip
+    
+    \sol Note that
+    $\Delta x = |2026 - 2006| = 20$. $\Delta y = |67 - 52| = 15$. Therefore, the total distance is
+    $$\sqrt{(\delta x-0)^2+(\delta y -0)^2}= \sqrt{20^2 + 15^2} = \boxed{25.}$$
+	        
+	\bigskip
+	\bigskip
+	
+	\item[13.] Triangle $ABC$ has side lengths $AB=5$, $BC=6$, and $AC=5$. A circle $\omega$ passes through $A$ and is tangent to $BC$ at its midpoint $M$. Let the intersection of $\omega$ and $AB$ be $P$ (where $P \neq A$) and the intersection of $\omega$ and $AC$ be $Q$ (where $Q \neq A$). Find the length of segment $PQ$.
+	
+	\bigskip
+	
+	\ans $\boxed{\frac{96}{25} \text{ or } 3.84.}$
+	
+	\begin{center}
+		\includegraphics[scale=0.8]{p7_ind}
+	\end{center}
+	
+	\bigskip
+	
+	\sol Since $AB=AC=5$, the triangle is isosceles. $M$ is the midpoint of $BC$, so $BM=MC=3$. The altitude $AM = \sqrt{5^2 - 3^2} = 4$.
+	
+	\medskip
+	
+ 	\noindent Using Power of a Point from vertex $B$: $$BP \cdot BA = BM^2 \implies BP \cdot 5 = 3^2 = 9 \implies BP = \frac{9}{5}.$$
+    Thus $$AP = AB - BP = 5 - \frac{9}{5}=\frac{16}{5}.$$
+    By symmetry, $AQ = \displaystyle \frac{16}{5}$ as well.
+    Since $\triangle APQ$ and $\triangle ABC$ share $\angle A$ and are both isosceles, they are similar.
+    The ratio of similarity is $$\displaystyle k = \frac{AP}{AB} = \frac{16/5}{5} = \frac{16}{25}.$$
+    Therefore, $\displaystyle PQ = k \cdot BC = \frac{16}{25} \cdot 6 = \boxed{\frac{96}{25}.}$\hfill$\blacksquare$
+	
+	\bigskip\bigskip
+	
+	\item[14.] What is the sum of the last 6 digits of $81^{\left(10^5\right)}$? %1, K. Hsu 
+	
+	\medskip\bigskip
+	
+	\ans \boxed{1.}
+	
+	\medskip\bigskip
+	
+	\sol Obviously, one method to do this is by squaring 81 repeatedly for 17 iterations. But that's time consuming and has a large chance of error, so we present a nicer, cleaner method. 
+	
+	\medskip\bigskip
+	
+	Note that computing the last six digits of $81^{\left(10^5\right)}$ is equivalent to computing $3^{4\cdot\left(10^5\right)} \pmod{10^6}.$ Next, recall the Euler-Fermat (Totient) Theorem: $$3^{\varphi(10^6)} \equiv 1 \pmod{10^6},$$ where $\varphi(10^6)$ denotes the number of numbers that are relatively prime to $10^6$. The function $\varphi(2^65^6)$ can be computed as $$\varphi(2^65^6) = 10^6 \cdot \left(1-\frac{1}{2}\right)\left(1-\frac{1}{5}\right) = 400,000.$$ Hence, $3^{400000} \equiv \boxed{1} \pmod{10^6}.$	\hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+	\bigskip
+	\bigskip
+	
+	\item[15.] In acute triangle $\triangle ABC$, let $D$ be the foot of the perpendicular from $A$ onto $BC$, let $H$ be the orthocenter of $\triangle ABC$ (that is, $H$ be the intersection of all perpendiculars), let $M$ be the midpoint of $BC$. $\angle DHM=60^\circ$ and $\angle DAM=30^\circ$. If the length of $DM=\sqrt{3}$, what is the radius of the circumcircle of $\triangle ABC$?
+
+    \begin{center}
+        \includegraphics[scale=0.6]{mock_25}
+    \end{center}
+    
+    \bigskip
+    \bigskip
+    
+    \ans $\boxed{\sqrt{7}.}$
+
+    \bigskip
+    \bigskip 
+
+    \sol We first draw the diameter of circle $O$ through $A$:
+    
+    \bigskip\bigskip
+    
+    \begin{center}
+        \includegraphics[scale=0.7]{mock_25s1.pdf}
+    \end{center}
+    
+    \bigskip\bigskip
+    
+    Now, since $AH'$ is the diameter, we know $\angle AH'C = \angle ABH' = 90^\circ$. Hence, it can be seen that $BHCH'$ is a parallelogram since $CH \parallel BH'$ and $BH \parallel CH'$. Since a parallelogram has properties that its diagonals bisect each other, we now know that $HM=H'M=2$. Since $\angle AMH' = 120^\circ$ and $AM = 2\sqrt{3}$, we can use the Law of Cosines to find $AH' = 2\sqrt{7}$, so $OA = \boxed{\sqrt{7}.}$\hfill$\blacksquare$
+
+    \newpage
+
+    \textbf{\emph{Alternate Solution.}} This solution uses similar triangles. We label the foot of the perpendicular from $O$ to $AC$ as $P$. It can be seen that
+    \[
+        OP \parallel BH, \qquad OM \parallel AH, \qquad PM \parallel AB
+    \]
+    so $\triangle ABH \sim \triangle HPO$ with a $2:1$ side length ratio since $M, P$ are midpoints of $BC$ and $AC$, respectively (definition of circumcenter).
+
+    \begin{center}
+        \includegraphics[scale=0.75]{mock_25s2.pdf}
+    \end{center}
+
+    Thus, $HD = MO = 1$ and $HDMO$ is a rectangle. Since $HO = \sqrt{3}$ and $AH = 2$, we simply use the Pythagorean Theorem to compute:
+    \[
+        AO = \sqrt{3+4}= \boxed{\sqrt{7}.}
+    \]\hfill$\blacksquare$
+\end{enumerate}
+
+	
+	
+	
+	
+	
+%	Let $\triangle ABC$ be a triangle with lengths $13,14,15$. Let $O$, $I$, and $H$ be the circumcenter, incenter, and orthocenter of $\triangle ABC$, respectively. Define a function $f(X)$ for any point $X$ in the plane as: $$f(X) = XO + XI + XH$$ Find the minimum possible value of $f(X)$. %\frac{\sqrt{65}+2\sqrt{17}}{8}
+%	
+%	\bigskip
+%	
+%	\ans $\boxed{\frac{\sqrt{65}+2\sqrt{17}}{8}.}$
+%	
+%	%\bigskip
+%	
+%	\bigskip
+%	
+%	\sol By the formula $$R=\frac{abc}{4[\triangle ABC]}, \qquad r=\frac{[\triangle ABC]}{s},$$ we can compute the circumradius and inradius of $\triangle ABC$. By Heron's Formula, the area of $\triangle ABC$ is
+%	\begin{align*}
+%		[\triangle ABC] &= \sqrt{s(s-a)(s-b)(s-c)}\\
+%		&= \sqrt{21\cdot 8 \cdot 7 \cdot 6} = 84.
+%	\end{align*}
+%	Hence, the circumradius $\displaystyle R = \frac{65}{8}$ and the inradius $ r=4$. 
+%	
+%	\smallskip
+%	
+%	\begin{center}
+%		\includegraphics[scale=0.75]{p15_ind}
+%	\end{center}
+%	
+%	\smallskip
+%	
+%	To find the lengths $OI$, $IH$, and $OH$, we place $\triangle ABC$ on the Cartesian plane. Note that the height relative to the side of length 14 ($a$) is:
+%	$$h_a = \frac{2[\triangle ABC]}{14} = \frac{168}{14} = 12.$$
+%	Let the vertex $A$ be at $(0, 12)$. Let side $BC$ lie on the $x$-axis. The projection of $A$ divides the base $a=14$ into segments $x$ and $14-x$. Using the Pythagorean theorem on the two sub-triangles:
+%	\begin{align*}
+%		15^2 - x^2 = 12^2 &\implies x = \sqrt{225 - 144} = 9;\\
+%		13^2 - (14-x)^2 = 12^2 &\implies 14-x = \sqrt{169-144} = 5.
+%	\end{align*}
+%	Thus, we can set the vertices as:
+%	$$A = (0, 12), \quad B = (-9, 0), \quad C = (5, 0).$$
+%	\textbf{Coordinates of the Incenter ($I$).} The coordinates of the incenter are given by $$I = \frac{aA + bB + cC}{a+b+c}.$$ Here, side $a=14$ (opposite A), $b=13$ (opposite B), $c=15$ (opposite C).
+%	\begin{align*}
+%	I_x &= \frac{14(0) + 13(-9) + 15(5)}{42} = \frac{-117 + 75}{42} = \frac{-42}{42} = -1\\
+%	I_y &= \frac{14(12) + 13(0) + 15(0)}{42} = \frac{168}{42} = 4\\
+%	I &= (-1, 4).
+%	\end{align*}
+%	\textbf{Coordinates of the Circumcenter ($O$).} The circumcenter lies on the perpendicular bisector of $BC$. Since $B=(-9,0)$ and $C=(5,0)$, the midpoint is $(-2,0)$, so $O_x = -2$. The distance $OC = R =\displaystyle \frac{65}{8}$.
+%	\begin{align*}(-2 - 5)^2 + (O_y - 0)^2 = \left(\frac{65}{8}\right)^2 &\implies 49 + O_y^2 = \frac{4225}{64} \\
+%	&\implies O_y^2 = \frac{4225 - 3136}{64} = \frac{1089}{64}\\
+%	&\implies O_y = \frac{33}{8} \implies O = \left(-2, \frac{33}{8}\right).
+%	\end{align*}
+%	
+%	\medskip
+%	
+%	\noindent \textbf{Coordinates of the Orthocenter ($H$).} We use the Euler line property. The centroid $G$ divides $OH$ such that $\vec{H} = 3\vec{G} - 2\vec{O}$. First, find the centroid $\displaystyle G = \frac{A+B+C}{3}$:
+%	$$G = \left(\frac{0-9+5}{3}, \frac{12+0+0}{3}\right) = \left(-\frac{4}{3}, 4\right).$$
+%	Now, calculate $H$:
+%	\begin{align*}
+%		H_x &= 3\left(-\frac{4}{3}\right) - 2(-2) = -4 + 4 = 0\\
+%		H_y &= 3(4) - 2\left(\frac{33}{8}\right) = 12 - \frac{33}{4} = \frac{48-33}{4} = \frac{15}{4}\\
+%		H &= \left(0, \frac{15}{4}\right).
+%	\end{align*}
+%	
+%	\medskip
+%	
+%	\noindent \textbf{Geometry of $\triangle OIH$.} Now we calculate the side lengths of the triangle formed by $O, I, H$.
+%	\begin{align*}
+%		OI &= \sqrt{(-2 - (-1))^2 + \left(\frac{33}{8} - 4\right)^2} = \sqrt{(-1)^2 + \left(\frac{1}{8}\right)^2} = \sqrt{1 + \frac{1}{64}} = \frac{\sqrt{65}}{8};\\[0.5em]
+%		IH &= \sqrt{(-1 - 0)^2 + \left(4 - \frac{15}{4}\right)^2} = \sqrt{(-1)^2 + \left(\frac{1}{4}\right)^2} = \sqrt{1 + \frac{1}{16}} = \frac{\sqrt{17}}{4}; \\[0.5em]
+%		OH &= \sqrt{(-2 - 0)^2 + \left(\frac{33}{8} - \frac{30}{8}\right)^2} = \sqrt{4 + \frac{9}{64}} = \sqrt{\frac{265}{64}} = \frac{\sqrt{265}}{8}
+%	\end{align*}
+%	
+%	\medskip
+%	
+%	\noindent\textbf{Minimizing $f(X) = XO + XI + XH$.} We need to find the point $X$ that minimizes the sum of distances to vertices $O, I, H$. This is the Fermat Point of $\triangle OIH$. If all angles of $\triangle OIH$ are less than $120^\circ$, the minimum occurs at the interior Fermat point. If any angle of $\triangle OIH$ is $\ge 120^\circ$, the minimum occurs at the vertex with the obtuse angle. Let us check the angle $\angle OIH$ using the Law of Cosines. We use the side lengths scaled by 8 to simplify algebra: $$o' = OI \cdot 8 = \sqrt{65}, \qquad h' = IH \cdot 8 = 2\sqrt{17} = \sqrt{68}, \qquad i' = OH \cdot 8 = \sqrt{265}.$$
+%	$$\cos(\angle OIH) = \frac{(o')^2 + (h')^2 - (i')^2}{2 \cdot o' \cdot h'} = \frac{65 + 68 - 265}{2\sqrt{65}\sqrt{68}} = \frac{-132}{2\sqrt{4420}}$$Since $\cos(\angle OIH) < 0$, the angle is obtuse ($> 90^\circ$).To check if it is $\ge 120^\circ$, we check if $\cos(\angle OIH) \le -0.5$.$$\frac{-66}{\sqrt{4420}} \le -\frac{1}{2} \iff \frac{66}{\sqrt{4420}} \ge \frac{1}{2} \iff 132 \ge \sqrt{4420}$$Squaring both sides: $132^2 = 17424$, which is clearly greater than $4420$. Thus, $\angle OIH$ is significantly larger than $120^\circ$.
+%	
+%	\medskip
+%	
+%	\noindent Since $\angle OIH \ge 120^\circ$, the Fermat point $X$ coincides with the vertex $I$. The minimum value of the function is:$$f_{min} = f(I) = IO + II + IH = OI + IH$$Substituting the lengths we found:$$f_{min} = \frac{\sqrt{65}}{8} + \frac{\sqrt{17}}{4} = \boxed{\frac{\sqrt{65} + 2\sqrt{17}}{8}.}$$
+%    
+%\end{enumerate}
+%
+%
+%%A circle is inscribed in a rhombus with diagonals of length $10$ and $24$. What is the area of the circle? % 3600/169 pi
+%
+%% Let $f(x) = x^2 - 4x + c$. If the minimum value of $f(f(x))$ is $-5$, find the sum of all possible values of the constant $c$. %-1
+%
+%%Let $z$ be a complex number such that $\displaystyle z + \frac{1}{z} = 1$. Find the value of $\displaystyle z^{2025} + \frac{1}{z^{2025}}$. %-2
+
+
+\end{document}
