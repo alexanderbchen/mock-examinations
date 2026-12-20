@@ -1,0 +1,630 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc, angles}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{cancel}
+\usepackage{booktabs}
+\usepackage{colortbl} % for \arrayrulecolor in the answer key
+
+%\setlength{\parindent}{0pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent \textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\newcommand{\remark}{\noindent \textbf{\emph{Remark. }}}
+\newcommand{\altsol}[1]{\noindent \textbf{\emph{Alternate Solution #1. }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+% Logo: included automatically if logo.png / logo.pdf / logo.jpg sits next to this file
+\newcommand{\ssamologo}{%
+  \IfFileExists{logo.png}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.pdf}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpeg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{}}}}}
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2027 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INDIVIDUAL ROUND SOLUTIONS}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\ssamologo
+    \textsc{\textcolor{platinum}{2nd Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\begin{enumerate}
+
+    \item For the individual round, you will have {\bf 60 minutes} to solve {\bf 15 short-answer questions}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+
+    \medskip
+
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+
+    \item {\bf SCORING:} For each problem you score correctly, you will be awarded $$\left\lfloor \frac{\pi n^2}{\ln(N + e)} + \max\left(5 - \left\lfloor \log_{\pi} N \right\rfloor, 2\right) + \frac{7}{\sqrt{n}} \sin\left(\frac{\pi n}{30}\right) \right\rfloor$$ points, where $n$ denotes the problem number and $N$ is the number of contestants that solve the problem correctly. There is no penalty for guessing.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2027 SSAMO:} \quad \textcolor{blue}{Individual Round} \\[0.5em] \textcolor{silver}{SOLUTIONS}}}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+%-----------------------------------------------
+% Answer key
+%-----------------------------------------------
+\begin{center}
+{\Large \textbf{\textcolor{gold}{Answer Key}}}
+
+\bigskip
+
+\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{c c l l}
+\arrayrulecolor{blue}\toprule
+\textbf{\textcolor{silver}{Problem}} & \textbf{\textcolor{gold}{Answer}} & \textbf{Also accept} & \textbf{Topic} \\
+\arrayrulecolor{gold}\midrule
+1  & $9$ & & Algebra \\
+2  & $25$ & & Geometry \\
+3  & $60$ & & Combinatorics \\
+4  & $3$ & & Number Theory \\
+5  & $5$ & & Logic \\
+\arrayrulecolor{black!30}\midrule
+6  & $4057$ & & Algebra \\
+7  & $\dfrac{2031}{2}$ & $1015.5$ & Geometry \\
+8  & $511$ & $2^9 - 1$ & Combinatorics \\
+9  & $18$ & & Number Theory \\
+10 & $\dfrac{3}{5}$ & $0.6$ & Probability \\
+\midrule
+11 & $\dfrac{32}{5}$ & $6.4$ & Geometry \\
+12 & $76$ & & Number Theory \\
+13 & $89$ & & Algebra / Number Theory \\
+\midrule
+14 & $4$ & & Geometry \\
+15 & $\left(\dfrac{7}{6}\right)^{6}$ & $\dfrac{117649}{46656}$ & Probability \\
+\arrayrulecolor{blue}\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+\begin{enumerate}
+	\item[1.] Compute $2027 \cdot 2027 - 2024 \cdot 2030$.
+
+	\bigskip
+
+	\ans $\boxed{9}$
+
+	\bigskip
+
+	\sol Let $n = 2027$. Then $2024 \cdot 2030 = (n-3)(n+3) = n^2 - 9$, so
+	\[
+		2027 \cdot 2027 - 2024 \cdot 2030 = n^2 - \left(n^2 - 9\right) = \boxed{9}.
+	\]
+	Multiplying out works too (the two products are $4{,}108{,}729$ and $4{,}108{,}720$), but the factorization avoids the arithmetic entirely. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[2.] Point $P$ lies inside rectangle $ABCD$, where $AB = 10$ and $BC = 8$. If the area of triangle $PAB$ is $15$, what is the area of triangle $PCD$?
+
+	\bigskip
+
+	\ans $\boxed{25}$
+
+	\begin{center}
+	\begin{tikzpicture}[x=0.42cm, y=0.42cm, line join=round, line cap=round]
+		\coordinate (A) at (0,0);
+		\coordinate (B) at (10,0);
+		\coordinate (C) at (10,8);
+		\coordinate (D) at (0,8);
+		\coordinate (P) at (3.8,3);
+		\fill[gold!22] (A) -- (B) -- (P) -- cycle;
+		\fill[blue!10] (C) -- (D) -- (P) -- cycle;
+		\draw (A) -- (P) -- (B);
+		\draw (C) -- (P) -- (D);
+		\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+		\draw[densely dashed, red!70!black] (3.8,0) -- (3.8,8);
+		\fill (P) circle (2.2pt);
+		\node[below left] at (A) {$A$};
+		\node[below right] at (B) {$B$};
+		\node[above right] at (C) {$C$};
+		\node[above left] at (D) {$D$};
+		\node[left=2pt] at (P) {$P$};
+		\node[right, red!70!black] at (3.8,1.4) {$h_1$};
+		\node[right, red!70!black] at (3.8,5.6) {$h_2$};
+		\node[below] at (5,0) {$10$};
+		\node[right] at (10,4) {$8$};
+	\end{tikzpicture}
+	\end{center}
+
+	\sol Let $h_1$ and $h_2$ be the distances from $P$ to lines $AB$ and $CD$, respectively. Since $AB \parallel CD$ and $P$ lies between them, $h_1 + h_2 = BC = 8$. From
+	\[
+		[PAB] = \tfrac{1}{2} \cdot 10 \cdot h_1 = 15
+	\]
+	we get $h_1 = 3$, so $h_2 = 5$ and $[PCD] = \tfrac12 \cdot 10 \cdot 5 = \boxed{25}$. \hfill$\blacksquare$
+
+	\medskip
+
+	\remark No matter where $P$ is, $[PAB] + [PCD] = \tfrac12 \cdot AB \cdot (h_1 + h_2) = \tfrac12 [ABCD] = 40$, so one can also compute $40 - 15 = 25$ directly.
+
+	\bigskip
+	\bigskip
+
+	\item[3.] How many different five-letter strings can be formed by rearranging the letters of SSAMO? (For example, SSAMO itself and MOSSA are two such strings.)
+
+	\bigskip
+
+	\ans $\boxed{60}$
+
+	\bigskip
+
+	\sol Temporarily label the two S's as $S_1$ and $S_2$. The five letters are then all distinct, so they can be arranged in $5! = 120$ ways. Each actual string arises from exactly $2$ of these labeled arrangements (swap $S_1$ and $S_2$), so the number of strings is $\dfrac{120}{2} = \boxed{60}$. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[4.] What is the units digit of $2027^{2027}$?
+
+	\bigskip
+
+	\ans $\boxed{3}$
+
+	\bigskip
+
+	\sol The units digit of a power depends only on the units digit of its base, so we need the units digit of $7^{2027}$. The units digits of $7^1, 7^2, 7^3, 7^4, 7^5, \ldots$ are
+	\[
+		7,\ 9,\ 3,\ 1,\ 7,\ \ldots,
+	\]
+	repeating with period $4$. Since $2027 = 4 \cdot 506 + 3$, the units digit of $7^{2027}$ matches that of $7^3 = 343$, namely $\boxed{3}$. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[5.] Each of the ten SSAMO problem writers is either a \emph{knight}, who always tells the truth, or a \emph{knave}, who always lies. For each $k = 1, 2, \dots, 10$, the $k$th writer declares, ``At least $k$ of us ten problem writers are knaves.'' How many of the problem writers are knaves?
+
+	\bigskip
+
+	\ans $\boxed{5}$
+
+	\bigskip
+
+	\sol Let $K$ be the number of knaves. The $k$th writer's statement is true exactly when $k \le K$. So writers $1, 2, \ldots, K$ make true statements and must be knights, while writers $K+1, \ldots, 10$ make false statements and must be knaves. That makes $10 - K$ knaves, so $10 - K = K$, giving $K = \boxed{5}$.
+
+	\medskip
+
+	\noindent Check: with five knaves, writers $1$ through $5$ truthfully say ``at least $1$,'' \ldots, ``at least $5$,'' and writers $6$ through $10$ falsely say ``at least $6$,'' \ldots, ``at least $10$.'' \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[6.] Let $f(x) = ax + b$, where $a$ and $b$ are real constants with $a > 0$. If $f(f(x)) = 4x + 9$ for every real number $x$, compute $f(2027)$.
+
+	\bigskip
+
+	\ans $\boxed{4057}$
+
+	\bigskip
+
+	\sol We compute
+	\[
+		f(f(x)) = a(ax + b) + b = a^2 x + (a+1)b.
+	\]
+	Matching coefficients with $4x + 9$ gives $a^2 = 4$ and $(a+1)b = 9$. Since $a > 0$, we get $a = 2$ and then $b = 3$. So $f(x) = 2x + 3$, and $f(2027) = 4054 + 3 = \boxed{4057}$. \hfill$\blacksquare$
+
+	\medskip
+
+	\remark The condition $a > 0$ is needed: $f(x) = -2x - 9$ also satisfies $f(f(x)) = 4x + 9$.
+
+	\bigskip
+	\bigskip
+
+	\item[7.] A triangle has side lengths $2026$, $2027$, and $2028$. The altitude drawn to the side of length $2027$ divides that side into two segments. What is the length of the longer segment?
+
+	\bigskip
+
+	\ans $\boxed{\dfrac{2031}{2}}$ \ (or $1015.5$)
+
+	\begin{center}
+	\begin{tikzpicture}[x=0.85cm, y=0.85cm, line join=round, line cap=round]
+		\coordinate (B) at (0,0);
+		\coordinate (C) at (6,0);
+		\coordinate (A) at (2.6,4.1);
+		\coordinate (H) at (2.6,0);
+		\draw[thick] (A) -- (B) -- (C) -- cycle;
+		\draw[densely dashed] (A) -- (H);
+		\draw (H) ++(0.22,0) -- ++(0,0.22) -- ++(-0.22,0);
+		\node[above] at (A) {$A$};
+		\node[below left] at (B) {$B$};
+		\node[below right] at (C) {$C$};
+		\node[below] at (H) {$H$};
+		\node[left=2pt] at ($(A)!0.5!(B)$) {$2026$};
+		\node[right=2pt] at ($(A)!0.5!(C)$) {$2028$};
+		\node[above] at (1.3,0) {$x$};
+		\node[above] at (4.3,0) {$y$};
+		\node[right] at (2.6,2.1) {$h$};
+	\end{tikzpicture}
+
+	\smallskip
+	{\small (Not to scale.)}
+	\end{center}
+
+	\sol Label the triangle $ABC$ with $BC = 2027$, $AB = 2026$, and $AC = 2028$, and let $H$ be the foot of the altitude from $A$. Write $x = BH$, $y = HC$, and $h = AH$, so $x + y = 2027$. By the Pythagorean theorem in triangles $ABH$ and $ACH$,
+	\[
+		h^2 = 2026^2 - x^2 = 2028^2 - y^2,
+	\]
+	so
+	\[
+		y^2 - x^2 = 2028^2 - 2026^2 = (2028 - 2026)(2028 + 2026) = 2 \cdot 4054 = 8108.
+	\]
+	But $y^2 - x^2 = (y - x)(y + x) = 2027(y - x)$, so $y - x = \dfrac{8108}{2027} = 4$. Together with $x + y = 2027$, this gives $x = \tfrac{2023}{2}$ and $y = \tfrac{2031}{2}$. Both are positive, so $H$ really does lie on side $BC$, and the longer segment has length $\boxed{\tfrac{2031}{2}}$. \hfill$\blacksquare$
+
+	\medskip
+
+	\remark The same computation shows that in \emph{any} triangle with side lengths $n-1$, $n$, $n+1$, the altitude to the middle side cuts it into two pieces whose lengths differ by exactly $\frac{(n+1)^2 - (n-1)^2}{n} = 4$.
+
+	\bigskip
+	\bigskip
+
+	\item[8.] How many positive integers have digits that are strictly increasing from left to right? (For example, $7$, $38$, and $1279$ qualify, but $2027$ does not.)
+
+	\bigskip
+
+	\ans $\boxed{511}$
+
+	\bigskip
+
+	\sol Such a number cannot contain the digit $0$ (a $0$ would have to be the leading digit), and it is completely determined by \emph{which} digits it uses, since those digits must appear in increasing order. Conversely, writing the elements of any nonempty subset of $\{1, 2, \ldots, 9\}$ in increasing order produces such a number. (In particular there are only finitely many of these numbers; the largest is $123456789$.) Therefore the count equals the number of nonempty subsets of a $9$-element set:
+	\[
+		2^9 - 1 = \boxed{511}.
+	\]
+	Counting by number of digits gives the same total, $\binom{9}{1} + \binom{9}{2} + \cdots + \binom{9}{9} = 511$. \hfill$\blacksquare$
+
+	\bigskip
+	\bigskip
+
+	\item[9.] A \emph{palindrome} is a positive integer that reads the same forwards and backwards, such as $1221$. How many four-digit palindromes are divisible by $7$?
+
+	\bigskip
+
+	\ans $\boxed{18}$
+
+	\bigskip
+
+	\sol Every four-digit palindrome has the form $\overline{abba}$ with $a \in \{1, \ldots, 9\}$ and $b \in \{0, \ldots, 9\}$, and
+	\[
+		\overline{abba} = 1000a + 100b + 10b + a = 1001a + 110b.
+	\]
+	Since $1001 = 7 \cdot 11 \cdot 13$ is a multiple of $7$, the palindrome is divisible by $7$ if and only if $110b$ is. Because $110 = 7 \cdot 15 + 5$ is not a multiple of the prime $7$, this happens exactly when $7 \mid b$, that is, $b \in \{0, 7\}$. With $9$ choices for $a$ and $2$ choices for $b$, there are $9 \cdot 2 = \boxed{18}$ such palindromes: $1001, 1771, 2002, 2772, \ldots, 9779$. \hfill$\blacksquare$
+
+	\medskip
+
+	\remark The same identity shows that \emph{every} four-digit palindrome is a multiple of $11$.
+
+	\bigskip
+	\bigskip
+
+	\item[10.] Three distinct vertices of a regular hexagon are chosen uniformly at random. What is the probability that they are the vertices of a right triangle?
+
+	\bigskip
+
+	\ans $\boxed{\dfrac{3}{5}}$
+
+	\begin{center}
+	\begin{tikzpicture}[scale=1.5, line join=round]
+		\foreach \i/\l in {0/A,1/B,2/C,3/D,4/E,5/F} \coordinate (\l) at (60*\i:1);
+		\fill[gold!22] (A) -- (B) -- (D) -- cycle;
+		\draw[densely dotted, silver] (0,0) circle (1);
+		\draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+		\draw[thick, blue] (A) -- (D);
+		\draw[thick] (B) -- (D);
+		\pic[draw, angle radius=2.2mm] {right angle = A--B--D};
+		\foreach \i/\l in {0/A,1/B,2/C,3/D,4/E,5/F} \node at (60*\i:1.2) {$\l$};
+	\end{tikzpicture}
+	\end{center}
+
+	\sol There are $\binom{6}{3} = 20$ equally likely triangles. All six vertices lie on the hexagon's circumscribed circle, and a triangle inscribed in a circle is a right triangle if and only if one of its sides is a diameter (Thales' theorem). The diameters available are the $3$ long diagonals $AD$, $BE$, $CF$. Each long diagonal, together with any of the other $4$ vertices, forms a right triangle (such as $\triangle ABD$ above), and no triangle can contain two long diagonals, since that would require four vertices. So there are $3 \cdot 4 = 12$ right triangles, and the probability is $\dfrac{12}{20} = \boxed{\dfrac{3}{5}}$. \hfill$\blacksquare$
+
+	\medskip
+
+	\remark Without Thales' theorem: the $20$ triangles consist of $6$ triangles on three consecutive vertices (angles $30^\circ, 30^\circ, 120^\circ$), $2$ equilateral triangles, and $12$ remaining triangles, each of which has angles $30^\circ, 60^\circ, 90^\circ$.
+
+	\bigskip
+	\bigskip
+
+	\item[11.] Alex, a proud SSA student, insists that SSA is a valid triangle congruence criterion. To prove him wrong, Ryan constructs two non-congruent triangles $ABC$ and $ABD$ with
+	\[
+		AB = 9, \qquad BC = BD = 7, \qquad \angle BAC = \angle BAD.
+	\]
+	If $AC = 5$, what is $AD$?
+
+	\bigskip
+
+	\ans $\boxed{\dfrac{32}{5}}$ \ (or $6.4$)
+
+	\begin{center}
+	\begin{tikzpicture}[x=0.5cm, y=0.5cm, line join=round, line cap=round]
+		\coordinate (A) at (0,0);
+		\coordinate (C) at (5,0);
+		\coordinate (D) at (6.4,0);
+		\coordinate (B) at (5.7,6.9649);
+		\coordinate (T) at (-1.1530,5.5381);
+		\draw[blue, densely dashed] (B) circle (7);
+		\draw[thick] (-1.5,0) -- (13.5,0);
+		\draw[thick] (A) -- (B) -- (C);
+		\draw[thick] (B) -- (D);
+		\draw[gold, very thick] (A) -- (T);
+		\draw[gold] (B) -- (T);
+		\pic[draw, gold, angle radius=1.6mm] {right angle = A--T--B};
+		\foreach \p in {A,B,C,D,T} \fill (\p) circle (2.2pt);
+		\node[below left] at (A) {$A$};
+		\node[right=1pt] at (B) {$B$};
+		\node[below left=-1pt] at (C) {$C$};
+		\node[below right=-1pt] at (D) {$D$};
+		\node[left] at (T) {$T$};
+		\node[left, gold] at ($(A)!0.5!(T)$) {$\sqrt{32}$};
+		\node[above, gold] at ($(B)!0.5!(T)$) {$7$};
+		\node[below right=-1pt] at ($(A)!0.45!(B)$) {$9$};
+		\node[below] at ($(A)!0.5!(C)$) {$5$};
+		\node[blue] at (10.4,12.2) {$\omega$};
+	\end{tikzpicture}
+	\end{center}
+
+	\sol Since $BC = BD = 7$, the points $C$ and $D$ both lie on the circle $\omega$ centered at $B$ with radius $7$. Rays $AC$ and $AD$ make equal angles with $AB$, so either they coincide or they are mirror images of each other in line $AB$; in the latter case, reflecting $\triangle ABD$ across line $AB$ produces a congruent triangle whose third vertex lies on ray $AC$. So we may assume $D$ lies on ray $AC$, and since the triangles are not congruent, $D \neq C$. Thus $C$ and $D$ are the two points where line $AC$ meets $\omega$.
+
+	\medskip
+
+	\noindent By the Power of a Point theorem at $A$ (equivalently, using the tangent segment $AT$ with $AT^2 = AB^2 - BT^2$),
+	\[
+		AC \cdot AD = AB^2 - 7^2 = 81 - 49 = 32,
+	\]
+	so $AD = \dfrac{32}{5}$. \hfill$\blacksquare$
+
+	\medskip
+
+	\altsol{1 (Pythagorean theorem only)} Let $M$ be the foot of the perpendicular from $B$ to line $AC$. Since $BC = BD$, $M$ is the midpoint of $CD$, so $AC$ and $AD$ equal $AM - CM$ and $AM + CM$ in some order. Hence
+	\[
+		AC \cdot AD = AM^2 - CM^2 = \left(81 - BM^2\right) - \left(49 - BM^2\right) = 32,
+	\]
+	and again $AD = \frac{32}{5}$. \hfill$\blacksquare$
+
+	\medskip
+
+	\altsol{2 (Law of Cosines)} For $x \in \{AC, AD\}$, the Law of Cosines in the triangle with sides $9$, $7$, $x$ gives $49 = 81 + x^2 - 18x\cos A$, i.e.
+	\[
+		x^2 - (18\cos A)\,x + 32 = 0.
+	\]
+	The two non-congruent triangles correspond to the two roots of this quadratic, whose product is $32$ by Vieta's formulas. So $AD = \frac{32}{5}$. \hfill$\blacksquare$
+
+	\medskip
+
+	\remark This quadratic is exactly why SSA fails as a congruence criterion: one angle and two side lengths can produce two different positive values for the third side.
+
+	\bigskip
+	\bigskip
+
+	\item[12.] A hallway at Shady Side Academy has $2027$ lockers, numbered $1$ through $2027$, all initially closed. For each odd number $k = 1, 3, 5, \dots, 2027$, a student walks down the hallway and toggles every locker whose number is a multiple of $k$ (opening it if it is closed, and closing it if it is open). After all $1014$ students have walked down the hallway, how many lockers are open?
+
+	\bigskip
+
+	\ans $\boxed{76}$
+
+	\bigskip
+
+	\sol Locker $n$ is toggled once for every odd $k$ that divides $n$. (Every odd divisor of $n$ is at most $n \le 2027$, so every one of them has a student.) Hence locker $n$ ends up open if and only if $n$ has an odd number of odd divisors.
+
+	\medskip
+
+	\noindent Write $n = 2^e m$ with $m$ odd. The odd divisors of $n$ are exactly the divisors of $m$. The divisors of $m$ pair up as $d \leftrightarrow m/d$, and a divisor is paired with itself only if $d = \sqrt{m}$; so $m$ has an odd number of divisors if and only if $m$ is a perfect square. Therefore locker $n$ is open if and only if $n = 2^e s^2$ with $s$ odd:
+	\begin{itemize}
+		\item if $e$ is even, then $n = \left(2^{e/2}s\right)^2$ is a perfect square;
+		\item if $e$ is odd, then $n = 2\left(2^{(e-1)/2}s\right)^2$ is twice a perfect square.
+	\end{itemize}
+	Conversely, every number of the form $t^2$ or $2t^2$ has a perfect square as its odd part. So the open lockers are exactly the numbers of the form $t^2$ or $2t^2$.
+
+	\medskip
+
+	\noindent Since $45^2 = 2025 \le 2027 < 46^2$, there are $45$ perfect squares in range, and since $2 \cdot 31^2 = 1922 \le 2027 < 2048 = 2 \cdot 32^2$, there are $31$ numbers of the form $2t^2$. No number has both forms (otherwise $\sqrt{2}$ would be rational). The total is $45 + 31 = \boxed{76}$. \hfill$\blacksquare$
+
+	\medskip
+
+	\remark This is a twist on the classic locker problem, in which \emph{every} student $k = 1, 2, \ldots, 2027$ walks and exactly the $45$ perfect squares stay open.
+
+	\bigskip
+	\bigskip
+
+	\item[13.] How many distinct integers appear in the list
+	\[
+		\left\lfloor \frac{2027}{1} \right\rfloor, \ \left\lfloor \frac{2027}{2} \right\rfloor, \ \left\lfloor \frac{2027}{3} \right\rfloor, \ \dots, \ \left\lfloor \frac{2027}{2027} \right\rfloor?
+	\]
+
+	\bigskip
+
+	\ans $\boxed{89}$
+
+	\bigskip
+
+	\sol Let $f(n) = \left\lfloor \frac{2027}{n} \right\rfloor$. The key fact is $45^2 = 2025 \le 2027 < 2070 = 45 \cdot 46$. Consecutive values of $2027/n$ differ by
+	\[
+		\frac{2027}{n} - \frac{2027}{n+1} = \frac{2027}{n(n+1)}.
+	\]
+
+	\begin{itemize}
+		\item \textbf{Small $n$.} For $1 \le n \le 44$ we have $n(n+1) \le 44 \cdot 45 = 1980 < 2027$, so consecutive values of $2027/n$ differ by \emph{more} than $1$, and therefore have different floors. Thus $f(1) > f(2) > \cdots > f(45)$ are $45$ distinct integers, the smallest being $f(45) = 45$.
+
+		\medskip
+
+		\item \textbf{Large $n$.} For $n \ge 45$ we have $n(n+1) \ge 45 \cdot 46 = 2070 > 2027$, so consecutive values of $2027/n$ differ by \emph{less} than $1$, and consecutive values of $f$ differ by at most $1$. As $n$ runs from $46$ to $2027$, $f(n)$ decreases from $f(46) = 44$ (because $46 \cdot 44 = 2024 \le 2027 < 2070$) to $f(2027) = 1$ without skipping any integer. So it takes all $44$ values $1, 2, \ldots, 44$.
+	\end{itemize}
+
+	\noindent The two groups do not overlap (the first consists of integers $\ge 45$, the second of integers $\le 44$), so the list contains $45 + 44 = \boxed{89}$ distinct integers. \hfill$\blacksquare$
+
+	\medskip
+
+	\remark The same argument shows that $\lfloor N/n \rfloor$ takes exactly $2q - 1$ distinct values when $q(q+1) > N$ and exactly $2q$ values when $q(q+1) \le N$, where $q = \lfloor \sqrt{N} \rfloor$. Answering $2 \cdot 45 = 90$ is the classic off-by-one trap.
+
+	\bigskip
+	\bigskip
+
+	\item[14.] Three circles with radii $6$, $7$, and $8$ are pairwise externally tangent. Find the radius of the circle that passes through their three points of tangency.
+
+	\bigskip
+
+	\ans $\boxed{4}$
+
+	\begin{center}
+	\begin{tikzpicture}[x=0.27cm, y=0.27cm, line join=round]
+		\coordinate (O1) at (0,0);
+		\coordinate (O2) at (5,12);
+		\coordinate (O3) at (14,0);
+		\draw[silver!70] (O1) circle (6);
+		\draw[silver!70] (O2) circle (7);
+		\draw[silver!70] (O3) circle (8);
+		\fill[gold!15] (O1) -- (O2) -- (O3) -- cycle;
+		\draw[thick] (O1) -- (O2) -- (O3) -- cycle;
+		\draw[blue, thick] (6,4) circle (4);
+		\fill[blue] (6,4) circle (1.6pt);
+		\draw[blue] (6,4) -- (2.30769,5.53846);
+		\node[blue, above=-1pt] at (4.15,4.77) {\small $r$};
+		\foreach \p in {(6,0), (2.30769,5.53846), (9.2,6.4)} \fill[blue] \p circle (2.4pt);
+		\foreach \p in {O1,O2,O3} \fill (\p) circle (2pt);
+		\node[below left] at (O1) {$O_1$};
+		\node[above=2pt] at (O2) {$O_2$};
+		\node[below right] at (O3) {$O_3$};
+		\node[below] at (3,0) {$6$};
+		\node[below] at (10,0) {$8$};
+		\node[left] at (0.75,3.05) {$6$};
+		\node[left] at (3.25,9.05) {$7$};
+		\node[right] at (7.6,9.55) {$7$};
+		\node[right] at (12.1,3.55) {$8$};
+	\end{tikzpicture}
+	\end{center}
+
+	\sol Let the circles have centers $O_1$, $O_2$, $O_3$ and radii $6$, $7$, $8$. Two externally tangent circles touch at a point on the segment joining their centers, so the triangle of centers has side lengths
+	\[
+		O_1O_2 = 6 + 7 = 13, \qquad O_2O_3 = 7 + 8 = 15, \qquad O_3O_1 = 8 + 6 = 14,
+	\]
+	and the three tangency points lie on its sides. For instance, the tangency point on $O_1O_2$ is at distance $6$ from $O_1$ and $7$ from $O_2$.
+
+	\medskip
+
+	\noindent \textbf{Claim.} The three tangency points are exactly the points where the incircle of $\triangle O_1O_2O_3$ touches its sides.
+
+	\medskip
+
+	\noindent Indeed, the semiperimeter of $\triangle O_1O_2O_3$ is $s = 21$, and the two tangent segments from a vertex to the incircle have length $s$ minus the opposite side: $21 - 15 = 6$ from $O_1$, $21 - 14 = 7$ from $O_2$, and $21 - 13 = 8$ from $O_3$. These match the radii, so on every side the incircle touches exactly at the tangency point of the corresponding two circles.
+
+	\medskip
+
+	\noindent Therefore the desired circle is the incircle of a $13$--$14$--$15$ triangle. By Heron's formula the area of that triangle is $\sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84$, so the inradius is $r = \dfrac{\text{Area}}{s} = \dfrac{84}{21} = \boxed{4}$. \hfill$\blacksquare$
+
+	\medskip
+
+
+	\remark For any three pairwise externally tangent circles with radii $x, y, z$, the triangle of centers has semiperimeter $x + y + z$, so Heron's formula gives area $\sqrt{(x+y+z)\,xyz}$ and the circle through the tangency points has radius $\sqrt{\dfrac{xyz}{x+y+z}}$. Here that is $\sqrt{\frac{6 \cdot 7 \cdot 8}{21}} = \sqrt{16} = 4$. (This circle is also perpendicular to all three original circles.)
+
+	\bigskip
+	\bigskip
+
+	\item[15.] Ryan rolls a fair six-sided die repeatedly, and he stops as soon as he rolls a number that is less than or equal to the number he rolled immediately before it. For example, if his rolls are $2, 5, 6, 3$, then he stops after his fourth roll. What is the expected number of times Ryan rolls the die?
+
+	\bigskip
+
+	\ans $\boxed{\left(\dfrac{7}{6}\right)^{6} = \dfrac{117649}{46656}}$
+
+	\bigskip
+
+	\sol Let $N$ be the number of rolls. For any random variable taking positive integer values,
+	\[
+		\mathbb{E}[N] = \sum_{k \ge 0} \Pr(N > k),
+	\]
+	because an outcome with $N = n$ is counted exactly once for each $k = 0, 1, \ldots, n-1$ (equivalently, $N = \sum_{k \ge 0} \mathbf{1}[N > k]$, and expectation is linear).
+
+	\medskip
+
+	\noindent Ryan rolls more than $k$ times exactly when his first $k$ rolls are strictly increasing (for $k = 0$ and $k = 1$ this is automatic). A strictly increasing sequence of $k$ rolls is the same as a $k$-element subset of $\{1, 2, \ldots, 6\}$ listed in increasing order, so exactly $\binom{6}{k}$ of the $6^k$ equally likely sequences of $k$ rolls qualify. Hence $\Pr(N > k) = \binom{6}{k}/6^k$, which is $0$ for $k \ge 7$, and by the Binomial Theorem
+	\[
+		\mathbb{E}[N] = \sum_{k=0}^{6} \binom{6}{k}\left(\frac{1}{6}\right)^{k} = \left(1 + \frac{1}{6}\right)^{6} = \boxed{\left(\frac{7}{6}\right)^{6} = \frac{117649}{46656}}.
+	\]
+	So Ryan rolls the die about $2.52$ times on average. \hfill$\blacksquare$
+
+	\medskip
+
+
+	\remark With an $n$-sided die, the same argument gives $\left(1 + \frac{1}{n}\right)^n$, which tends to $e$ as $n \to \infty$. This recovers a famous fact: if you draw independent uniform random numbers from $[0,1]$ until the sequence stops increasing, you draw $e$ numbers on average.
+
+\end{enumerate}
+
+\end{document}

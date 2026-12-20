@@ -1,0 +1,285 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc, angles}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+% Logo: included automatically if logo.png / logo.pdf / logo.jpg sits next to this file
+\newcommand{\ssamologo}{%
+  \IfFileExists{logo.png}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.pdf}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpeg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{}}}}}
+
+%-----------------------------------------------
+% PROBLEM-WRITER NOTES (not printed)
+%   Tier map:  1-5 gimme  |  6-10 gettable  |  11-13 medium  |  14-15 hard
+%   Answers:   1) 9   2) 25   3) 60   4) 3   5) 5   6) 4057   7) 2031/2
+%              8) 511   9) 18   10) 3/5   11) 32/5   12) 76   13) 89
+%              14) 4   15) (7/6)^6 = 117649/46656
+%-----------------------------------------------
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2027 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INDIVIDUAL ROUND}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\ssamologo
+    \textsc{\textcolor{platinum}{2nd Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\begin{enumerate}
+
+    \item For the individual round, you will have {\bf 60 minutes} to solve {\bf 15 short-answer questions}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+
+    \medskip
+
+    \item Mark your answer to each problem on the answer sheet on the provided answer form. Only answers that are properly marked on the answer sheet will be scored.
+
+    \medskip
+
+    \noindent Acceptable answers include integers, fractions, decimals, exponents, factorials, binomial coefficients, trigonometric functions, and radicals. Answers must be simplified to receive full credit. Only exact answers will be accepted: decimal approximations will not be accepted unless specified otherwise. If a problem calls for a list (e.g. “Find all solutions $x$...”), you will be awarded full credit for a complete list in any order, but no partial credit for an incomplete list, as well as no credit for a list with extra elements.
+
+    \medskip
+
+    \item {\bf SCORING:} For each problem you score correctly, you will be awarded $$\left\lfloor \frac{\pi n^2}{\ln(N + e)} + \max\left(5 - \left\lfloor \log_{\pi} N \right\rfloor, 2\right) + \frac{7}{\sqrt{n}} \sin\left(\frac{\pi n}{30}\right) \right\rfloor$$ points, where $n$ denotes the problem number and $N$ is the number of contestants that solve the problem correctly. There is no penalty for guessing.
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2027 SSAMO:} \quad \textcolor{blue}{Individual Round}}}
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the answer sheet. Write your answers clearly in the corresponding box on the answer sheet. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+	\item[1.] Compute $2027 \cdot 2027 - 2024 \cdot 2030$. % 9 [gimme, algebra]
+
+	\bigskip
+	\bigskip
+
+	\item[2.] Point $P$ lies inside rectangle $ABCD$, where $AB = 10$ and $BC = 8$. If the area of triangle $PAB$ is $15$, what is the area of triangle $PCD$? % 25 [gimme, geometry]
+
+	\begin{center}
+	\begin{tikzpicture}[x=0.42cm, y=0.42cm, line join=round, line cap=round]
+		\coordinate (A) at (0,0);
+		\coordinate (B) at (10,0);
+		\coordinate (C) at (10,8);
+		\coordinate (D) at (0,8);
+		\coordinate (P) at (3.8,3);
+		\fill[gold!22] (A) -- (B) -- (P) -- cycle;
+		\fill[blue!10] (C) -- (D) -- (P) -- cycle;
+		\draw (A) -- (P) -- (B);
+		\draw (C) -- (P) -- (D);
+		\draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+		\fill (P) circle (2.2pt);
+		\node[below left] at (A) {$A$};
+		\node[below right] at (B) {$B$};
+		\node[above right] at (C) {$C$};
+		\node[above left] at (D) {$D$};
+		\node[left=2pt] at (P) {$P$};
+		\node[below] at (5,0) {$10$};
+		\node[right] at (10,4) {$8$};
+	\end{tikzpicture}
+	\end{center}
+
+	\bigskip
+
+	\item[3.] How many different five-letter strings can be formed by rearranging the letters of SSAMO? (For example, SSAMO itself and MOSSA are two such strings.) % 60 [gimme, combinatorics]
+
+	\bigskip
+	\bigskip
+
+	\item[4.] What is the units digit of $2027^{2027}$? % 3 [gimme, number theory]
+
+	\bigskip
+	\bigskip
+
+	\item[5.] Each of the ten SSAMO problem writers is either a \emph{knight}, who always tells the truth, or a \emph{knave}, who always lies. For each $k = 1, 2, \dots, 10$, the $k$th writer declares, ``At least $k$ of us ten problem writers are knaves.'' How many of the problem writers are knaves? % 5 [gimme, logic]
+
+	\bigskip
+	\bigskip
+
+	\item[6.] Let $f(x) = ax + b$, where $a$ and $b$ are real constants with $a > 0$. If $f(f(x)) = 4x + 9$ for every real number $x$, compute $f(2027)$. % 4057 [gettable, algebra]
+
+	\bigskip
+	\bigskip
+
+	\item[7.] A triangle has side lengths $2026$, $2027$, and $2028$. The altitude drawn to the side of length $2027$ divides that side into two segments. What is the length of the longer segment? % 2031/2 [gettable, geometry]
+
+	\begin{center}
+	\begin{tikzpicture}[x=0.85cm, y=0.85cm, line join=round, line cap=round]
+		\coordinate (B) at (0,0);
+		\coordinate (C) at (6,0);
+		\coordinate (A) at (2.6,4.1);
+		\coordinate (H) at (2.6,0);
+		\draw[thick] (A) -- (B) -- (C) -- cycle;
+		\draw[densely dashed] (A) -- (H);
+		\draw (H) ++(0.22,0) -- ++(0,0.22) -- ++(-0.22,0);
+		\node[left=2pt] at ($(A)!0.5!(B)$) {$2026$};
+		\node[right=2pt] at ($(A)!0.5!(C)$) {$2028$};
+		\draw[<->, silver] (0,-0.45) -- (6,-0.45);
+		\node[fill=white, inner sep=2pt] at (3,-0.45) {$2027$};
+	\end{tikzpicture}
+
+	\smallskip
+	{\small (Figure not drawn to scale.)}
+	\end{center}
+
+	\bigskip
+
+	\item[8.] How many positive integers have digits that are strictly increasing from left to right? (For example, $7$, $38$, and $1279$ qualify, but $2027$ does not.) % 511 [gettable, combinatorics]
+
+	\bigskip
+	\bigskip
+
+	\item[9.] A \emph{palindrome} is a positive integer that reads the same forwards and backwards, such as $1221$. How many four-digit palindromes are divisible by $7$? % 18 [gettable, number theory]
+
+	\bigskip
+	\bigskip
+
+	\item[10.] Three distinct vertices of a regular hexagon are chosen uniformly at random. What is the probability that they are the vertices of a right triangle? % 3/5 [gettable, probability/geometry]
+
+	\bigskip
+	\bigskip
+
+	\item[11.] Alex, a proud SSA student, insists that SSA is a valid triangle congruence criterion. To prove him wrong, Ryan constructs two non-congruent triangles $ABC$ and $ABD$ with
+	\[
+		AB = 9, \qquad BC = BD = 7, \qquad \angle BAC = \angle BAD,
+	\]
+	as shown below. If $AC = 5$, what is $AD$? % 32/5 [medium, geometry]
+
+	\begin{center}
+	\begin{tikzpicture}[x=0.62cm, y=0.62cm, line join=round, line cap=round]
+		\coordinate (A) at (0,0);
+		\coordinate (C) at (5,0);
+		\coordinate (D) at (6.4,0);
+		\coordinate (B) at (5.7,6.9649);
+		\draw[thick] (A) -- (8.4,0);
+		\draw[thick] (A) -- (B) -- (C);
+		\draw[thick] (B) -- (D);
+		\draw (1.1,0) arc (0:50.7:1.1);
+		\foreach \p in {A,B,C,D} \fill (\p) circle (2pt);
+		\node[left] at (A) {$A$};
+		\node[above] at (B) {$B$};
+		\node[below] at (C) {$C$};
+		\node[below] at (D) {$D$};
+		\node[above left] at ($(A)!0.5!(B)$) {$9$};
+		\node[left] at ($(B)!0.6!(C)$) {$7$};
+		\node[right] at ($(B)!0.6!(D)$) {$7$};
+		\node[below] at ($(A)!0.5!(C)$) {$5$};
+	\end{tikzpicture}
+	\end{center}
+
+	\bigskip
+
+	\item[12.] A hallway at Shady Side Academy has $2027$ lockers, numbered $1$ through $2027$, all initially closed. For each odd number $k = 1, 3, 5, \dots, 2027$, a student walks down the hallway and toggles every locker whose number is a multiple of $k$ (opening it if it is closed, and closing it if it is open). After all $1014$ students have walked down the hallway, how many lockers are open? % 76 [medium, number theory]
+
+	\bigskip
+	\bigskip
+
+	\item[13.] How many distinct integers appear in the list
+	\[
+		\left\lfloor \frac{2027}{1} \right\rfloor, \ \left\lfloor \frac{2027}{2} \right\rfloor, \ \left\lfloor \frac{2027}{3} \right\rfloor, \ \dots, \ \left\lfloor \frac{2027}{2027} \right\rfloor?
+	\]
+	(Here $\lfloor x \rfloor$ denotes the greatest integer less than or equal to $x$.) % 89 [medium, algebra/number theory]
+
+	\bigskip
+	\bigskip
+
+	\item[14.] Three circles with radii $6$, $7$, and $8$ are pairwise externally tangent. Find the radius of the circle that passes through their three points of tangency. % 4 [hard, geometry]
+
+	\begin{center}
+	\begin{tikzpicture}[x=0.19cm, y=0.19cm, line join=round]
+		\draw[thick] (0,0) circle (6);
+		\draw[thick] (5,12) circle (7);
+		\draw[thick] (14,0) circle (8);
+		\draw[blue, densely dashed, thick] (6,4) circle (4);
+		\foreach \p in {(6,0), (2.30769,5.53846), (9.2,6.4)} \fill[blue] \p circle (2.4pt);
+		\node at (-1,-1) {$6$};
+		\node at (5,14) {$7$};
+		\node at (15,-1.5) {$8$};
+	\end{tikzpicture}
+	\end{center}
+
+	\bigskip
+
+	\item[15.] Ryan rolls a fair six-sided die repeatedly, and he stops as soon as he rolls a number that is less than or equal to the number he rolled immediately before it. For example, if his rolls are $2, 5, 6, 3$, then he stops after his fourth roll. What is the expected number of times Ryan rolls the die? % (7/6)^6 [hard, probability]
+
+\end{enumerate}
+
+\end{document}
