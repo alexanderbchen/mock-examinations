@@ -444,3 +444,8 @@ body.in-exam .nav, body.in-exam .site-footer { display: none; }
 .place.done .pl-rows li { opacity: 1; transform: none; }
 .pl-rows li.me { background: var(--abs-bg); box-shadow: inset 2px 0 0 var(--accent); }
 .pl-rows .mono { font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+
+/* ---------------- leaderboard passwords ---------------- */
+.field-note { display: block; margin-top: .3rem; font-size: .86rem; line-height: 1.45; color: var(--muted); }
+.remove-form { max-width: 26rem; }
+.remove-form .btn { margin-top: .1rem; }
