@@ -5,7 +5,7 @@
   // ------------------------------------------------------------------ settings
   const CONFIG = {
     autoSubmitAfterViolations: 3,  // recorded exits before the test submits itself; 0 = never
-    leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbyyPnSYjQPNRXRofE03HBm31shcypVtcQJbKxgHF7TliaJ8f1Grx_zh6EkoqzHZS95U/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
+    leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbwh09ZtDoyxAtCSXotg0e5IlN_YvAivW1tcsLf3ikLMh1oi00xHEy-_OM7CpemDv-b7/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
     olympiadEndpoint: '',          // optional URL that accepts multipart POSTs of uploaded solutions
     maxUploadMB: 20,
     authorUrl: 'https://alexanderbchen.github.io',
