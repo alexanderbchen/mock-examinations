@@ -1,0 +1,258 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\pow}{pow}
+\newcommand{\rubricstep}[2]{\par\medskip\noindent\colorbox{gold!18}{\strut\textbf{\textcolor{gold!55!black}{#1}}}\hfill\textbf{(#2)}\par\nopagebreak\smallskip\noindent\ignorespaces}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+% Logo: included automatically if logo.png / logo.pdf / logo.jpg sits next to this file
+\newcommand{\ssamologo}{%
+  \IfFileExists{logo.png}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.pdf}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpeg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{}}}}}
+
+%-----------------------------------------------
+% PROBLEM-WRITER NOTES (not printed)
+%   P1 (gettable; combinatorics / graph theory)   answer: 8
+%   P2 (hard; geometry)                            proof
+%   P3 (super hard; inequality / number theory)    answer: 1/(phi(1)+phi(2)+...+phi(n))
+%-----------------------------------------------
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2027 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INDIVIDUAL ROUND FINALS}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\ssamologo
+    \textsc{\textcolor{platinum}{2nd Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\begin{enumerate}
+
+    \item Congratulations on reaching the individual final round! For the individual finals, you will have {\bf 60 minutes} to solve {\bf 3 proof-based problems}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+    \medskip
+
+    \item Write legibly. Any work that cannot be read will be marked as a 0. Additionally, organize your scratch work and your solution. Points will be taken off if our problem graders are unable to follow your logic. You will lose points for unclear logical jumps (such as skipping an entire computation or skipping the proof of a lemma), but you are allowed to cite or state well-known theorems without proof. If a problem asks you to find a value, you must state the value \emph{and} prove that it is correct; an answer without justification receives no credit.
+
+    \medskip
+
+    \item {\bf SCORING:} Each problem is worth a maximum of {\bf 7 points}. Partial credit is awarded for substantial progress toward a complete solution, as determined by our problem graders.
+
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2027 SSAMO:} \quad \textcolor{blue}{Individual Finals}}}
+\end{center}
+
+\vspace{2.25cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the provided scratch paper. Write legibly and organize your scratch paper and final submission sheets. Partial credit will be given. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+	\item[1.] Every two of the eight SSAMO finalists are either \emph{friends} or \emph{rivals}. A group of three finalists is called \emph{harmonious} if the three of them are pairwise friends or pairwise rivals.
+
+	\medskip
+
+	\noindent We can picture the finalists as eight vertices, with every two vertices joined by an edge that is colored \textcolor{gold}{\textbf{gold}} (friends) or \textcolor{blue!75!black}{\textbf{blue}} (rivals). A harmonious group is then a triangle whose three edges all have the same color. Find, with proof, the minimum possible number of harmonious groups.
+
+	\bigskip
+
+	\begin{center}
+\begin{tikzpicture}[line cap=round]
+\fill[blue!13] (0.0000,2.7000) -- (1.9092,-1.9092) -- (-1.9092,-1.9092) -- cycle;
+\draw[blue!75!black, line width=1.0pt, densely dashed] (0.0000,2.7000) -- (1.9092,1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (0.0000,2.7000) -- (1.9092,-1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (0.0000,2.7000) -- (0.0000,-2.7000);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (0.0000,2.7000) -- (-1.9092,-1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (0.0000,2.7000) -- (-2.7000,-0.0000);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (1.9092,1.9092) -- (1.9092,-1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (1.9092,1.9092) -- (-1.9092,-1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (1.9092,1.9092) -- (-1.9092,1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (2.7000,0.0000) -- (1.9092,-1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (2.7000,0.0000) -- (-2.7000,-0.0000);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (2.7000,0.0000) -- (-1.9092,1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (1.9092,-1.9092) -- (0.0000,-2.7000);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (1.9092,-1.9092) -- (-1.9092,-1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (0.0000,-2.7000) -- (-1.9092,1.9092);
+\draw[blue!75!black, line width=1.0pt, densely dashed] (-1.9092,-1.9092) -- (-2.7000,-0.0000);
+\draw[gold, line width=1.9pt] (0.0000,2.7000) -- (2.7000,0.0000);
+\draw[gold, line width=1.9pt] (0.0000,2.7000) -- (-1.9092,1.9092);
+\draw[gold, line width=1.9pt] (1.9092,1.9092) -- (2.7000,0.0000);
+\draw[gold, line width=1.9pt] (1.9092,1.9092) -- (0.0000,-2.7000);
+\draw[gold, line width=1.9pt] (1.9092,1.9092) -- (-2.7000,-0.0000);
+\draw[gold, line width=1.9pt] (2.7000,0.0000) -- (0.0000,-2.7000);
+\draw[gold, line width=1.9pt] (2.7000,0.0000) -- (-1.9092,-1.9092);
+\draw[gold, line width=1.9pt] (1.9092,-1.9092) -- (-2.7000,-0.0000);
+\draw[gold, line width=1.9pt] (1.9092,-1.9092) -- (-1.9092,1.9092);
+\draw[gold, line width=1.9pt] (0.0000,-2.7000) -- (-1.9092,-1.9092);
+\draw[gold, line width=1.9pt] (0.0000,-2.7000) -- (-2.7000,-0.0000);
+\draw[gold, line width=1.9pt] (-1.9092,-1.9092) -- (-1.9092,1.9092);
+\draw[gold, line width=1.9pt] (-2.7000,-0.0000) -- (-1.9092,1.9092);
+\node[circle, fill=white, draw=black, line width=1.1pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (0.0000,2.7000) {1};
+\node[circle, fill=white, draw=black, line width=1.1pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (1.9092,1.9092) {2};
+\node[circle, fill=white, draw=black, line width=1.1pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (2.7000,0.0000) {3};
+\node[circle, fill=white, draw=black, line width=1.1pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (1.9092,-1.9092) {4};
+\node[circle, fill=white, draw=black, line width=1.1pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (0.0000,-2.7000) {5};
+\node[circle, fill=white, draw=black, line width=1.1pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (-1.9092,-1.9092) {6};
+\node[circle, fill=white, draw=black, line width=1.1pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (-2.7000,-0.0000) {7};
+\node[circle, fill=white, draw=black, line width=1.1pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (-1.9092,1.9092) {8};
+\draw[gold, line width=1.9pt] (3.6,0.45) -- (4.5,0.45);
+\node[anchor=west] at (4.6,0.45) {friends};
+\draw[blue!75!black, line width=1.0pt, densely dashed] (3.6,-0.45) -- (4.5,-0.45);
+\node[anchor=west] at (4.6,-0.45) {rivals};
+\end{tikzpicture}
+
+	\smallskip
+	{\small One possible pattern of friendships and rivalries. The shaded triangle is a harmonious group:\\ its three finalists are pairwise rivals.}
+	\end{center}
+
+	\newpage
+
+	\item[2.] Let $ABC$ be an acute scalene triangle with circumcircle $\Gamma$. The tangent lines to $\Gamma$ at $A$, $B$, and $C$ meet lines $BC$, $CA$, and $AB$ at $D$, $E$, and $F$, respectively. Let $\omega_A$, $\omega_B$, and $\omega_C$ be the circles with diameters $AD$, $BE$, and $CF$, respectively. Prove that $\omega_A$, $\omega_B$, and $\omega_C$ pass through two common points, and that both of these points lie on the Euler line of triangle $ABC$.
+	
+	\bigskip
+	
+	\noindent That is, prove that both points lie on the line passing through the circumcenter and the orthocenter of triangle $ABC$.
+	
+	\bigskip
+
+	\bigskip
+
+	\begin{center}
+\begin{tikzpicture}[x=1.750cm, y=1.750cm, line cap=round, line join=round]
+\useasboundingbox (-4.1800,-1.6600) rectangle (4.4500,5.3400);
+\begin{scope}
+\clip (-4.1800,-1.6600) rectangle (4.4500,5.3400);
+\draw[black!45, line width=0.55pt] (-30.9781,-0.2079) -- (29.0219,-0.2079);
+\draw[black!45, line width=0.55pt] (23.2725,-20.2818) -- (-21.3162,19.8660);
+\draw[black!45, line width=0.55pt] (14.6910,26.9318) -- (-15.3090,-25.0297);
+\draw[black!45, line width=0.55pt] (28.2227,10.2216) -- (-28.8407,-8.3195);
+\draw[black!45, line width=0.55pt] (5.2592,-29.5523) -- (-7.2155,29.1365);
+\draw[black!45, line width=0.55pt] (-5.2592,-29.5523) -- (7.2155,29.1365);
+\draw[black, line width=1.30pt] (0.0000,0.0000) circle (1.0000);
+\draw[gold, line width=1.50pt] (-2.0925,0.3716) circle (1.8752);
+\draw[blue!75!black, line width=1.50pt] (-1.2097,0.8813) circle (1.1135);
+\draw[red!70!black, line width=1.50pt] (1.5481,2.4735) circle (2.7413);
+\draw[black, line width=1.60pt] (-0.3090,0.9511) -- (-0.9781,-0.2079) -- (0.9781,-0.2079) -- (-0.3090,0.9511);
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.3090,0.9511) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.9781,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.9781,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-3.8760,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-1.4412,1.9705) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (2.1180,5.1548) {};
+\node[circle, fill=violet!80!black, inner sep=0pt, minimum size=5.6pt] at (-1.1508,1.9932) {};
+\node[circle, fill=violet!80!black, inner sep=0pt, minimum size=5.6pt] at (-0.2172,0.3763) {};
+\draw[black!50, line width=0.45pt] (-0.2666,0.9935) -- (0.1011,1.3612);
+\node[inner sep=0pt, text=black, font=\large] at (0.2218,1.4819) {$A$};
+\node[inner sep=0pt, text=black, font=\large] at (-1.2872,-0.0295) {$B$};
+\node[inner sep=0pt, text=black, font=\large] at (1.2872,-0.0295) {$C$};
+\node[inner sep=0pt, text=black, font=\large] at (-4.0201,-0.4576) {$D$};
+\node[inner sep=0pt, text=black, font=\large] at (-1.6196,1.6614) {$E$};
+\node[inner sep=0pt, text=black, font=\large] at (2.2622,4.9051) {$F$};
+\node[inner sep=0pt, text=black, font=\large] at (0.6167,-1.0264) {$\Gamma$};
+\node[inner sep=0pt, text=gold, font=\Large] at (-3.1687,2.2357) {$\omega_A$};
+\node[inner sep=0pt, text=blue!75!black, font=\Large] at (-0.8580,2.1937) {$\omega_B$};
+\node[inner sep=0pt, text=red!70!black, font=\Large] at (2.2187,-0.4313) {$\omega_C$};
+\end{scope}
+\end{tikzpicture}
+	\end{center}
+
+	\newpage
+
+	\item[3.] Let $n$ be a positive integer. Find, with proof, the minimum value of
+	\[
+		\sum_{i=1}^{n} \sum_{j=1}^{n} \frac{a_i a_j}{\lcm(i,j)}
+	\]
+	over all real numbers $a_1, a_2, \dots, a_n$ satisfying $a_1 + a_2 + \cdots + a_n = 1$. 
+	
+	\bigskip
+	
+	\noindent Here $\lcm(i,j)$ denotes the least common multiple of $i$ and $j$.
+\end{enumerate}
+
+\newpage
+
+\thispagestyle{empty}
+
+$ $
+
+\end{document}

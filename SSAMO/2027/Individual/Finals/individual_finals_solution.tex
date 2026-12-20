@@ -1,0 +1,969 @@
+\documentclass[11pt,oneside]{amsart}
+
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=20mm,
+    right=20mm,
+    top=22mm,
+    bottom=20mm
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig}
+\usepackage[table]{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta}
+
+\setlength{\parindent}{11pt}
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent\textbf{\emph{Solution: }}}
+\newcommand{\ans}{\noindent \textbf{\emph{Answer: }}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\pow}{pow}
+\newcommand{\rubricstep}[2]{\par\medskip\noindent\colorbox{gold!18}{\strut\textbf{\textcolor{gold!55!black}{#1}}}\hfill\textbf{(#2)}\par\nopagebreak\smallskip\noindent\ignorespaces}
+\definecolor{platinum}{RGB}{169,169,169} % Darker platinum gray (from 229,228,226)
+\definecolor{gold}{RGB}{184,134,11} % Darker gold (from 255,215,0)
+\definecolor{silver}{RGB}{128,128,128} % Darker silver gray (from 192,192,192)
+
+% Logo: included automatically if logo.png / logo.pdf / logo.jpg sits next to this file
+\newcommand{\ssamologo}{%
+  \IfFileExists{logo.png}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.pdf}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{%
+  \IfFileExists{logo.jpeg}{\includegraphics[scale=0.25]{logo}\\[0.5em]}{}}}}}
+
+%-----------------------------------------------
+% PROBLEM-WRITER NOTES (not printed)
+%   P1 (gettable; combinatorics / graph theory)   answer: 8
+%   P2 (hard; geometry)                            proof
+%   P3 (super hard; inequality / number theory)    answer: 1/(phi(1)+phi(2)+...+phi(n))
+%-----------------------------------------------
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{\textcolor[rgb]{184,134,11}{2027 Shady Side Academy Mathematics Olympiad: SSAMO \textcolor[rgb]{128,128,128}{INDIVIDUAL ROUND FINALS SOLUTIONS}}}
+%\author{Alexander B. Chen, \qquad Ryan Gong}
+
+\begin{document}
+
+\begin{center}
+	\ssamologo
+    \textsc{\textcolor{platinum}{2nd Annual Shady Side Academy Mathematics Olympiad}}
+\end{center}
+
+\medskip
+
+\maketitle
+
+\vspace{-0.25cm}
+
+\begin{center}
+    \textbf{\textcolor{blue}{INSTRUCTIONS.}} \\[-0.5em]
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\begin{enumerate}
+
+    \item Congratulations on reaching the individual final round! For the individual finals, you will have {\bf 60 minutes} to solve {\bf 3 proof-based problems}. You are allowed to use writing utensils, a compass, a straightedge/ruler, and scratch paper, but you may not use books, notes, calculators, slide rules, abaci, protractors, graph paper, or any other computational aids. You must complete this round individually, and we ask that you leave a seat between you and your neighbors.
+
+    \medskip
+
+    \item Write legibly. Any work that cannot be read will be marked as a 0. Additionally, organize your scratch work and your solution. Points will be taken off if our problem graders are unable to follow your logic. You will lose points for unclear logical jumps (such as skipping an entire computation or skipping the proof of a lemma), but you are allowed to cite or state well-known theorems without proof. If a problem asks you to find a value, you must state the value \emph{and} prove that it is correct; an answer without justification receives no credit.
+
+    \medskip
+
+    \item {\bf SCORING:} Each problem is worth a maximum of {\bf 7 points}. Partial credit is awarded for substantial progress toward a complete solution, as determined by our problem graders.
+
+\end{enumerate}
+
+\medskip
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+{\Huge \textbf{\textcolor{gold}{2027 SSAMO:} \quad \textcolor{blue}{Individual Finals} \\[0.5em] \textcolor{silver}{SOLUTIONS}}}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\vfill
+
+\noindent{\tiny\emph{\textbf{REMINDER:}} Please fill in your full name, team name, and ID number on the provided scratch paper. Write legibly and organize your scratch paper and final submission sheets. Partial credit will be given. If you need scratch paper, please raise your hand and we will bring it to you.}
+
+\newpage
+
+\begin{enumerate}
+	\item[1.] Every two of the eight SSAMO finalists are either \emph{friends} or \emph{rivals}. A group of three finalists is called \emph{harmonious} if the three of them are pairwise friends or pairwise rivals.
+
+	\medskip
+
+	\noindent We can picture the finalists as eight vertices, with every two vertices joined by an edge that is colored \textcolor{gold}{\textbf{gold}} (friends) or \textcolor{blue!75!black}{\textbf{blue}} (rivals). A harmonious group is then a triangle whose three edges all have the same color. Find, with proof, the minimum possible number of harmonious groups.
+
+	\bigskip
+
+	\ans $\boxed{8}$
+
+	\bigskip
+
+	\sol Picture the finalists as the vertices of a complete graph on $8$ vertices, each of whose $\binom{8}{2} = 28$ edges is colored gold (friends) or blue (rivals). A harmonious group is a \emph{monochromatic triangle}. Let $h$ be the number of harmonious groups, and note that there are $\binom{8}{3} = 56$ triangles in total.
+
+	\medskip
+
+	\noindent\textbf{Upper bound.} Call a pair of edges with a common endpoint a \emph{corner}, and call a corner \emph{mixed} if one of its edges is gold and the other is blue. Every corner $\{vx, vy\}$ lies in exactly one triangle, namely $vxy$, and every triangle has exactly three corners, one at each of its vertices.
+
+	\begin{center}
+\begin{tikzpicture}[line cap=round]
+\draw[gold, line width=2.4pt] (0.0000,0.0000) -- (3.0000,0.0000);
+\draw[gold, line width=2.4pt] (3.0000,0.0000) -- (1.5000,2.4000);
+\draw[gold, line width=2.4pt] (0.0000,0.0000) -- (1.5000,2.4000);
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (0.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (3.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (1.5000,2.4000) {};
+\draw[gold, line width=2.4pt] (5.3000,0.0000) -- (8.3000,0.0000);
+\draw[blue!75!black, line width=2.0pt, densely dashed] (8.3000,0.0000) -- (6.8000,2.4000);
+\draw[gold, line width=2.4pt] (5.3000,0.0000) -- (6.8000,2.4000);
+\draw[red!75!black, line width=1.8pt] (8.3000,0.0000) ++(122.01:0.55) arc (122.01:180.00:0.55);
+\draw[red!75!black, line width=1.8pt] (6.8000,2.4000) ++(-122.01:0.55) arc (-122.01:-57.99:0.55);
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (5.3000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (8.3000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (6.8000,2.4000) {};
+\draw[blue!75!black, line width=2.0pt, densely dashed] (10.6000,0.0000) -- (13.6000,0.0000);
+\draw[blue!75!black, line width=2.0pt, densely dashed] (13.6000,0.0000) -- (12.1000,2.4000);
+\draw[gold, line width=2.4pt] (10.6000,0.0000) -- (12.1000,2.4000);
+\draw[red!75!black, line width=1.8pt] (10.6000,0.0000) ++(0.00:0.55) arc (0.00:57.99:0.55);
+\draw[red!75!black, line width=1.8pt] (12.1000,2.4000) ++(-122.01:0.55) arc (-122.01:-57.99:0.55);
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (10.6000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (13.6000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (12.1000,2.4000) {};
+\node[align=center, text width=4.4cm] at (1.5,-0.8) {harmonious:\\ no mixed corners};
+\node[align=center, text width=4.4cm] at (6.8,-0.8) {not harmonious:\\ exactly two mixed corners};
+\node[align=center, text width=4.4cm] at (12.1,-0.8) {not harmonious:\\ exactly two mixed corners};
+\draw[gold, line width=2.4pt] (0.4,3.25) -- (1.3,3.25);
+\node[anchor=west] at (1.4,3.25) {friends};
+\draw[blue!75!black, line width=2.0pt, densely dashed] (4.7,3.25) -- (5.6,3.25);
+\node[anchor=west] at (5.7,3.25) {rivals};
+\draw[red!75!black, line width=1.8pt] (9.3,3.05) arc (0:75:0.42);
+\node[anchor=west] at (9.5,3.25) {mixed corner};
+\end{tikzpicture}
+	\captionof{figure}{The corners of a triangle. A harmonious triangle has no mixed corners, and every other triangle has exactly two.}\label{fig:corners}
+	\end{center}
+
+	If a triangle is harmonious, none of its corners is mixed. Otherwise, two of its edges share one color and the third edge has the other color. The odd edge forms a mixed corner with each of the other two edges, while the corner opposite the odd edge is not mixed. So every non-harmonious triangle has \emph{exactly two} mixed corners (Figure~\ref{fig:corners}), and therefore
+	\[
+		\#\{\text{mixed corners}\} = 2\,(56 - h).
+	\]
+
+	Suppose a finalist $v$ has $f$ friends and $7 - f$ rivals. A mixed corner at $v$ consists of one gold edge and one blue edge at $v$, so there are exactly $f(7-f)$ mixed corners at $v$ (Figure~\ref{fig:star}). As $f$ runs through $0, 1, \dots, 7$, the product $f(7-f)$ takes the values
+	\[
+		0,\ 6,\ 10,\ 12,\ 12,\ 10,\ 6,\ 0,
+	\]
+	so $f(7-f) \le 12$ for every finalist.
+
+	\begin{center}
+\begin{tikzpicture}[line cap=round]
+\draw[gold, line width=2.4pt] (0,0) -- (0.0000,2.0000);
+\draw[gold, line width=2.4pt] (0,0) -- (-1.5637,1.2470);
+\draw[gold, line width=2.4pt] (0,0) -- (-1.9499,-0.4450);
+\draw[blue!75!black, line width=2.0pt, densely dashed] (0,0) -- (-0.8678,-1.8019);
+\draw[blue!75!black, line width=2.0pt, densely dashed] (0,0) -- (0.8678,-1.8019);
+\draw[blue!75!black, line width=2.0pt, densely dashed] (0,0) -- (1.9499,-0.4450);
+\draw[blue!75!black, line width=2.0pt, densely dashed] (0,0) -- (1.5637,1.2470);
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (0.0000,2.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (-1.5637,1.2470) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (-1.9499,-0.4450) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (-0.8678,-1.8019) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (0.8678,-1.8019) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (1.9499,-0.4450) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=7pt] at (1.5637,1.2470) {};
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=20pt] at (0,0) {$v$};
+\node[anchor=west, align=left] at (2.9,0) {$f = 3$ friends (gold), \ $7 - f = 4$ rivals (blue)\\[3pt]$\Longrightarrow$ \ $3 \cdot 4 = 12$ mixed corners at $v$};
+\end{tikzpicture}
+	\captionof{figure}{A finalist with $3$ friends and $4$ rivals is the corner point of exactly $3 \cdot 4 = 12$ mixed corners.}\label{fig:star}
+	\end{center}
+
+	Adding over all eight finalists,
+	\[
+		2\,(56 - h) = \#\{\text{mixed corners}\} \le 8 \cdot 12 = 96, \qquad\text{so}\qquad h \ge 8.
+	\]
+	
+	\medskip
+	
+	\noindent\textbf{Lower bound.} We now construct the lower bound. Split the finalists into two groups of four, and let two finalists be friends exactly when they belong to the same group (Figure~\ref{fig:extremal}). A triangle of friends must lie inside one group, so there are $\binom43 + \binom43 = 8$ of them. A triangle of rivals would need three finalists from three different groups, which is impossible with only two groups. Hence this pattern has exactly $8$ harmonious groups.
+
+	\begin{center}
+\begin{tikzpicture}[line cap=round]
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-1.1481,2.7716) -- (1.1481,-2.7716);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-1.1481,2.7716) -- (2.7716,-1.1481);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-1.1481,2.7716) -- (2.7716,1.1481);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-1.1481,2.7716) -- (1.1481,2.7716);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-2.7716,1.1481) -- (1.1481,-2.7716);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-2.7716,1.1481) -- (2.7716,-1.1481);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-2.7716,1.1481) -- (2.7716,1.1481);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-2.7716,1.1481) -- (1.1481,2.7716);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-2.7716,-1.1481) -- (1.1481,-2.7716);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-2.7716,-1.1481) -- (2.7716,-1.1481);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-2.7716,-1.1481) -- (2.7716,1.1481);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-2.7716,-1.1481) -- (1.1481,2.7716);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-1.1481,-2.7716) -- (1.1481,-2.7716);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-1.1481,-2.7716) -- (2.7716,-1.1481);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-1.1481,-2.7716) -- (2.7716,1.1481);
+\draw[blue!75!black, line width=0.9pt, densely dashed] (-1.1481,-2.7716) -- (1.1481,2.7716);
+\draw[gold, line width=2.6pt] (-1.1481,2.7716) -- (-2.7716,1.1481);
+\draw[gold, line width=2.6pt] (-1.1481,2.7716) -- (-2.7716,-1.1481);
+\draw[gold, line width=2.6pt] (-1.1481,2.7716) -- (-1.1481,-2.7716);
+\draw[gold, line width=2.6pt] (-2.7716,1.1481) -- (-2.7716,-1.1481);
+\draw[gold, line width=2.6pt] (-2.7716,1.1481) -- (-1.1481,-2.7716);
+\draw[gold, line width=2.6pt] (-2.7716,-1.1481) -- (-1.1481,-2.7716);
+\draw[gold, line width=2.6pt] (1.1481,-2.7716) -- (2.7716,-1.1481);
+\draw[gold, line width=2.6pt] (1.1481,-2.7716) -- (2.7716,1.1481);
+\draw[gold, line width=2.6pt] (1.1481,-2.7716) -- (1.1481,2.7716);
+\draw[gold, line width=2.6pt] (2.7716,-1.1481) -- (2.7716,1.1481);
+\draw[gold, line width=2.6pt] (2.7716,-1.1481) -- (1.1481,2.7716);
+\draw[gold, line width=2.6pt] (2.7716,1.1481) -- (1.1481,2.7716);
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (-1.1481,2.7716) {1};
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (-2.7716,1.1481) {2};
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (-2.7716,-1.1481) {3};
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (-1.1481,-2.7716) {4};
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (1.1481,-2.7716) {5};
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (2.7716,-1.1481) {6};
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (2.7716,1.1481) {7};
+\node[circle, fill=white, draw=black, line width=1.2pt, inner sep=0pt, minimum size=18pt, font=\small\bfseries] at (1.1481,2.7716) {8};
+\node[gold!80!black, font=\large] at (-4.45,0) {group 1};
+\node[gold!80!black, font=\large] at (4.45,0) {group 2};
+\end{tikzpicture}
+	\captionof{figure}{An optimal pattern: gold edges inside each group of four, blue edges between the two groups. Every finalist has $3$ friends and $4$ rivals.}\label{fig:extremal}
+	\end{center}
+
+	Combining Steps 2 and 3, the minimum possible number of harmonious groups is $\boxed{8}$. \hfill$\blacksquare$
+
+	\vfill
+
+	\noindent\textbf{\emph{Remarks.}} The double count actually proves the exact formula
+	\[
+		h = 56 - \frac12 \sum_{v} f_v\,(7 - f_v),
+	\]
+	where $f_v$ is the number of friends of $v$. So $h = 8$ happens exactly when every finalist has $3$ or $4$ friends. The integrality of $f$ matters here: the real bound $f(7-f) \le \frac{49}{4}$ would only give $h \ge 7$.
+
+	\medskip
+
+	\noindent The same argument (due to Goodman, 1959) shows that any $n$ people always contain at least $\binom{n}{3} - \left\lfloor \frac n2 \left\lfloor \left(\frac{n-1}{2}\right)^2 \right\rfloor \right\rfloor$ harmonious groups, and this is sharp. It is far stronger than the famous Ramsey fact that any $6$ people contain at least one harmonious group.
+
+	\newpage
+
+	\item[2.] Let $ABC$ be an acute scalene triangle with circumcircle $\Gamma$. The tangent lines to $\Gamma$ at $A$, $B$, and $C$ meet lines $BC$, $CA$, and $AB$ at $D$, $E$, and $F$, respectively. Let $\omega_A$, $\omega_B$, and $\omega_C$ be the circles with diameters $AD$, $BE$, and $CF$, respectively. Prove that $\omega_A$, $\omega_B$, and $\omega_C$ pass through two common points, and that both of these points lie on the Euler line of triangle $ABC$. That is, both points lie on the line passing through the circumcenter and the orthocenter of triangle $ABC$.
+
+	\bigskip
+
+	\sol Throughout, let $O$ and $R$ be the circumcenter and circumradius, let $H$ be the orthocenter, and let $A_1$, $B_1$, $C_1$ be the feet of the altitudes from $A$, $B$, $C$. Let $M_A$, $M_B$, $M_C$ be the centers (the midpoints of $AD$, $BE$, $CF$) and $r_A$, $r_B$, $r_C$ the radii of $\omega_A$, $\omega_B$, $\omega_C$.
+
+	\medskip
+
+	Recall that the \emph{power} of a point $P$ with respect to a circle $\omega$ with center $M$ and radius $r$ is $\pow(P,\omega) = PM^2 - r^2$. If a line through $P$ meets $\omega$ at $U$ and $V$, then $\pow(P,\omega) = PU \cdot PV$, taken with a minus sign when $P$ lies between $U$ and $V$ (that is, inside $\omega$). The points having equal power with respect to two non-concentric circles form a line, their \emph{radical axis}.
+
+	\medskip
+
+	Figure~\ref{fig:full} shows the whole configuration, together with a few more objects that tend to show up in a first attempt: the altitudes, the nine-point circle, the circles on the sides as diameters, and the line through $D$, $E$, $F$. It looks hopeless, but almost all of it is irrelevant. We will erase most of the picture, zoom in on the parts that matter, and find that the entire problem rests on two facts: $O$ has the same power with respect to all three circles, and so does $H$.
+
+	\begin{center}
+\begin{tikzpicture}[x=1.860cm, y=1.860cm, line cap=round, line join=round]
+\useasboundingbox (-4.1800,-1.6600) rectangle (4.4500,5.3400);
+\begin{scope}
+\clip (-4.1800,-1.6600) rectangle (4.4500,5.3400);
+\draw[black!45, line width=0.55pt] (-30.9781,-0.2079) -- (29.0219,-0.2079);
+\draw[black!45, line width=0.55pt] (23.2725,-20.2818) -- (-21.3162,19.8660);
+\draw[black!45, line width=0.55pt] (14.6910,26.9318) -- (-15.3090,-25.0297);
+\draw[black!45, line width=0.55pt] (28.2227,10.2216) -- (-28.8407,-8.3195);
+\draw[black!45, line width=0.55pt] (5.2592,-29.5523) -- (-7.2155,29.1365);
+\draw[black!45, line width=0.55pt] (-5.2592,-29.5523) -- (7.2155,29.1365);
+\draw[black!40, densely dashed, line width=0.50pt] (-0.3090,1.1011) -- (-0.3090,-0.4579);
+\draw[black!40, densely dashed, line width=0.50pt] (-1.0785,-0.3194) -- (0.0650,0.9507);
+\draw[black!40, densely dashed, line width=0.50pt] (1.1081,-0.2829) -- (-0.7056,0.7642);
+\draw[black!55, dash dot, line width=0.70pt] (-26.2337,-20.2111) -- (18.4818,19.7953);
+\draw[violet!80!black, dashed, line width=1.20pt] (15.0000,-25.9808) -- (-15.0000,25.9808);
+\draw[black!38, densely dotted, line width=0.60pt] (-0.6436,0.3716) circle (0.6691);
+\draw[black!38, densely dotted, line width=0.60pt] (0.0000,-0.2079) circle (0.9781);
+\draw[black!38, densely dotted, line width=0.60pt] (0.3346,0.3716) circle (0.8660);
+\draw[green!50!black, densely dotted, line width=0.80pt] (-0.1545,0.2676) circle (0.5000);
+\draw[black, line width=1.30pt] (0.0000,0.0000) circle (1.0000);
+\draw[gold, line width=1.50pt] (-2.0925,0.3716) circle (1.8752);
+\draw[blue!75!black, line width=1.50pt] (-1.2097,0.8813) circle (1.1135);
+\draw[red!70!black, line width=1.50pt] (1.5481,2.4735) circle (2.7413);
+\draw[black, line width=1.60pt] (-0.3090,0.9511) -- (-0.9781,-0.2079) -- (0.9781,-0.2079) -- (-0.3090,0.9511);
+\node[circle, fill=black!55, inner sep=0pt, minimum size=3.0pt] at (-0.3090,-0.2079) {};
+\node[circle, fill=black!55, inner sep=0pt, minimum size=3.0pt] at (-0.1022,0.7649) {};
+\node[circle, fill=black!55, inner sep=0pt, minimum size=3.0pt] at (-0.4891,0.6392) {};
+\node[circle, fill=black!55, inner sep=0pt, minimum size=3.0pt] at (-0.1545,0.2676) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.3090,0.9511) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.9781,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.9781,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-3.8760,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-1.4412,1.9705) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (2.1180,5.1548) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.3090,0.5352) {};
+\node[circle, fill=violet!80!black, inner sep=0pt, minimum size=5.6pt] at (-1.1508,1.9932) {};
+\node[circle, fill=violet!80!black, inner sep=0pt, minimum size=5.6pt] at (-0.2172,0.3763) {};
+\draw[black!50, line width=0.45pt] (-0.2592,0.5617) -- (0.4584,0.9426);
+\draw[black!50, line width=0.45pt] (-0.2172,0.3198) -- (-0.2172,-0.4920);
+\draw[black!50, line width=0.45pt] (0.0087,-0.0558) -- (0.0842,-0.5425);
+\draw[black!50, line width=0.45pt] (-0.2691,0.9910) -- (0.0769,1.3369);
+\draw[black!50, line width=0.45pt] (-1.0302,-0.2297) -- (-1.2357,-0.3158);
+\draw[black!50, line width=0.45pt] (0.9793,-0.2644) -- (0.9839,-0.4935);
+\draw[black!50, line width=0.45pt] (-1.4423,1.9140) -- (-1.4469,1.6849);
+\node[inner sep=0pt, text=black, font=\normalsize] at (0.5587,1.0362) {$H$};
+\node[inner sep=0pt, text=violet!80!black, font=\normalsize] at (-0.2172,-0.5942) {$Y$};
+\node[inner sep=0pt, text=black, font=\normalsize] at (0.1727,-0.6444) {$O$};
+\node[inner sep=0pt, text=violet!80!black, font=\large] at (-0.8600,2.1611) {$X$};
+\node[inner sep=0pt, text=black, font=\large] at (0.1904,1.4505) {$A$};
+\node[inner sep=0pt, text=black, font=\large] at (-1.3527,-0.4242) {$B$};
+\node[inner sep=0pt, text=black, font=\large] at (1.0864,-0.6118) {$C$};
+\node[inner sep=0pt, text=black, font=\large] at (-3.5852,-0.3758) {$D$};
+\node[inner sep=0pt, text=black, font=\large] at (-1.5494,1.5666) {$E$};
+\node[inner sep=0pt, text=black, font=\large] at (2.2537,4.9199) {$F$};
+\node[inner sep=0pt, text=black, font=\large] at (-1.0543,-0.7112) {$\Gamma$};
+\node[inner sep=0pt, text=gold, font=\Large] at (-3.0600,2.2705) {$\omega_A$};
+\node[inner sep=0pt, text=blue!75!black, font=\Large] at (-0.5225,2.0715) {$\omega_B$};
+\node[inner sep=0pt, text=red!70!black, font=\Large] at (2.2155,-0.4175) {$\omega_C$};
+\end{scope}
+\end{tikzpicture}
+	\captionof{figure}{The full mess: $\Gamma$, the three tangent lines and the three side lines, the circles $\omega_A$, $\omega_B$, $\omega_C$, the altitudes (dashed), the nine-point circle (green), the circles on $AB$, $BC$, $CA$ as diameters (dotted), the line $DEF$ (dash-dotted), and the Euler line $OH$ (violet). The three circles all pass through $X$ and $Y$.}\label{fig:full}
+	\end{center}
+
+	\noindent\textbf{Claim 1.} {\it $O$ has power $R^2$ with respect to each circle.}
+	
+	\begin{proof}
+	Erase everything except $\Gamma$ and the three circles (Figure~\ref{fig:step1}). Since $AD$ is tangent to $\Gamma$ at $A$, we have $OA \perp AD$. The radius $M_AA$ of $\omega_A$ lies along its diameter $AD$, so $OA \perp M_AA$; in other words, the line $OA$ is tangent to $\omega_A$ at $A$. Hence
+	\[
+		\pow(O, \omega_A) = OM_A^2-M_AA^2=OA^2 = R^2.
+	\]
+	
+	\vspace{-2.25em}
+	
+	\end{proof}
+	
+	\bigskip
+	
+	\noindent (Equivalently, the Pythagorean theorem in the right triangle $OAM_A$ gives $OM_A^2 = R^2 + r_A^2$.) The same argument at $B$ and at $C$ gives $\pow(O,\omega_B) = \pow(O,\omega_C) = R^2$.
+
+	\bigskip
+
+	\begin{center}
+\begin{tikzpicture}[x=1.860cm, y=1.860cm, line cap=round, line join=round]
+\useasboundingbox (-4.1800,-1.6600) rectangle (4.4500,5.3400);
+\begin{scope}
+\clip (-4.1800,-1.6600) rectangle (4.4500,5.3400);
+\draw[black!12, line width=0.50pt] (-30.9781,-0.2079) -- (29.0219,-0.2079);
+\draw[black!12, line width=0.50pt] (23.2725,-20.2818) -- (-21.3162,19.8660);
+\draw[black!12, line width=0.50pt] (14.6910,26.9318) -- (-15.3090,-25.0297);
+\draw[black!12, line width=0.50pt] (28.2227,10.2216) -- (-28.8407,-8.3195);
+\draw[black!12, line width=0.50pt] (5.2592,-29.5523) -- (-7.2155,29.1365);
+\draw[black!12, line width=0.50pt] (-5.2592,-29.5523) -- (7.2155,29.1365);
+\draw[black!12, line width=0.50pt] (-0.3090,1.1011) -- (-0.3090,-0.4579);
+\draw[black!12, line width=0.50pt] (-1.0785,-0.3194) -- (0.0650,0.9507);
+\draw[black!12, line width=0.50pt] (1.1081,-0.2829) -- (-0.7056,0.7642);
+\draw[black!12, line width=0.50pt] (-26.2337,-20.2111) -- (18.4818,19.7953);
+\draw[black!12, line width=0.50pt] (15.0000,-25.9808) -- (-15.0000,25.9808);
+\draw[black!12, line width=0.50pt] (-0.6436,0.3716) circle (0.6691);
+\draw[black!12, line width=0.50pt] (0.0000,-0.2079) circle (0.9781);
+\draw[black!12, line width=0.50pt] (0.3346,0.3716) circle (0.8660);
+\draw[black!12, line width=0.50pt] (-0.1545,0.2676) circle (0.5000);
+\draw[black!12, line width=0.50pt] (0.0000,0.0000) circle (1.0000);
+\draw[black!12, line width=0.50pt] (-2.0925,0.3716) circle (1.8752);
+\draw[black!12, line width=0.50pt] (-1.2097,0.8813) circle (1.1135);
+\draw[black!12, line width=0.50pt] (1.5481,2.4735) circle (2.7413);
+\draw[black!12, line width=0.50pt] (-0.3090,0.9511) -- (-0.9781,-0.2079) -- (0.9781,-0.2079) -- (-0.3090,0.9511);
+\draw[black, line width=1.30pt] (0.0000,0.0000) circle (1.0000);
+\draw[gold, line width=1.50pt] (-2.0925,0.3716) circle (1.8752);
+\draw[blue!75!black, line width=1.50pt] (-1.2097,0.8813) circle (1.1135);
+\draw[red!70!black, line width=1.50pt] (1.5481,2.4735) circle (2.7413);
+\draw[gold, line width=1.10pt] (-0.3090,0.9511) -- (-3.8760,-0.2079);
+\draw[blue!75!black, line width=1.10pt] (-0.9781,-0.2079) -- (-1.4412,1.9705);
+\draw[red!70!black, line width=1.10pt] (0.9781,-0.2079) -- (2.1180,5.1548);
+\draw[gold, line width=2.30pt] (0.0000,0.0000) -- (-0.3090,0.9511);
+\draw[blue!75!black, line width=2.30pt] (0.0000,0.0000) -- (-0.9781,-0.2079);
+\draw[red!70!black, line width=2.30pt] (0.0000,0.0000) -- (0.9781,-0.2079);
+\draw[black, line width=0.80pt] (-0.2719,0.8369) -- (-0.3861,0.7998) -- (-0.4231,0.9140);
+\draw[black, line width=0.80pt] (-0.8608,-0.1830) -- (-0.8857,-0.0656) -- (-1.0031,-0.0905);
+\draw[black, line width=0.80pt] (0.8608,-0.1830) -- (0.8857,-0.0656) -- (1.0031,-0.0905);
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.3090,0.9511) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.9781,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.9781,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-3.8760,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-1.4412,1.9705) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (2.1180,5.1548) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.0000,0.0000) {};
+\node[circle, fill=white, inner sep=0pt, minimum size=4.6pt, draw=black, line width=0.6pt] at (-2.0925,0.3716) {};
+\node[circle, fill=white, inner sep=0pt, minimum size=4.6pt, draw=black, line width=0.6pt] at (-1.2097,0.8813) {};
+\node[circle, fill=white, inner sep=0pt, minimum size=4.6pt, draw=black, line width=0.6pt] at (1.5481,2.4735) {};
+\node[inner sep=0pt, text=black, font=\large] at (-0.0526,-0.1961) {$O$};
+\node[inner sep=0pt, text=gold, font=\normalsize] at (0.0201,0.5223) {$R$};
+\node[inner sep=0pt, text=blue!75!black, font=\normalsize] at (-0.5369,-0.2823) {$R$};
+\node[inner sep=0pt, text=red!70!black, font=\normalsize] at (0.4246,-0.3446) {$R$};
+\node[inner sep=0pt, text=black, font=\large] at (-0.5998,1.1189) {$A$};
+\node[inner sep=0pt, text=black, font=\large] at (-1.1734,-0.4032) {$B$};
+\node[inner sep=0pt, text=black, font=\large] at (1.1138,-0.4428) {$C$};
+\node[inner sep=0pt, text=black, font=\large] at (-3.5852,-0.3758) {$D$};
+\node[inner sep=0pt, text=black, font=\large] at (-1.6091,1.6797) {$E$};
+\node[inner sep=0pt, text=black, font=\large] at (2.2537,4.9199) {$F$};
+\node[inner sep=0pt, text=black, font=\large] at (-2.0174,0.6518) {$M_A$};
+\node[inner sep=0pt, text=black, font=\large] at (-1.4563,0.9474) {$M_B$};
+\node[inner sep=0pt, text=black, font=\large] at (1.7948,2.5396) {$M_C$};
+\node[inner sep=0pt, text=black, font=\large] at (1.0422,-0.7297) {$\Gamma$};
+\node[inner sep=0pt, text=gold, font=\Large] at (-3.0600,2.2705) {$\omega_A$};
+\node[inner sep=0pt, text=blue!75!black, font=\Large] at (-0.7921,2.1665) {$\omega_B$};
+\node[inner sep=0pt, text=red!70!black, font=\Large] at (2.2155,-0.4175) {$\omega_C$};
+\end{scope}
+\end{tikzpicture}
+	\captionof{figure}{Everything else has been erased (it is shown faintly). Each radius $OA$, $OB$, $OC$ of $\Gamma$ is tangent to the corresponding circle, so the three tangent lengths from $O$ are all equal to $R$.}\label{fig:step1}
+	\end{center}
+	
+	\bigskip
+
+	\noindent\textbf{Claim 2.} {\it $H$ has equal powers with respect to the three circles.} 
+	
+	\begin{proof}
+	Now zoom in on the triangle itself (Figure~\ref{fig:step2}). Because the triangle is acute, the foot $A_1$ lies inside segment $BC$, hence strictly inside $\Gamma$; so line $AA_1$ is not tangent to $\Gamma$, and $A_1 \ne D$. Since $A_1$ and $D$ both lie on line $BC$ and $AA_1 \perp BC$, we get $\angle AA_1D = 90^\circ$, so $A_1$ lies on the circle $\omega_A$ with diameter $AD$. Thus line $AH$ meets $\omega_A$ at $A$ and $A_1$, and since $H$ lies strictly between $A$ and $A_1$,
+	\[
+		\pow(H, \omega_A) = -HA \cdot HA_1.
+	\]
+	Similarly, $\pow(H,\omega_B) = -HB\cdot HB_1$ and $\pow(H,\omega_C) = -HC\cdot HC_1$.
+
+	\begin{center}
+\begin{tikzpicture}[x=6.600cm, y=6.600cm, line cap=round, line join=round]
+\useasboundingbox (-1.2000,-0.5500) rectangle (1.2000,1.2500);
+\begin{scope}
+\clip (-1.2000,-0.5500) rectangle (1.2000,1.2500);
+\draw[black!55, dashed, line width=1.00pt] (-0.6436,0.3716) circle (0.6691);
+\draw[gold, line width=1.60pt] (-2.0925,0.3716) circle (1.8752);
+\draw[blue!75!black, line width=1.60pt] (-1.2097,0.8813) circle (1.1135);
+\draw[red!70!black, line width=1.60pt] (1.5481,2.4735) circle (2.7413);
+\draw[black!50, line width=0.70pt] (-30.9781,-0.2079) -- (29.0219,-0.2079);
+\draw[black!50, line width=0.70pt] (23.2725,-20.2818) -- (-21.3162,19.8660);
+\draw[black!50, line width=0.70pt] (14.6910,26.9318) -- (-15.3090,-25.0297);
+\draw[black, line width=1.80pt] (-0.3090,0.9511) -- (-0.9781,-0.2079) -- (0.9781,-0.2079) -- (-0.3090,0.9511);
+\draw[gold, line width=1.70pt] (-0.3090,0.9511) -- (-0.3090,-0.2079);
+\draw[blue!75!black, line width=1.70pt] (-0.9781,-0.2079) -- (-0.1022,0.7649);
+\draw[red!70!black, line width=1.70pt] (0.9781,-0.2079) -- (-0.4891,0.6392);
+\draw[black, line width=0.70pt] (-0.3090,-0.1729) -- (-0.2740,-0.1729) -- (-0.2740,-0.2079);
+\draw[black, line width=0.70pt] (-0.1257,0.7389) -- (-0.1517,0.7623) -- (-0.1283,0.7883);
+\draw[black, line width=0.70pt] (-0.4588,0.6217) -- (-0.4413,0.6520) -- (-0.4716,0.6695);
+\draw[-{Stealth[length=8pt, width=6pt]}, black!70, line width=1.20pt] (-1.0300,-0.2079) -- (-1.1700,-0.2079);
+\draw[-{Stealth[length=8pt, width=6pt]}, black!70, line width=1.20pt] (-0.5147,1.1362) -- (-0.6187,1.2299);
+\draw[-{Stealth[length=8pt, width=6pt]}, black!70, line width=1.20pt] (-0.2214,1.1028) -- (-0.1514,1.2240);
+\node[circle, fill=black, inner sep=0pt, minimum size=5.6pt] at (-0.3090,0.9511) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=5.6pt] at (-0.9781,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=5.6pt] at (0.9781,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=5.6pt] at (-0.3090,0.5352) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.4pt] at (-0.3090,-0.2079) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.4pt] at (-0.1022,0.7649) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.4pt] at (-0.4891,0.6392) {};
+\draw[black!50, line width=0.45pt] (-0.3148,0.5501) -- (-0.3376,0.6089);
+\node[inner sep=0pt, text=black, font=\Large] at (-0.3741,0.6480) {$H$};
+\node[inner sep=0pt, text=black, font=\Large] at (-0.2144,0.9764) {$A$};
+\node[inner sep=0pt, text=black, font=\Large] at (-0.9528,-0.3026) {$B$};
+\node[inner sep=0pt, text=black, font=\Large] at (0.9434,-0.2682) {$C$};
+\node[inner sep=0pt, text=black, font=\Large] at (-0.2473,-0.2697) {$A_1$};
+\node[inner sep=0pt, text=black, font=\Large] at (-0.0269,0.8084) {$B_1$};
+\node[inner sep=0pt, text=black, font=\Large] at (-0.5959,0.6392) {$C_1$};
+\node[inner sep=0pt, text=black!75, font=\small] at (-1.1207,-0.2851) {to $D$};
+\node[inner sep=0pt, text=black!75, font=\small] at (-0.6636,1.1571) {to $E$};
+\node[inner sep=0pt, text=black!75, font=\small] at (-0.2833,1.1893) {to $F$};
+\node[inner sep=0pt, text=black!65, font=\Large] at (-1.1474,0.0188) {$\sigma$};
+\node[inner sep=0pt, text=gold, font=\Large] at (-0.3012,-0.4637) {$\omega_A$};
+\node[inner sep=0pt, text=blue!75!black, font=\Large] at (-0.3816,0.3015) {$\omega_B$};
+\node[inner sep=0pt, text=red!70!black, font=\Large] at (0.0432,0.0651) {$\omega_C$};
+\end{scope}
+%\draw[black!60, line width=0.8pt] (-1.2000,-0.5500) rectangle (1.2000,1.2500);
+\end{tikzpicture}
+	\captionof{figure}{Zoomed in on triangle $ABC$ (the points $D$, $E$, $F$ lie far outside this window). Each circle passes through its vertex and the foot of the corresponding altitude, and $A_1$, $B_1$ lie on the dashed circle $\sigma$ with diameter $AB$.}\label{fig:step2}
+	\end{center}
+
+	Finally, $\angle AA_1B = \angle AB_1B = 90^\circ$, so $A_1$ and $B_1$ lie on the circle $\sigma$ with diameter $AB$. Its chords $AA_1$ and $BB_1$ meet at $H$, so by the intersecting chords theorem, $HA \cdot HA_1 = HB \cdot HB_1$. In the same way, $HB\cdot HB_1 = HC \cdot HC_1$. Therefore
+	\[
+		\pow(H,\omega_A) = \pow(H,\omega_B) = \pow(H,\omega_C) = -HA\cdot HA_1 < 0.
+	\]
+	
+	\vspace{-1.75em}
+	
+	\end{proof}
+
+	\noindent\textbf{Claim 3.} {\it The Euler line is a common radical axis.} 
+	
+	\begin{proof}
+	
+	No two of the circles are concentric: if, say, $$M_A = M_B,$$ then segments $AD$ and $BE$ would bisect each other, so $ABDE$ would be a parallelogram, and line $$CA=AE\parallel BD=BC,$$ which is absurd. So each pair of circles has a radical axis, and by Claims 1 and 2, both $O$ and $H$ lie on all three radical axes. Since $ABC$ is scalene, it is not equilateral, so $O \ne H$. Hence all three radical axes are the same line, namely the Euler line $OH$.
+	
+	\end{proof}
+
+	\medskip
+
+	Finally, by Claim 2, $H$ lies inside $\omega_A$, so the line $OH$ meets $\omega_A$ at two distinct points $X$ and $Y$. Now $\pow(X,\omega_A) = 0$, and $X$ lies on the radical axis of $\omega_A$ and $\omega_B$, so $\pow(X,\omega_B) = 0$ as well; that is, $X \in \omega_B$. In the same way $X \in \omega_C$, and likewise for $Y$. Therefore $\omega_A$, $\omega_B$, $\omega_C$ all pass through the two points $X$ and $Y$, both of which lie on the Euler line (Figure~\ref{fig:final}). \hfill$\blacksquare$
+
+	\begin{center}
+\begin{tikzpicture}[x=1.860cm, y=1.860cm, line cap=round, line join=round]
+\useasboundingbox (-4.1800,-1.6600) rectangle (4.4500,5.3400);
+\begin{scope}
+\clip (-4.1800,-1.6600) rectangle (4.4500,5.3400);
+\draw[black!14, line width=0.50pt] (0.0000,0.0000) circle (1.0000);
+\draw[black!14, line width=0.50pt] (-0.3090,0.9511) -- (-0.9781,-0.2079) -- (0.9781,-0.2079) -- (-0.3090,0.9511);
+\draw[violet!80!black, line width=1.70pt] (15.0000,-25.9808) -- (-15.0000,25.9808);
+\draw[gold, line width=1.60pt] (-2.0925,0.3716) circle (1.8752);
+\draw[blue!75!black, line width=1.60pt] (-1.2097,0.8813) circle (1.1135);
+\draw[red!70!black, line width=1.60pt] (1.5481,2.4735) circle (2.7413);
+\draw[black!45, dashed, line width=0.60pt] (-28.0732,-14.6284) -- (23.8883,15.3716);
+\node[circle, fill=white, inner sep=0pt, minimum size=4.6pt, draw=black, line width=0.6pt] at (-2.0925,0.3716) {};
+\node[circle, fill=white, inner sep=0pt, minimum size=4.6pt, draw=black, line width=0.6pt] at (-1.2097,0.8813) {};
+\node[circle, fill=white, inner sep=0pt, minimum size=4.6pt, draw=black, line width=0.6pt] at (1.5481,2.4735) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (0.0000,0.0000) {};
+\node[circle, fill=black, inner sep=0pt, minimum size=4.2pt] at (-0.3090,0.5352) {};
+\node[circle, fill=violet!80!black, inner sep=0pt, minimum size=7.0pt] at (-1.1508,1.9932) {};
+\node[circle, fill=violet!80!black, inner sep=0pt, minimum size=7.0pt] at (-0.2172,0.3763) {};
+\node[inner sep=0pt, text=black, font=\large] at (-0.5043,0.3399) {$H$};
+\node[inner sep=0pt, text=black, font=\large] at (-0.0832,-0.3104) {$O$};
+\node[inner sep=0pt, text=violet!80!black, font=\Large] at (0.0563,0.4496) {$Y$};
+\node[inner sep=0pt, text=violet!80!black, font=\Large] at (-0.9340,2.2100) {$X$};
+\node[inner sep=0pt, text=violet!80!black, font=\large] at (-1.7444,4.2326) {Euler line};
+\node[inner sep=0pt, text=gold, font=\Large] at (-2.9571,2.3135) {$\omega_A$};
+\node[inner sep=0pt, text=blue!75!black, font=\Large] at (-0.5879,2.1015) {$\omega_B$};
+\node[inner sep=0pt, text=red!70!black, font=\Large] at (2.3680,-0.3857) {$\omega_C$};
+\end{scope}
+\end{tikzpicture}
+	\captionof{figure}{After all the erasing: three circles whose common chord lies on the Euler line. Their centers lie on a line (dashed) perpendicular to it.}\label{fig:final}
+	\end{center}
+	
+	\vfill
+	
+	\noindent\textbf{\emph{Remarks.}} Steps 1-3 work for every scalene triangle, so $\omega_A$, $\omega_B$, $\omega_C$ always share the Euler line as their radical axis; acuteness is needed only in Step 4. If angle $A$ is a right angle, then $H = A$ lies on all three circles, and since $OA$ is tangent to $\omega_A$ at $A$, the three circles are tangent to one another at $A$. If the triangle is obtuse, the three circles turn out to have no common point at all.
+
+	\medskip
+
+	\noindent Since $\pow(O,\omega_A) = R^2 > 0$, the points $X$ and $Y$ lie on the same side of $O$ with $OX \cdot OY = R^2$, so they are \emph{inverse} with respect to $\Gamma$. Two more surprises hide in Figure~\ref{fig:full}: the points $D$, $E$, $F$ are collinear (they lie on the \emph{Lemoine axis} of $ABC$), and the centers $M_A$, $M_B$, $M_C$ are collinear on a line perpendicular to the Euler line.
+
+	\newpage
+
+	\item[3.] Let $n$ be a positive integer. Find, with proof, the minimum value of
+	\[
+		\sum_{i=1}^{n} \sum_{j=1}^{n} \frac{a_i a_j}{\lcm(i,j)}
+	\]
+	over all real numbers $a_1, a_2, \dots, a_n$ satisfying $a_1 + a_2 + \cdots + a_n = 1$. (Here $\lcm(i,j)$ denotes the least common multiple of $i$ and $j$.)
+
+	\bigskip
+
+	\ans $\displaystyle \boxed{\frac{1}{\varphi(1) + \varphi(2) + \cdots + \varphi(n)}}$, where $\varphi$ is Euler's totient function.
+
+	\bigskip
+
+	\sol Set $\Phi(n) = \varphi(1) + \varphi(2) + \cdots + \varphi(n)$, and let $Q$ denote the double sum.
+
+	\medskip
+
+	Since $\lcm(i,j)\cdot\gcd(i,j) = ij$, substitute $b_i = a_i/i$. Then
+	\[
+		Q = \sum_{i=1}^n\sum_{j=1}^n \gcd(i,j)\, b_i b_j, \qquad\text{and the condition becomes}\qquad \sum_{i=1}^n i\, b_i = 1.
+	\]
+
+	We can now use Gauss's identity $\sum_{d \mid m} \varphi(d) = m$, valid for every positive integer $m$. The divisors of $\gcd(i,j)$ are exactly the common divisors of $i$ and $j$, so
+	\[
+		\gcd(i,j) = \sum_{d \mid i,\ d \mid j} \varphi(d).
+	\]
+	Substituting this and exchanging the order of summation,
+	\[
+		Q = \sum_{i,j} b_i b_j \sum_{d \mid i,\ d\mid j} \varphi(d) = \sum_{d=1}^{n} \varphi(d) \left(\sum_{d \mid i} b_i\right)\left(\sum_{d\mid j} b_j\right) = \sum_{d=1}^{n} \varphi(d)\, S_d^2,
+	\]
+	where $S_d = b_d + b_{2d} + b_{3d} + \cdots$ is the sum of the $b_k$ over all multiples $k \le n$ of $d$. Figure~\ref{fig:layers} shows this decomposition of the matrix $\bigl(\gcd(i,j)\bigr)$ for $n = 6$.
+
+	\begin{center}
+\begin{tikzpicture}[line cap=round]
+\draw[black!35] (0.000,0.000) rectangle (0.480,-0.480);
+\node[font=\small] at (0.240,-0.240) {1};
+\draw[black!35] (0.480,0.000) rectangle (0.960,-0.480);
+\node[font=\small] at (0.720,-0.240) {1};
+\draw[black!35] (0.960,0.000) rectangle (1.440,-0.480);
+\node[font=\small] at (1.200,-0.240) {1};
+\draw[black!35] (1.440,0.000) rectangle (1.920,-0.480);
+\node[font=\small] at (1.680,-0.240) {1};
+\draw[black!35] (1.920,0.000) rectangle (2.400,-0.480);
+\node[font=\small] at (2.160,-0.240) {1};
+\draw[black!35] (2.400,0.000) rectangle (2.880,-0.480);
+\node[font=\small] at (2.640,-0.240) {1};
+\draw[black!35] (0.000,-0.480) rectangle (0.480,-0.960);
+\node[font=\small] at (0.240,-0.720) {1};
+\draw[black!35] (0.480,-0.480) rectangle (0.960,-0.960);
+\node[font=\small] at (0.720,-0.720) {2};
+\draw[black!35] (0.960,-0.480) rectangle (1.440,-0.960);
+\node[font=\small] at (1.200,-0.720) {1};
+\draw[black!35] (1.440,-0.480) rectangle (1.920,-0.960);
+\node[font=\small] at (1.680,-0.720) {2};
+\draw[black!35] (1.920,-0.480) rectangle (2.400,-0.960);
+\node[font=\small] at (2.160,-0.720) {1};
+\draw[black!35] (2.400,-0.480) rectangle (2.880,-0.960);
+\node[font=\small] at (2.640,-0.720) {2};
+\draw[black!35] (0.000,-0.960) rectangle (0.480,-1.440);
+\node[font=\small] at (0.240,-1.200) {1};
+\draw[black!35] (0.480,-0.960) rectangle (0.960,-1.440);
+\node[font=\small] at (0.720,-1.200) {1};
+\draw[black!35] (0.960,-0.960) rectangle (1.440,-1.440);
+\node[font=\small] at (1.200,-1.200) {3};
+\draw[black!35] (1.440,-0.960) rectangle (1.920,-1.440);
+\node[font=\small] at (1.680,-1.200) {1};
+\draw[black!35] (1.920,-0.960) rectangle (2.400,-1.440);
+\node[font=\small] at (2.160,-1.200) {1};
+\draw[black!35] (2.400,-0.960) rectangle (2.880,-1.440);
+\node[font=\small] at (2.640,-1.200) {3};
+\draw[black!35] (0.000,-1.440) rectangle (0.480,-1.920);
+\node[font=\small] at (0.240,-1.680) {1};
+\draw[black!35] (0.480,-1.440) rectangle (0.960,-1.920);
+\node[font=\small] at (0.720,-1.680) {2};
+\draw[black!35] (0.960,-1.440) rectangle (1.440,-1.920);
+\node[font=\small] at (1.200,-1.680) {1};
+\draw[black!35] (1.440,-1.440) rectangle (1.920,-1.920);
+\node[font=\small] at (1.680,-1.680) {4};
+\draw[black!35] (1.920,-1.440) rectangle (2.400,-1.920);
+\node[font=\small] at (2.160,-1.680) {1};
+\draw[black!35] (2.400,-1.440) rectangle (2.880,-1.920);
+\node[font=\small] at (2.640,-1.680) {2};
+\draw[black!35] (0.000,-1.920) rectangle (0.480,-2.400);
+\node[font=\small] at (0.240,-2.160) {1};
+\draw[black!35] (0.480,-1.920) rectangle (0.960,-2.400);
+\node[font=\small] at (0.720,-2.160) {1};
+\draw[black!35] (0.960,-1.920) rectangle (1.440,-2.400);
+\node[font=\small] at (1.200,-2.160) {1};
+\draw[black!35] (1.440,-1.920) rectangle (1.920,-2.400);
+\node[font=\small] at (1.680,-2.160) {1};
+\draw[black!35] (1.920,-1.920) rectangle (2.400,-2.400);
+\node[font=\small] at (2.160,-2.160) {5};
+\draw[black!35] (2.400,-1.920) rectangle (2.880,-2.400);
+\node[font=\small] at (2.640,-2.160) {1};
+\draw[black!35] (0.000,-2.400) rectangle (0.480,-2.880);
+\node[font=\small] at (0.240,-2.640) {1};
+\draw[black!35] (0.480,-2.400) rectangle (0.960,-2.880);
+\node[font=\small] at (0.720,-2.640) {2};
+\draw[black!35] (0.960,-2.400) rectangle (1.440,-2.880);
+\node[font=\small] at (1.200,-2.640) {3};
+\draw[black!35] (1.440,-2.400) rectangle (1.920,-2.880);
+\node[font=\small] at (1.680,-2.640) {2};
+\draw[black!35] (1.920,-2.400) rectangle (2.400,-2.880);
+\node[font=\small] at (2.160,-2.640) {1};
+\draw[black!35] (2.400,-2.400) rectangle (2.880,-2.880);
+\node[font=\small] at (2.640,-2.640) {6};
+\draw[black, line width=1pt] (0,0) rectangle (2.880,-2.880);
+\node[font=\scriptsize, black!55] at (0.240,0.2) {1};
+\node[font=\scriptsize, black!55] at (-0.2,-0.240) {1};
+\node[font=\scriptsize, black!55] at (0.720,0.2) {2};
+\node[font=\scriptsize, black!55] at (-0.2,-0.720) {2};
+\node[font=\scriptsize, black!55] at (1.200,0.2) {3};
+\node[font=\scriptsize, black!55] at (-0.2,-1.200) {3};
+\node[font=\scriptsize, black!55] at (1.680,0.2) {4};
+\node[font=\scriptsize, black!55] at (-0.2,-1.680) {4};
+\node[font=\scriptsize, black!55] at (2.160,0.2) {5};
+\node[font=\scriptsize, black!55] at (-0.2,-2.160) {5};
+\node[font=\scriptsize, black!55] at (2.640,0.2) {6};
+\node[font=\scriptsize, black!55] at (-0.2,-2.640) {6};
+\node[font=\small] at (1.440,-3.300) {$\bigl(\gcd(i,j)\bigr)_{1\le i,j\le 6}$};
+\node[font=\Large] at (3.330,-1.440) {$=$};
+\node at (3.850,-1.440) {$1\,\cdot$};
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.080,-0.825) rectangle (4.285,-1.030);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.285,-0.825) rectangle (4.490,-1.030);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.490,-0.825) rectangle (4.695,-1.030);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.695,-0.825) rectangle (4.900,-1.030);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.900,-0.825) rectangle (5.105,-1.030);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (5.105,-0.825) rectangle (5.310,-1.030);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.080,-1.030) rectangle (4.285,-1.235);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.285,-1.030) rectangle (4.490,-1.235);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.490,-1.030) rectangle (4.695,-1.235);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.695,-1.030) rectangle (4.900,-1.235);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.900,-1.030) rectangle (5.105,-1.235);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (5.105,-1.030) rectangle (5.310,-1.235);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.080,-1.235) rectangle (4.285,-1.440);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.285,-1.235) rectangle (4.490,-1.440);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.490,-1.235) rectangle (4.695,-1.440);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.695,-1.235) rectangle (4.900,-1.440);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.900,-1.235) rectangle (5.105,-1.440);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (5.105,-1.235) rectangle (5.310,-1.440);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.080,-1.440) rectangle (4.285,-1.645);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.285,-1.440) rectangle (4.490,-1.645);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.490,-1.440) rectangle (4.695,-1.645);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.695,-1.440) rectangle (4.900,-1.645);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.900,-1.440) rectangle (5.105,-1.645);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (5.105,-1.440) rectangle (5.310,-1.645);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.080,-1.645) rectangle (4.285,-1.850);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.285,-1.645) rectangle (4.490,-1.850);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.490,-1.645) rectangle (4.695,-1.850);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.695,-1.645) rectangle (4.900,-1.850);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.900,-1.645) rectangle (5.105,-1.850);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (5.105,-1.645) rectangle (5.310,-1.850);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.080,-1.850) rectangle (4.285,-2.055);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.285,-1.850) rectangle (4.490,-2.055);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.490,-1.850) rectangle (4.695,-2.055);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.695,-1.850) rectangle (4.900,-2.055);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (4.900,-1.850) rectangle (5.105,-2.055);
+\filldraw[fill=gold!35, draw=black!30, line width=0.3pt] (5.105,-1.850) rectangle (5.310,-2.055);
+\draw[black, line width=0.7pt] (4.080,-0.825) rectangle (5.310,-2.055);
+\node[font=\scriptsize] at (4.695,-2.315) {$d=1$};
+\node at (5.810,-1.440) {$+\,1\,\cdot$};
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.170,-0.825) rectangle (6.375,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.375,-0.825) rectangle (6.580,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.580,-0.825) rectangle (6.785,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.785,-0.825) rectangle (6.990,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.990,-0.825) rectangle (7.195,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (7.195,-0.825) rectangle (7.400,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.170,-1.030) rectangle (6.375,-1.235);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (6.375,-1.030) rectangle (6.580,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.580,-1.030) rectangle (6.785,-1.235);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (6.785,-1.030) rectangle (6.990,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.990,-1.030) rectangle (7.195,-1.235);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (7.195,-1.030) rectangle (7.400,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.170,-1.235) rectangle (6.375,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.375,-1.235) rectangle (6.580,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.580,-1.235) rectangle (6.785,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.785,-1.235) rectangle (6.990,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.990,-1.235) rectangle (7.195,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (7.195,-1.235) rectangle (7.400,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.170,-1.440) rectangle (6.375,-1.645);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (6.375,-1.440) rectangle (6.580,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.580,-1.440) rectangle (6.785,-1.645);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (6.785,-1.440) rectangle (6.990,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.990,-1.440) rectangle (7.195,-1.645);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (7.195,-1.440) rectangle (7.400,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.170,-1.645) rectangle (6.375,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.375,-1.645) rectangle (6.580,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.580,-1.645) rectangle (6.785,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.785,-1.645) rectangle (6.990,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.990,-1.645) rectangle (7.195,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (7.195,-1.645) rectangle (7.400,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.170,-1.850) rectangle (6.375,-2.055);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (6.375,-1.850) rectangle (6.580,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.580,-1.850) rectangle (6.785,-2.055);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (6.785,-1.850) rectangle (6.990,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (6.990,-1.850) rectangle (7.195,-2.055);
+\filldraw[fill=blue!25, draw=black!30, line width=0.3pt] (7.195,-1.850) rectangle (7.400,-2.055);
+\draw[black, line width=0.7pt] (6.170,-0.825) rectangle (7.400,-2.055);
+\node[font=\scriptsize] at (6.785,-2.315) {$d=2$};
+\node at (7.900,-1.440) {$+\,2\,\cdot$};
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.260,-0.825) rectangle (8.465,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.465,-0.825) rectangle (8.670,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.670,-0.825) rectangle (8.875,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.875,-0.825) rectangle (9.080,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.080,-0.825) rectangle (9.285,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.285,-0.825) rectangle (9.490,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.260,-1.030) rectangle (8.465,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.465,-1.030) rectangle (8.670,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.670,-1.030) rectangle (8.875,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.875,-1.030) rectangle (9.080,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.080,-1.030) rectangle (9.285,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.285,-1.030) rectangle (9.490,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.260,-1.235) rectangle (8.465,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.465,-1.235) rectangle (8.670,-1.440);
+\filldraw[fill=red!25, draw=black!30, line width=0.3pt] (8.670,-1.235) rectangle (8.875,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.875,-1.235) rectangle (9.080,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.080,-1.235) rectangle (9.285,-1.440);
+\filldraw[fill=red!25, draw=black!30, line width=0.3pt] (9.285,-1.235) rectangle (9.490,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.260,-1.440) rectangle (8.465,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.465,-1.440) rectangle (8.670,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.670,-1.440) rectangle (8.875,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.875,-1.440) rectangle (9.080,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.080,-1.440) rectangle (9.285,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.285,-1.440) rectangle (9.490,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.260,-1.645) rectangle (8.465,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.465,-1.645) rectangle (8.670,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.670,-1.645) rectangle (8.875,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.875,-1.645) rectangle (9.080,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.080,-1.645) rectangle (9.285,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.285,-1.645) rectangle (9.490,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.260,-1.850) rectangle (8.465,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.465,-1.850) rectangle (8.670,-2.055);
+\filldraw[fill=red!25, draw=black!30, line width=0.3pt] (8.670,-1.850) rectangle (8.875,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (8.875,-1.850) rectangle (9.080,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (9.080,-1.850) rectangle (9.285,-2.055);
+\filldraw[fill=red!25, draw=black!30, line width=0.3pt] (9.285,-1.850) rectangle (9.490,-2.055);
+\draw[black, line width=0.7pt] (8.260,-0.825) rectangle (9.490,-2.055);
+\node[font=\scriptsize] at (8.875,-2.315) {$d=3$};
+\node at (9.990,-1.440) {$+\,2\,\cdot$};
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.350,-0.825) rectangle (10.555,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.555,-0.825) rectangle (10.760,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.760,-0.825) rectangle (10.965,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.965,-0.825) rectangle (11.170,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.170,-0.825) rectangle (11.375,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.375,-0.825) rectangle (11.580,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.350,-1.030) rectangle (10.555,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.555,-1.030) rectangle (10.760,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.760,-1.030) rectangle (10.965,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.965,-1.030) rectangle (11.170,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.170,-1.030) rectangle (11.375,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.375,-1.030) rectangle (11.580,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.350,-1.235) rectangle (10.555,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.555,-1.235) rectangle (10.760,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.760,-1.235) rectangle (10.965,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.965,-1.235) rectangle (11.170,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.170,-1.235) rectangle (11.375,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.375,-1.235) rectangle (11.580,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.350,-1.440) rectangle (10.555,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.555,-1.440) rectangle (10.760,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.760,-1.440) rectangle (10.965,-1.645);
+\filldraw[fill=green!30, draw=black!30, line width=0.3pt] (10.965,-1.440) rectangle (11.170,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.170,-1.440) rectangle (11.375,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.375,-1.440) rectangle (11.580,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.350,-1.645) rectangle (10.555,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.555,-1.645) rectangle (10.760,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.760,-1.645) rectangle (10.965,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.965,-1.645) rectangle (11.170,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.170,-1.645) rectangle (11.375,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.375,-1.645) rectangle (11.580,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.350,-1.850) rectangle (10.555,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.555,-1.850) rectangle (10.760,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.760,-1.850) rectangle (10.965,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (10.965,-1.850) rectangle (11.170,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.170,-1.850) rectangle (11.375,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (11.375,-1.850) rectangle (11.580,-2.055);
+\draw[black, line width=0.7pt] (10.350,-0.825) rectangle (11.580,-2.055);
+\node[font=\scriptsize] at (10.965,-2.315) {$d=4$};
+\node at (12.080,-1.440) {$+\,4\,\cdot$};
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.440,-0.825) rectangle (12.645,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.645,-0.825) rectangle (12.850,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.850,-0.825) rectangle (13.055,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.055,-0.825) rectangle (13.260,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.260,-0.825) rectangle (13.465,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.465,-0.825) rectangle (13.670,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.440,-1.030) rectangle (12.645,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.645,-1.030) rectangle (12.850,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.850,-1.030) rectangle (13.055,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.055,-1.030) rectangle (13.260,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.260,-1.030) rectangle (13.465,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.465,-1.030) rectangle (13.670,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.440,-1.235) rectangle (12.645,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.645,-1.235) rectangle (12.850,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.850,-1.235) rectangle (13.055,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.055,-1.235) rectangle (13.260,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.260,-1.235) rectangle (13.465,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.465,-1.235) rectangle (13.670,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.440,-1.440) rectangle (12.645,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.645,-1.440) rectangle (12.850,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.850,-1.440) rectangle (13.055,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.055,-1.440) rectangle (13.260,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.260,-1.440) rectangle (13.465,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.465,-1.440) rectangle (13.670,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.440,-1.645) rectangle (12.645,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.645,-1.645) rectangle (12.850,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.850,-1.645) rectangle (13.055,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.055,-1.645) rectangle (13.260,-1.850);
+\filldraw[fill=orange!40, draw=black!30, line width=0.3pt] (13.260,-1.645) rectangle (13.465,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.465,-1.645) rectangle (13.670,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.440,-1.850) rectangle (12.645,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.645,-1.850) rectangle (12.850,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (12.850,-1.850) rectangle (13.055,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.055,-1.850) rectangle (13.260,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.260,-1.850) rectangle (13.465,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (13.465,-1.850) rectangle (13.670,-2.055);
+\draw[black, line width=0.7pt] (12.440,-0.825) rectangle (13.670,-2.055);
+\node[font=\scriptsize] at (13.055,-2.315) {$d=5$};
+\node at (14.170,-1.440) {$+\,2\,\cdot$};
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.530,-0.825) rectangle (14.735,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.735,-0.825) rectangle (14.940,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.940,-0.825) rectangle (15.145,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.145,-0.825) rectangle (15.350,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.350,-0.825) rectangle (15.555,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.555,-0.825) rectangle (15.760,-1.030);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.530,-1.030) rectangle (14.735,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.735,-1.030) rectangle (14.940,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.940,-1.030) rectangle (15.145,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.145,-1.030) rectangle (15.350,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.350,-1.030) rectangle (15.555,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.555,-1.030) rectangle (15.760,-1.235);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.530,-1.235) rectangle (14.735,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.735,-1.235) rectangle (14.940,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.940,-1.235) rectangle (15.145,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.145,-1.235) rectangle (15.350,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.350,-1.235) rectangle (15.555,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.555,-1.235) rectangle (15.760,-1.440);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.530,-1.440) rectangle (14.735,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.735,-1.440) rectangle (14.940,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.940,-1.440) rectangle (15.145,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.145,-1.440) rectangle (15.350,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.350,-1.440) rectangle (15.555,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.555,-1.440) rectangle (15.760,-1.645);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.530,-1.645) rectangle (14.735,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.735,-1.645) rectangle (14.940,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.940,-1.645) rectangle (15.145,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.145,-1.645) rectangle (15.350,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.350,-1.645) rectangle (15.555,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.555,-1.645) rectangle (15.760,-1.850);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.530,-1.850) rectangle (14.735,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.735,-1.850) rectangle (14.940,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (14.940,-1.850) rectangle (15.145,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.145,-1.850) rectangle (15.350,-2.055);
+\filldraw[fill=white, draw=black!30, line width=0.3pt] (15.350,-1.850) rectangle (15.555,-2.055);
+\filldraw[fill=violet!25, draw=black!30, line width=0.3pt] (15.555,-1.850) rectangle (15.760,-2.055);
+\draw[black, line width=0.7pt] (14.530,-0.825) rectangle (15.760,-2.055);
+\node[font=\scriptsize] at (15.145,-2.315) {$d=6$};
+\end{tikzpicture}
+	\captionof{figure}{The identity $\gcd(i,j) = \sum_{d\mid i,\, d\mid j} \varphi(d)$ as a picture: the gcd matrix is a sum of layers. Layer $d$ has the entry $\varphi(d)$ in every cell $(i,j)$ with $d \mid i$ and $d \mid j$, and it contributes the square $\varphi(d)\,S_d^2$ to $Q$.}\label{fig:layers}
+	\end{center}
+
+	Applying Gauss's identity once more,
+	\[
+		1 = \sum_{i=1}^n i\, b_i = \sum_{i=1}^n b_i \sum_{d \mid i}\varphi(d) = \sum_{d=1}^n \varphi(d)\, S_d.
+	\]
+
+	Finally, we use the Cauchy-Schwarz Inequality. Writing $\varphi(d)\, S_d = \sqrt{\varphi(d)}\cdot\sqrt{\varphi(d)}\,S_d$, we get
+	\[
+		1 = \left(\sum_{d=1}^n \varphi(d)\,S_d\right)^2 \le \left(\sum_{d=1}^n \varphi(d)\right)\left(\sum_{d=1}^n \varphi(d)\,S_d^2\right) = \Phi(n)\cdot Q,
+	\]
+	so $Q \ge 1/\Phi(n)$.
+
+	\medskip
+
+	Finally, equality in Cauchy-Schwarz holds when all the $S_d$ are equal, and we can arrange exactly that. Define $b_n, b_{n-1}, \dots, b_1$ in this order by
+	\[
+		b_d = \frac{1}{\Phi(n)} - \bigl(b_{2d} + b_{3d} + \cdots\bigr),
+	\]
+	where the sum runs over the multiples of $d$ that are larger than $d$ and at most $n$; these have already been defined. Then $S_d = 1/\Phi(n)$ for every $d$. Setting $a_i = i\,b_i$, Step 3 gives $$a_1 + \cdots + a_n = \sum_d \varphi(d)S_d = 1,$$ and Step 2 gives $$Q = \sum_d \varphi(d)S_d^2 = \frac{\Phi(n)}{\Phi(n)^2} = \frac{1}{\Phi(n)}.$$
+
+	\medskip
+
+	\noindent Therefore the minimum value is $1/\Phi(n)$. \hfill$\blacksquare$
+
+	\vfill
+
+	\noindent\textbf{\emph{Remarks.}} For $n = 1, 2, 3, 4, 5, 6$ the minimum is $1, \frac12, \frac14, \frac16, \frac1{10}, \frac1{12}$. By M\"obius inversion, the minimizer is $$a_i = i\frac{M\left(\lfloor \frac{n}{i} \rfloor\right)}{\Phi(n)},$$ where $M(x) = \sum_{k \le x}\mu(k)$ is the Mertens function. For $n = 3$ this gives $(a_1,a_2,a_3) = \bigl(-\frac14, \frac12, \frac34\bigr)$, so the optimal $a_i$ need not all be positive.
+
+	\medskip
+
+	\noindent The number $\Phi(n)$ counts the fractions $p/q$ in lowest terms with $1 \le p \le q \le n$, and it grows like $\frac{3}{\pi^2}n^2$, so the minimum is about $\frac{\pi^2}{3n^2}$. Step 2 also shows that the quadratic form is positive definite: $Q = 0$ forces every $S_d = 0$, and then $b_n = b_{n-1} = \cdots = b_1 = 0$.
+\end{enumerate}
+
+\end{document}
