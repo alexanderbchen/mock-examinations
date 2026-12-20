@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019) (preloaded format=pdflatex 2019.5.8)  19 DEC 2026 20:07
+This is pdfTeX, Version 3.14159265-2.6-1.40.20 (TeX Live 2019) (preloaded format=pdflatex 2019.5.8)  19 DEC 2026 21:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -728,7 +728,7 @@ Package: booktabs 2016/04/27 v1.618033 publication quality tables
 \c@theo=\count154
 \c@definition=\count155
 
-No file S_2027ssaimme.aux.
+(./S_2027ssaimme.aux)
 \openout1 = `S_2027ssaimme.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 58.
@@ -746,12 +746,11 @@ LaTeX Font Info:    ... okay on input line 58.
 LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 58.
 LaTeX Font Info:    ... okay on input line 58.
 LaTeX Font Info:    Try loading font information for T1+lmr on input line 58.
-(/usr/local/texlive/2019/texmf-dist/tex/latex/lm/t1lmr.fd
+ (/usr/local/texlive/2019/texmf-dist/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Try loading font information for OT1+lmr on input line 58.
-
-(/usr/local/texlive/2019/texmf-dist/tex/latex/lm/ot1lmr.fd
+ (/usr/local/texlive/2019/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2009/10/30 v1.6 Font defs for Latin Modern
 )
 LaTeX Font Info:    Try loading font information for OML+lmm on input line 58.
@@ -870,6 +869,8 @@ Package: gettitlestring 2016/05/16 v1.5 Cleanup title references (HO)
 LaTeX Info: Redefining \ref on input line 58.
 LaTeX Info: Redefining \pageref on input line 58.
 LaTeX Info: Redefining \nameref on input line 58.
+
+(./S_2027ssaimme.out) (./S_2027ssaimme.out)
 \@outlinefile=\write4
 \openout4 = `S_2027ssaimme.out'.
 
@@ -879,8 +880,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <20.74> on input line 87.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <17.28> on input line 87.
-
-[1{/usr/local/texlive/2019/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
+ [1{/usr/local/texlive/2019/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 107.
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -889,8 +889,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 112.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 112.
-
-[2]
+ [2]
 Overfull \hbox (24.73985pt too wide) in paragraph at lines 180--210
 $[]$ $[]$
  []
@@ -901,24 +900,14 @@ Package atveryend Info: Empty hook `AfterLastShipout' on input line 795.
  (./S_2027ssaimme.aux)
 Package atveryend Info: Executing hook `AtVeryEndDocument' on input line 795.
 Package atveryend Info: Executing hook `AtEndAfterFileList' on input line 795.
-
-
-Package rerunfilecheck Warning: File `S_2027ssaimme.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `S_2027ssaimme.out':
-(rerunfilecheck)             Before: <no file>
-(rerunfilecheck)             After:  D41D8CD98F00B204E9800998ECF8427E;0.
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
+Package rerunfilecheck Info: File `S_2027ssaimme.out' has not changed.
+(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
 Package atveryend Info: Empty hook `AtVeryVeryEnd' on input line 795.
  ) 
 Here is how much of TeX's memory you used:
- 20024 strings out of 492616
- 366275 string characters out of 6129482
- 441357 words of memory out of 5000000
+ 20030 strings out of 492616
+ 366383 string characters out of 6129482
+ 441487 words of memory out of 5000000
  23400 multiletter control sequences out of 15000+600000
  136951 words of font info for 114 fonts, out of 8000000 for 9000
  1302 hyphenation exceptions out of 8191
@@ -943,7 +932,7 @@ xlive/2019/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2019
 e1/public/lm/lmsy7.pfb></usr/local/texlive/2019/texmf-dist/fonts/type1/public/l
 m/lmsy8.pfb></usr/local/texlive/2019/texmf-dist/fonts/type1/public/amsfonts/sym
 bols/msam10.pfb>
-Output written on S_2027ssaimme.pdf (14 pages, 322641 bytes).
+Output written on S_2027ssaimme.pdf (14 pages, 322651 bytes).
 PDF statistics:
  161 PDF objects out of 1000 (max. 8388607)
  126 compressed objects within 2 object streams
