@@ -434,12 +434,6 @@
     for (const tr of c.tracks) for (const t of tr.tests) { if (t.preview) previews++; else real++; }
     return { real, previews };
   }
-  const TOC_NOTE = {
-    ssamc: 'Mock AMC 10 and 12 tests. Twenty-five multiple-choice questions in 75 minutes, scored 6 for a correct answer and 1.5 for a blank.',
-    ssaimme: 'A mock AIME. Fifteen problems with integer answers from 000 to 999, in two sections of 90 minutes each.',
-    ssajmmo: 'A mock USA(J)MO. Six proof problems over two days, three in 4.5 hours each day, with solutions uploaded as photos or PDFs.',
-    ssamo: 'Rounds from our school-hosted olympiad: individual prelims and finals, a team round, and a guts round.'
-  };
   const FORMAT_WORD = { mc: 'multiple choice', aime: 'integer answers', short: 'short answer', guts: 'short answer, five rounds', olympiad: 'proofs, uploaded' };
   function testMeta(t) {
     const time = t.sections.length > 1 ? t.sections.map((s) => durationText(s.minutes)).join(' + ') : durationText(t.sections[0].minutes);
@@ -467,10 +461,12 @@
           el('p', { class: 'subtitle' }, 'Timed practice tests in the style of the AMC, AIME, and USA(J)MO, and past rounds of our own SSAMO.'),
           el('p', { class: 'meta' }, alexify('Written by Alex Chen, Ryan Gong, and the 2026–27 math team')),
           el('p', { class: 'abstract' }, el('span', { class: 'abs-label' }, 'How it works.'),
-            'Choose a test and press Start. The problems open in full screen with a timer. When you submit, answers are graded right away, and you can put your score on the leaderboard or take the test anonymously.')),
+            'Choose a test and press Start. The problems open in full screen with a timer. When you submit, answers are graded right away, and you can put your score on the leaderboard or take the test anonymously.'),
+          el('p', { class: 'meta' }, alexify("Hihi! :] Welcome to SSA Mock Exams! A collection of timed practice tests inspired by the AMC, AIME, USA(J)MO, and our very own SSAMO. Whether you're warming up, challenging yourself, or preparing for competition season, there's something here for every math enthusiast. Pick a test, press Start, and see how you do! Happy problem-solving!")),
+          el('p', { class: 'meta' }, alexify("We hope this is a wonderful resource for people to do extra practice, with mock tests hand-made by our team! We hope the problems are interesting and creative!"))),
         el('aside', { class: 'toc', 'aria-label': 'Contents' }, el('h3', {}, 'Contents'),
-          el('ol', {}, CAT.competitions.map((c) => el('li', {}, el('div', {}, el('a', { href: `#/c/${c.id}` }, `${c.short} - ${c.name}`), el('span', { class: 'toc-desc' }, TOC_NOTE[c.id] || c.about)))),
-            el('li', {}, el('div', {}, el('a', { href: '#/l' }, 'Leaderboards'), el('span', { class: 'toc-desc' }, 'The best score per person on every test, with ties going to the faster time. Take a test under your name to appear.'))))))))),
+          el('ol', {}, CAT.competitions.map((c) => el('li', {}, el('div', {}, el('a', { href: `#/c/${c.id}` }, `${c.short} - ${c.name}`), el('span', { class: 'toc-desc' }, c.about)))),
+            el('li', {}, el('div', {}, el('a', { href: '#/l' }, 'Leaderboards'))))))))),
       band('Competitions', comps),
       recent.length ? band('Your recent results', el('ul', { class: 'entries' }, recent.map((h) => el('li', {}, el('a', { class: 'entry', href: `#/r/${h.id}` },
         el('span', { class: 'entry-head' }, el('span', { class: 'entry-title' }, h.label), el('span', { class: 'tag' }, dateText(h.when))),
