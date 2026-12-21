@@ -1,0 +1,934 @@
+\documentclass[11pt,oneside]{amsart}
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\setlength{\parindent}{11pt}
+% ---- ONE SOURCE, TWO DOCUMENTS -------------------------------------
+% \solutionstrue  -> solutions manual (also prints the answer key)
+% \solutionsfalse -> contest booklet  (no solutions, no key)
+\newif\ifsolutions
+\solutionstrue
+\ifsolutions
+  \newcommand{\doctype}{Solutions}
+\else
+  \newcommand{\doctype}{Problems}
+\fi
+% ---- ANSWER FORM ----------------------------------------------------
+% Placeholder link: replace with the real form once it exists.
+\newcommand{\formlink}{https://alexanderbchen.github.io/mock-examinations/\#/t/ssaimme-2027-ii}
+% --------------------------------------------------------------------
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\sol}{\noindent\textbf{\underline{\emph{Solution:}}} \, }
+\newcommand{\remark}{\noindent\textbf{\emph{Remark.}} \,}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2027 AIME Mock Test \MakeUppercase{\doctype}: 2027 SSAIMME II}
+\author{Alex Chen \qquad Ryan Gong \\\\ \underline{The 2026-2027 Shady Side Academy Math Club/Team}}
+\begin{document}
+\begin{center}
+    \textsc{1st Annual Shady Side Academy Invitational Mock Mathematics Examination}
+\end{center}
+\smallskip
+\maketitle
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\smallskip
+\begin{enumerate}
+    \item This is a fifteen-question examination in two sections. \textbf{Section I} consists of Problems 1--8 and \textbf{Section II} consists of Problems 9--15. Each section is timed separately: you will have \textbf{90 minutes} for Section I and \textbf{90 minutes} for Section II, and you may not work on one section during the time allotted to the other.
+    \medskip
+    \item Each answer is an integer from 000 to 999, inclusive. Mark your answers on the \href{\formlink}{SSAIMME II Answer Form}.
+    \medskip
+    \item SCORING: You will receive 1 point for each correct answer. There is no penalty for incorrect answers.
+    \medskip
+    \item No aids are permitted other than scratch paper, graph paper, rulers, compass, protractors, and erasers. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problems on the test will require the use of a calculator.
+    \medskip
+    \item Figures are not necessarily drawn to scale.
+    \medskip
+    \item Good luck! Remember that this is simply a mock test and is likely to be significantly more difficult than the actual AIME. Do not be discouraged if you cannot solve the later problems in each section.
+\end{enumerate}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\vspace{2.5cm}
+\begin{center}
+{\Huge \textbf{2027 AIME Mock: SSAIMME II}}\\
+\end{center}
+\smallskip
+\ifsolutions
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+\else
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+\fi
+\vspace{2.25cm}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen, Ryan Gong, and the 2026-27 Shady Side Academy Math Team alone. All problem statements are our own; where a problem dresses up a classical result, the solution says so. This mock test is not affiliated with or endorsed by the Mathematical Association of America.}}
+\newpage
+\begin{center}
+    {\LARGE \textbf{Section I}} \\[0.3em]
+    {\small Problems 1--8 \quad $\cdot$ \quad 90 minutes}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 1 ====================
+    \item[1.] Find the largest prime factor of $2^{20} + 2^{10} + 1$.
+    \ifsolutions
+
+    \medskip
+    \sol Let $x = 2^5 = 32$. Then $2^{20} + 2^{10} + 1 = x^4 + x^2 + 1$, and completing the square turns this into a difference of squares:
+    \[
+        x^4 + x^2 + 1 = \left(x^2 + 1\right)^2 - x^2 = \left(x^2 + x + 1\right)\left(x^2 - x + 1\right).
+    \]
+    With $x = 32$ the two factors are $1057$ and $993$, so
+    \[
+        2^{20} + 2^{10} + 1 = 1057 \cdot 993 = (7 \cdot 151)(3 \cdot 331).
+    \]
+    Neither $151$ nor $331$ has a prime factor below its square root ($12.2\ldots$ and $18.1\ldots$), so both are prime, and the largest prime factor is $\boxed{331}$.
+    
+    \medskip
+    
+    \remark The same factorization comes from $x^4 + x^2 + 1 = \dfrac{x^6 - 1}{x^2 - 1}$: the number is $\dfrac{2^{30} - 1}{2^{10} - 1}$.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 2 ====================
+    \item[2.] Find the number of positive integers $n \le 1000$ such that $2^n - n$ is divisible by $7$.
+    \ifsolutions
+
+    \medskip
+    \sol Since $2^3 = 8 \equiv 1 \pmod 7$, the powers of $2$ repeat with period $3$:
+    \[
+        2^n \equiv \begin{cases} 1 \pmod 7 & \text{if } n \equiv 0 \pmod 3, \\ 2 \pmod 7 & \text{if } n \equiv 1 \pmod 3, \\ 4 \pmod 7 & \text{if } n \equiv 2 \pmod 3. \end{cases}
+    \]
+    So whether $7 \mid 2^n - n$ depends only on $n$ modulo $3$ and modulo $7$, that is, on $n$ modulo $21$. For each residue of $n$ modulo $3$, exactly one residue modulo $7$ works, and the Chinese remainder theorem combines them:
+    \[
+        \begin{aligned}
+            n \equiv 0 \pmod 3 \text{ and } n \equiv 1 \pmod 7 &\iff n \equiv 15 \pmod{21}, \\
+            n \equiv 1 \pmod 3 \text{ and } n \equiv 2 \pmod 7 &\iff n \equiv 16 \pmod{21}, \\
+            n \equiv 2 \pmod 3 \text{ and } n \equiv 4 \pmod 7 &\iff n \equiv 11 \pmod{21}.
+        \end{aligned}
+    \]
+    Since $1000 = 21 \cdot 47 + 13$, the numbers $1, \dots, 987$ form $47$ complete blocks of $21$ and contribute $3 \cdot 47 = 141$ solutions. Among $988, \dots, 1000$, whose residues are $1, \dots, 13$, only $998 \equiv 11$ works. The answer is $141 + 1 = \boxed{142}$.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 3 ====================
+    \item[3.] Point $P$ lies inside regular hexagon $ABCDEF$. The areas of triangles $PAB$, $PBC$, and $PCD$ are $17$, $23$, and $32$, respectively. Find the area of the hexagon.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[thick] (-0.850,-1.472) -- (0.850,-1.472) -- (1.700,0.000) -- (0.850,1.472) -- (-0.850,1.472) -- (-1.700,0.000) -- cycle;
+        \draw[black!60] (-0.098,-0.510) -- (-0.850,-1.472);
+        \draw[black!60] (-0.098,-0.510) -- (0.850,-1.472);
+        \draw[black!60] (-0.098,-0.510) -- (1.700,0.000);
+        \draw[black!60] (-0.098,-0.510) -- (0.850,1.472);
+        \draw[black!60] (-0.098,-0.510) -- (-0.850,1.472);
+        \draw[black!60] (-0.098,-0.510) -- (-1.700,0.000);
+        \fill (-0.098,-0.510) circle[radius=0.045];
+        \node at (-1.000,-1.732) {$A$};
+        \node at (1.000,-1.732) {$B$};
+        \node at (2.000,0.000) {$C$};
+        \node at (1.000,1.732) {$D$};
+        \node at (-1.000,1.732) {$E$};
+        \node at (-2.000,0.000) {$F$};
+        \node at (-0.385,-0.598) {$P$};
+        \node at (-0.037,-1.106) {\small 17};
+        \node at (0.753,-0.650) {\small 23};
+        \node at (0.753,0.263) {\small 32};
+    \end{tikzpicture}
+    \end{center}
+    \ifsolutions
+
+    \medskip
+    \sol Let $H$ be the area of the hexagon and $s$ its side length. Two facts about the distances from $P$ to the side lines do all the work.
+
+    \medskip
+    First, opposite sides of the hexagon are parallel, so the distances from $P$ to lines $AB$ and $DE$ add up to the fixed distance $h$ between those lines. Hence
+    \[
+        [PAB] + [PDE] = \tfrac12 s\left(d_{AB} + d_{DE}\right) = \tfrac12 sh
+    \]
+    does not depend on $P$. Placing $P$ at the center, where each of the six triangles has area $\frac H6$, shows that this constant is $\frac H3$. The same holds for the pairs $BC, EF$ and $CD, FA$.
+
+    \medskip
+    Second, extend the alternate sides $AB$, $CD$, $EF$. They form an equilateral triangle $T$ containing the hexagon. For any point inside an equilateral triangle, the three distances to the sides have a constant sum, because cutting $T$ into three triangles from that point gives $[T] = \frac12 L\left(d_1 + d_2 + d_3\right)$, where $L$ is the side of $T$. So $[PAB] + [PCD] + [PEF]$ is constant too, and at the center it equals $\frac H2$.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[dashed, black!55] (-2.550,-1.472) -- (2.550,-1.472) -- (0.000,2.944) -- cycle;
+        \fill[blue!14] (-0.098,-0.510) -- (-0.850,-1.472) -- (0.850,-1.472) -- cycle;
+        \fill[blue!14] (-0.098,-0.510) -- (1.700,0.000) -- (0.850,1.472) -- cycle;
+        \fill[blue!14] (-0.098,-0.510) -- (-0.850,1.472) -- (-1.700,0.000) -- cycle;
+        \draw[thick] (-0.850,-1.472) -- (0.850,-1.472) -- (1.700,0.000) -- (0.850,1.472) -- (-0.850,1.472) -- (-1.700,0.000) -- cycle;
+        \draw[black!60] (-0.098,-0.510) -- (-0.850,-1.472);
+        \draw[black!60] (-0.098,-0.510) -- (0.850,-1.472);
+        \draw[black!60] (-0.098,-0.510) -- (1.700,0.000);
+        \draw[black!60] (-0.098,-0.510) -- (0.850,1.472);
+        \draw[black!60] (-0.098,-0.510) -- (-0.850,1.472);
+        \draw[black!60] (-0.098,-0.510) -- (-1.700,0.000);
+        \fill (-0.098,-0.510) circle[radius=0.045];
+        \node at (-1.000,-1.732) {$A$};
+        \node at (1.000,-1.732) {$B$};
+        \node at (2.000,0.000) {$C$};
+        \node at (1.000,1.732) {$D$};
+        \node at (-1.000,1.732) {$E$};
+        \node at (-2.000,0.000) {$F$};
+        \node at (-0.385,-0.598) {$P$};
+    \end{tikzpicture}
+
+    \smallskip
+    {\small Extending $AB$, $CD$, $EF$ gives an equilateral triangle; the shaded areas always total $\frac H2$.}
+    \end{center}
+    By the first fact, $[PEF] = \frac H3 - [PBC] = \frac H3 - 23$. Substituting into the second,
+    \[
+        17 + 32 + \left(\frac H3 - 23\right) = \frac H2 \quad\Longrightarrow\quad \frac H6 = 17 - 23 + 32 = 26 \quad\Longrightarrow\quad H = \boxed{156}.
+    \]
+    Such a point exists: the other three areas are $[PDE] = 35$, $[PEF] = 29$, and $[PFA] = 20$, all positive.
+    
+    \medskip
+    
+    \remark The argument shows that $H = 6\left([PAB] - [PBC] + [PCD]\right)$ for every point $P$ inside a regular hexagon.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 4 ====================
+    \item[4.] In how many ways can $8$ rooks be placed on an $8 \times 8$ chessboard so that no two rooks share a row or a column, and the placement is unchanged by reflection in the diagonal from the bottom-left corner to the top-right corner?
+    \ifsolutions
+
+    \medskip
+    \sol Number the rows and columns $1$ through $8$, starting from the bottom-left corner. A placement with no two rooks sharing a row or column has exactly one rook in each column, so it is a permutation $\sigma$: the rook in column $i$ sits in row $\sigma(i)$. Reflection in the diagonal swaps the square in column $i$ and row $j$ with the square in column $j$ and row $i$, so the placement is symmetric exactly when
+    \[
+        \sigma(\sigma(i)) = i \qquad\text{for every } i.
+    \]
+    Such a permutation splits $\{1, \dots, 8\}$ into fixed points, which are rooks on the diagonal, and swapped pairs, which are rooks in mirror-image squares.
+    \begin{center}
+    \begin{tikzpicture}
+        \fill[black!7] (0.000,0.000) rectangle (0.420,0.420);
+        \fill[black!7] (0.000,0.840) rectangle (0.420,1.260);
+        \fill[black!7] (0.000,1.680) rectangle (0.420,2.100);
+        \fill[black!7] (0.000,2.520) rectangle (0.420,2.940);
+        \fill[black!7] (0.420,0.420) rectangle (0.840,0.840);
+        \fill[black!7] (0.420,1.260) rectangle (0.840,1.680);
+        \fill[black!7] (0.420,2.100) rectangle (0.840,2.520);
+        \fill[black!7] (0.420,2.940) rectangle (0.840,3.360);
+        \fill[black!7] (0.840,0.000) rectangle (1.260,0.420);
+        \fill[black!7] (0.840,0.840) rectangle (1.260,1.260);
+        \fill[black!7] (0.840,1.680) rectangle (1.260,2.100);
+        \fill[black!7] (0.840,2.520) rectangle (1.260,2.940);
+        \fill[black!7] (1.260,0.420) rectangle (1.680,0.840);
+        \fill[black!7] (1.260,1.260) rectangle (1.680,1.680);
+        \fill[black!7] (1.260,2.100) rectangle (1.680,2.520);
+        \fill[black!7] (1.260,2.940) rectangle (1.680,3.360);
+        \fill[black!7] (1.680,0.000) rectangle (2.100,0.420);
+        \fill[black!7] (1.680,0.840) rectangle (2.100,1.260);
+        \fill[black!7] (1.680,1.680) rectangle (2.100,2.100);
+        \fill[black!7] (1.680,2.520) rectangle (2.100,2.940);
+        \fill[black!7] (2.100,0.420) rectangle (2.520,0.840);
+        \fill[black!7] (2.100,1.260) rectangle (2.520,1.680);
+        \fill[black!7] (2.100,2.100) rectangle (2.520,2.520);
+        \fill[black!7] (2.100,2.940) rectangle (2.520,3.360);
+        \fill[black!7] (2.520,0.000) rectangle (2.940,0.420);
+        \fill[black!7] (2.520,0.840) rectangle (2.940,1.260);
+        \fill[black!7] (2.520,1.680) rectangle (2.940,2.100);
+        \fill[black!7] (2.520,2.520) rectangle (2.940,2.940);
+        \fill[black!7] (2.940,0.420) rectangle (3.360,0.840);
+        \fill[black!7] (2.940,1.260) rectangle (3.360,1.680);
+        \fill[black!7] (2.940,2.100) rectangle (3.360,2.520);
+        \fill[black!7] (2.940,2.940) rectangle (3.360,3.360);
+        \draw[step=0.42, black!60] (0.000,0.000) grid (3.360,3.360);
+        \draw[dashed, red!70!black] (0.000,0.000) -- (3.360,3.360);
+        \fill (0.210,1.050) circle[radius=0.120];
+        \fill (0.630,0.630) circle[radius=0.120];
+        \fill (1.050,0.210) circle[radius=0.120];
+        \fill (1.470,3.150) circle[radius=0.120];
+        \fill (1.890,2.310) circle[radius=0.120];
+        \fill (2.310,1.890) circle[radius=0.120];
+        \fill (2.730,2.730) circle[radius=0.120];
+        \fill (3.150,1.470) circle[radius=0.120];
+    \end{tikzpicture}
+
+    \smallskip
+    {\small Rooks on the diagonal are fixed points; mirror-image rooks form swapped pairs.}
+    \end{center}
+    If there are $k$ swapped pairs, choose the $2k$ numbers involved in $\binom{8}{2k}$ ways and pair them up in $(2k - 1)(2k - 3)\cdots 3 \cdot 1$ ways. Summing over $k = 0, 1, 2, 3, 4$,
+    \[
+        1 + \binom82 \cdot 1 + \binom84 \cdot 3 + \binom86 \cdot 15 + \binom88 \cdot 105 = 1 + 28 + 210 + 420 + 105 = \boxed{764}.
+    \]
+    \remark Looking at the number $n$, which is either fixed or paired with one of the other $n - 1$ numbers, gives the recursion $I_n = I_{n-1} + (n - 1)I_{n-2}$ for the number $I_n$ of such permutations. Its values $1, 2, 4, 10, 26, 76, 232, 764$ give the answer just as quickly.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 5 ====================
+    \item[5.] In triangle $ABC$, $AB = 140$, $BC = 255$, and $CA = 323$. Let $E$ and $F$ be the feet of the perpendiculars from $C$ to the bisectors of $\angle BAC$ and $\angle ABC$, respectively. Find $EF$.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[thick] (0.000,0.000) -- (3.080,0.000) -- (4.628,5.392) -- cycle;
+        \draw[black!70] (0.000,0.000) -- (6.336,2.912);
+        \draw[black!70] (3.080,0.000) -- (0.785,3.047);
+        \draw[dashed] (4.628,5.392) -- (5.867,2.696);
+        \draw[dashed] (4.628,5.392) -- (1.049,2.696);
+        \draw (5.731,2.633) -- (5.668,2.770) -- (5.804,2.832);
+        \draw (1.139,2.576) -- (1.259,2.667) -- (1.169,2.786);
+        \fill (5.867,2.696) circle[radius=0.040];
+        \fill (1.049,2.696) circle[radius=0.040];
+        \node at (-0.212,-0.212) {$A$};
+        \node at (3.080,-0.300) {$B$};
+        \node at (4.628,5.692) {$C$};
+        \node at (6.167,2.696) {$E$};
+        \node at (0.749,2.696) {$F$};
+    \end{tikzpicture}
+    \end{center}
+    \ifsolutions
+
+    \medskip
+    \sol Reflect $C$ across the bisector of $\angle BAC$. This bisector is the mirror line between rays $AC$ and $AB$, so the image $C_A$ lies on ray $AB$ with $AC_A = AC = 323$, and the foot $E$ is the midpoint of $\overline{CC_A}$. In the same way, reflecting $C$ across the bisector of $\angle ABC$ gives a point $C_B$ on ray $BA$ with $BC_B = BC = 255$, and $F$ is the midpoint of $\overline{CC_B}$.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[black!55] (-2.185,0.000) -- (6.137,0.000);
+        \draw[dashed] (3.997,4.657) -- (6.137,0.000);
+        \draw[dashed] (3.997,4.657) -- (-2.185,0.000);
+        \draw[thick] (0.000,0.000) -- (2.660,0.000) -- (3.997,4.657) -- cycle;
+        \draw[black!70] (0.000,0.000) -- (5.472,2.515);
+        \draw[black!70] (2.660,0.000) -- (0.678,2.631);
+        \draw[very thick, red!70!black] (5.067,2.328) -- (0.906,2.328);
+        \draw (4.931,2.266) -- (4.868,2.402) -- (5.004,2.465);
+        \draw (0.996,2.209) -- (1.116,2.299) -- (1.026,2.419);
+        \fill (5.067,2.328) circle[radius=0.040];
+        \fill (0.906,2.328) circle[radius=0.040];
+        \node at (-0.212,-0.212) {$A$};
+        \node at (2.660,-0.300) {$B$};
+        \node at (3.997,4.957) {$C$};
+        \node at (5.367,2.328) {$E$};
+        \node at (0.606,2.328) {$F$};
+        \fill (6.137,0.000) circle[radius=0.040];
+        \fill (-2.185,0.000) circle[radius=0.040];
+        \node at (6.137,-0.300) {$C_A$};
+        \node at (-2.185,-0.300) {$C_B$};
+    \end{tikzpicture}
+    \end{center}
+    Since $323 > 140$ and $255 > 140$, the point $C_A$ lies beyond $B$ and the point $C_B$ lies beyond $A$. Measuring along line $AB$,
+    \[
+        C_BC_A = (255 - 140) + 140 + (323 - 140) = 255 + 323 - 140 = 438.
+    \]
+    Finally, $\overline{EF}$ joins the midpoints of two sides of triangle $CC_BC_A$, so it is parallel to $AB$ and half as long as $\overline{C_BC_A}$:
+    \[
+        EF = \frac{CA + CB - AB}{2} = \frac{438}{2} = \boxed{219}.
+    \]
+    \remark The length $\frac12(CA + CB - AB)$ is also the distance from $C$ to the points where the incircle touches $\overline{CA}$ and $\overline{CB}$.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 6 ====================
+    \item[6.] For each positive integer $n$, let $f(n)$ be the largest integer $k$ such that $2^k$ divides $7^n - 1$. Find $f(1) + f(2) + f(3) + \cdots + f(100)$.
+    \ifsolutions
+
+    \medskip
+    \sol If $n$ is odd, then $7^n - 1 = (7 - 1)\left(7^{n-1} + 7^{n-2} + \cdots + 1\right)$, and the second factor is a sum of $n$ odd numbers, hence odd. So $f(n) = 1$ for odd $n$.
+
+    \medskip
+    Now let $n = 2^a b$ with $a \ge 1$ and $b$ odd, and factor repeatedly with differences of squares:
+    \[
+        7^n - 1 = \left(7^b - 1\right)\left(7^b + 1\right)\left(7^{2b} + 1\right)\left(7^{4b} + 1\right)\cdots\left(7^{2^{a-1}b} + 1\right).
+    \]
+    The first factor contributes exactly one $2$, as we just saw. Since $7^2 = 49 \equiv 1 \pmod{16}$ and $b$ is odd, $7^b \equiv 7 \pmod{16}$, so $7^b + 1 \equiv 8 \pmod{16}$ contributes exactly three. Each of the remaining $a - 1$ factors is one more than an odd square, hence $\equiv 2 \pmod 8$, and contributes exactly one. Therefore
+    \[
+        f(n) = 1 + 3 + (a - 1) = 3 + a \qquad\text{for even } n,
+    \]
+    where $a$ is the exponent of $2$ in $n$. The $50$ odd values of $n$ contribute $50$, and the $50$ even values contribute $3 \cdot 50$ plus the total exponent of $2$ in $1 \cdot 2 \cdots 100 = 100!$:
+    \[
+        \qquad \quad 50 + 150 + \left(\left\lfloor \tfrac{100}{2} \right\rfloor + \left\lfloor \tfrac{100}{4} \right\rfloor + \cdots + \left\lfloor \tfrac{100}{64} \right\rfloor\right) = 200 + (50 + 25 + 12 + 6 + 3 + 1) = \boxed{297}.
+    \]
+    \remark This is the lifting-the-exponent lemma for $p = 2$: for odd $x$ and even $n$, the exponent of $2$ in $x^n - 1$ equals the exponent of $2$ in $(x - 1)(x + 1)n$, minus $1$.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 7 ====================
+    \item[7.] Positive real numbers $x$, $y$, and $z$ satisfy $x + y + z = xyz$. Find the minimum possible value of
+    \[
+        \left(x^2 + 1\right)\left(y^2 + 1\right)\left(z^2 + 1\right).
+    \]
+    \ifsolutions
+
+    \medskip
+    \sol The condition is the tangent identity for the angles of a triangle in disguise. Let $A = \arctan x$, $B = \arctan y$, and $C = \arctan z$, all in $\left(0, \frac{\pi}{2}\right)$. Note that $xy \ne 1$, since otherwise the condition would give $x + y = 0$. The condition says $x + y = z(xy - 1)$, so
+    \[
+        \tan(A + B) = \frac{x + y}{1 - xy} = -z = \tan(\pi - C).
+    \]
+    Both $A + B$ and $\pi - C$ lie in $(0, \pi)$, so $A + B = \pi - C$: the numbers $A$, $B$, $C$ are the angles of an acute triangle. Since $\tan^2\theta + 1 = \sec^2\theta$,
+    \[
+        \left(x^2 + 1\right)\left(y^2 + 1\right)\left(z^2 + 1\right) = \frac{1}{\left(\cos A\cos B\cos C\right)^2},
+    \]
+    and it remains to show that $\cos A\cos B\cos C \le \frac18$. Since $\cos(A + B) = -\cos C$,
+    \[
+        \cos A\cos B = \tfrac12\left(\cos(A - B) + \cos(A + B)\right) \le \tfrac12\left(1 - \cos C\right),
+    \]
+    and multiplying by $\cos C > 0$,
+    \[
+        \cos A\cos B\cos C \le \tfrac12\left(1 - \cos C\right)\cos C \le \tfrac12 \cdot \tfrac14 = \tfrac18,
+    \]
+    where the last step is $u(1 - u) \le \frac14$, which is AM--GM. Equality holds for the equilateral triangle, that is, for $x = y = z = \sqrt3$, where the expression equals $4^3$. The minimum is $\boxed{064}$.
+    
+    \bigskip
+    
+    \remark There is also a purely algebraic route. With $p = x + y + z$ and $q = xy + yz + zx$, the condition $xyz = p$ makes the expression collapse to $(q - 1)^2$. Then $q^2 \ge 3xyz(x + y + z) = 3p^2$, and $p = xyz \ge 3\sqrt3$ by AM--GM, so $q \ge 9$ and the expression is at least $8^2$.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 8 ====================
+    \item[8.] A function $f$ from the real numbers to the real numbers satisfies
+    \[
+        f(x + y)\,f(x - y) + 2f(x)f(y) + 3 = f(x)^2 + f(y)^2 + 2f(x) + 2f(y)
+    \]
+    for all real numbers $x$ and $y$, and $f(3) = 82$. Find $f(10)$.
+    \ifsolutions
+
+    \medskip
+    \sol Write $P(x, y)$ for the given equation. Setting $x = y = 0$ gives $3f(0)^2 + 3 = 2f(0)^2 + 4f(0)$, that is,
+    \[
+        \left(f(0) - 1\right)\left(f(0) - 3\right) = 0.
+    \]
+    Setting only $y = 0$ and simplifying gives
+    \[
+        \left(f(0) - 1\right)\left(2f(x) - f(0) - 3\right) = 0 \qquad\text{for every } x.
+    \]
+    If $f(0) = 3$, this forces $f(x) = 3$ for every $x$, contradicting $f(3) = 82$. Hence $f(0) = 1$, and then $P(x, x)$ becomes
+    \[
+        f(2x) = 4f(x) - 3.
+    \]
+
+    \medskip
+    Now let $a = f(1)$. Then $f(2) = 4a - 3$, and $P(n, 1)$ gives a recursion along the integers:
+    \[
+        f(n + 1)\,f(n - 1) = f(n)^2 - 2(a - 1)f(n) + a^2 + 2a - 3.
+    \]
+    For $n = 2$ the right side simplifies to $a(9a - 8)$, so $a\,f(3) = a(9a - 8)$. If $a = 0$, then $f(2) = -3$ and $f(4) = 4f(2) - 3 = -15$, and the recursion for $n = 3$ reads $45 = f(3)^2 + 2f(3) - 3$, so $f(3)$ is $6$ or $-8$, not $82$. Therefore $a \ne 0$, and $82 = f(3) = 9a - 8$ gives $a = 10$.
+
+    \medskip
+    The values $f(0), f(1), f(2), f(3) = 1, 10, 37, 82$ suggest $f(n) = 9n^2 + 1$. 
+    
+    \bigskip
+    
+    \noindent\textbf{Claim.} {\it This holds for every nonnegative integer $n$.}
+    \begin{proof}
+    With $a = 10$ the recursion reads $f(n + 1)f(n - 1) = f(n)^2 - 18f(n) + 117$. If $f(n) = 9n^2 + 1$, the right side is
+    \[
+        81n^4 - 144n^2 + 100 = \left(9n^2 + 10\right)^2 - (18n)^2 = \left(9(n + 1)^2 + 1\right)\left(9(n - 1)^2 + 1\right),
+    \]
+    so if also $f(n - 1) = 9(n - 1)^2 + 1$, which is not zero, then $f(n + 1) = 9(n + 1)^2 + 1$. This completes the induction, and in particular
+    \[
+        f(10) = 9 \cdot 100 + 1 = \boxed{901}.
+    \]
+    \end{proof}
+    
+    \remark The monster is two famous identities glued together. Writing $f = 1 + g$, the equation becomes
+    \[
+        \Big(g(x + y)\,g(x - y) - \big(g(x) - g(y)\big)^2\Big) + \Big(g(x + y) + g(x - y) - 2g(x) - 2g(y)\Big) = 0,
+    \]
+    and $g(x) = 9x^2$ makes both brackets vanish: the first because $(x + y)^2(x - y)^2 = \left(x^2 - y^2\right)^2$, and the second by the parallelogram law. So $f(x) = 9x^2 + 1 = (3x)^2 + 1$ really is a solution, and the answer is $30^2 + 1$.
+    \fi
+\end{enumerate}
+\ifsolutions\else
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+
+    {\large \textbf{END OF SECTION I}}
+
+    \smallskip
+    {\small Do not turn the page until you are told to begin Section II.}
+\end{center}
+\fi
+\newpage
+\begin{center}
+    {\LARGE \textbf{Section II}} \\[0.3em]
+    {\small Problems 9--15 \quad $\cdot$ \quad 90 minutes}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 9 ====================
+    \item[9.] Sixteen points form a $4 \times 4$ square grid with unit spacing, and the $24$ unit segments join horizontally or vertically adjacent points, as shown. How many sets of these segments have the property that each of the $16$ points is an endpoint of an odd number of segments in the set?
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[black!65] (0.000,0.000) -- (1.800,0.000);
+        \draw[black!65] (0.000,0.600) -- (1.800,0.600);
+        \draw[black!65] (0.000,1.200) -- (1.800,1.200);
+        \draw[black!65] (0.000,1.800) -- (1.800,1.800);
+        \draw[black!65] (0.000,0.000) -- (0.000,1.800);
+        \draw[black!65] (0.600,0.000) -- (0.600,1.800);
+        \draw[black!65] (1.200,0.000) -- (1.200,1.800);
+        \draw[black!65] (1.800,0.000) -- (1.800,1.800);
+        \fill (0.000,0.000) circle[radius=0.050];
+        \fill (0.000,0.600) circle[radius=0.050];
+        \fill (0.000,1.200) circle[radius=0.050];
+        \fill (0.000,1.800) circle[radius=0.050];
+        \fill (0.600,0.000) circle[radius=0.050];
+        \fill (0.600,0.600) circle[radius=0.050];
+        \fill (0.600,1.200) circle[radius=0.050];
+        \fill (0.600,1.800) circle[radius=0.050];
+        \fill (1.200,0.000) circle[radius=0.050];
+        \fill (1.200,0.600) circle[radius=0.050];
+        \fill (1.200,1.200) circle[radius=0.050];
+        \fill (1.200,1.800) circle[radius=0.050];
+        \fill (1.800,0.000) circle[radius=0.050];
+        \fill (1.800,0.600) circle[radius=0.050];
+        \fill (1.800,1.200) circle[radius=0.050];
+        \fill (1.800,1.800) circle[radius=0.050];
+    \end{tikzpicture}
+    \end{center}
+    \ifsolutions
+
+    \medskip
+    \sol Call a set of segments \emph{odd} if every point is an endpoint of an odd number of its segments, and \emph{even} if every point is an endpoint of an even number of them. Odd sets exist: in each row, take the first and third segments. Call this set $M$; every point is an endpoint of exactly one segment of $M$.
+
+    \medskip
+    For a set $X$ of segments, let $X \triangle M$ be the set of segments that lie in exactly one of $X$ and $M$. At each point, the number of segments of $X \triangle M$ has the same parity as the number from $X$ plus the number from $M$. Since every point meets exactly one segment of $M$, the map $X \mapsto X \triangle M$ turns odd sets into even sets and even sets into odd sets, and applying it twice gives back $X$. So
+    \[
+        \#\{\text{odd sets}\} = \#\{\text{even sets}\}.
+    \]
+
+    \medskip
+    \noindent \textbf{Claim.} {\it The even sets correspond exactly to the sets of the nine unit squares, so there are $2^9$ of them.}
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[black!30] (0.000,0.000) -- (1.800,0.000);
+        \draw[black!30] (0.000,0.600) -- (1.800,0.600);
+        \draw[black!30] (0.000,1.200) -- (1.800,1.200);
+        \draw[black!30] (0.000,1.800) -- (1.800,1.800);
+        \draw[black!30] (0.000,0.000) -- (0.000,1.800);
+        \draw[black!30] (0.600,0.000) -- (0.600,1.800);
+        \draw[black!30] (1.200,0.000) -- (1.200,1.800);
+        \draw[black!30] (1.800,0.000) -- (1.800,1.800);
+        \draw[very thick, red!70!black] (0.000,0.000) -- (0.600,0.000);
+        \draw[very thick, red!70!black] (1.200,0.000) -- (1.800,0.000);
+        \draw[very thick, red!70!black] (0.000,0.600) -- (0.600,0.600);
+        \draw[very thick, red!70!black] (1.200,0.600) -- (1.800,0.600);
+        \draw[very thick, red!70!black] (0.000,1.200) -- (0.600,1.200);
+        \draw[very thick, red!70!black] (1.200,1.200) -- (1.800,1.200);
+        \draw[very thick, red!70!black] (0.000,1.800) -- (0.600,1.800);
+        \draw[very thick, red!70!black] (1.200,1.800) -- (1.800,1.800);
+        \fill (0.000,0.000) circle[radius=0.050];
+        \fill (0.000,0.600) circle[radius=0.050];
+        \fill (0.000,1.200) circle[radius=0.050];
+        \fill (0.000,1.800) circle[radius=0.050];
+        \fill (0.600,0.000) circle[radius=0.050];
+        \fill (0.600,0.600) circle[radius=0.050];
+        \fill (0.600,1.200) circle[radius=0.050];
+        \fill (0.600,1.800) circle[radius=0.050];
+        \fill (1.200,0.000) circle[radius=0.050];
+        \fill (1.200,0.600) circle[radius=0.050];
+        \fill (1.200,1.200) circle[radius=0.050];
+        \fill (1.200,1.800) circle[radius=0.050];
+        \fill (1.800,0.000) circle[radius=0.050];
+        \fill (1.800,0.600) circle[radius=0.050];
+        \fill (1.800,1.200) circle[radius=0.050];
+        \fill (1.800,1.800) circle[radius=0.050];
+        \fill[blue!15] (3.300,0.000) rectangle (3.900,0.600);
+        \fill[blue!15] (3.900,0.600) rectangle (4.500,1.200);
+        \fill[blue!15] (4.500,0.600) rectangle (5.100,1.200);
+        \fill[blue!15] (4.500,1.200) rectangle (5.100,1.800);
+        \draw[black!30] (3.300,0.000) -- (5.100,0.000);
+        \draw[black!30] (3.300,0.600) -- (5.100,0.600);
+        \draw[black!30] (3.300,1.200) -- (5.100,1.200);
+        \draw[black!30] (3.300,1.800) -- (5.100,1.800);
+        \draw[black!30] (3.300,0.000) -- (3.300,1.800);
+        \draw[black!30] (3.900,0.000) -- (3.900,1.800);
+        \draw[black!30] (4.500,0.000) -- (4.500,1.800);
+        \draw[black!30] (5.100,0.000) -- (5.100,1.800);
+        \draw[very thick, blue!70!black] (3.300,0.000) -- (3.900,0.000);
+        \draw[very thick, blue!70!black] (3.300,0.600) -- (3.900,0.600);
+        \draw[very thick, blue!70!black] (3.900,0.600) -- (4.500,0.600);
+        \draw[very thick, blue!70!black] (3.900,1.200) -- (4.500,1.200);
+        \draw[very thick, blue!70!black] (4.500,0.600) -- (5.100,0.600);
+        \draw[very thick, blue!70!black] (4.500,1.800) -- (5.100,1.800);
+        \draw[very thick, blue!70!black] (3.300,0.000) -- (3.300,0.600);
+        \draw[very thick, blue!70!black] (3.900,0.000) -- (3.900,0.600);
+        \draw[very thick, blue!70!black] (3.900,0.600) -- (3.900,1.200);
+        \draw[very thick, blue!70!black] (4.500,1.200) -- (4.500,1.800);
+        \draw[very thick, blue!70!black] (5.100,0.600) -- (5.100,1.200);
+        \draw[very thick, blue!70!black] (5.100,1.200) -- (5.100,1.800);
+        \fill (3.300,0.000) circle[radius=0.050];
+        \fill (3.300,0.600) circle[radius=0.050];
+        \fill (3.300,1.200) circle[radius=0.050];
+        \fill (3.300,1.800) circle[radius=0.050];
+        \fill (3.900,0.000) circle[radius=0.050];
+        \fill (3.900,0.600) circle[radius=0.050];
+        \fill (3.900,1.200) circle[radius=0.050];
+        \fill (3.900,1.800) circle[radius=0.050];
+        \fill (4.500,0.000) circle[radius=0.050];
+        \fill (4.500,0.600) circle[radius=0.050];
+        \fill (4.500,1.200) circle[radius=0.050];
+        \fill (4.500,1.800) circle[radius=0.050];
+        \fill (5.100,0.000) circle[radius=0.050];
+        \fill (5.100,0.600) circle[radius=0.050];
+        \fill (5.100,1.200) circle[radius=0.050];
+        \fill (5.100,1.800) circle[radius=0.050];
+    \end{tikzpicture}
+
+    \smallskip
+    {\small Left: the odd set $M$. Right: an even set, the boundary of the shaded squares.}
+    \end{center}
+    
+    \begin{proof}
+    Given a set of squares, take the segments that border exactly one chosen square, where the region outside the grid counts as unchosen. Walking in a small circle around any point, we switch between chosen and unchosen regions an even number of times, so this boundary is an even set. Conversely, given an even set $E$, color the region outside the grid white, and color each square by walking to it from outside, switching color every time the path crosses a segment of $E$. Sliding a path across a single grid point changes its number of crossings by the number of segments of $E$ at that point, which is even, so the color of each square does not depend on the path. The segments of $E$ are then exactly the segments between differently colored regions, that is, the boundary of the black squares. The two constructions undo each other, which proves the claim.
+    \end{proof}
+
+    \medskip
+    Therefore there are $2^9$ even sets and equally many odd sets, and the answer is $\boxed{512}$.
+   
+   \medskip
+   
+    \remark The same argument shows that for any connected graph drawn in the plane, the even sets of edges correspond to sets of bounded faces, so there are $2^{E - V + 1}$ of them. Here $E - V + 1 = 24 - 16 + 1 = 9$.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 10 ====================
+    \item[10.] Convex quadrilateral $ABCD$ has $AB = BC$, $\angle ABC = 60^\circ$, $\angle ADC = 30^\circ$, $AD = 8$, and $CD = 15$. Find $BD^2$.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[thick] (2.078,1.200) -- (4.328,2.697) -- (4.500,0.000) -- (0.000,0.000) -- cycle;
+        \draw (3.954,2.448) arc[start angle=213.64, end angle=273.64, radius=0.45];
+        \node at (3.973,1.980) {\scriptsize$60^\circ$};
+        \draw (0.600,0.000) arc[start angle=0, end angle=30, radius=0.6];
+        \node at (0.974,0.225) {\scriptsize$30^\circ$};
+        \node at (0.929,0.791) {\small $8$};
+        \node at (2.250,-0.250) {\small $15$};
+        \node at (1.819,1.350) {$A$};
+        \node at (4.328,2.997) {$B$};
+        \node at (4.800,0.000) {$C$};
+        \node at (-0.282,-0.103) {$D$};
+    \end{tikzpicture}
+    \end{center}
+    \ifsolutions
+
+    \medskip
+    \sol Since $AB = BC$ and $\angle ABC = 60^\circ$, triangle $ABC$ is equilateral. Rotate triangle $BAD$ by $60^\circ$ about $B$, in the direction that takes $A$ to $C$, and let $D'$ be the image of $D$.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[thick] (2.078,1.200) -- (4.328,2.697) -- (4.500,0.000) -- (0.000,0.000) -- cycle;
+        \draw[dashed, black!60] (2.078,1.200) -- (4.500,0.000);
+        \draw[dashed, blue!70!black] (4.328,2.697) -- (0.000,0.000) -- (4.500,-2.400) -- cycle;
+        \draw (4.500,0.000) -- (4.500,-2.400);
+        \draw (4.320,0.000) -- (4.320,-0.180) -- (4.500,-0.180);
+        \fill (4.500,-2.400) circle[radius=0.040];
+        \node at (4.500,-2.700) {$D'$};
+        \node at (4.720,-1.200) {\small $8$};
+        \node at (1.819,1.350) {$A$};
+        \node at (4.328,2.997) {$B$};
+        \node at (4.800,0.000) {$C$};
+        \node at (-0.282,-0.103) {$D$};
+    \end{tikzpicture}
+    \end{center}
+    The rotation preserves lengths and turns $\overline{BD}$ through $60^\circ$, so triangle $BDD'$ is equilateral and $DD' = BD$. It also gives $CD' = AD = 8$ and $\angle BCD' = \angle BAD$. The angles of quadrilateral $ABCD$ add up to $360^\circ$, so
+    \[
+        \angle BAD + \angle BCD = 360^\circ - 60^\circ - 30^\circ = 270^\circ,
+    \]
+    and the angle of triangle $DCD'$ at $C$ is
+    \[
+        \angle DCD' = 360^\circ - \angle BCD - \angle BCD' = 360^\circ - 270^\circ = 90^\circ.
+    \]
+    By the Pythagorean theorem in the right triangle $DCD'$,
+    \[
+        BD^2 = DD'^2 = CD^2 + CD'^2 = 225 + 64 = \boxed{289}.
+    \]
+    \remark The same rotation shows that $BD^2 = AD^2 + CD^2 - 2\,AD \cdot CD\cos\left(\angle ADC + 60^\circ\right)$ for any such quadrilateral.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 11 ====================
+    \item[11.] Triangle $ABC$ has a right angle at $C$, and $D$ is the foot of the altitude from $C$. The incircle of triangle $ABC$ has radius $13$, and the incircle of triangle $ACD$ has radius $12$. Let $I_1$ and $I_2$ be the incenters of triangles $ACD$ and $BCD$, respectively. Find $I_1I_2^2$.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[thick] (0.000,0.000) -- (10.140,0.000) -- (8.640,3.600) -- cycle;
+        \draw (8.640,3.600) -- (8.640,0.000);
+        \draw[black!70] (7.200,1.440) circle[radius=1.440];
+        \draw[black!70] (9.240,0.600) circle[radius=0.600];
+        \fill (7.200,1.440) circle[radius=0.040];
+        \fill (9.240,0.600) circle[radius=0.040];
+        \draw (8.480,0.000) -- (8.480,0.160) -- (8.640,0.160);
+        \draw (8.492,3.538) -- (8.554,3.391) -- (8.702,3.452);
+        \node at (-0.260,-0.150) {$A$};
+        \node at (10.400,-0.150) {$B$};
+        \node at (8.640,3.900) {$C$};
+        \node at (8.640,-0.300) {$D$};
+        \node at (6.880,1.760) {\small$I_1$};
+        \node at (8.980,1.570) {\small$I_2$};
+    \end{tikzpicture}
+    \end{center}
+    \ifsolutions
+
+    \medskip
+    \sol The right triangles $ACD$, $CBD$, and $ABC$ are similar, since each pair shares an acute angle. Similar triangles have inradii in the same ratio as their hypotenuses, which are $AC$, $BC$, and $AB$. So if the three inradii are $r_1 = 12$, $r_2$, and $r = 13$,
+    \[
+        r_1^2 + r_2^2 = r^2 \cdot \frac{AC^2 + BC^2}{AB^2} = r^2,
+    \]
+    and therefore $r_2 = \sqrt{169 - 144} = 5$.
+
+    \medskip
+    Now look at $D$. In the right triangle $ACD$, the incircle touches both legs at distance $r_1$ from the right-angle vertex $D$, so $I_1$ lies on the bisector of $\angle ADC$ with $DI_1 = r_1\sqrt2$. Likewise, $I_2$ lies on the bisector of $\angle CDB$ with $DI_2 = r_2\sqrt2$.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[thick] (0.000,0.000) -- (10.140,0.000) -- (8.640,3.600) -- cycle;
+        \draw (8.640,3.600) -- (8.640,0.000);
+        \draw[black!70] (7.200,1.440) circle[radius=1.440];
+        \draw[black!70] (9.240,0.600) circle[radius=0.600];
+        \fill (7.200,1.440) circle[radius=0.040];
+        \fill (9.240,0.600) circle[radius=0.040];
+        \draw[dashed] (8.640,0.000) -- (7.200,1.440);
+        \draw[dashed] (8.640,0.000) -- (9.240,0.600);
+        \draw[very thick, red!70!black] (7.200,1.440) -- (9.240,0.600);
+        \draw (8.527,0.113) -- (8.640,0.226) -- (8.753,0.113);
+        \node at (-0.260,-0.150) {$A$};
+        \node at (10.400,-0.150) {$B$};
+        \node at (8.640,3.900) {$C$};
+        \node at (8.640,-0.300) {$D$};
+        \node at (6.880,1.760) {\small$I_1$};
+        \node at (8.980,1.570) {\small$I_2$};
+    \end{tikzpicture}
+    \end{center}
+    These two bisectors make an angle of $45^\circ + 45^\circ = 90^\circ$, so triangle $I_1DI_2$ has a right angle at $D$, and
+    \[
+        I_1I_2^2 = DI_1^2 + DI_2^2 = 2r_1^2 + 2r_2^2 = 2r^2 = \boxed{338}.
+    \]
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 12 ====================
+    \item[12.] The number $p = 2029$ is prime. Find the remainder when
+    \[
+        \left\lfloor \frac{1^2}{p} \right\rfloor + \left\lfloor \frac{2^2}{p} \right\rfloor + \left\lfloor \frac{3^2}{p} \right\rfloor + \cdots + \left\lfloor \frac{(p - 1)^2}{p} \right\rfloor
+    \]
+    is divided by $1000$.
+    \ifsolutions
+
+    \medskip
+    \sol For $1 \le k \le p - 1$, write $k^2 = p\left\lfloor \frac{k^2}{p} \right\rfloor + r_k$ with $1 \le r_k \le p - 1$. Then the sum $S$ is
+    \[
+        S = \frac1p\left(\sum_{k=1}^{p-1} k^2 - \sum_{k=1}^{p-1} r_k\right).
+    \]
+    The remainders $r_k$ are the nonzero squares modulo $p$, and each one appears exactly twice, for $k$ and for $p - k$. So the second sum is twice the sum of the $\frac{p-1}{2}$ nonzero squares modulo $p$.
+
+    \medskip
+    The key fact is that $-1$ is a square modulo $p$, because $p \equiv 1 \pmod 4$. Indeed, by Wilson's theorem,
+    \[
+        -1 \equiv (p - 1)! = \prod_{j=1}^{(p-1)/2} j(p - j) \equiv (-1)^{(p-1)/2}\left(\left(\tfrac{p-1}{2}\right)!\right)^2 = \left(\left(\tfrac{p-1}{2}\right)!\right)^2 \pmod p.
+    \]
+    So whenever $r$ is a square modulo $p$, so is $p - r \equiv (-1) \cdot r$. The nonzero squares therefore split into $\frac{p-1}{4}$ pairs $\{r, p - r\}$, each with sum $p$, for a total of $\frac{p(p-1)}{4}$. Hence $\sum r_k = \frac{p(p-1)}{2}$, and
+    \[
+        S = \frac{(p - 1)(2p - 1)}{6} - \frac{p - 1}{2} = \frac{(p - 1)(p - 2)}{3}.
+    \]
+    For $p = 2029$ this is $\frac{2028 \cdot 2027}{3} = 676 \cdot 2027 = 1\,370\,252$, so the remainder is $\boxed{252}$.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 13 ====================
+    \item[13.] Find the number of ordered pairs $(a, b)$ of integers with $1 \le a \le 64$ and $1 \le b \le 64$ such that $a^b - 1$ is divisible by $64$.
+    \ifsolutions
+
+    \medskip
+    \sol For a nonzero integer $m$, let $v(m)$ be the exponent of $2$ in $m$. Clearly $a$ must be odd, and $a = 1$ works for all $64$ values of $b$. From now on let $a$ be odd with $a \ne 1$.
+
+    \medskip
+    If $b$ is odd, then $a^b - 1 = (a - 1)\left(a^{b-1} + \cdots + a + 1\right)$, where the second factor is a sum of $b$ odd numbers and hence odd. So $v\left(a^b - 1\right) = v(a - 1) \le 5$, because $2 \le a - 1 \le 63$, and odd $b$ never works.
+
+    \medskip
+    If $b$ is even, write $b = 2^j c$ with $j \ge 1$ and $c$ odd, and factor with differences of squares as in Problem 6:
+    \[
+        a^b - 1 = \left(a^{2c} - 1\right)\left(a^{2c} + 1\right)\left(a^{4c} + 1\right)\cdots\left(a^{2^{j-1}c} + 1\right).
+    \]
+    Here $\frac{a^{2c} - 1}{a^2 - 1} = 1 + a^2 + \cdots + a^{2(c-1)}$ is a sum of $c$ odd numbers, so $v\left(a^{2c} - 1\right) = v\left(a^2 - 1\right)$, and each of the other $j - 1$ factors is $\equiv 2 \pmod 8$. Writing $t = v\left(a^2 - 1\right)$,
+    \[
+        v\left(a^b - 1\right) = t + j - 1, \qquad\text{so we need}\qquad j \ge 7 - t.
+    \]
+    One of $a - 1$ and $a + 1$ is $\equiv 2 \pmod 4$, so $t$ is one more than the exponent of $2$ in the other, and $t \ge 3$. The odd numbers from $3$ to $63$ sort by $t$ as follows, where the fourth column lists the even $b \le 64$ with $v(b) \ge 7 - t$.
+    \[
+        \begin{array}{c|l|c|c|c}
+            t & a & \text{number of } a & \text{good } b & \text{pairs} \\ \hline
+            3 & a \equiv 3, 5 \pmod 8 & 16 & 16, 32, 48, 64 & 64 \\[2pt]
+            4 & a \equiv 7, 9 \pmod{16} & 8 & \text{multiples of } 8 & 64 \\[2pt]
+            5 & a \equiv 15, 17 \pmod{32} & 4 & \text{multiples of } 4 & 64 \\[2pt]
+            6 & a = 31, 33 & 2 & \text{even numbers} & 64 \\[2pt]
+            7 & a = 63 & 1 & \text{even numbers} & 32
+        \end{array}
+    \]
+    Together with the $64$ pairs with $a = 1$, the total is $64 + 4 \cdot 64 + 32 = \boxed{352}$.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 14 ====================
+    \item[14.] A permutation $(a_1, a_2, \dots, a_7)$ of $(1, 2, \dots, 7)$ is called \emph{zigzag} if
+    \[
+        a_1 < a_2 > a_3 < a_4 > a_5 < a_6 > a_7.
+    \]
+    How many zigzag permutations are there?
+    \ifsolutions
+
+    \medskip
+    \sol For odd $n$, call a sequence of $n$ distinct numbers zigzag if it follows the same alternating pattern $<, >, <, >, \ldots$, which for odd $n$ starts with $<$ and ends with $>$. The number of zigzag arrangements of $n$ given numbers depends only on $n$; call it $Z_n$.
+
+    \medskip
+    Look at where the largest number goes. It is larger than its neighbors, so it must sit at an even position $2k$, and then the comparisons on both sides of it hold automatically. What remains is exactly this: the $2k - 1$ numbers to its left must form a zigzag sequence, and so must the $n - 2k$ numbers to its right. Both lengths are odd, and any choice of which numbers go on the left works. Therefore
+    \[
+        Z_n = \sum_{k} \binom{n - 1}{2k - 1} Z_{2k-1} Z_{n-2k}.
+    \]
+    Starting from $Z_1 = 1$,
+    \[
+        Z_3 = \binom21 Z_1Z_1 = 2, \qquad Z_5 = \binom41 Z_1Z_3 + \binom43 Z_3Z_1 = 8 + 8 = 16,
+    \]
+    and finally
+    \[
+        Z_7 = \binom61 Z_1Z_5 + \binom63 Z_3Z_3 + \binom65 Z_5Z_1 = 96 + 80 + 96 = \boxed{272}.
+    \]
+    \remark These are Euler's zigzag numbers $1, 1, 2, 5, 16, 61, 272, \ldots$; the terms for even lengths need a slightly different recursion.
+    \fi
+    \bigskip
+    \bigskip
+    %==================== PROBLEM 15 ====================
+    \item[15.] A bug starts at vertex $A$ of a regular $12$-gon. Every second, it moves to one of the two neighboring vertices, each with probability $\frac12$. Find the expected number of seconds until the bug has visited every vertex of the $12$-gon and is back at $A$.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[black!55] (0.000,-1.550) -- (0.775,-1.342) -- (1.342,-0.775) -- (1.550,0.000) -- (1.342,0.775) -- (0.775,1.342) -- (0.000,1.550) -- (-0.775,1.342) -- (-1.342,0.775) -- (-1.550,0.000) -- (-1.342,-0.775) -- (-0.775,-1.342) -- cycle;
+        \fill (0.000,-1.550) circle[radius=0.050];
+        \fill (0.775,-1.342) circle[radius=0.050];
+        \fill (1.342,-0.775) circle[radius=0.050];
+        \fill (1.550,0.000) circle[radius=0.050];
+        \fill (1.342,0.775) circle[radius=0.050];
+        \fill (0.775,1.342) circle[radius=0.050];
+        \fill (0.000,1.550) circle[radius=0.050];
+        \fill (-0.775,1.342) circle[radius=0.050];
+        \fill (-1.342,0.775) circle[radius=0.050];
+        \fill (-1.550,0.000) circle[radius=0.050];
+        \fill (-1.342,-0.775) circle[radius=0.050];
+        \fill (-0.775,-1.342) circle[radius=0.050];
+        \node at (0.000,-1.870) {$A$};
+    \end{tikzpicture}
+    \end{center}
+    \ifsolutions
+
+    \medskip
+    \sol We use one standard fact about a walk on the integers $0, 1, \dots, N$ that stops when it reaches $0$ or $N$. If it starts at $s$, it ends at $N$ with probability $\frac sN$, and the expected number of steps is $s(N - s)$. Indeed, the probability $P_s$ and the expected time $E_s$ satisfy
+    \[
+        P_s = \tfrac12\left(P_{s-1} + P_{s+1}\right), \qquad E_s = 1 + \tfrac12\left(E_{s-1} + E_{s+1}\right),
+    \]
+    with $P_0 = 0$, $P_N = 1$, and $E_0 = E_N = 0$, and these formulas are the solutions.
+
+    \medskip
+    First we find the expected time to visit every vertex. The visited vertices always form an arc containing $A$, and each time a new vertex is reached, the bug stands at an end of the arc. When the arc has $k$ vertices, reaching a new vertex means leaving a path of $k$ vertices, starting at one end. This is the fact above with $N = k + 1$ and $s = 1$, so it takes $k$ seconds on average, and the expected time to visit every vertex is
+    \[
+        1 + 2 + \cdots + 11 = 66.
+    \]
+
+    \medskip
+    Next we find where the bug is when it finishes. 
+    
+    \bigskip
+    
+    \noindent \textbf{Claim.} {\it Each of the other $11$ vertices is equally likely to be the last one visited. }
+    
+    \begin{proof}
+    Fix such a vertex $v$, with neighbors $v^-$ and $v^+$. The bug has to stand on a neighbor of $v$, say $v^-$, before it can reach $v$. From that moment, $v$ is the last vertex visited exactly when the bug travels all the way around to $v^+$ before stepping onto $v$, and such a trip visits every other vertex.
+    \begin{center}
+    \begin{tikzpicture}
+        \draw[black!55] (0.000,-1.550) -- (0.775,-1.342) -- (1.342,-0.775) -- (1.550,0.000) -- (1.342,0.775) -- (0.775,1.342) -- (0.000,1.550) -- (-0.775,1.342) -- (-1.342,0.775) -- (-1.550,0.000) -- (-1.342,-0.775) -- (-0.775,-1.342) -- cycle;
+        \draw[very thick, blue!70!black] (0.775,1.342) -- (1.342,0.775) -- (1.550,0.000) -- (1.342,-0.775) -- (0.775,-1.342) -- (0.000,-1.550) -- (-0.775,-1.342) -- (-1.342,-0.775) -- (-1.550,0.000) -- (-1.342,0.775) -- (-0.775,1.342);
+        \draw[dashed, red!70!black, thick] (0.000,1.550) -- (0.775,1.342);
+        \draw[dashed, red!70!black, thick] (0.000,1.550) -- (-0.775,1.342);
+        \fill (0.000,-1.550) circle[radius=0.050];
+        \fill (0.775,-1.342) circle[radius=0.050];
+        \fill (1.342,-0.775) circle[radius=0.050];
+        \fill (1.550,0.000) circle[radius=0.050];
+        \fill (1.342,0.775) circle[radius=0.050];
+        \fill (0.775,1.342) circle[radius=0.050];
+        \fill (0.000,1.550) circle[radius=0.050];
+        \fill (-0.775,1.342) circle[radius=0.050];
+        \fill (-1.342,0.775) circle[radius=0.050];
+        \fill (-1.550,0.000) circle[radius=0.050];
+        \fill (-1.342,-0.775) circle[radius=0.050];
+        \fill (-0.775,-1.342) circle[radius=0.050];
+        \node at (0.000,-1.870) {$A$};
+        \node at (0.000,1.850) {$v$};
+        \node at (-0.955,1.654) {$v^-$};
+        \node at (0.955,1.654) {$v^+$};
+    \end{tikzpicture}
+
+    \smallskip
+    {\small If $v$ is visited last, the bug travels the long way from $v^-$ to $v^+$.}
+    \end{center}
+    Cutting the $12$-gon open at $v$ turns this into a walk on $0, 1, \dots, 12$, where both $0$ and $12$ stand for $v$, the vertex $v^-$ is $11$, and $v^+$ is $1$. The walk restricted to $1, \dots, 12$ starting from $11$ reaches $1$ before $12$ with probability $\frac{1}{11}$, by the fact above. This is the same for every $v$, which proves the claim.
+    \end{proof}
+
+    \medskip
+    Finally, the return. If the last vertex is $d$ steps from $A$ one way around, and $12 - d$ steps the other way, then cutting the $12$-gon open at $A$ shows that the expected time to return is $d(12 - d)$. By the claim, $d$ is equally likely to be any of $1, 2, \dots, 11$, so the expected return time is
+    \[
+        \frac{1}{11}\sum_{d=1}^{11} d(12 - d) = \frac{1}{11}\left(12 \cdot 66 - 506\right) = \frac{286}{11} = 26.
+    \]
+    The answer is $66 + 26 = \boxed{092}$.
+    \fi
+\end{enumerate}
+\ifsolutions
+\newpage
+\begin{center}
+    {\LARGE \textbf{Answer Key}}
+\end{center}
+\bigskip
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c c @{\hspace{3.5em}} c c}
+\toprule
+\multicolumn{2}{c}{\textbf{Section I}} & \multicolumn{2}{c}{\textbf{Section II}} \\
+\midrule
+1 & 331 & 9 & 512 \\
+2 & 142 & 10 & 289 \\
+3 & 156 & 11 & 338 \\
+4 & 764 & 12 & 252 \\
+5 & 219 & 13 & 352 \\
+6 & 297 & 14 & 272 \\
+7 & 064 & 15 & 092 \\
+8 & 901 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\else
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+
+    {\large \textbf{END OF SECTION II}}
+
+    \smallskip
+    {\small This is the end of the examination.}
+\end{center}
+\fi
+\end{document}
