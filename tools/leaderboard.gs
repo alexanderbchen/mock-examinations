@@ -23,7 +23,7 @@ var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problem
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'olympiad-2';
+var VERSION = 'olympiad-3';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -35,6 +35,7 @@ function doGet(e) {
     else if (p.action === 'files') out = files_(p);
     else if (p.action === 'olysubmit') out = olysubmit_(p);
     else if (p.action === 'close') out = close_(p);
+    else if (p.action === 'delete') out = delete_(p);
     else if (p.action === 'version') out = { ok: true, version: VERSION };
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
@@ -229,7 +230,8 @@ function files_(p) {
   try { it = DriveApp.getFolderById(rec.folder).getFiles(); } catch (err) { return { ok: true, files: [], closed: !!rec.done }; }
   while (it.hasNext()) {
     var f = it.next(), m = /^P(\d+) - (.*)$/.exec(f.getName());
-    if (m) out.push({ problem: Number(m[1]), name: m[2], size: f.getSize() });
+    if (f.isTrashed()) continue;
+    if (m) out.push({ problem: Number(m[1]), name: m[2], size: f.getSize(), id: f.getId() });
   }
   out.sort(function (a, b) { return (a.problem - b.problem) || (a.name < b.name ? -1 : 1); });
   return { ok: true, files: out, closed: !!rec.done };
@@ -281,4 +283,21 @@ function close_(p) {
     lock.releaseLock();
   }
   return { ok: true };
+}
+
+// Moves one uploaded file to the trash, as long as the test has not been submitted yet.
+function delete_(p) {
+  var id = ids_(p);
+  if (!id) return { ok: false, error: 'bad request' };
+  var rec = record_(id.attempt);
+  if (!rec || rec.token !== id.token || !rec.folder) return { ok: false, error: 'bad token' };
+  if (rec.done) return { ok: false, error: 'closed' };
+  var fid = String(p.id || '');
+  if (!/^[A-Za-z0-9_-]{10,}$/.test(fid)) return { ok: false, error: 'bad file' };
+  var it = DriveApp.getFolderById(rec.folder).getFiles();
+  while (it.hasNext()) {
+    var f = it.next();
+    if (f.getId() === fid) { f.setTrashed(true); return { ok: true }; }
+  }
+  return { ok: false, error: 'not found' };
 }
