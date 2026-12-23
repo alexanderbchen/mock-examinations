@@ -5,7 +5,7 @@
   // ------------------------------------------------------------------ settings
   const CONFIG = {
     autoSubmitAfterViolations: 3,  // recorded exits before the test submits itself; 0 = never
-    leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbwh09ZtDoyxAtCSXotg0e5IlN_YvAivW1tcsLf3ikLMh1oi00xHEy-_OM7CpemDv-b7/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
+    leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbw7GnrDiRptnqhy5Aqe-w-rK9YBRYWs4Zrr5OvJNuTGQLN875pLcgaE8v1ou6scBL6p_A/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
     olympiadEndpoint: '',          // optional URL that accepts multipart POSTs of uploaded solutions
     maxUploadMB: 20,
     authorUrl: 'https://alexanderbchen.github.io',
@@ -899,7 +899,7 @@
   const withTimeout = (p, ms) => Promise.race([p, new Promise((resolve) => setTimeout(() => resolve(null), ms))]);
   function serverProblem(r, err) {
     const e = String((r && r.error) || (err && err.message) || '');
-    if (/unknown action/i.test(e)) return 'The upload server is still running the old Apps Script. Paste the new leaderboard.gs into the Apps Script editor, then use Deploy > Manage deployments > Edit > Version: New version > Deploy.';
+    if (/unknown action/i.test(e)) return 'The web address in app.js is still running the old Apps Script. Saving the code is not enough: in Apps Script, open Deploy > Manage deployments, edit the existing deployment, choose Version: New version, and click Deploy.';
     if (/permission|authori[sz]|DriveApp/i.test(e)) return 'The Apps Script is not allowed to use Google Drive yet. In the Apps Script editor, choose doGet, click Run, and allow access. Then deploy a new version.';
     if (/bad token/i.test(e)) return 'This upload link does not match the test. Scan the code on the test computer again.';
     if (/closed/i.test(e)) return 'This test has been submitted, so uploads are closed.';
@@ -910,7 +910,11 @@
   function checkUploads() {
     if (!uploadCheck) {
       uploadCheck = LB.jsonp({ action: 'version' }).then(
-        (r) => (r && r.ok && /^olympiad/.test(String(r.version || '')) ? { ok: true } : { ok: false, msg: serverProblem(r && r.ok ? { error: 'unknown action' } : r) }),
+        (r) => {
+          const ok = !!(r && r.ok && /^olympiad/.test(String(r.version || '')));
+          if (!ok) uploadCheck = null; // ask again next time, so a fixed deployment is noticed without reloading
+          return ok ? { ok: true } : { ok: false, msg: serverProblem(r && r.ok ? { error: 'unknown action' } : r) };
+        },
         (e) => { uploadCheck = null; return { ok: false, msg: serverProblem(null, e) }; });
     }
     return uploadCheck;
