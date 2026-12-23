@@ -1,0 +1,383 @@
+\documentclass[11pt,oneside]{amsart}
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\setlength{\parindent}{11pt}
+% ---- ONE SOURCE, TWO DOCUMENTS -------------------------------------
+% \solutionstrue  -> solutions manual (also prints the answer key)
+% \solutionsfalse -> contest booklet  (no solutions, no key)
+\newif\ifsolutions
+\solutionsfalse
+\ifsolutions
+  \newcommand{\doctype}{Solutions}
+\else
+  \newcommand{\doctype}{Problems}
+\fi
+% ---- ANSWER FORM ----------------------------------------------------
+% Submission page for this test on the mock-exam website.
+\newcommand{\formlink}{https://alexanderbchen.github.io/mock-examinations/\#/t/ssajmmo-2027}
+% --------------------------------------------------------------------
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\sol}{\noindent\textbf{\underline{\emph{Solution:}}} \, }
+\newcommand{\remark}{\noindent\textbf{\emph{Remark.}} \,}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2027 USAJMO Mock Test \MakeUppercase{\doctype}: 2027 SSAJMMO}
+\author{Alex Chen \qquad Ryan Gong \\\\ \underline{The 2026-2027 Shady Side Academy Math Club/Team}}
+\begin{document}
+\begin{center}
+    \textsc{1st Annual Shady Side Academy Junior Mock Mathematics Olympiad}
+\end{center}
+\smallskip
+\maketitle
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\smallskip
+\begin{enumerate}
+    \item This is a six-problem examination held over two days. \textbf{Day 1} consists of Problems 1--3 and \textbf{Day 2} consists of Problems 4--6. Each day you will have \textbf{4.5 hours} to work on that day's three problems, and you may not work on the problems of one day during the time allotted to the other.
+    \medskip
+    \item Every problem requires a complete, rigorous proof. An answer without a proof earns little or no credit. Each problem is worth \textbf{7 points}, for a maximum total score of 42.
+    \medskip
+    \item Write your solutions on blank paper. Start each problem on a new sheet, write on one side only, and put your name and the problem number on every page. Then scan or photograph your work and upload it on the \href{\formlink}{SSAJMMO Submission Page}.
+    \medskip
+    \item No aids are permitted other than writing and drawing tools: pens, pencils, erasers, rulers, and compasses. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problem requires any computation beyond what you can do by hand.
+    \medskip
+    \item Good luck! These problems are meant to be hard, and partial progress is valuable, so write down everything you can prove. Remember that this is simply a mock test: do not be discouraged if you cannot solve the later problems of each day.
+\end{enumerate}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\vspace{2.5cm}
+\begin{center}
+{\Huge \textbf{2027 USAJMO Mock: 1$^{\text{st}}$ SSAJMMO}}\\
+\end{center}
+\smallskip
+\ifsolutions
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+\else
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+\fi
+\vspace{2.25cm}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen, Ryan Gong, and the 2026-27 Shady Side Academy Math Team alone. All problem statements are our own. This mock test is not affiliated with or endorsed by the Mathematical Association of America.}}
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 1}} \\[0.3em]
+    {\small Problems 1--3 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 1 ====================
+    \item[1.] Let $ABCD$ be a convex quadrilateral. Suppose that the incircles of triangles $ABC$ and $ACD$ touch the diagonal $AC$ at the same point. Prove that the incircles of triangles $ABD$ and $BCD$ touch the diagonal $BD$ at the same point.
+    
+    \bigskip
+    \bigskip
+    
+    \ifsolutions
+
+    \medskip
+\sol Everything follows from the lengths of tangent segments.
+\begin{center}
+\begin{tikzpicture}[scale=0.95, line cap=round, line join=round]
+\draw[thick] (1.446,3.102) -- (-2.460,1.280) -- (-1.785,-2.549) -- (2.746,-1.750) -- cycle;
+\draw[blue!60!black] (1.446,3.102) -- (-1.785,-2.549);
+\draw[red!65!black] (-2.460,1.280) -- (2.746,-1.750);
+\draw[blue!60!black, thin] (-1.229,0.640) circle (1.101);
+\draw[blue!60!black, thin] (0.965,-0.615) circle (1.427);
+\draw[red!65!black, thin] (0.534,1.145) circle (1.388);
+\draw[red!65!black, thin] (-0.785,-1.121) circle (1.233);
+\fill (1.446,3.102) circle (1.4pt);
+\node at (1.575,3.373) {$A$};
+\fill (-2.460,1.280) circle (1.4pt);
+\node at (-2.726,1.418) {$B$};
+\fill (-1.785,-2.549) circle (1.4pt);
+\node at (-1.955,-2.796) {$C$};
+\fill (2.746,-1.750) circle (1.4pt);
+\node at (2.999,-1.912) {$D$};
+\fill[blue!60!black] (-0.274,0.094) circle (1.6pt) node[above left=0pt] {$T$};
+\fill[red!65!black] (-0.165,-0.055) circle (1.6pt) node[below right=0pt] {$U$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Claim.} {\it In any triangle $XYZ$, the incircle touches side $XY$ at the point whose distance from $X$ is $\frac{XY + XZ - YZ}{2}$.}
+\begin{proof}
+Let the incircle touch $YZ$, $ZX$, $XY$ at $K$, $L$, $M$. The two tangent segments from a point to a circle have the same length, so $XL = XM = s$, $YM = YK = t$, and $ZK = ZL = u$ for some numbers $s, t, u$. Then $XY = s + t$, $XZ = s + u$, and $YZ = t + u$, which give $s = \frac{XY + XZ - YZ}{2}$.
+\end{proof}
+By the claim, the incircle of $ABC$ touches $AC$ at distance $\frac{AB + AC - BC}{2}$ from $A$, and the incircle of $ACD$ touches $AC$ at distance $\frac{AD + AC - CD}{2}$ from $A$. So the two touch points coincide exactly when $AB - BC = AD - CD$, that is, when
+\[
+    AB + CD = BC + DA.
+\]
+In the same way, the incircles of $ABD$ and $BCD$ touch $BD$ at distances $\frac{BA + BD - AD}{2}$ and $\frac{BC + BD - CD}{2}$ from $B$, and these points coincide exactly when $AB - AD = BC - CD$. This is again the condition $AB + CD = BC + DA$, which the hypothesis guarantees. Hence the incircles of $ABD$ and $BCD$ touch $BD$ at the same point. \hfill$\blacksquare$
+    \fi
+    
+    \bigskip
+    \bigskip
+    
+    %==================== PROBLEM 2 ====================
+    \item[2.] Let $p$ be a prime with $p \equiv 1 \pmod 4$. Prove that the number of ordered triples $(x, y, z)$ of positive integers satisfying
+\[
+    x^2 + 4yz = p
+\]
+is odd.
+    \ifsolutions
+
+    \medskip
+\sol Let $T$ be the set of such triples. We pair up the elements of $T$ by a map that undoes itself and show that exactly one triple is left over.
+
+No triple in $T$ has $x = y - z$, since then $p = (y - z)^2 + 4yz = (y + z)^2$ would be a perfect square, and none has $x = 2y$, since then $p = 4y(y + z)$ would be even. So every triple in $T$ satisfies exactly one of
+\[
+    \text{(i)}\ \ x < y - z, \qquad \text{(ii)}\ \ y - z < x < 2y, \qquad \text{(iii)}\ \ x > 2y,
+\]
+and we may define
+\[
+    f(x, y, z) = \begin{cases} (x + 2z,\ z,\ y - x - z) & \text{in case (i)}, \\ (2y - x,\ y,\ x - y + z) & \text{in case (ii)}, \\ (x - 2y,\ x - y + z,\ y) & \text{in case (iii)}. \end{cases}
+\]
+\noindent\textbf{Claim 1.} {\it $f$ maps $T$ into $T$.}
+\begin{proof}
+In each case the new coordinates are positive exactly because of the defining inequality of the case (in case (iii) also $x - y + z > y + z > 0$). The equation is preserved; in case (i),
+\[
+    (x + 2z)^2 + 4z(y - x - z) = x^2 + 4xz + 4z^2 + 4yz - 4xz - 4z^2 = x^2 + 4yz,
+\]
+and the expansions $(2y - x)^2 + 4y(x - y + z) = x^2 + 4yz$ and $(x - 2y)^2 + 4(x - y + z)y = x^2 + 4yz$ handle the other two cases.
+\end{proof}
+\noindent\textbf{Claim 2.} {\it $f(f(t)) = t$ for every $t \in T$.}
+\begin{proof}
+If $t$ is in case (i), then $f(t) = (x + 2z, z, y - x - z)$ has first coordinate $x + 2z > 2z$, more than twice its second, so $f(t)$ is in case (iii), and the case (iii) formula sends it to
+\[
+    \left((x + 2z) - 2z,\ (x + 2z) - z + (y - x - z),\ z\right) = (x, y, z).
+\]
+The same computation read backwards shows that a triple in case (iii) is sent to case (i) and then back. If $t$ is in case (ii), then $f(t) = (2y - x, y, x - y + z)$ satisfies $y - (x - y + z) = 2y - x - z < 2y - x < 2y$, so it is again in case (ii), and applying the formula once more gives
+\[
+    \left(2y - (2y - x),\ y,\ (2y - x) - y + (x - y + z)\right) = (x, y, z). \qedhere
+\]
+\end{proof}
+\noindent\textbf{Claim 3.} {\it $f$ has exactly one fixed point, namely $\left(1, 1, \frac{p-1}{4}\right)$.}
+\begin{proof}
+In cases (i) and (iii) the first coordinate changes, so a fixed point lies in case (ii) and has $2y - x = x$, that is, $x = y$. Then $p = x^2 + 4xz = x(x + 4z)$ with $x < x + 4z$, so $x = 1$ because $p$ is prime, and $z = \frac{p-1}{4}$. Conversely, this triple lies in $T$ because $p \equiv 1 \pmod 4$, it is in case (ii), and it is fixed.
+\end{proof}
+By Claim 2, the triples $t \in T$ with $f(t) \ne t$ split into pairs $\{t, f(t)\}$, so there is an even number of them. Together with the single fixed point of Claim 3, the number of triples in $T$ is odd. \hfill$\blacksquare$
+    \fi
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    %==================== PROBLEM 3 ====================
+    \item[3.] The numbers $1, 2, \dots, 2027$ are written in a row in some order. A \emph{move} consists of choosing a number that is larger than the number immediately to its right, and moving it to the right end of the row; the other numbers keep their order. Determine the largest possible number of moves that can be made in total, over all starting orders and all choices of moves.
+
+    \ifsolutions
+
+    \medskip
+\sol The answer is $m = \boxed{15}$. Let $\varphi = \frac{1 + \sqrt5}{2}$, so that $\varphi^2 = \varphi + 1$, and give a chip at position $x$ the \emph{weight} $\varphi^x$.
+
+\noindent\textbf{Claim 1.} {\it No move changes the total weight of all the chips.}
+\begin{proof}
+For move (ii), $\varphi^x + \varphi^{x+1} = \varphi^x(1 + \varphi) = \varphi^{x+2}$. For move (i), we need $\varphi^{x+1} + \varphi^{x-2} = 2\varphi^x$, that is, $\varphi^3 - 2\varphi^2 + 1 = 0$; this holds because $\varphi^3 - 2\varphi^2 + 1 = (\varphi - 1)(\varphi^2 - \varphi - 1)$.
+\end{proof}
+So the total weight is always $2027$, and since every chip has positive weight, a chip at position $m$ forces $\varphi^m \le 2027$. Let $F_0 = 0$, $F_1 = 1$, and $F_{k+1} = F_k + F_{k-1}$. By induction $\varphi^k = F_k \varphi + F_{k-1}$ for $k \ge 1$, because $\varphi^{k+1} = F_k(\varphi + 1) + F_{k-1}\varphi = F_{k+1}\varphi + F_k$. Since $\sqrt 5 > 2.2$, we have $\varphi > 1.6$, and therefore
+\[
+    \varphi^{16} = 987\varphi + 610 > 987 \cdot 1.6 + 610 = 2189.2 > 2027.
+\]
+So no chip ever reaches position $16$ or beyond. It remains to put a chip at position $15$.
+
+\noindent\textbf{Claim 2.} {\it For every $k \ge 1$, starting from $F_k$ chips at position $1$ and $F_{k-1}$ chips at position $0$, moves of type (ii) alone can produce a chip at position $k$.}
+\begin{proof}
+For $k = 1$ there is already a chip at $1$, and for $k = 2$ we merge the chips at $0$ and $1$. Suppose the claim holds for $k$ and $k - 1$, where $k \ge 2$. Split the $F_{k+1} = F_k + F_{k-1}$ chips at $1$ and the $F_k = F_{k-1} + F_{k-2}$ chips at $0$ into two groups. The first group produces a chip at $k$, the second a chip at $k - 1$, and merging these two chips gives a chip at $k + 1$.
+\end{proof}
+Now perform move (i) at position $0$ exactly $610$ times. This uses $1220$ chips, leaving $807$ chips at $0$, and it creates $610$ chips at position $1$ (and $610$ at position $-2$). Since $F_{15} = 610$ and $F_{14} = 377 \le 807$, Claim 2 produces a chip at position $15$. \hfill$\blacksquare$
+    \fi
+
+\end{enumerate}
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of Day 1. Do not turn the page until Day 2 begins.}
+\end{center}
+\fi
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 2}} \\[0.3em]
+    {\small Problems 4--6 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 4 ====================
+    \item[4.] Let $n \ge 3$ be an integer. The numbers $$1^2, 2^2, 3^2, \dots, n^2$$ are written in a row, in this order. A \emph{move} consists of choosing a number $k^2$ that is not at either end of the row and replacing it by the sum of its two neighbors minus itself: $$ k^2 \mapsto (k+1)^2+(k-1)^2-k^2.$$ Determine the largest possible value of the sum of the numbers in the row after finitely many moves, and the smallest number of moves needed to reach a row with this sum.
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    \ifsolutions
+
+    \medskip
+\sol The largest sum is $n + \frac{n(n-1)(4n+1)}{6}$, and it takes exactly $\frac{(n-1)(n-2)}{2}$ moves to reach it.
+
+Write the row as $a_1, a_2, \dots, a_n$ and call $g_j = a_{j+1} - a_j$ ($1 \le j \le n - 1$) the \emph{gaps}.
+
+\noindent\textbf{Claim 1.} {\it A move at position $i$ swaps the gaps $g_{i-1}$ and $g_i$, and changes nothing else.}
+\begin{proof}
+The move replaces $a_i$ by $a_i' = a_{i-1} + a_{i+1} - a_i$, so the new gaps on either side of position $i$ are $a_i' - a_{i-1} = a_{i+1} - a_i = g_i$ and $a_{i+1} - a_i' = a_i - a_{i-1} = g_{i-1}$. All other numbers, and so all other gaps, are unchanged.
+\end{proof}
+Hence $a_1 = 1$ forever, and the gaps are always a rearrangement of the initial gaps $3, 5, \dots, 2n - 1$ (as $(j+1)^2 - j^2 = 2j + 1$). Conversely, every rearrangement can be reached, since adjacent swaps can sort the gaps into any order. The row is determined by $a_1$ and the gaps, and
+\[
+    a_1 + a_2 + \dots + a_n = n a_1 + \sum_{j=1}^{n-1} (n - j)\, g_j,
+\]
+because the gap $g_j$ is counted in each of $a_{j+1}, \dots, a_n$.
+
+\noindent\textbf{Claim 2.} {\it The sum is largest exactly when the gaps are in decreasing order.}
+\begin{proof}
+If $g_j < g_{j+1}$ for some $j$, then swapping them changes the sum by
+\[
+    (n - j)g_{j+1} + (n - j - 1)g_j - (n - j)g_j - (n - j - 1)g_{j+1} = g_{j+1} - g_j > 0,
+\]
+so such a row is not optimal. The only arrangement of the distinct gaps with no $g_j < g_{j+1}$ is the decreasing one.
+\end{proof}
+With the gaps $2n - 1, 2n - 3, \dots, 3$, the gap $g_j = 2(n - j) + 1$ has weight $n - j$, so the largest sum is
+\[
+    n + \sum_{k=1}^{n-1} k(2k + 1) = n + \frac{(n-1)n(2n-1)}{3} + \frac{(n-1)n}{2} = n + \frac{n(n-1)(4n + 1)}{6}.
+\]
+For the number of moves, count the \emph{inversions} of the gap sequence: the pairs $j < l$ with $g_j > g_l$. A move swaps two adjacent gaps, so it changes the order of exactly one pair and changes the number of inversions by exactly $1$. The initial gaps are increasing, with no inversions, and the decreasing order has all $\binom{n-1}{2}$ pairs inverted, so at least $\binom{n-1}{2} = \frac{(n-1)(n-2)}{2}$ moves are needed. This many suffice: while the gaps are not decreasing, some adjacent pair is increasing, and swapping it adds one inversion. \hfill$\blacksquare$
+    \fi
+    \bigskip
+    
+    %==================== PROBLEM 5 ====================
+    \item[5.] Four circles $\omega_1, \omega_2, \omega_3, \omega_4$ of the same radius pass through a common point $P$, and no two of them are tangent. For $1 \le i < j \le 4$, let $X_{ij}$ be the second intersection point of $\omega_i$ and $\omega_j$. For each $k \in \{1, 2, 3, 4\}$, let $\Gamma_k$ be the circle through the three points $X_{ij}$ with $i \ne k$ and $j \ne k$. Prove that $\Gamma_1, \Gamma_2, \Gamma_3, \Gamma_4$ all have the same radius as $\omega_1$, and that they pass through a common point.
+    \ifsolutions
+
+    \medskip
+\sol Let $r$ be the common radius and $O_1, O_2, O_3, O_4$ the centers. Place the origin at $P$ and treat points as vectors, so that $|O_i| = r$ for every $i$.
+\begin{center}
+\begin{tikzpicture}[scale=1.4, line cap=round, line join=round]
+\draw[gray!65] (1.195,0.105) circle (1.200);
+\node[gray!60!black] at (2.749,0.241) {$\omega_1$};
+\draw[gray!65] (0.600,1.039) circle (1.200);
+\node[gray!60!black] at (1.380,2.390) {$\omega_2$};
+\draw[gray!65] (-0.410,1.128) circle (1.200);
+\node[gray!60!black] at (-0.944,2.594) {$\omega_3$};
+\draw[gray!65] (-1.128,0.410) circle (1.200);
+\node[gray!60!black] at (-2.594,0.944) {$\omega_4$};
+\draw[blue!60!black, dashed] (-0.938,2.577) circle (1.200);
+\draw[blue!60!black, dashed] (-0.343,1.643) circle (1.200);
+\draw[blue!60!black, dashed] (0.668,1.554) circle (1.200);
+\draw[blue!60!black, dashed] (1.385,2.271) circle (1.200);
+\fill (1.795,1.144) circle (1.3pt) node[shift={(0.20,0.13)}] {\tiny $X_{12}$};
+\fill (0.785,1.232) circle (1.3pt) node[shift={(0.13,0.20)}] {\tiny $X_{13}$};
+\fill (0.068,0.515) circle (1.3pt) node[shift={(0.03,0.24)}] {\tiny $X_{14}$};
+\fill (0.190,2.167) circle (1.3pt) node[shift={(0.02,0.24)}] {\tiny $X_{23}$};
+\fill (-0.528,1.450) circle (1.3pt) node[shift={(-0.08,0.23)}] {\tiny $X_{24}$};
+\fill (-1.538,1.538) circle (1.3pt) node[shift={(-0.17,0.17)}] {\tiny $X_{34}$};
+\fill (0,0) circle (1.5pt) node[below left=-1pt] {$P$};
+\fill[blue!60!black] (0.257,2.682) circle (1.6pt) node[above right=0pt] {$Z$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Claim.} {\it For $i \ne j$, the second intersection point of $\omega_i$ and $\omega_j$ is $X_{ij} = O_i + O_j$.}
+\begin{proof}
+We have $\left|(O_i + O_j) - O_i\right| = |O_j| = r$ and $\left|(O_i + O_j) - O_j\right| = |O_i| = r$, so $O_i + O_j$ lies on both circles; the points $P$, $O_i$, $O_i + O_j$, $O_j$ form a rhombus with side $r$. It is not $P$, since $O_i + O_j = 0$ would make $P$ the midpoint of $O_iO_j$ and the two circles tangent at $P$. Two distinct circles have at most two common points, so $X_{ij} = O_i + O_j$.
+\end{proof}
+Let $S = O_1 + O_2 + O_3 + O_4$, and fix $k$. For each of the three points $X_{ij}$ with $i, j \ne k$, let $l$ be the remaining index, so that $\{i, j, k, l\} = \{1, 2, 3, 4\}$. Then
+\[
+    \left| X_{ij} - (S - O_k) \right| = |O_l| = r,
+\]
+so all three points lie on the circle with center $S - O_k$ and radius $r$. They are distinct (for instance $X_{12} = X_{13}$ would force $O_2 = O_3$), and distinct points of a circle are never collinear, so this circle is $\Gamma_k$, and its radius is $r$. Finally,
+\[
+    \left| S - (S - O_k) \right| = |O_k| = r \qquad\text{for } k = 1, 2, 3, 4,
+\]
+so the point $S$ lies on all four circles $\Gamma_k$. \hfill$\blacksquare$
+    \fi
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    %==================== PROBLEM 6 ====================
+    \item[6.] Find all functions $f\colon \mathbb Q \to \mathbb Q$ such that
+\[
+    f(x + y)f(x - y) + f(x + y) + f(x - y) = \big(f(x) - f(y)\big)^2 + 2f(x) + 2f(y)
+\]
+for all rational numbers $x$ and $y$.
+    \ifsolutions
+
+    \medskip
+\sol The solutions are the constant function $f(x) = 2$ and the functions $f(x) = cx^2$, where $c$ is any rational number.
+
+Both work. For $f(x) = 2$ both sides equal $8$. For $f(x) = cx^2$, the equation can be rewritten as
+\[
+    \Big(f(x + y)f(x - y) - \big(f(x) - f(y)\big)^2\Big) + \Big(f(x + y) + f(x - y) - 2f(x) - 2f(y)\Big) = 0,
+\]
+and both brackets vanish, because $(x + y)^2(x - y)^2 = \left(x^2 - y^2\right)^2$ and $(x + y)^2 + (x - y)^2 = 2x^2 + 2y^2$.
+
+Now let $f$ be any solution, and write $Q(x, y)$ for the equation. Then $Q(0, 0)$ reads $f(0)^2 + 2f(0) = 4f(0)$, so $f(0) \in \{0, 2\}$, and $Q(x, 0)$ reads $f(x)^2 + 2f(x) = \big(f(x) - f(0)\big)^2 + 2f(x) + 2f(0)$, that is, $2f(0)f(x) = f(0)^2 + 2f(0)$. If $f(0) = 2$, this gives $f(x) = 2$ for every $x$. So from now on $f(0) = 0$, and then $Q(x, x)$ gives
+\[
+    f(2x) = 4f(x) \qquad\text{for every } x.
+\]
+\noindent\textbf{Claim 1.} {\it For all rational $x$ and $y$, we have $f(x + y) + f(x - y) = 2f(x) + 2f(y)$.}
+\begin{proof}
+Fix $x$ and $y$, and write $u = f(x)$, $v = f(y)$, $a = f(x + y)$, $b = f(x - y)$, and $s = a + b$. The equation $Q(x, y)$ says $ab + s = (u - v)^2 + 2(u + v)$. The equation $Q(x + y, x - y)$, using $f(2x) = 4u$ and $f(2y) = 4v$, says $16uv + 4u + 4v = (a - b)^2 + 2s = s^2 - 4ab + 2s$. Eliminating $ab$ between the two gives
+\[
+    s^2 + 6s = 4(u + v)^2 + 12(u + v), \qquad\text{that is,}\qquad (s + 3)^2 = \big(2(u + v) + 3\big)^2.
+\]
+So for every pair $(x, y)$, either $s = 2(u + v)$ or $s = -2(u + v) - 6$.
+
+Suppose that $s \ne 2(u + v)$ for some pair, so that $s = -2(u + v) - 6$. Apply the same dichotomy to the pair $(2x, 2y)$, where the four values are multiplied by $4$: either $4s = 8(u + v)$, which contradicts $s \ne 2(u + v)$, or $4s = -8(u + v) - 6$, which gives $s = -2(u + v) - \frac32$ and contradicts $s = -2(u + v) - 6$. Hence $s = 2(u + v)$ always.
+\end{proof}
+\noindent\textbf{Claim 2.} {\it $f(-x) = f(x)$ and $f(nx) = n^2 f(x)$ for every rational $x$ and every integer $n \ge 0$.}
+\begin{proof}
+Claim 1 with $x = 0$ gives $f(y) + f(-y) = 2f(y)$, so $f$ is even. The second statement holds for $n = 0$ and $n = 1$, and if it holds for $n - 1$ and $n$, then Claim 1 applied to $(nx, x)$ gives
+\[
+    f\big((n + 1)x\big) = 2f(nx) + 2f(x) - f\big((n - 1)x\big) = \big(2n^2 + 2 - (n - 1)^2\big)f(x) = (n + 1)^2 f(x). \qedhere
+\]
+\end{proof}
+Finally, let $x = \frac pq$ with integers $p$ and $q > 0$, and let $c = f(1)$. By Claim 2 and evenness, $q^2 f(x) = f(qx) = f(p) = p^2 c$, so $f(x) = cx^2$. \hfill$\blacksquare$
+    \fi
+
+\end{enumerate}
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of the examination.}
+\end{center}
+\fi
+\end{document}

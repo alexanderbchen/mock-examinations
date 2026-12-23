@@ -1,0 +1,574 @@
+\documentclass[11pt,oneside]{amsart}
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\setlength{\parindent}{11pt}
+% ---- ONE SOURCE, TWO DOCUMENTS -------------------------------------
+% \solutionstrue  -> solutions manual (also prints the answer key)
+% \solutionsfalse -> contest booklet  (no solutions, no key)
+\newif\ifsolutions
+\solutionstrue
+\ifsolutions
+  \newcommand{\doctype}{Solutions}
+\else
+  \newcommand{\doctype}{Problems}
+\fi
+% ---- ANSWER FORM ----------------------------------------------------
+% Submission page for this test on the mock-exam website.
+\newcommand{\formlink}{https://alexanderbchen.github.io/mock-examinations/\#/t/ssajmmo-2027}
+% --------------------------------------------------------------------
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\sol}{\noindent\textbf{\underline{\emph{Solution:}}} \, }
+\newcommand{\remark}{\noindent\textbf{\emph{Remark.}} \,}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2027 USAJMO Mock Test \MakeUppercase{\doctype}: 2027 SSAJMMO}
+\author{Alex Chen \qquad Ryan Gong \\\\ \underline{The 2026-2027 Shady Side Academy Math Club/Team}}
+\begin{document}
+\begin{center}
+    \textsc{1st Annual Shady Side Academy Junior Mock Mathematics Olympiad}
+\end{center}
+\smallskip
+\maketitle
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\smallskip
+\begin{enumerate}
+    \item This is a six-problem examination held over two days. \textbf{Day 1} consists of Problems 1--3 and \textbf{Day 2} consists of Problems 4--6. Each day you will have \textbf{4.5 hours} to work on that day's three problems, and you may not work on the problems of one day during the time allotted to the other.
+    \medskip
+    \item Every problem requires a complete, rigorous proof. An answer without a proof earns little or no credit. Each problem is worth \textbf{7 points}, for a maximum total score of 42.
+    \medskip
+    \item Write your solutions on blank paper. Start each problem on a new sheet, write on one side only, and put your name and the problem number on every page. Then scan or photograph your work and upload it on the \href{\formlink}{SSAJMMO Submission Page}.
+    \medskip
+    \item No aids are permitted other than writing and drawing tools: pens, pencils, erasers, rulers, and compasses. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problem requires any computation beyond what you can do by hand.
+    \medskip
+    \item Good luck! These problems are meant to be hard, and partial progress is valuable, so write down everything you can prove. Remember that this is simply a mock test: do not be discouraged if you cannot solve the later problems of each day.
+\end{enumerate}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\vspace{2.5cm}
+\begin{center}
+{\Huge \textbf{2027 USAJMO Mock: 1$^{\text{st}}$ SSAJMMO}}\\
+\end{center}
+\smallskip
+\ifsolutions
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+\else
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+\fi
+\vspace{2.25cm}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen, Ryan Gong, and the 2026-27 Shady Side Academy Math Team alone. All problem statements are our own. This mock test is not affiliated with or endorsed by the Mathematical Association of America.}}
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 1}} \\[0.3em]
+    {\small Problems 1--3 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 1 ====================
+    \item[1.] Let $ABCD$ be a convex quadrilateral. Suppose that the incircles of triangles $ABC$ and $ACD$ touch the diagonal $AC$ at the same point. Prove that the incircles of triangles $ABD$ and $BCD$ touch the diagonal $BD$ at the same point.
+\end{enumerate}
+    
+    \ifsolutions
+
+    \medskip
+\sol We use the lengths of tangent segments.
+
+\medskip
+
+\noindent\textbf{Claim.} {\it In any triangle $XYZ$, the incircle touches side $XY$ at the point whose distance from $X$ is
+\[
+    \frac{XY + XZ - YZ}{2}.
+\]}
+
+\vspace{-0.5cm}
+
+\begin{proof}
+Let the incircle touch $YZ$, $ZX$, $XY$ at $K$, $L$, $M$, as in the figure. The two tangent segments from a point to a circle have equal length, so there are numbers $s$, $t$, $u$ with
+\[
+    XL = XM = s, \qquad YM = YK = t, \qquad ZK = ZL = u.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.15, line cap=round, line join=round]
+\draw[thick] (0.900,3.200) -- (0.000,0.000) -- (4.600,0.000) -- cycle;
+\draw[blue!60!black] (1.516,1.149) circle (1.149);
+\node[red!65!black] at (0.464,2.535) {$s$};
+\node[red!65!black] at (1.539,2.885) {$s$};
+\node[red!65!black] at (-0.069,0.673) {$t$};
+\node[red!65!black] at (0.559,-0.197) {$t$};
+\node[red!65!black] at (3.269,-0.184) {$u$};
+\node[red!65!black] at (3.714,0.999) {$u$};
+\fill (0.900,3.200) circle (1.5pt);
+\node at (0.772,3.493) {$X$};
+\fill (0.000,0.000) circle (1.5pt);
+\node at (-0.277,-0.161) {$Y$};
+\fill (4.600,0.000) circle (1.5pt);
+\node at (4.899,-0.115) {$Z$};
+\fill[blue!60!black] (0.410,1.460) circle (1.5pt);
+\node at (0.122,1.541) {$M$};
+\fill[blue!60!black] (2.267,2.017) circle (1.5pt);
+\node at (2.464,2.244) {$L$};
+\fill[blue!60!black] (1.516,0.000) circle (1.5pt);
+\node at (1.516,-0.300) {$K$};
+\end{tikzpicture}
+\end{center}
+Then $XY = s + t$, $XZ = s + u$, and $YZ = t + u$. Adding the first two equations and subtracting the third gives $XY + XZ - YZ = 2s$, which is the claim.
+\end{proof}
+First look at the two triangles on either side of the diagonal $AC$ (left figure below). By the claim, the incircle of $ABC$ touches $AC$ at distance
+\[
+    \frac{AB + AC - BC}{2}
+\]
+from $A$, and the incircle of $ACD$ touches $AC$ at distance
+\[
+    \frac{AD + AC - CD}{2}
+\]
+from $A$. The two touch points are the same point exactly when these distances are equal, that is, when $AB - BC = AD - CD$, or
+\[
+    AB + CD = BC + DA.
+\]
+So the hypothesis says precisely that $AB + CD = BC + DA$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\draw[thick] (1.315,2.820) -- (-2.236,1.164) -- (-1.622,-2.317) -- (2.497,-1.591) -- cycle;
+\draw[blue!60!black, thick] (1.315,2.820) -- (-1.622,-2.317);
+\draw[blue!60!black] (-1.117,0.582) circle (1.001);
+\draw[blue!60!black] (0.877,-0.559) circle (1.297);
+\fill (1.315,2.820) circle (1.5pt);
+\node at (1.452,3.109) {$A$};
+\fill (-2.236,1.164) circle (1.5pt);
+\node at (-2.521,1.310) {$B$};
+\fill (-1.622,-2.317) circle (1.5pt);
+\node at (-1.804,-2.580) {$C$};
+\fill (2.497,-1.591) circle (1.5pt);
+\node at (2.766,-1.763) {$D$};
+\fill[blue!60!black] (-0.249,0.085) circle (1.8pt) node[above left=1pt] {$T$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\draw[thick] (1.315,2.820) -- (-2.236,1.164) -- (-1.622,-2.317) -- (2.497,-1.591) -- cycle;
+\draw[red!65!black, thick] (-2.236,1.164) -- (2.497,-1.591);
+\draw[red!65!black] (0.485,1.040) circle (1.262);
+\draw[red!65!black] (-0.713,-1.019) circle (1.121);
+\fill (1.315,2.820) circle (1.5pt);
+\node at (1.452,3.109) {$A$};
+\fill (-2.236,1.164) circle (1.5pt);
+\node at (-2.521,1.310) {$B$};
+\fill (-1.622,-2.317) circle (1.5pt);
+\node at (-1.804,-2.580) {$C$};
+\fill (2.497,-1.591) circle (1.5pt);
+\node at (2.766,-1.763) {$D$};
+\fill[red!65!black] (-0.150,-0.050) circle (1.8pt) node[above right=1pt] {$U$};
+\end{tikzpicture}
+\end{center}
+Now look at the two triangles on either side of the diagonal $BD$ (right figure). By the claim again, the incircles of $ABD$ and $BCD$ touch $BD$ at distances
+\[
+    \frac{BA + BD - AD}{2} \qquad\text{and}\qquad \frac{BC + BD - CD}{2}
+\]
+from $B$. These points coincide exactly when $AB - AD = BC - CD$, which rearranges to the same condition $AB + CD = BC + DA$. Since this condition holds, the incircles of $ABD$ and $BCD$ touch $BD$ at the same point. \hfill$\blacksquare$
+
+    \newpage
+    \fi
+    
+    \bigskip
+    
+    %==================== PROBLEM 2 ====================
+    \begin{enumerate}
+    \item[2.] Let $p$ be a prime with $p \equiv 1 \pmod 4$. Prove that the number of ordered triples $(x, y, z)$ of positive integers satisfying
+\[
+    x^2 + 4yz = p
+\]
+is odd.
+    \ifsolutions
+    \end{enumerate}
+
+\bigskip
+
+\sol Let $T$ be the set of such triples. We build a map $f\colon T \to T$ that undoes itself and has exactly one fixed point. Then the triples other than the fixed point come in pairs $\{t, f(t)\}$, so $|T|$ is odd.
+
+No triple in $T$ has $x = y - z$, because then $p = (y - z)^2 + 4yz = (y + z)^2$ would be a perfect square. No triple has $x = 2y$ either, because then $p = 4y(y + z)$ would be even. So every triple in $T$ falls into exactly one of the cases
+\[
+    \text{(i)}\ \ x < y - z, \qquad \text{(ii)}\ \ y - z < x < 2y, \qquad \text{(iii)}\ \ x > 2y,
+\]
+and we define
+\[
+    f(x, y, z) = \begin{cases} (x + 2z,\ z,\ y - x - z) & \text{in case (i)}, \\ (2y - x,\ y,\ x - y + z) & \text{in case (ii)}, \\ (x - 2y,\ x - y + z,\ y) & \text{in case (iii)}. \end{cases}
+\]
+\noindent\textbf{Claim 1.} {\it $f$ maps $T$ into $T$.}
+\begin{proof}
+In each case, the new coordinates are positive because of the inequality defining that case (in case (iii) we also use $x - y + z > y + z > 0$). The equation still holds. In case (i),
+\[
+    (x + 2z)^2 + 4z(y - x - z) = x^2 + 4xz + 4z^2 + 4yz - 4xz - 4z^2 = x^2 + 4yz,
+\]
+and in the other two cases
+\[
+    (2y - x)^2 + 4y(x - y + z) = x^2 + 4yz, \qquad (x - 2y)^2 + 4(x - y + z)y = x^2 + 4yz. \qedhere
+\]
+\end{proof}
+
+\bigskip
+
+\noindent\textbf{Claim 2.} {\it $f(f(t)) = t$ for every $t \in T$.}
+\begin{proof}
+Let $t$ be in case (i). Then $f(t) = (x + 2z, z, y - x - z)$, whose first coordinate $x + 2z$ is more than twice its second coordinate $z$. So $f(t)$ is in case (iii), and the case (iii) formula sends it to
+\[
+    \big((x + 2z) - 2z,\ (x + 2z) - z + (y - x - z),\ z\big) = (x, y, z).
+\]
+Reading this computation backwards, a triple in case (iii) is sent to case (i) and then back. Finally, let $t$ be in case (ii). Then $f(t) = (2y - x, y, x - y + z)$, and
+\[
+    y - (x - y + z) = 2y - x - z < 2y - x < 2y,
+\]
+so $f(t)$ is again in case (ii). Applying the formula once more gives
+\[
+    \big(2y - (2y - x),\ y,\ (2y - x) - y + (x - y + z)\big) = (x, y, z). \qedhere
+\]
+\end{proof}
+\noindent\textbf{Claim 3.} {\it The only fixed point of $f$ is $\left(1, 1, \frac{p-1}{4}\right)$.}
+\begin{proof}
+In cases (i) and (iii) the first coordinate changes, so a fixed point is in case (ii) and has $2y - x = x$, that is, $x = y$. Then
+\[
+    p = x^2 + 4xz = x(x + 4z)
+\]
+with $x < x + 4z$. Since $p$ is prime, $x = 1$, and then $z = \frac{p-1}{4}$. Conversely, this triple lies in $T$ because $p \equiv 1 \pmod 4$; it is in case (ii), and it is fixed.
+\end{proof}
+By Claim 2, the triples with $f(t) \ne t$ split into pairs $\{t, f(t)\}$, so there is an even number of them. Adding the one fixed point from Claim 3, the number of triples in $T$ is odd. \hfill$\blacksquare$
+
+    \newpage
+    \fi
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    %==================== PROBLEM 3 ====================
+    \begin{enumerate}
+    \item[3.] The numbers $1, 2, \dots, 2027$ are written in a row in some order. A \emph{move} consists of choosing a number that is larger than the number immediately to its right, and moving it to the right end of the row; the other numbers keep their order. Determine the largest possible number of moves that can be made in total, over all starting orders and all choices of moves.
+    \end{enumerate}
+
+    \ifsolutions
+
+    \medskip
+\sol The answer is
+\[
+    \boxed{\, 2^{2026} - 1 \,}.
+\]
+Write $n = 2027$. Call a number $c$ with $2 \le c \le n$ \emph{settled} if every number smaller than $c$ stands to the left of $c$, and define
+\[
+    B = \sum_{\substack{2 \le c \le n \\ c \text{ settled}}} 2^{\,n - c}.
+\]
+Think of $B$ as a binary number with one digit for each $c$ from $2$ to $n$, where smaller numbers get the more significant digits. Then
+\[
+    0 \le B \le 2^{n-2} + 2^{n-3} + \dots + 2^0 = 2^{n-1} - 1.
+\]
+
+\noindent\textbf{Claim 1.} {\it Every move increases $B$ by at least $1$.}
+\begin{proof}
+Suppose we move the number $a$, and let $b < a$ be the number immediately to its right before the move. Before the move, $b$ is to the right of $a$, so $a$ is not settled. After the move, $a$ is at the right end, so every smaller number is to its left and $a$ is settled; this adds $2^{n-a}$ to $B$.
+
+The move does not change the relative order of any two numbers other than $a$. A number $c < a$ is settled or not depending only on where the numbers smaller than $c$ are, and $a$ is not one of them, so its status does not change. The numbers $c > a$ may lose their status, but together they are worth at most
+\[
+    2^{n-a-1} + 2^{n-a-2} + \dots + 2^0 = 2^{n-a} - 1 < 2^{n-a}.
+\]
+So $B$ increases by at least $1$.
+\end{proof}
+Since $B$ starts at $0$ or more and never exceeds $2^{n-1} - 1$, at most $2^{n-1} - 1$ moves can ever be made. In particular the process always stops.
+
+\bigskip
+
+\noindent\textbf{Claim 2.} {\it Starting from the order $n, n - 1, \dots, 2, 1$, one can make exactly $2^{n-1} - 1$ moves.}
+\begin{proof}
+In this starting order the number $1$ is at the right end, so no $c \ge 2$ is settled and $B = 0$. We follow this rule: as long as some number $c \ge 2$ is not settled, let $a$ be the largest such number, and move $a$. We check that this move is legal and that it increases $B$ by exactly $1$.
+
+Every number larger than $a$ is settled. This forces the numbers $a + 1, \dots, n$ to fill the last $n - a$ positions, in increasing order. Indeed, $n$ is settled, so it is at the right end. If $c > a$ is settled and $c + 1, \dots, n$ already fill the last $n - c$ positions, then all of $1, \dots, c - 1$ are to the left of $c$, which puts $c$ in position $c$.
+
+So the numbers $1, \dots, a$ fill the first $a$ positions. Since $a$ is not settled, some smaller number is to its right, so $a$ is not in position $a$. The number immediately to its right is therefore one of $1, \dots, a$ other than $a$, hence smaller than $a$, and the move is legal.
+
+After the move, $a$ is settled, and since $a$ now stands to the right of all of $a + 1, \dots, n$, none of those is settled any more. Numbers below $a$ are unaffected. So $B$ changes by
+\[
+    2^{n-a} - \left(2^{n-a-1} + \dots + 2^0\right) = 2^{n-a} - \left(2^{n-a} - 1\right) = 1.
+\]
+Thus $B$ goes up by exactly $1$ with each move, starting from $0$, and the rule keeps supplying a legal move until every $c \ge 2$ is settled, that is, until $B = 2^{n-1} - 1$. This takes exactly $2^{n-1} - 1$ moves.
+\end{proof}
+By the two claims, the largest possible number of moves is $2^{n-1} - 1 = 2^{2026} - 1$. \hfill$\blacksquare$
+    \fi
+
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of Day 1. Do not turn the page until Day 2 begins.}
+\end{center}
+\fi
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 2}} \\[0.3em]
+    {\small Problems 4--6 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 4 ====================
+    \item[4.] Let $n \ge 3$ be an integer. The numbers $$1^2, 2^2, 3^2, \dots, n^2$$ are written in a row, in this order. A \emph{move} consists of choosing a number $k^2$ that is not at either end of the row and replacing it by the sum of its two neighbors minus itself: $$ k^2 \mapsto (k+1)^2+(k-1)^2-k^2.$$ Determine the largest possible value of the sum of the numbers in the row after finitely many moves, and the smallest number of moves needed to reach a row with this sum.
+    
+    \ifsolutions
+    \end{enumerate}
+
+    \medskip
+\sol The largest possible sum is
+\[
+    \boxed{\, n + \frac{n(n-1)(4n+1)}{6} \,} \qquad \qquad \text{ with }  \qquad \qquad \boxed{\, \frac{(n-1)(n-2)}{2} \,} \text{ moves.}
+\]
+Write the row as $a_1, a_2, \dots, a_n$, and call the differences $g_j = a_{j+1} - a_j$ for $1 \le j \le n - 1$ the \emph{gaps}.
+
+\bigskip
+
+\noindent\textbf{Claim 1.} {\it A move at position $i$ swaps the gaps $g_{i-1}$ and $g_i$, and changes nothing else.}
+\begin{proof}
+The move replaces $a_i$ by $a_i' = a_{i-1} + a_{i+1} - a_i$. The new gaps on the two sides of position $i$ are
+\[
+    a_i' - a_{i-1} = a_{i+1} - a_i = g_i \qquad\text{and}\qquad a_{i+1} - a_i' = a_i - a_{i-1} = g_{i-1}.
+\]
+No other number changes, so no other gap changes.
+\end{proof}
+In particular, $a_1 = 1$ never changes, and the gaps are always a rearrangement of the starting gaps
+\[
+    3, 5, 7, \dots, 2n - 1,
+\]
+because $(j + 1)^2 - j^2 = 2j + 1$. Conversely, Claim 1 lets us swap any two neighboring gaps, and such swaps can put the gaps in any order, so every rearrangement is reachable. The row is determined by $a_1 = 1$ and its gaps, and
+\[
+    a_1 + a_2 + \dots + a_n = n a_1 + \sum_{j=1}^{n-1} (n - j)\, g_j,
+\]
+because the gap $g_j$ is part of each of the $n - j$ numbers $a_{j+1}, \dots, a_n$.
+
+\bigskip
+
+\noindent\textbf{Claim 2.} {\it The sum is largest exactly when the gaps are in decreasing order.}
+\begin{proof}
+Suppose $g_j < g_{j+1}$ for some $j$. Swapping these two gaps changes the sum by
+\[
+    \big[(n - j)g_{j+1} + (n - j - 1)g_j\big] - \big[(n - j)g_j + (n - j - 1)g_{j+1}\big] = g_{j+1} - g_j > 0,
+\]
+so that arrangement was not the best one. The only arrangement of distinct numbers with no such $j$ is the decreasing one.
+\end{proof}
+With the gaps in decreasing order we have $g_j = 2(n - j) + 1$. Writing $k = n - j$, the largest sum is
+\[
+    n + \sum_{k=1}^{n-1} k(2k + 1) = n + 2 \cdot \frac{(n-1)n(2n-1)}{6} + \frac{(n-1)n}{2} = n + \frac{n(n-1)(4n+1)}{6}.
+\]
+It remains to count moves. By Claim 2 we have to turn the increasing list of gaps into the decreasing one,
+\[
+    3, 5, \dots, 2n - 1 \quad\longrightarrow\quad 2n - 1, \dots, 5, 3,
+\]
+and by Claim 1 each move swaps two neighboring gaps. To measure how far a list is from decreasing, call a pair of gaps an \emph{inversion} if the larger of the two comes first.
+
+\bigskip
+
+\noindent\textbf{Claim 3.} {\it Each move changes the number of inversions by exactly $1$.}
+\begin{proof}
+A move swaps two neighboring gaps, so the pair formed by those two gaps changes from being an inversion to not being one, or the other way around. Every other pair keeps its relative order: a gap that is not swapped stays in its place, and both swapped gaps remain on the same side of it.
+\end{proof}
+At the start the gaps increase, so there are no inversions. At the end the gaps decrease, so every pair is an inversion, and there are
+\[
+    \binom{n-1}{2} = \frac{(n-1)(n-2)}{2}
+\]
+of them. By Claim 3, we need at least this many moves. This many moves are also enough: as long as the gaps are not yet in decreasing order, some two neighboring gaps are in increasing order, and swapping them adds exactly one inversion. So after $\frac{(n-1)(n-2)}{2}$ such moves, every pair is an inversion and the gaps are in decreasing order. For example, when $n = 4$ the gaps change as
+\[
+    (3, 5, 7) \to (5, 3, 7) \to (5, 7, 3) \to (7, 5, 3),
+\]
+using $3 = \binom{3}{2}$ moves. \hfill$\blacksquare$
+
+    \newpage
+    \fi
+    \bigskip
+    \begin{enumerate}
+    %==================== PROBLEM 5 ====================
+    \item[5.] Four circles $\omega_1, \omega_2, \omega_3, \omega_4$ of the same radius pass through a common point $P$, and no two of them are tangent. For $1 \le i < j \le 4$, let $X_{ij}$ be the second intersection point of $\omega_i$ and $\omega_j$. For each $k \in \{1, 2, 3, 4\}$, let $\Gamma_k$ be the circle through the three points $X_{ij}$ with $i \ne k$ and $j \ne k$. Prove that $\Gamma_1, \Gamma_2, \Gamma_3, \Gamma_4$ all have the same radius as $\omega_1$, and that they pass through a common point.
+    \end{enumerate}
+    \ifsolutions
+
+    \medskip
+\sol Let $r$ be the common radius and $O_1, O_2, O_3, O_4$ the centers. Put the origin at $P$ and treat points as vectors, so that $|O_i| = r$ for every $i$.
+
+\bigskip
+
+\noindent\textbf{Claim.} {\it For $i \ne j$, the second intersection point of $\omega_i$ and $\omega_j$ is $X_{ij} = O_i + O_j$.}
+
+\medskip
+
+\begin{center}
+\begin{tikzpicture}[scale=1.45, line cap=round, line join=round]
+\draw[gray!70!black] (-0.676,1.450) circle (1.600);
+\draw[gray!70!black] (1.504,0.547) circle (1.600);
+\draw[green!45!black, thick] (0,0) -- (-0.676,1.450) -- (0.827,1.997) -- (1.504,0.547) -- cycle;
+\draw[green!45!black, dashed] (0,0) -- (0.827,1.997);
+\fill (0.000,0.000) circle (1.5pt);
+\node at (-0.138,-0.333) {$P$};
+\fill (-0.676,1.450) circle (1.5pt);
+\node at (-1.009,1.588) {$O_i$};
+\fill (1.504,0.547) circle (1.5pt);
+\node at (1.836,0.409) {$O_j$};
+\fill (0.827,1.997) circle (1.5pt);
+\node at (1.365,2.330) {$O_i + O_j$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+The point $O_i + O_j$ satisfies
+\[
+    \big|(O_i + O_j) - O_i\big| = |O_j| = r \qquad\text{and}\qquad \big|(O_i + O_j) - O_j\big| = |O_i| = r,
+\]
+so it lies on both circles. In the figure, $P$, $O_i$, $O_i + O_j$, $O_j$ are the vertices of a rhombus with side $r$. This point is not $P$: if $O_i + O_j = 0$, then $P$ would be the midpoint of $O_iO_j$, and the two circles would be tangent at $P$. Two distinct circles have at most two common points, so $X_{ij} = O_i + O_j$.
+\end{proof}
+Let $S = O_1 + O_2 + O_3 + O_4$, and fix $k$. For each of the three points $X_{ij}$ with $i, j \ne k$, let $l$ be the remaining index, so that $\{i, j, k, l\} = \{1, 2, 3, 4\}$. Then
+\[
+    \big| X_{ij} - (S - O_k) \big| = |O_l| = r,
+\]
+so all three points lie on the circle with center $S - O_k$ and radius $r$. The three points are distinct (for instance, $X_{12} = X_{13}$ would force $O_2 = O_3$), and three distinct points on a circle are never collinear. Hence this circle is $\Gamma_k$, and its radius is $r$. Finally,
+\[
+    \big| S - (S - O_k) \big| = |O_k| = r \qquad\text{for } k = 1, 2, 3, 4,
+\]
+so the point $S$ lies on all four circles $\Gamma_k$. \hfill$\blacksquare$
+
+\vfill
+
+\remark The claim above is also the main step of Problem 3 on the SSAMMO. There the equal circles are hidden: the circumcircles of triangles $BHC$, $CHA$, and $AHB$ all pass through the orthocenter $H$ and all have the same radius as the circumcircle of $ABC$. So the two problems share this idea.
+
+    \newpage
+    \fi
+    
+    \bigskip
+    \bigskip
+    \bigskip
+    
+    \begin{enumerate}
+    %==================== PROBLEM 6 ====================
+    \item[6.] Find all functions $f\colon \mathbb Q \to \mathbb Q$ such that
+\[
+    f(x + y)f(x - y) + f(x + y) + f(x - y) = \big(f(x) - f(y)\big)^2 + 2f(x) + 2f(y)
+\]
+for all rational numbers $x$ and $y$.
+    \ifsolutions
+    \end{enumerate}
+
+    \medskip
+\sol The solutions are
+\[
+    \boxed{\, f(x) = 2 \ \text{ for all } x \,} \qquad\text{and}\qquad \boxed{\, f(x) = cx^2 \ \text{ for all } x \,},
+\]
+where $c$ is any rational number.
+
+Both work. For the constant $2$, both sides equal $8$. For $f(x) = cx^2$, rewrite the equation as
+\[
+    \Big(f(x + y)f(x - y) - \big(f(x) - f(y)\big)^2\Big) + \Big(f(x + y) + f(x - y) - 2f(x) - 2f(y)\Big) = 0.
+\]
+Both brackets vanish, because
+\[
+    (x + y)^2(x - y)^2 = \left(x^2 - y^2\right)^2 \qquad\text{and}\qquad (x + y)^2 + (x - y)^2 = 2x^2 + 2y^2.
+\]
+Now let $f$ be any solution, and write $Q(x, y)$ for the equation. The case $Q(0, 0)$ reads
+\[
+    f(0)^2 + 2f(0) = 4f(0), \qquad\text{so}\qquad f(0) \in \{0, 2\}.
+\]
+The case $Q(x, 0)$ reads $f(x)^2 + 2f(x) = \big(f(x) - f(0)\big)^2 + 2f(x) + 2f(0)$, that is,
+\[
+    2f(0)f(x) = f(0)^2 + 2f(0).
+\]
+If $f(0) = 2$, this gives $f(x) = 2$ for every $x$. From now on assume $f(0) = 0$. Then $Q(x, x)$ gives
+\[
+    f(2x) = 4f(x) \qquad\text{for every } x.
+\]
+
+\bigskip
+
+\noindent\textbf{Claim 1.} {\it For all rational $x$ and $y$, we have $f(x + y) + f(x - y) = 2f(x) + 2f(y)$.}
+\begin{proof}
+Fix $x$ and $y$, and write
+\[
+    u = f(x), \quad v = f(y), \quad a = f(x + y), \quad b = f(x - y), \quad s = a + b.
+\]
+The equation $Q(x, y)$ says
+\[
+    ab + s = (u - v)^2 + 2(u + v).
+\]
+The equation $Q(x + y, x - y)$, together with $f(2x) = 4u$ and $f(2y) = 4v$, says
+\[
+    16uv + 4u + 4v = (a - b)^2 + 2s = s^2 - 4ab + 2s.
+\]
+Eliminating $ab$ between these two equations gives
+\[
+    s^2 + 6s = 4(u + v)^2 + 12(u + v), \qquad\text{that is,}\qquad (s + 3)^2 = \big(2(u + v) + 3\big)^2.
+\]
+So for every pair $(x, y)$, either $s = 2(u + v)$ or $s = -2(u + v) - 6$.
+
+Suppose that $s \ne 2(u + v)$ for some pair $(x, y)$, so that $s = -2(u + v) - 6$. Apply the same dichotomy to the pair $(2x, 2y)$, where all four values are multiplied by $4$. Either $4s = 8(u + v)$, which contradicts $s \ne 2(u + v)$, or
+\[
+    4s = -8(u + v) - 6, \qquad\text{that is,}\qquad s = -2(u + v) - \tfrac{3}{2},
+\]
+which contradicts $s = -2(u + v) - 6$. Hence $s = 2(u + v)$ for every pair.
+\end{proof}
+
+\pagebreak
+
+\noindent\textbf{Claim 2.} {\it $f(-x) = f(x)$ and $f(nx) = n^2 f(x)$ for every rational $x$ and every integer $n \ge 0$.}
+\begin{proof}
+Claim 1 with $x = 0$ gives $f(y) + f(-y) = 2f(y)$, so $f$ is even. The second statement holds for $n = 0$ and $n = 1$. If it holds for $n - 1$ and $n$, then Claim 1 applied to $(nx, x)$ gives
+\[
+    f\big((n + 1)x\big) = 2f(nx) + 2f(x) - f\big((n - 1)x\big) = \big(2n^2 + 2 - (n - 1)^2\big) f(x) = (n + 1)^2 f(x). \qedhere
+\]
+\end{proof}
+Finally, let $x = \frac pq$ with integers $p$ and $q > 0$, and put $c = f(1)$. By Claim 2 and evenness,
+\[
+    q^2 f(x) = f(qx) = f(p) = p^2 c, \qquad\text{so}\qquad f(x) = c x^2.
+\]
+\hfill$\blacksquare$
+
+\vfill
+
+\remark This problem also appears as Problem 5 of the SSAMMO.
+    \fi
+
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of the examination.}
+\end{center}
+\fi
+\end{document}
