@@ -259,13 +259,13 @@
   const byRank = (a, b) => (b.score - a.score) || (a.seconds - b.seconds) || (a.at - b.at);
   const LB = {
     shared() { return !!CONFIG.leaderboardEndpoint; },
-    jsonp(params) {
+    jsonp(params, ms) {
       return new Promise((resolve, reject) => {
         const name = 'ssaLb_' + Math.random().toString(36).slice(2);
         const s = document.createElement('script');
         let timer = null;
         const done = () => { clearTimeout(timer); window[name] = () => {}; s.remove(); };
-        timer = setTimeout(() => { done(); reject(new Error('timeout')); }, 12000);
+        timer = setTimeout(() => { done(); reject(new Error('timeout')); }, ms || 12000);
         window[name] = (data) => { done(); resolve(data); };
         s.onerror = () => { done(); reject(new Error('network')); };
         const q = new URLSearchParams(Object.assign({}, params, { callback: name }));
@@ -987,6 +987,15 @@
     const body = JSON.stringify({ action: 'upload', test, attempt, token, problem, name: prepared.name, mime: prepared.blob.type || 'application/pdf', data });
     await fetch(CONFIG.leaderboardEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
   }
+  async function removePhoneFile(test, attempt, token, f) {
+    if (!window.confirm(`Remove ${f.name}? The organizers will not receive it.`)) return false;
+    try {
+      const r = await LB.jsonp({ action: 'delete', test, attempt, token, id: f.id });
+      if (r && r.ok) { toast(`Removed ${f.name}.`); return true; }
+      toast(r && r.error === 'closed' ? 'This test has been submitted, so its files can no longer change.' : serverProblem(r));
+    } catch (e) { toast(serverProblem(null, e)); }
+    return false;
+  }
   async function sendOlympiad(files) {
     const a = ctx.attempt, t = ctx.test;
     try {
@@ -1010,7 +1019,8 @@
         if (!r || !r.ok) { const c = await checkUploads(); status.textContent = c.ok ? serverProblem(r) : c.msg; return; }
         const m = {};
         (r.files || []).forEach((f) => { (m[f.problem] = m[f.problem] || []).push(f); });
-        t.problems.forEach((p) => lists[p.n].replaceChildren(...(m[p.n] || []).map((f) => el('li', {}, el('span', {}, `\u2713 ${f.name}`)))));
+        t.problems.forEach((p) => lists[p.n].replaceChildren(...(m[p.n] || []).map((f) => el('li', {}, el('span', {}, `\u2713 ${f.name}`),
+          !r.closed && f.id ? el('button', { type: 'button', onclick: async () => { if (await removePhoneFile(testId, attemptId, token, f)) refresh(); } }, 'remove') : null))));
         inputs.forEach((i) => { i.disabled = !!r.closed; });
         status.textContent = r.closed ? 'This test has been submitted, so uploads are closed.' : 'Each photo shows up on your computer within about 20 seconds. Keep the test open there.';
       } catch (e) { const c = await checkUploads(); status.textContent = c.ok ? serverProblem(null, e) : c.msg; }
@@ -1158,7 +1168,11 @@
         el('button', { type: 'button', onclick: async () => { ctx.files[n].splice(i, 1); await persistFiles(); refreshProblem(n); updateProgress(); } }, 'remove'))));
     }
     const rl = document.getElementById(`remote-${n}`);
-    if (rl) rl.replaceChildren(...(((ctx.remote || {})[n]) || []).map((f) => el('li', { class: 'from-phone' }, el('span', {}, `${f.name} (from your phone)`))));
+    if (rl) rl.replaceChildren(...(((ctx.remote || {})[n]) || []).map((f) => el('li', { class: 'from-phone' }, el('span', {}, `${f.name} (from your phone)`),
+      f.id ? el('button', { type: 'button', onclick: async () => {
+        const a = ctx.attempt;
+        if (await removePhoneFile(ctx.test.id, a.id, a.upToken, f)) pollRemote();
+      } }, 'remove') : null)));
     const cell = document.getElementById(`cell-${n}`);
     if (cell) {
       cell.classList.toggle('is-answered', isAnswered(n));
@@ -1521,38 +1535,18 @@
   async function buildZip(r, files) {
     if (!window.JSZip) throw new Error('The zip tool did not load. Check your connection and use the download button again.');
     const zip = new window.JSZip();
-    const secs = Math.round((r.submittedAt - r.startedAt) / 1000), n = r.rows.length;
-    const who = r.anonymous || !r.name ? 'Anonymous' : r.name, stamp = sheetTime(r.submittedAt);
-    const key = r.pass ? await passHash(r.pass) : '';
-    const sent = r.sent === true ? 'yes' : r.sent === false ? 'no, so please send this zip file to the organizers' : 'no';
     zip.file('README.txt', [
-      `${r.title} submission`, '',
-      `Name: ${who}`, `Test: ${r.title} (test id: ${r.testId})`, `Attempt: ${r.id}`,
-      `Started: ${dateText(r.startedAt)}`, `Submitted: ${dateText(r.submittedAt)} (${r.reason})`,
-      `Time used: ${clock(secs * 1000)} (${secs} seconds)`,
-      `Problems: ${n}, worth 7 points each (maximum ${7 * n})`,
-      `Leaderboard password fingerprint (key): ${key || 'none'}`,
-      `Sent to the organizers automatically: ${sent}`, '',
-      ...r.rows.map((row) => `Problem ${row.n}: ${row.files.length ? row.files.join(', ') : 'no upload'}`),
-      'Files marked (phone) were sent from a phone; they are in the organizers\u2019 Google Drive folder, not in this zip.', '',
-      '------------------------------------------------------------------', 'FOR THE ORGANIZERS', '',
-      'If this submission is not already in the Olympiad tab of the leaderboard sheet, copy the second line below,',
-      'click the first empty cell in column A of the Olympiad tab, and paste. Each value lands in its own column.', '',
-      ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder'].concat(r.rows.map((row) => 'P' + row.n)).join('\t'),
-      [stamp, r.testId, who, r.id, key, secs, n, '(link to where you saved these files)'].join('\t'), '',
-      `Then type a score from 0 to 7 under each of P1 to P${n}. The total appears on the leaderboard once every problem has a score.`, '',
-      'To enter only a final total instead, paste this line into the Scores tab and replace TOTAL with the score:', '',
-      ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key'].join('\t'),
-      [stamp, r.testId, who, 'TOTAL', 7 * n, secs, r.id, key].join('\t'), '',
-      '------------------------------------------------------------------',
-      `Recorded exits: ${r.violations.length}`, ...r.violations.map((v) => `  ${dateText(v.at)}  ${v.type}`)
+      `${r.title} submission`, `Name: ${r.anonymous || !r.name ? 'Anonymous' : r.name}`, `Started: ${dateText(r.startedAt)}`,
+      `Submitted: ${dateText(r.submittedAt)} (${r.reason})`, `Recorded exits: ${r.violations.length}`,
+      ...r.violations.map((v) => `  ${dateText(v.at)}  ${v.type}`), '',
+      ...r.rows.map((row) => `Problem ${row.n}: ${row.files.length ? row.files.join(', ') : 'no upload'}`)
     ].join('\n'));
     for (const [n, arr] of Object.entries(files || {})) {
       arr.forEach((f, i) => zip.file(`P${n}/P${n}-${String(i + 1).padStart(2, '0')}-${f.name.replace(/[^\w.\-]+/g, '_')}`, f.blob));
     }
     return zip.generateAsync({ type: 'blob' });
   }
-  const zipName = (r) => `${(r.name || 'student').replace(/\s+/g, '_')}_${r.testId}_submission.zip`;
+  const zipName = (r) => `${(r.name || 'student').replace(/\s+/g, '_')}_${r.testId}_receipt.zip`;
 
   async function deliverOlympiad(r) {
     const files = ctx.files;
@@ -1701,7 +1695,7 @@
     const who = r.anonymous || !r.name ? 'Anonymous' : r.name;
     const scoreBlock = olymp
       ? [el('p', { class: 'score-line' }, el('span', { class: 'score-num' }, String(r.uploaded)), el('span', { class: 'score-max' }, `of ${r.max} problems uploaded`)),
-        el('p', { class: 'score-detail' }, r.sent === true ? 'Your solutions were sent to the organizers for grading. The zip file that downloaded is your own copy.' : 'Your solutions were packaged into a zip file. Send it to the organizers for grading.'),
+        el('p', { class: 'score-detail' }, r.sent === true ? 'Your solutions were sent to the organizers for grading. The receipt that downloaded is your own record.' : 'Your solutions were packaged into a zip file. Send it to the organizers for grading.'),
         r.sent === false ? el('p', { class: 'note' }, 'The automatic copy could not be sent, so please send the zip file yourself.') : null]
       : [el('p', { class: 'score-line' }, el('span', { class: 'score-num' }, r.format === 'mc' ? fmtScore(r.score) : String(r.score)), el('span', { class: 'score-max' }, `/ ${r.max}`)),
         el('p', { class: 'score-detail' }, `${r.correct} correct, ${r.wrong} incorrect, ${r.blank} blank.`),
@@ -1733,10 +1727,10 @@
     }
     const table = resultsTable(r);
     const links = el('div', { class: 'linkrow res-links' },
-      el('button', { class: 'btn', type: 'button', onclick: () => download(`${r.testId}_score_report.html`, reportHTML(r), 'text/html') }, olymp ? 'Download your receipt' : 'Download your score report'),
       olymp ? el('button', { class: 'btn', type: 'button', onclick: async () => {
-        try { const files = await idb.get('files:' + r.id); download(zipName(r), await buildZip(r, files || {})); } catch (e) { toast(e.message || 'The uploads are no longer in this browser.'); }
-      } }, 'Download your submission (.zip)') : null,
+        try { const files = await idb.get('files:' + r.id); download(zipName(r), await buildZip(r, files || {})); } catch (e) { toast(e.message || 'The receipt could not be built in this browser.'); }
+      } }, 'Download your receipt')
+        : el('button', { class: 'btn', type: 'button', onclick: () => download(`${r.testId}_score_report.html`, reportHTML(r), 'text/html') }, 'Download your score report'),
       r.pdf ? el('a', { class: 'btn ghost', href: r.pdf.problems, target: '_blank', rel: 'noopener' }, 'Problems (PDF)') : null,
       r.pdf ? el('a', { class: 'btn ghost', href: r.pdf.solutions, target: '_blank', rel: 'noopener' }, 'Solutions (PDF)') : null);
     setPage(
