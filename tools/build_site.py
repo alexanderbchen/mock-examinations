@@ -71,14 +71,6 @@ TESTS = [
          format="guts", minutes=75, tex=S26 + "/guts.tex", sol=S26 + "/guts_solution.tex",
          pdf=[S26 + "/guts.pdf", S26 + "/guts_solution.pdf"],
          note="In 2026 the guts round was 75 minutes. In 2027 it is 45 minutes."),
-    dict(id="ssamo-2027-prelims", comp="ssamo", track="prelims", year=2027, version="", title="2027 SSAMO Individual Prelims",
-         format="short", minutes=60, builtin="sample", preview=True, real=15, note=PREVIEW_NOTE),
-    dict(id="ssamo-2027-finals", comp="ssamo", track="finals", year=2027, version="", title="2027 SSAMO Individual Finals",
-         format="olympiad", minutes=60, builtin="sample", preview=True, real=3, note=PREVIEW_NOTE),
-    dict(id="ssamo-2027-team", comp="ssamo", track="team", year=2027, version="", title="2027 SSAMO Team Round",
-         format="short", minutes=30, builtin="sample", preview=True, real=10, note=PREVIEW_NOTE),
-    dict(id="ssamo-2027-guts", comp="ssamo", track="guts", year=2027, version="", title="2027 SSAMO Guts Round",
-         format="guts", minutes=45, builtin="sample", preview=True, real=15, note=PREVIEW_NOTE),
 ]
 
 CATALOG = {"competitions": [
@@ -94,12 +86,7 @@ CATALOG = {"competitions": [
      "about": "Mock USA(J)MOs.",
      "tracks": [
          {"id": "mmo", "name": "SSAMMO", "about": "Olympiad level.", "tests": []},
-         {"id": "jmmo", "name": "SSAJMMO", "about": "Junior olympiad level.", "tests": []}],
-     "preview": {"id": "ssajmmo-preview", "label": "SSA(J)MMO format preview", "year": 2027, "format": "olympiad",
-                 "questions": 6, "preview": True, "leaderboard": False,
-                 "sections": [{"title": "Day 1", "minutes": 270, "from": 1, "to": 3},
-                              {"title": "Day 2", "minutes": 270, "from": 4, "to": 6}],
-                 "note": "Six classic warm-up proofs, so you can try the two-day upload format before a real olympiad."}},
+         {"id": "jmmo", "name": "SSAJMMO", "about": "Junior olympiad level.", "tests": []}]},
     {"id": "ssamo", "short": "SSAMO", "name": "Shady Side Academy Mathematics Olympiad",
      "about": "Individual prelims/finals, team round, guts round.",
      "link": {"href": "https://sites.google.com/view/ssamo-ssa-mathematics-olympiad/home", "label": "SSAMO website"},
@@ -187,28 +174,6 @@ Find the expected number of shots required to sink all six balls. Express the ex
      [r"$\sqrt3$", r"$2\sqrt2$", r"$2\sqrt3$", r"$\sqrt7$", r"$2\sqrt7$"]),
 ]
 
-SAMPLES = {
-    "ssamo-2027-prelims": [
-        (r"Compute $1 + 2 + 3 + \cdots + 20$.", "210"),
-        (r"A rectangle has perimeter $20$ and area $21$. What is the length of its diagonal?", r"\sqrt{58}"),
-        (r"Two fair six-sided dice are rolled. What is the probability that they show the same number? Express your answer as a common fraction.", r"\frac{1}{6}"),
-    ],
-    "ssamo-2027-team": [
-        (r"The number $2027$ is prime. How many positive divisors does $2027^2$ have?", "3"),
-        (r"What is the sum of the roots of $x^2 - 13x + 27 = 0$?", "13"),
-    ],
-    "ssamo-2027-guts": [
-        (r"Compute $2^{10}$.", "1024"),
-        (r"How many diagonals does a regular hexagon have?", "9"),
-        (r"What is the remainder when $3^{100}$ is divided by $8$?", "1"),
-        (r"Find the area of a triangle with side lengths $13$, $14$, and $15$.", "84"),
-        (r"How many ordered pairs of positive integers $(a, b)$ satisfy $\dfrac{1}{a} + \dfrac{1}{b} = \dfrac{1}{6}$?", "9"),
-    ],
-    "ssamo-2027-finals": [
-        (r"Prove that one more than the product of any four consecutive integers is a perfect square.", None),
-    ],
-}
-
 OLYMPIAD_PREVIEW = [
     r"Prove that there are infinitely many prime numbers.",
     r"Prove that $\sqrt{2}$ is irrational.",
@@ -216,6 +181,31 @@ OLYMPIAD_PREVIEW = [
     r"Prove that for all positive real numbers $a$ and $b$, \[\frac{a + b}{2} \ge \sqrt{ab},\] and determine exactly when equality holds.",
     r"Five points are placed inside a square of side length $2$. Prove that some two of them are at distance at most $\sqrt{2}$.",
     r"Prove that among any six people, there are three who all know one another or three who are all strangers to one another. (Knowing someone is mutual.)",
+]
+
+# --------------------------------------------------------------------------- format previews
+# Each preview has the same number of problems, sections, and rounds as the real test.
+SSAMC_PREVIEW = [('What is the value of $2 + 0 + 2 + 7$?', ['$9$', '$10$', '$11$', '$12$', '$13$'], 'C'), ('What is $20 \\times 27$?', ['$530$', '$540$', '$550$', '$560$', '$570$'], 'B'), ('What is the remainder when $2027$ is divided by $9$?', ['$2$', '$3$', '$4$', '$5$', '$6$'], 'A'), ('How many positive divisors does $2026$ have?', ['$0$', '$1$', '$2$', '$3$', '$4$'], 'E'), ('What is the sum of the interior angles of a hexagon, in degrees?', ['$690$', '$700$', '$710$', '$720$', '$730$'], 'D'), ('What is the average of the integers from $1$ to $99$, inclusive?', ['$30$', '$40$', '$50$', '$60$', '$70$'], 'C'), ('A right triangle has legs of length $20$ and $21$. What is the length of its hypotenuse?', ['$28$', '$29$', '$30$', '$31$', '$32$'], 'B'), ('In how many ways can a group of $2$ people be chosen from $7$ people?', ['$21$', '$22$', '$23$', '$24$', '$25$'], 'A'), ('What is the smallest prime number greater than $100$?', ['$61$', '$71$', '$81$', '$91$', '$101$'], 'E'), ('What is $2^{10} - 2^{9}$?', ['$482$', '$492$', '$502$', '$512$', '$522$'], 'D'), ('How many positive integers at most $100$ are divisible by $3$ or by $5$?', ['$27$', '$37$', '$47$', '$57$', '$67$'], 'C'), ('If $x + \\frac{1}{x} = 3$, what is $x^2 + \\frac{1}{x^2}$?', ['$6$', '$7$', '$8$', '$9$', '$10$'], 'B'), ('How many distinct arrangements of the letters of the word LEVEL are there?', ['$30$', '$40$', '$50$', '$60$', '$70$'], 'A'), ('What is the sum of the solutions of $x^2 - 7x + 12 = 0$?', ['$3$', '$4$', '$5$', '$6$', '$7$'], 'E'), ('What is $7^4$?', ['$2101$', '$2201$', '$2301$', '$2401$', '$2501$'], 'D'), ('A square has area $2025$. What is its perimeter?', ['$160$', '$170$', '$180$', '$190$', '$200$'], 'C'), ('How many diagonals does a convex decagon have?', ['$25$', '$35$', '$45$', '$55$', '$65$'], 'B'), ('What is $1 + 3 + 5 + \\cdots + 99$?', ['$2500$', '$2600$', '$2700$', '$2800$', '$2900$'], 'A'), ('What is the greatest common divisor of $2024$ and $2026$?', ['$2$', '$3$', '$4$', '$5$', '$6$'], 'A'), ('How many zeros are at the end of $25!$?', ['$3$', '$4$', '$5$', '$6$', '$7$'], 'D'), ('A cube has surface area $150$. What is its volume?', ['$105$', '$115$', '$125$', '$135$', '$145$'], 'C'), ('How many integers $n$ with $1 \\le n \\le 2027$ have the property that $n^2$ ends in the digit $6$?', ['$396$', '$406$', '$416$', '$426$', '$436$'], 'B'), ('Two fair coins are flipped. What is the probability that both land heads?', ['$\\frac{1}{8}$', '$\\frac{1}{4}$', '$\\frac{1}{3}$', '$\\frac{1}{2}$', '$\\frac{3}{4}$'], 'B'), ('What is $2027^2 - 2026^2$?', ['$3653$', '$3753$', '$3853$', '$3953$', '$4053$'], 'E'), ('What is the units digit of $3^{2027}$?', ['$4$', '$5$', '$6$', '$7$', '$8$'], 'D')]
+SSAIMME_PREVIEW = [('Compute $1 + 2 + 3 + \\cdots + 40$.', 820), ('How many positive divisors does $2^4 \\cdot 3^3$ have?', 20), ('Find the sum of the digits of $2027^2$.', 31), ('How many three-digit positive integers read the same forwards and backwards?', 90), ('Find the area of a triangle with side lengths $13$, $14$, and $15$.', 84), ('How many $3$-element subsets does the set $\\{1, 2, \\dots, 10\\}$ have?', 120), ('Find the remainder when $3^{2027}$ is divided by $100$.', 87), ('Real numbers $x$ and $y$ satisfy $x + y = 10$ and $xy = 21$. Find $x^2 + y^2$.', 58), ('How many positive integers less than $1000$ are perfect squares or perfect cubes?', 37), ('How many diagonals does a convex polygon with $30$ sides have?', 405), ('How many zeros are at the end of $1000!$?', 249), ('Find the smallest positive integer $n$ such that $n!$ is divisible by $1000$.', 15), ('How many points $(x, y)$ with integer coordinates lie on the circle $x^2 + y^2 = 25$?', 12), ('Find the sum of all positive divisors of $100$.', 217), ('How many ordered pairs $(a, b)$ of positive integers satisfy $a + b = 100$ and $\\gcd(a, b) = 1$?', 40)]
+PRELIMS_PREVIEW = [('Compute $1 + 2 + 3 + \\cdots + 20$.', '210'), ('A rectangle has perimeter $20$ and area $21$. What is the length of its diagonal?', '\\sqrt{58}'), ('Two fair six-sided dice are rolled. What is the probability that they show the same number? Express your answer as a common fraction.', '\\frac{1}{6}'), ('What is the sum of the interior angles of an octagon, in degrees?', '1080'), ('Solve $3x - 7 = 20$ for $x$.', '9'), ('How many positive divisors does $360$ have?', '24'), ('A right triangle has legs $5$ and $12$. What is the length of its hypotenuse?', '13'), ('What is the area of a circle of radius $3$?', '9\\pi'), ('What is the remainder when $2^{20}$ is divided by $7$?', '4'), ('In how many ways can a committee of $3$ be chosen from $8$ people?', '56'), ('If $f(x) = 2x + 3$, what is $f(f(1))$?', '13'), ('What is the least common multiple of $12$ and $18$?', '36'), ('A fair coin is flipped $3$ times. What is the probability of getting at least one head? Express your answer as a common fraction.', '\\frac{7}{8}'), ('What is the distance between the points $(1, 2)$ and $(4, 6)$?', '5'), ('The roots of $x^2 - 5x + 3 = 0$ are $r$ and $s$. Compute $r^2 + s^2$.', '19')]
+TEAM_PREVIEW = [('The number $2027$ is prime. How many positive divisors does $2027^2$ have?', '3'), ('What is the sum of the roots of $x^2 - 13x + 27 = 0$?', '13'), ('How many zeros are at the end of $100!$?', '24'), ('How many positive integers $n \\le 100$ leave a remainder of $2$ when divided by $7$?', '15'), ('What is the area of an equilateral triangle with side length $2$?', '\\sqrt{3}'), ('How many subsets of $\\{1, 2, 3, 4, 5, 6\\}$ have an even number of elements?', '32'), ('Compute $\\frac{1}{1 \\cdot 2} + \\frac{1}{2 \\cdot 3} + \\cdots + \\frac{1}{9 \\cdot 10}$. Express your answer as a common fraction.', '\\frac{9}{10}'), ('Compute $\\log_2 64 + \\log_3 81$.', '10'), ('How many diagonals does a convex $12$-gon have?', '54'), ('What is the greatest common divisor of $2^{12} - 1$ and $2^{18} - 1$?', '63')]
+GUTS_PREVIEW = [('Compute $2^{10}$.', '1024'), ('How many diagonals does a regular hexagon have?', '9'), ('What is the remainder when $3^{100}$ is divided by $8$?', '1'), ('Find the area of a triangle with side lengths $13$, $14$, and $15$.', '84'), ('How many ordered pairs of positive integers $(a, b)$ satisfy $\\dfrac{1}{a} + \\dfrac{1}{b} = \\dfrac{1}{6}$?', '9'), ('What is the sum of the digits of $999 \\times 999$?', '27'), ('How many prime numbers are less than $50$?', '15'), ('What is the smallest positive integer with exactly $6$ positive divisors?', '12'), ('What is the largest integer $k$ such that $2^k$ divides $20!$?', '18'), ('In how many ways can a $2 \\times 8$ rectangle be tiled by $1 \\times 2$ dominoes?', '34'), ('Compute $1 \\cdot 1! + 2 \\cdot 2! + 3 \\cdot 3! + 4 \\cdot 4! + 5 \\cdot 5!$.', '719'), ('How many integers from $1$ to $1000$ are divisible by none of $2$, $3$, and $5$?', '266'), ('What is the remainder when $10^{100}$ is divided by $7$?', '4'), ('How many perfect squares divide $1000$?', '4'), ('What is the area of the region of points $(x, y)$ with $|x| + |y| \\le 3$?', '18')]
+FINALS_PREVIEW = ['Prove that one more than the product of any four consecutive integers is a perfect square.', 'Prove that the sum of the squares of five consecutive integers is never a perfect square.', 'Prove that among any five integers, there are three whose sum is divisible by $3$.']
+PREVIEWS = [
+    dict(id="ssamc-preview", comp="ssamc", track=None, label="SSAMC format preview", format="mc", minutes=75, items=SSAMC_PREVIEW,
+         note="25 warm-up problems in the real format: 75 minutes, five choices each, 6 points per correct answer and 1.5 per blank"),
+    dict(id="ssaimme-preview", comp="ssaimme", track="aime", label="SSAIMME format preview", format="aime", items=SSAIMME_PREVIEW,
+         note="15 warm-up problems in the real format: two 90-minute sections, integer answers from 000 to 999"),
+    dict(id="ssajmmo-preview", comp="ssajmmo", track=None, label="SSA(J)MMO format preview", format="olympiad", sections=OLY_DAYS,
+         items=OLYMPIAD_PREVIEW, note="Six classic warm-up proofs over two days, with the same photo upload as the real olympiad"),
+    dict(id="ssamo-prelims-preview", comp="ssamo", track="prelims", label="Individual Prelims format preview", format="short", minutes=60,
+         items=PRELIMS_PREVIEW, note="15 warm-up short-answer problems in 60 minutes, like the real prelims"),
+    dict(id="ssamo-finals-preview", comp="ssamo", track="finals", label="Individual Finals format preview", format="olympiad", minutes=60,
+         items=FINALS_PREVIEW, note="3 warm-up proofs in 60 minutes, with the same photo upload as the real finals"),
+    dict(id="ssamo-team-preview", comp="ssamo", track="team", label="Team Round format preview", format="short", minutes=30,
+         items=TEAM_PREVIEW, note="10 warm-up short-answer problems in 30 minutes, like the real team round"),
+    dict(id="ssamo-guts-preview", comp="ssamo", track="guts", label="Guts Round format preview", format="guts", minutes=45,
+         items=GUTS_PREVIEW, note="15 warm-up problems in five rounds of three, 45 minutes, like the real guts round"),
 ]
 
 # --------------------------------------------------------------------------- LaTeX helpers
@@ -834,9 +824,9 @@ def main():
                       for i in range(5)]
         scoring = {"mc": MC, "aime": {"correct": 1, "max": N}, "short": {"correct": 1, "max": N},
                    "guts": {"max": sum(r["points"] * (r["to"] - r["from"] + 1) for r in rounds) if rounds else 0},
-                   "olympiad": {"max": 0}}[fmt]
+                   "olympiad": {"max": 7 * N}}[fmt]
         preview = bool(t.get("preview"))
-        board = fmt != "olympiad" and not preview
+        board = not preview
         comp = comps[t["comp"]]
         raw_key = ",".join(key) if fmt in ("mc", "aime") else json.dumps(key, separators=(",", ":"))
         pdf = {"problems": t["pdf"][0], "solutions": t["pdf"][1]} if t.get("pdf") else None
@@ -865,13 +855,49 @@ def main():
             for p in problems:
                 log.append("      P%d: %s" % (p["n"], re.sub(r"<[^>]+>", "", p["html"])[:90]))
 
-    pv = comps["ssajmmo"]["preview"]
-    conv = Conv("ssajmmo-preview")
-    write_js(os.path.join(ROOT, "data", "tests", "ssajmmo-preview.js"), "SSA.register(", {
-        "id": pv["id"], "title": pv["label"], "comp": "SSA(J)MMO", "compName": comps["ssajmmo"]["name"],
-        "format": "olympiad", "sections": pv["sections"], "scoring": {"max": 0}, "pdf": None,
-        "problems": [{"n": n, "html": conv.statement(s, n)} for n, s in enumerate(OLYMPIAD_PREVIEW, 1)],
-        "key": "", "preview": True, "leaderboard": False})
+    for pv in PREVIEWS:
+        fmt, conv = pv["format"], Conv(pv["id"])
+        if fmt == "mc":
+            problems = [{"n": n, "html": conv.statement(s, n), "choices": [conv.fragment(c) for c in ch]}
+                        for n, (s, ch, _) in enumerate(pv["items"], 1)]
+            key = [k for _, _, k in pv["items"]]
+        elif fmt == "olympiad":
+            problems = [{"n": n, "html": conv.statement(s, n)} for n, s in enumerate(pv["items"], 1)]
+            key = []
+        else:
+            problems = [{"n": n, "html": conv.statement(s, n)} for n, (s, _) in enumerate(pv["items"], 1)]
+            key = [str(a) for _, a in pv["items"]] if fmt == "aime" else [short_key(a) for _, a in pv["items"]]
+        N = len(problems)
+        if pv.get("sections"):
+            sections = pv["sections"]
+        elif fmt == "aime":
+            sections = [{"title": "Section I", "minutes": 90, "from": 1, "to": 8},
+                        {"title": "Section II", "minutes": 90, "from": 9, "to": 15}]
+        else:
+            sections = [{"title": pv["label"], "minutes": pv["minutes"], "from": 1, "to": N}]
+        rounds = None
+        if fmt == "guts":
+            per = N // 5
+            rounds = [{"title": "Round %d" % (i + 1), "points": GUTS_POINTS[i], "from": i * per + 1, "to": (i + 1) * per}
+                      for i in range(5)]
+        scoring = {"mc": MC, "aime": {"correct": 1, "max": N}, "short": {"correct": 1, "max": N},
+                   "guts": {"max": sum(r["points"] * (r["to"] - r["from"] + 1) for r in rounds) if rounds else 0},
+                   "olympiad": {"max": 7 * N}}[fmt]
+        comp = comps[pv["comp"]]
+        raw_key = ",".join(key) if fmt in ("mc", "aime") else json.dumps(key, separators=(",", ":"))
+        data = {"id": pv["id"], "title": pv["label"], "comp": comp["short"], "compName": comp["name"], "format": fmt,
+                "sections": sections, "scoring": scoring, "pdf": None, "problems": problems,
+                "key": obfuscate(raw_key) if key else "", "preview": True, "leaderboard": False}
+        entry = {"id": pv["id"], "label": pv["label"], "year": 2027, "version": "", "format": fmt, "questions": N,
+                 "sections": sections, "scoring": scoring, "preview": True, "leaderboard": False, "note": pv["note"]}
+        if rounds:
+            data["rounds"] = entry["rounds"] = rounds
+        write_js(os.path.join(ROOT, "data", "tests", pv["id"] + ".js"), "SSA.register(", data)
+        if pv["track"]:
+            next(tr for tr in comp["tracks"] if tr["id"] == pv["track"])["preview"] = entry
+        else:
+            comp["preview"] = entry
+        log.append("%-22s %2d problems (format preview)  %s" % (pv["id"], N, fmt))
 
     for c in CATALOG["competitions"]:
         for tr in c["tracks"]:
