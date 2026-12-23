@@ -54,6 +54,7 @@
   const dateText = (t) => new Date(t).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
   const fmtScore = (x) => (Number.isInteger(x) ? String(x) : Number(x).toFixed(1));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const randToken = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, '0')).join('');
   function setTitle(t) { document.title = t ? `${t} | SSA Mock Exams` : 'SSA Mock Exams'; }
   let toastTimer = null;
   function toast(msg) {
@@ -91,7 +92,10 @@
   function keyOf(t) { const s = unscramble(t.key); return isTyped(t.format) ? JSON.parse(s) : s.split(','); }
   function findTest(id) {
     for (const c of CAT.competitions) {
-      for (const tr of c.tracks) for (const t of tr.tests) if (t.id === id) return { comp: c, track: tr, test: t };
+      for (const tr of c.tracks) {
+        for (const t of tr.tests) if (t.id === id) return { comp: c, track: tr, test: t };
+        if (tr.preview && tr.preview.id === id) return { comp: c, track: tr, test: tr.preview };
+      }
       if (c.preview && c.preview.id === id) return { comp: c, track: null, test: c.preview };
     }
     return null;
@@ -301,7 +305,7 @@
       if (this.shared()) {
         try {
           const r = await this.jsonp({ action: 'board', test });
-          if (r && r.ok && Array.isArray(r.rows)) return { shared: true, rows: r.rows.slice().sort(byRank) };
+          if (r && r.ok && Array.isArray(r.rows)) return { shared: true, rows: r.rows.slice().sort(byRank), pending: Number(r.pending) || 0 };
         } catch (e) { /* fall back to this device */ }
       }
       return { shared: false, failed: this.shared(), rows: this.best(this.local(test)) };
@@ -378,6 +382,7 @@
   function route() {
     closeModal();
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    if (parts[0] === 'u') return renderPhone(parts[1], parts[2], parts[3]);
     const active = store.get('active');
     if (active && store.get('attempt/' + active.attemptId)) {
       if (parts[0] !== 'exam' || parts[1] !== active.testId) { location.replace('#/exam/' + encodeURIComponent(active.testId)); return; }
@@ -442,7 +447,7 @@
   }
   function countTests(c) {
     let real = 0, previews = c.preview ? 1 : 0;
-    for (const tr of c.tracks) for (const t of tr.tests) { if (t.preview) previews++; else real++; }
+    for (const tr of c.tracks) { if (tr.preview) previews++; for (const t of tr.tests) { if (t.preview) previews++; else real++; } }
     return { real, previews };
   }
   const FORMAT_WORD = { mc: 'multiple choice', aime: 'integer answers', short: 'short answer', guts: 'short answer, five rounds', olympiad: 'proofs, uploaded' };
@@ -541,7 +546,7 @@
 
   function trackEntry(c, tr) {
     const real = tr.tests.filter((t) => !t.preview).length;
-    const tag = real ? plural(real, 'test') : (tr.tests.length ? 'preview' : 'no tests yet');
+    const tag = real ? plural(real, 'test') : (tr.tests.length || tr.preview || c.preview ? 'preview' : 'no tests yet');
     return el('li', {}, el('a', { class: 'entry', href: `#/c/${c.id}/${tr.id}` },
       el('span', { class: 'entry-head' }, el('span', { class: 'entry-title' }, tr.name), el('span', { class: 'tag' }, tag)),
       el('span', { class: 'entry-desc' }, tr.about)));
@@ -552,6 +557,7 @@
     setTitle(c.short);
     const content = [];
     let list = null, group;
+    if (c.preview) content.push(previewBlock(c.preview));
     for (const tr of c.tracks) {
       if (!list || (tr.group || '') !== group) {
         group = tr.group || '';
@@ -561,17 +567,20 @@
       }
       list.append(trackEntry(c, tr));
     }
-    if (c.preview) {
-      content.push(el('h3', { class: 'sub-h' }, 'Format preview'),
-        el('ul', { class: 'entries' }, el('li', {}, el('a', { class: 'entry', href: `#/t/${c.preview.id}` },
-          el('span', { class: 'entry-head' }, el('span', { class: 'entry-title' }, c.preview.label), el('span', { class: 'tag' }, 'preview')),
-          el('span', { class: 'entry-desc' }, `${testMeta(c.preview)}. ${c.preview.note}`)))));
-    }
     setPage(
       pageHead({ trail: [{ label: 'Home', href: '#/' }, { label: c.short }], eyebrow: c.short, title: c.name, subtitle: c.about,
         meta: c.link ? el('a', { href: c.link.href, target: '_blank', rel: 'noopener' }, c.link.label) : null }),
       band(c.tracks.some((t) => t.group) ? 'Rounds' : 'Levels', content));
     app.focus({ preventScroll: true });
+  }
+
+  function previewBlock(pv) {
+    return [el('h3', { class: 'sub-h' }, 'Format preview'),
+      el('ul', { class: 'entries' }, el('li', { class: 'entry-row' },
+        el('a', { class: 'entry', href: `#/t/${pv.id}` },
+          el('span', { class: 'entry-head' }, el('span', { class: 'entry-title' }, pv.label), el('span', { class: 'tag' }, 'preview')),
+          el('span', { class: 'entry-desc' }, testMeta(pv) + (pv.note ? '. ' + pv.note : ''))),
+        el('span', { class: 'linkrow' }, el('a', { class: 'chip', href: `#/t/${pv.id}` }, 'Try it'))))];
   }
 
   function testRow(t) {
@@ -591,9 +600,11 @@
     const years = Object.keys(byYear).sort((a, b) => b - a);
     const trail = [{ label: 'Home', href: '#/' }, single ? { label: c.short } : { label: c.short, href: `#/c/${c.id}` }];
     if (!single) trail.push({ label: tr.name });
-    const content = years.length
+    const pv = tr.preview || c.preview;
+    const tests = years.length
       ? years.map((y) => [el('h3', { class: 'year-h' }, y), el('ul', { class: 'entries' }, byYear[y].map(testRow))])
-      : el('p', { class: 'note' }, `No ${tr.name} has been released yet.`, c.preview ? [' ', el('a', { href: `#/t/${c.preview.id}` }, 'Try the format preview'), '.'] : null);
+      : el('p', { class: 'note' }, `No ${tr.name} has been released yet.`);
+    const content = pv ? [previewBlock(pv), tests] : tests;
     setPage(
       pageHead({ trail, eyebrow: c.short, title: tr.name, subtitle: single ? c.name : tr.about, meta: single ? tr.about : null }),
       band('Tests', content));
@@ -703,7 +714,11 @@
 
   function boardTable(res, t, me, onChange) {
     const free = !res.shared && !!onChange;
-    if (!res.rows.length) return el('p', { class: 'note' }, res.shared ? 'No scores yet. Take the test with your name to be the first.' : 'No scores saved on this device yet.');
+    const graded = t.format === 'olympiad';
+    const wait = graded && res.pending ? ` ${plural(res.pending, 'submission')} ${res.pending === 1 ? 'is' : 'are'} waiting to be graded.` : '';
+    if (!res.rows.length) return el('p', { class: 'note' }, graded
+      ? (res.shared ? 'No graded submissions yet.' + wait : 'Olympiad scores appear here once the shared leaderboard is connected and the organizers grade the submissions.')
+      : res.shared ? 'No scores yet. Take the test with your name to be the first.' : 'No scores saved on this device yet.');
     const rows = res.rows.slice(0, 100).map((r, i) => el('tr', { class: me && r.attempt === me ? 'me' : null },
       el('td', { class: 'mono' }, String(i + 1)),
       el('td', {}, alexify(r.name)),
@@ -715,7 +730,7 @@
       el('div', { class: 'tablewrap' }, el('table', { class: 'booktabs' },
         el('thead', {}, el('tr', {}, ['Rank', 'Name', 'Score', 'Time', 'Date'].concat(free ? [''] : []).map((h) => el('th', {}, h)))),
         el('tbody', {}, rows))),
-      el('p', { class: 'fine' }, res.shared ? 'Best score per person. Ties go to the faster time.'
+      el('p', { class: 'fine' }, res.shared ? (graded ? 'Graded by the organizers, 0 to 7 points per problem. Best score per person; ties go to the faster time.' + wait : 'Best score per person. Ties go to the faster time.')
         : res.failed ? 'The shared leaderboard could not be reached, so this shows scores saved on this device.'
           : free ? 'The leaderboard isn\u2019t connected, so this shows scores saved in this browser, and any of them can be removed.' : 'This shows scores saved in this browser.')];
   }
@@ -747,7 +762,8 @@
       const now = Date.now();
       const a = {
         id: uid(), testId: id, name, anonymous, pass: pass || '', startedAt: now, section: 0, round: 0, status: 'active',
-        endsAt: now + t.sections[0].minutes * 60000, sectionStarts: [now], answers: {}, flags: {}, violations: []
+        endsAt: now + t.sections[0].minutes * 60000, sectionStarts: [now], answers: {}, flags: {}, violations: [],
+        upToken: t.format === 'olympiad' ? randToken() : ''
       };
       store.set('attempt/' + a.id, a);
       store.set('active', { testId: id, attemptId: a.id });
@@ -779,6 +795,8 @@
     if (a.round == null) a.round = 0;
     if (t.format === 'olympiad') {
       try { ctx.files = (await idb.get('files:' + a.id)) || {}; } catch (e) { ctx.files = {}; }
+      ctx.remote = {};
+      if (!a.upToken) { a.upToken = randToken(); store.set('attempt/' + a.id, a); }
     }
     lockOn();
     const resumed = bootResume;
@@ -787,13 +805,14 @@
     else renderExam();
     if (resumed) violation('Reloaded or reopened the test page', true);
     else setTimeout(() => {
-      if (ctx && ctx.attempt.status === 'active' && lockEl.hidden && fs.supported() && !fs.active()) showLock('Full screen is off.', false);
+      if (ctx && ctx.test.format !== 'olympiad' && ctx.attempt.status === 'active' && lockEl.hidden && fs.supported() && !fs.active()) showLock('Full screen is off.', false);
     }, 1500);
   }
 
   function saveAttempt() { if (ctx) store.set('attempt/' + ctx.attempt.id, ctx.attempt); }
   function leaveExamMode() {
     stopTicker();
+    stopRemotePoll();
     lockOff();
     shield(false);
     remindEl.classList.remove('show');
@@ -822,7 +841,7 @@
     return n < ctx.test.rounds[ctx.attempt.round || 0].from;
   }
   function isAnswered(n) {
-    if (ctx.test.format === 'olympiad') return !!(ctx.files[n] && ctx.files[n].length);
+    if (ctx.test.format === 'olympiad') return !!((ctx.files[n] && ctx.files[n].length) || (ctx.remote && ctx.remote[n] && ctx.remote[n].length));
     const v = ctx.attempt.answers[n];
     return v != null && v !== '';
   }
@@ -858,6 +877,7 @@
     const sheet = el('aside', { class: 'card sheet', 'aria-label': 'Answer sheet' },
       el('h3', {}, 'Answer sheet'), grid,
       el('div', { class: 'sheet-legend' }, el('span', {}, el('i', { class: 'a' }), 'answered'), el('span', {}, el('i', { class: 'f' }), 'flagged')),
+      t.format === 'olympiad' && LB.shared() ? phonePanel() : null,
       el('button', { class: 'btn', type: 'button', onclick: () => askFinish() }, label));
     setPage(el('div', { class: 'exam' }, bar, fuse, el('div', { class: 'exam-body' }, list, sheet)));
     ctx.ui = { timer, bar, fuse: fuse.firstChild, progress };
@@ -871,7 +891,118 @@
       }
     });
     startTicker();
+    if (t.format === 'olympiad' && LB.shared()) startRemotePoll();
     if (focusRound == null) window.scrollTo(0, 0);
+  }
+
+  // ------------------------------------------------------------------ phone uploads (olympiad tests)
+  function phoneLink() {
+    const a = ctx.attempt;
+    return `${location.origin}${location.pathname}#/u/${encodeURIComponent(ctx.test.id)}/${encodeURIComponent(a.id)}/${a.upToken}`;
+  }
+  function phonePanel() {
+    const url = phoneLink();
+    const code = el('div', { class: 'phone-qr' });
+    try { const qr = window.qrcode(0, 'M'); qr.addData(url); qr.make(); code.innerHTML = qr.createSvgTag(4, 2); } catch (e) { code.remove(); }
+    return el('div', { class: 'phone' },
+      el('h3', {}, 'Upload from your phone'),
+      el('p', { class: 'fine' }, 'Scan this code with your phone camera, then photograph each solution. The photos are sent straight to this test and show up here within about 20 seconds, so you never have to leave this page.'),
+      code,
+      el('button', { class: 'chip', type: 'button', onclick: () => { try { navigator.clipboard.writeText(url); toast('Link copied.'); } catch (e) { toast(url); } } }, 'Copy the phone link'));
+  }
+  async function pollRemote() {
+    if (!ctx || ctx.test.format !== 'olympiad' || !LB.shared()) return;
+    const a = ctx.attempt, t = ctx.test;
+    try {
+      const r = await LB.jsonp({ action: 'files', test: t.id, attempt: a.id, token: a.upToken });
+      if (!ctx || ctx.attempt.id !== a.id || !r || !r.ok) return;
+      const m = {};
+      (r.files || []).forEach((f) => { (m[f.problem] = m[f.problem] || []).push(f); });
+      ctx.remote = m;
+      if (ctx.ui) { visibleProblems().forEach((p) => refreshProblem(p.n)); updateProgress(); }
+    } catch (e) { /* try again on the next poll */ }
+  }
+  function startRemotePoll() { stopRemotePoll(); pollRemote(); ctx.remoteTimer = setInterval(pollRemote, 15000); }
+  function stopRemotePoll() { if (ctx && ctx.remoteTimer) { clearInterval(ctx.remoteTimer); ctx.remoteTimer = null; } }
+  function shrinkImage(blob, name) {
+    if (!/^image\/(jpeg|png|webp|heic|heif)$/i.test(blob.type || '')) return Promise.resolve({ blob, name });
+    return new Promise((resolve) => {
+      const img = new Image(), src = URL.createObjectURL(blob);
+      img.onload = () => {
+        const k = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(src);
+        c.toBlob((out) => resolve(out ? { blob: out, name: name.replace(/\.[^.]+$/, '') + '.jpg' } : { blob, name }), 'image/jpeg', 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(src); resolve({ blob, name }); };
+      img.src = src;
+    });
+  }
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result).split(',')[1] || '');
+      fr.onerror = () => reject(new Error('read failed'));
+      fr.readAsDataURL(blob);
+    });
+  }
+  async function postUpload(test, attempt, token, problem, blob, name) {
+    const prepared = await shrinkImage(blob, name);
+    const data = await blobToBase64(prepared.blob);
+    const body = JSON.stringify({ action: 'upload', test, attempt, token, problem, name: prepared.name, mime: prepared.blob.type || 'application/pdf', data });
+    await fetch(CONFIG.leaderboardEndpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+  }
+  async function sendOlympiad(files) {
+    const a = ctx.attempt, t = ctx.test;
+    try {
+      for (const [n, arr] of Object.entries(files || {})) for (const f of arr) await postUpload(t.id, a.id, a.upToken, Number(n), f.blob, f.name);
+      const key = a.pass ? await passHash(a.pass) : '';
+      const res = await LB.jsonp({ action: 'olysubmit', test: t.id, name: a.name, attempt: a.id, token: a.upToken, key,
+        seconds: Math.round((a.submittedAt - a.startedAt) / 1000), problems: t.problems.length });
+      return !!(res && res.ok);
+    } catch (e) { return false; }
+  }
+  async function renderPhone(testId, attemptId, token) {
+    setTitle('Upload your solutions');
+    if (!LB.shared() || !testId || !attemptId || !token) return renderMissing('This upload link is not valid.');
+    let t;
+    try { t = await loadTest(testId); } catch (e) { return renderMissing(e.message); }
+    const status = el('p', { class: 'note' }, 'Checking what has been uploaded…');
+    const lists = {};
+    async function refresh() {
+      try {
+        const r = await LB.jsonp({ action: 'files', test: testId, attempt: attemptId, token });
+        if (!r || !r.ok) { status.textContent = 'Uploads could not be checked right now. Try again in a moment.'; return; }
+        const m = {};
+        (r.files || []).forEach((f) => { (m[f.problem] = m[f.problem] || []).push(f); });
+        t.problems.forEach((p) => lists[p.n].replaceChildren(...(m[p.n] || []).map((f) => el('li', {}, el('span', {}, `\u2713 ${f.name}`)))));
+        status.textContent = r.closed ? 'This test has been submitted, so uploads are closed.' : 'Each photo shows up on your computer within about 20 seconds. Keep the test open there.';
+      } catch (e) { status.textContent = 'Uploads could not be checked right now. Try again in a moment.'; }
+    }
+    const rows = t.problems.map((p) => {
+      const input = el('input', { id: `ph-${p.n}`, class: 'file-input', type: 'file', multiple: true, accept: 'image/*,application/pdf' });
+      const msg = el('p', { class: 'fine' });
+      lists[p.n] = el('ul', { class: 'file-list' });
+      input.addEventListener('change', async () => {
+        const chosen = Array.from(input.files || []);
+        input.value = '';
+        for (const f of chosen) {
+          if (f.size > CONFIG.maxUploadMB * 1048576) { msg.textContent = `${f.name} is larger than ${CONFIG.maxUploadMB} MB.`; continue; }
+          msg.textContent = `Sending ${f.name}…`;
+          try { await postUpload(testId, attemptId, token, p.n, f, f.name || 'photo.jpg'); msg.textContent = 'Sent. Checking…'; }
+          catch (e) { msg.textContent = `${f.name} could not be sent. Check your connection and try again.`; }
+        }
+        setTimeout(refresh, 1500);
+      });
+      return el('li', { class: 'card phone-row' }, el('h3', {}, `Problem ${p.n}`), input,
+        el('label', { class: 'btn', for: `ph-${p.n}` }, 'Take or choose photos'), msg, lists[p.n]);
+    });
+    setPage(
+      pageHead({ eyebrow: t.comp, title: `Upload solutions: ${t.title}`, subtitle: 'Photograph each solution and send it under its problem. Your computer shows each upload under the matching problem.' }),
+      band('Problems', [status, el('ul', { class: 'entries phone-list' }, rows), el('button', { class: 'btn ghost', type: 'button', onclick: refresh }, 'Refresh')]));
+    refresh();
   }
 
   function problemCard(p) {
@@ -956,7 +1087,7 @@
     zone.addEventListener('dragleave', () => zone.classList.remove('over'));
     zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('over'); addFiles(p.n, e.dataTransfer.files); });
     input.addEventListener('change', () => { addFiles(p.n, input.files); input.value = ''; });
-    return el('div', {}, input, zone, el('ul', { class: 'file-list', id: `files-${p.n}` }));
+    return el('div', {}, input, zone, el('ul', { class: 'file-list', id: `files-${p.n}` }), el('ul', { class: 'file-list remote', id: `remote-${p.n}` }));
   }
   async function addFiles(n, fileList) {
     const arr = ctx.files[n] || (ctx.files[n] = []);
@@ -986,6 +1117,8 @@
         el('span', {}, `${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)`),
         el('button', { type: 'button', onclick: async () => { ctx.files[n].splice(i, 1); await persistFiles(); refreshProblem(n); updateProgress(); } }, 'remove'))));
     }
+    const rl = document.getElementById(`remote-${n}`);
+    if (rl) rl.replaceChildren(...(((ctx.remote || {})[n]) || []).map((f) => el('li', { class: 'from-phone' }, el('span', {}, `${f.name} (from your phone)`))));
     const cell = document.getElementById(`cell-${n}`);
     if (cell) {
       cell.classList.toggle('is-answered', isAnswered(n));
@@ -1195,15 +1328,17 @@
   }
   function onFocus() {
     if (!shotGuard) shield(false);
+    if (ctx && ctx.test.format === 'olympiad') pollRemote();
     if (lock.picking) setTimeout(() => {
       lock.picking = false;
-      if (fs.supported() && !fs.active() && ctx && ctx.attempt.status === 'active') showLock('The file picker closed full screen.', false);
+      if (fs.supported() && !fs.active() && ctx && ctx.test.format !== 'olympiad' && ctx.attempt.status === 'active') showLock('The file picker closed full screen.', false);
     }, 600);
   }
   function onFullscreen() { if (!fs.active() && fs.supported()) violation('Left full screen'); }
 
   function violation(type, force) {
     if (!ctx || ctx.finishing) return;
+    if (ctx.test.format === 'olympiad') return; // proof tests: leaving to photograph work is expected
     if (ctx.attempt.status !== 'active' && !force) return;
     if (lock.picking && !force) return;
     const now = Date.now();
@@ -1272,7 +1407,7 @@
       sections: t.sections.map((s) => ({ title: s.title, from: s.from, to: s.to }))
     };
     if (t.format === 'olympiad') {
-      const rows = t.problems.map((p) => ({ n: p.n, files: (ctx.files[p.n] || []).map((f) => f.name) }));
+      const rows = t.problems.map((p) => ({ n: p.n, files: (ctx.files[p.n] || []).map((f) => f.name).concat(((ctx.remote || {})[p.n] || []).map((f) => f.name + ' (phone)')) }));
       return Object.assign(base, { rows, uploaded: rows.filter((r) => r.files.length).length, max: t.problems.length });
     }
     const key = keyOf(t);
@@ -1315,7 +1450,9 @@
     if (!ctx || ctx.finishing) return;
     ctx.finishing = true;
     stopTicker();
+    stopRemotePoll();
     closeModal();
+    if (ctx.test.format === 'olympiad' && LB.shared()) await pollRemote();
     const a = ctx.attempt, t = ctx.test;
     a.status = 'done';
     a.submittedAt = Date.now();
@@ -1326,7 +1463,7 @@
     hist.unshift({ id: a.id, testId: t.id, label: t.title, when: a.submittedAt, scoreText: scoreText(r) });
     store.set('history', hist.slice(0, 25));
     if (t.format === 'olympiad') await deliverOlympiad(r);
-    if (t.leaderboard && !a.anonymous && a.name) {
+    if (t.leaderboard && t.format !== 'olympiad' && !a.anonymous && a.name) {
       pendingSubmit = (a.pass ? passHash(a.pass) : Promise.resolve('')).then((key) => LB.submit({ test: t.id, name: a.name, score: r.score, max: r.max,
         seconds: Math.round((a.submittedAt - a.startedAt) / 1000), attempt: a.id, at: a.submittedAt, key }));
     }
@@ -1360,6 +1497,11 @@
   async function deliverOlympiad(r) {
     const files = ctx.files;
     try { download(zipName(r), await buildZip(r, files)); } catch (e) { toast(e.message); }
+    if (LB.shared() && !r.preview && !r.anonymous && r.name) {
+      r.sent = await sendOlympiad(files);
+      store.set('result/' + r.id, r);
+      return;
+    }
     if (CONFIG.olympiadEndpoint) {
       const form = new FormData();
       form.append('name', r.name || '');
@@ -1493,8 +1635,7 @@
     const who = r.anonymous || !r.name ? 'Anonymous' : r.name;
     const scoreBlock = olymp
       ? [el('p', { class: 'score-line' }, el('span', { class: 'score-num' }, String(r.uploaded)), el('span', { class: 'score-max' }, `of ${r.max} problems uploaded`)),
-        el('p', { class: 'score-detail' }, 'Your solutions were packaged into a zip file. Send it to the organizers for grading.'),
-        r.sent === true ? el('p', { class: 'note' }, 'A copy was also sent to the organizers automatically.') : null,
+        el('p', { class: 'score-detail' }, r.sent === true ? 'Your solutions were sent to the organizers for grading. The zip file that downloaded is your own copy.' : 'Your solutions were packaged into a zip file. Send it to the organizers for grading.'),
         r.sent === false ? el('p', { class: 'note' }, 'The automatic copy could not be sent, so please send the zip file yourself.') : null]
       : [el('p', { class: 'score-line' }, el('span', { class: 'score-num' }, r.format === 'mc' ? fmtScore(r.score) : String(r.score)), el('span', { class: 'score-max' }, `/ ${r.max}`)),
         el('p', { class: 'score-detail' }, `${r.correct} correct, ${r.wrong} incorrect, ${r.blank} blank.`),
@@ -1502,9 +1643,14 @@
     const fresh = !r.revealed && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!r.revealed) { r.revealed = true; store.set('result/' + id, r); }
     const rev = buildReveal(r, fresh);
-    const place = r.leaderboard ? buildPlace(r) : null;
+    const place = r.leaderboard && !olymp ? buildPlace(r) : null;
     const rank = el('p', { class: 'rank note' });
-    if (r.leaderboard) {
+    if (r.leaderboard && olymp) {
+      rank.replaceChildren(r.anonymous ? 'You took this test anonymously, so it will not be graded for the leaderboard.'
+        : r.sent ? 'Your score will appear on the leaderboard once the organizers grade your solutions. '
+          : 'Your solutions were not sent automatically, so send the zip file to the organizers. ',
+      r.anonymous ? '' : el('a', { href: `#/l/${r.testId}` }, 'See the leaderboard'));
+    } else if (r.leaderboard) {
       if (r.anonymous) rank.textContent = 'You took this test anonymously, so it is not on the leaderboard.';
       else {
         rank.textContent = 'Checking the leaderboard…';
