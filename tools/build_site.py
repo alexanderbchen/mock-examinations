@@ -28,6 +28,8 @@ MC = {"correct": 6, "blank": 1.5, "wrong": 0, "max": 150}
 GUTS_POINTS = [1, 3, 6, 10, 15]
 S26 = "SSAMO/2026"
 PREVIEW_NOTE = "Format preview with sample problems. The real 2027 problems will be posted after the contest."
+OLY_DAYS = [{"title": "Day 1", "minutes": 270, "from": 1, "to": 3},
+            {"title": "Day 2", "minutes": 270, "from": 4, "to": 6}]
 
 # --------------------------------------------------------------------------- tests
 TESTS = [
@@ -49,6 +51,12 @@ TESTS = [
     dict(id="ssaimme-2027-ii", comp="ssaimme", track="aime", year=2027, version="II", title="2027 SSAIMME II", format="aime",
          tex="2027_SSAIMME/II/P_2027ssaimmeii.tex", key="331,142,156,764,219,297,064,901,512,289,338,252,352,272,092",
          pdf=["2027_SSAIMME/II/P_2027ssaimmeii.pdf", "2027_SSAIMME/II/S_2027ssaimmeii.pdf"]),
+    dict(id="ssajmmo-2027", comp="ssajmmo", track="jmmo", year=2027, version="", title="2027 SSAJMMO",
+         format="olympiad", minutes=270, tex="2027_SSAJMMO/P_2027ssajmmo.tex", sections=OLY_DAYS,
+         pdf=["2027_SSAJMMO/P_2027ssajmmo.pdf", "2027_SSAJMMO/S_2027ssajmmo.pdf"]),
+    dict(id="ssammo-2027", comp="ssajmmo", track="mmo", year=2027, version="", title="2027 SSAMMO",
+         format="olympiad", minutes=270, tex="2027_SSAMMO/P_2027ssammo.tex", sections=OLY_DAYS,
+         pdf=["2027_SSAMMO/P_2027ssammo.pdf", "2027_SSAMMO/S_2027ssammo.pdf"]),
     dict(id="ssamo-2026-prelims", comp="ssamo", track="prelims", year=2026, version="", title="2026 SSAMO Individual Prelims",
          format="short", minutes=60, tex=S26 + "/individual.tex", sol=S26 + "/individual_solution.tex",
          pdf=[S26 + "/individual.pdf", S26 + "/individual_solution.pdf"],
@@ -811,7 +819,9 @@ def main():
         if fmt != "olympiad":
             assert len(key) == N, (t["id"], N, len(key))
             assert "?" not in key, (t["id"], key)
-        if fmt == "aime":
+        if t.get("sections"):
+            sections = t["sections"]
+        elif fmt == "aime":
             sections = [{"title": "Section I", "minutes": 90, "from": 1, "to": 8},
                         {"title": "Section II", "minutes": 90, "from": 9, "to": 15}]
         else:
