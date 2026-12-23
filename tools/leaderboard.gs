@@ -23,7 +23,7 @@ var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problem
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'olympiad-1';
+var VERSION = 'olympiad-2';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -34,6 +34,7 @@ function doGet(e) {
     else if (p.action === 'remove') out = remove_(p);
     else if (p.action === 'files') out = files_(p);
     else if (p.action === 'olysubmit') out = olysubmit_(p);
+    else if (p.action === 'close') out = close_(p);
     else if (p.action === 'version') out = { ok: true, version: VERSION };
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
@@ -211,6 +212,7 @@ function upload_(p) {
   try { rec = claim_(id); } finally { lock.releaseLock(); }
   if (!rec) return { ok: false, error: 'bad token' };
   if (rec.done) return { ok: false, error: 'closed' };
+  if (!rec.folder) return { ok: false, error: 'closed' };
   var name = 'P' + problem + ' - ' + (clean_(p.name, 80).replace(/[\/\\]/g, '_') || 'photo');
   DriveApp.getFolderById(rec.folder).createFile(Utilities.newBlob(Utilities.base64Decode(data), mime, name));
   return { ok: true };
@@ -222,7 +224,9 @@ function files_(p) {
   var rec = record_(id.attempt);
   if (!rec) return { ok: true, files: [], closed: false };
   if (rec.token !== id.token) return { ok: false, error: 'bad token' };
-  var out = [], it = DriveApp.getFolderById(rec.folder).getFiles();
+  if (!rec.folder) return { ok: true, files: [], closed: !!rec.done };
+  var out = [], it;
+  try { it = DriveApp.getFolderById(rec.folder).getFiles(); } catch (err) { return { ok: true, files: [], closed: !!rec.done }; }
   while (it.hasNext()) {
     var f = it.next(), m = /^P(\d+) - (.*)$/.exec(f.getName());
     if (m) out.push({ problem: Number(m[1]), name: m[2], size: f.getSize() });
@@ -255,6 +259,24 @@ function olysubmit_(p) {
     sh.appendRow([new Date(), id.test, name, id.attempt, key, seconds, problems, folder.getUrl(), '', '', '', '', '', '', '']);
     var row = sh.getLastRow();
     sh.getRange(row, 15).setFormula('=IF(COUNT(I' + row + ':N' + row + ')>=G' + row + ', SUM(I' + row + ':N' + row + '), "")');
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true };
+}
+
+// Closes an attempt to further phone uploads without recording it for grading (previews, anonymous tests).
+function close_(p) {
+  var id = ids_(p);
+  if (!id) return { ok: false, error: 'bad request' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var rec = record_(id.attempt);
+    if (rec && rec.token !== id.token) return { ok: false, error: 'bad token' };
+    rec = rec || { token: id.token, test: id.test, folder: '', done: false };
+    rec.done = true;
+    saveRecord_(id.attempt, rec);
   } finally {
     lock.releaseLock();
   }
