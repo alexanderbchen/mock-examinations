@@ -896,6 +896,29 @@
   }
 
   // ------------------------------------------------------------------ phone uploads (olympiad tests)
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((resolve) => setTimeout(() => resolve(null), ms))]);
+  function serverProblem(r, err) {
+    const e = String((r && r.error) || (err && err.message) || '');
+    if (/unknown action/i.test(e)) return 'The upload server is still running the old Apps Script. Paste the new leaderboard.gs into the Apps Script editor, then use Deploy > Manage deployments > Edit > Version: New version > Deploy.';
+    if (/permission|authori[sz]|DriveApp/i.test(e)) return 'The Apps Script is not allowed to use Google Drive yet. In the Apps Script editor, choose doGet, click Run, and allow access. Then deploy a new version.';
+    if (/bad token/i.test(e)) return 'This upload link does not match the test. Scan the code on the test computer again.';
+    if (/closed/i.test(e)) return 'This test has been submitted, so uploads are closed.';
+    if (/network|timeout/i.test(e)) return 'The upload server did not answer. Usually the Apps Script needs permission (choose doGet, click Run, allow access) or a new deployment version.';
+    return e ? `The upload server reported: ${e}` : 'The upload server did not answer.';
+  }
+  let uploadCheck = null;
+  function checkUploads() {
+    if (!uploadCheck) {
+      uploadCheck = LB.jsonp({ action: 'version' }).then(
+        (r) => (r && r.ok && /^olympiad/.test(String(r.version || '')) ? { ok: true } : { ok: false, msg: serverProblem(r && r.ok ? { error: 'unknown action' } : r) }),
+        (e) => { uploadCheck = null; return { ok: false, msg: serverProblem(null, e) }; });
+    }
+    return uploadCheck;
+  }
+  const sheetTime = (ms) => {
+    const d = new Date(ms), p = (x) => String(x).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  };
   function phoneLink() {
     const a = ctx.attempt;
     return `${location.origin}${location.pathname}#/u/${encodeURIComponent(ctx.test.id)}/${encodeURIComponent(a.id)}/${a.upToken}`;
@@ -908,19 +931,25 @@
       el('h3', {}, 'Upload from your phone'),
       el('p', { class: 'fine' }, 'Scan this code with your phone camera, then photograph each solution. The photos are sent straight to this test and show up here within about 20 seconds, so you never have to leave this page.'),
       code,
+      ctx.phoneStatus = el('p', { class: 'fine phone-status' }, 'Connecting to the upload server…'),
       el('button', { class: 'chip', type: 'button', onclick: () => { try { navigator.clipboard.writeText(url); toast('Link copied.'); } catch (e) { toast(url); } } }, 'Copy the phone link'));
   }
   async function pollRemote() {
     if (!ctx || ctx.test.format !== 'olympiad' || !LB.shared()) return;
     const a = ctx.attempt, t = ctx.test;
-    try {
-      const r = await LB.jsonp({ action: 'files', test: t.id, attempt: a.id, token: a.upToken });
-      if (!ctx || ctx.attempt.id !== a.id || !r || !r.ok) return;
-      const m = {};
-      (r.files || []).forEach((f) => { (m[f.problem] = m[f.problem] || []).push(f); });
-      ctx.remote = m;
-      if (ctx.ui) { visibleProblems().forEach((p) => refreshProblem(p.n)); updateProgress(); }
-    } catch (e) { /* try again on the next poll */ }
+    const say = (msg) => { if (ctx && ctx.phoneStatus) ctx.phoneStatus.textContent = msg; };
+    let r = null;
+    try { r = await LB.jsonp({ action: 'files', test: t.id, attempt: a.id, token: a.upToken }); } catch (e) {
+      const c = await checkUploads(); say(c.ok ? serverProblem(null, e) : c.msg); return;
+    }
+    if (!ctx || ctx.attempt.id !== a.id) return;
+    if (!r || !r.ok) { const c = await checkUploads(); say(c.ok ? serverProblem(r) : c.msg); return; }
+    const m = {};
+    (r.files || []).forEach((f) => { (m[f.problem] = m[f.problem] || []).push(f); });
+    ctx.remote = m;
+    const count = (r.files || []).length;
+    say(count ? `Connected. ${plural(count, 'file')} received from your phone so far.` : 'Connected. Photos you send from your phone will appear under each problem.');
+    if (ctx.ui) { visibleProblems().forEach((p) => refreshProblem(p.n)); updateProgress(); }
   }
   function startRemotePoll() { stopRemotePoll(); pollRemote(); ctx.remoteTimer = setInterval(pollRemote, 15000); }
   function stopRemotePoll() { if (ctx && ctx.remoteTimer) { clearInterval(ctx.remoteTimer); ctx.remoteTimer = null; } }
@@ -970,19 +999,21 @@
     let t;
     try { t = await loadTest(testId); } catch (e) { return renderMissing(e.message); }
     const status = el('p', { class: 'note' }, 'Checking what has been uploaded…');
-    const lists = {};
+    const lists = {}, inputs = [];
     async function refresh() {
       try {
         const r = await LB.jsonp({ action: 'files', test: testId, attempt: attemptId, token });
-        if (!r || !r.ok) { status.textContent = 'Uploads could not be checked right now. Try again in a moment.'; return; }
+        if (!r || !r.ok) { const c = await checkUploads(); status.textContent = c.ok ? serverProblem(r) : c.msg; return; }
         const m = {};
         (r.files || []).forEach((f) => { (m[f.problem] = m[f.problem] || []).push(f); });
         t.problems.forEach((p) => lists[p.n].replaceChildren(...(m[p.n] || []).map((f) => el('li', {}, el('span', {}, `\u2713 ${f.name}`)))));
+        inputs.forEach((i) => { i.disabled = !!r.closed; });
         status.textContent = r.closed ? 'This test has been submitted, so uploads are closed.' : 'Each photo shows up on your computer within about 20 seconds. Keep the test open there.';
-      } catch (e) { status.textContent = 'Uploads could not be checked right now. Try again in a moment.'; }
+      } catch (e) { const c = await checkUploads(); status.textContent = c.ok ? serverProblem(null, e) : c.msg; }
     }
     const rows = t.problems.map((p) => {
       const input = el('input', { id: `ph-${p.n}`, class: 'file-input', type: 'file', multiple: true, accept: 'image/*,application/pdf' });
+      inputs.push(input);
       const msg = el('p', { class: 'fine' });
       lists[p.n] = el('ul', { class: 'file-list' });
       input.addEventListener('change', async () => {
@@ -1003,6 +1034,11 @@
       pageHead({ eyebrow: t.comp, title: `Upload solutions: ${t.title}`, subtitle: 'Photograph each solution and send it under its problem. Your computer shows each upload under the matching problem.' }),
       band('Problems', [status, el('ul', { class: 'entries phone-list' }, rows), el('button', { class: 'btn ghost', type: 'button', onclick: refresh }, 'Refresh')]));
     refresh();
+    const here = location.hash;
+    const timer = setInterval(() => {
+      if (location.hash !== here) { clearInterval(timer); return; }
+      if (document.visibilityState === 'visible') refresh();
+    }, 10000);
   }
 
   function problemCard(p) {
@@ -1452,7 +1488,7 @@
     stopTicker();
     stopRemotePoll();
     closeModal();
-    if (ctx.test.format === 'olympiad' && LB.shared()) await pollRemote();
+    if (ctx.test.format === 'olympiad' && LB.shared()) await withTimeout(pollRemote(), 8000);
     const a = ctx.attempt, t = ctx.test;
     a.status = 'done';
     a.submittedAt = Date.now();
@@ -1481,11 +1517,31 @@
   async function buildZip(r, files) {
     if (!window.JSZip) throw new Error('The zip tool did not load. Check your connection and use the download button again.');
     const zip = new window.JSZip();
+    const secs = Math.round((r.submittedAt - r.startedAt) / 1000), n = r.rows.length;
+    const who = r.anonymous || !r.name ? 'Anonymous' : r.name, stamp = sheetTime(r.submittedAt);
+    const key = r.pass ? await passHash(r.pass) : '';
+    const sent = r.sent === true ? 'yes' : r.sent === false ? 'no, so please send this zip file to the organizers' : 'no';
     zip.file('README.txt', [
-      `${r.title} submission`, `Name: ${r.anonymous || !r.name ? 'Anonymous' : r.name}`, `Started: ${dateText(r.startedAt)}`,
-      `Submitted: ${dateText(r.submittedAt)} (${r.reason})`, `Recorded exits: ${r.violations.length}`,
-      ...r.violations.map((v) => `  ${dateText(v.at)}  ${v.type}`), '',
-      ...r.rows.map((row) => `Problem ${row.n}: ${row.files.length ? row.files.join(', ') : 'no upload'}`)
+      `${r.title} submission`, '',
+      `Name: ${who}`, `Test: ${r.title} (test id: ${r.testId})`, `Attempt: ${r.id}`,
+      `Started: ${dateText(r.startedAt)}`, `Submitted: ${dateText(r.submittedAt)} (${r.reason})`,
+      `Time used: ${clock(secs * 1000)} (${secs} seconds)`,
+      `Problems: ${n}, worth 7 points each (maximum ${7 * n})`,
+      `Leaderboard password fingerprint (key): ${key || 'none'}`,
+      `Sent to the organizers automatically: ${sent}`, '',
+      ...r.rows.map((row) => `Problem ${row.n}: ${row.files.length ? row.files.join(', ') : 'no upload'}`),
+      'Files marked (phone) were sent from a phone; they are in the organizers\u2019 Google Drive folder, not in this zip.', '',
+      '------------------------------------------------------------------', 'FOR THE ORGANIZERS', '',
+      'If this submission is not already in the Olympiad tab of the leaderboard sheet, copy the second line below,',
+      'click the first empty cell in column A of the Olympiad tab, and paste. Each value lands in its own column.', '',
+      ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder'].concat(r.rows.map((row) => 'P' + row.n)).join('\t'),
+      [stamp, r.testId, who, r.id, key, secs, n, '(link to where you saved these files)'].join('\t'), '',
+      `Then type a score from 0 to 7 under each of P1 to P${n}. The total appears on the leaderboard once every problem has a score.`, '',
+      'To enter only a final total instead, paste this line into the Scores tab and replace TOTAL with the score:', '',
+      ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key'].join('\t'),
+      [stamp, r.testId, who, 'TOTAL', 7 * n, secs, r.id, key].join('\t'), '',
+      '------------------------------------------------------------------',
+      `Recorded exits: ${r.violations.length}`, ...r.violations.map((v) => `  ${dateText(v.at)}  ${v.type}`)
     ].join('\n'));
     for (const [n, arr] of Object.entries(files || {})) {
       arr.forEach((f, i) => zip.file(`P${n}/P${n}-${String(i + 1).padStart(2, '0')}-${f.name.replace(/[^\w.\-]+/g, '_')}`, f.blob));
@@ -1496,12 +1552,18 @@
 
   async function deliverOlympiad(r) {
     const files = ctx.files;
-    try { download(zipName(r), await buildZip(r, files)); } catch (e) { toast(e.message); }
-    if (LB.shared() && !r.preview && !r.anonymous && r.name) {
-      r.sent = await sendOlympiad(files);
+    if (LB.shared()) {
+      const a = ctx.attempt;
+      if (!r.preview && !r.anonymous && r.name) {
+        toast('Sending your solutions to the organizers…');
+        r.sent = !!(await withTimeout(sendOlympiad(files), 120000));
+      } else {
+        try { await withTimeout(LB.jsonp({ action: 'close', test: ctx.test.id, attempt: a.id, token: a.upToken }), 8000); } catch (e) { /* nothing to grade */ }
+      }
       store.set('result/' + r.id, r);
-      return;
     }
+    try { download(zipName(r), await buildZip(r, files)); } catch (e) { toast(e.message); }
+    if (LB.shared()) return;
     if (CONFIG.olympiadEndpoint) {
       const form = new FormData();
       form.append('name', r.name || '');
