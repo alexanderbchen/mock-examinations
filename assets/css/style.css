@@ -449,3 +449,13 @@ body.in-exam .nav, body.in-exam .site-footer { display: none; }
 .field-note { display: block; margin-top: .3rem; font-size: .86rem; line-height: 1.45; color: var(--muted); }
 .remove-form { max-width: 26rem; }
 .remove-form .btn { margin-top: .1rem; }
+
+/* phone uploads for olympiad tests */
+.phone { margin: 1rem 0; padding-top: .75rem; border-top: 1px solid rgba(127,127,127,.25); }
+.phone h3 { margin: 0 0 .35rem; }
+.phone-qr { background: #fff; border-radius: 8px; width: max-content; margin: .6rem auto; padding: 6px; }
+.phone-qr svg { display: block; width: 168px; height: 168px; }
+.file-list.remote li { color: #2e7d32; }
+.phone-list { display: grid; gap: .75rem; }
+.phone-row h3 { margin: 0 0 .4rem; }
+.phone-row .btn { display: inline-block; margin: .25rem 0 .4rem; }
