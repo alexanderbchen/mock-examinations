@@ -11,19 +11,22 @@
  *
  * Tabs it uses (created automatically):
  *  - "Scores": one row per auto-graded score (multiple choice, AIME, short answer, guts).
- *  - "Olympiad": one row per submitted proof test. Open the folder link, grade each problem 0 to 7,
+ *  - "Olympiad": one row per submitted proof test. Open the folder link, grade each problem 0 to 7 (0 to 5 for SSAMTS),
  *    and type the scores in the P1, P2, ... columns. A row appears on the leaderboard as soon as
  *    every problem of that test has a score. Delete a row to remove the submission.
  * Uploaded photos go to the Drive folder "SSA Mock Exams uploads", one subfolder per test and attempt.
  */
 var SHEET_NAME = 'Scores';
 var OLY_SHEET = 'Olympiad';
-var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key'];
+var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers'];
 var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'total'];
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'olympiad-3';
+var VERSION = 'olympiad-5';
+
+// Points per proof problem: SSAMTS problems are out of 5, every other proof test is out of 7.
+function perProblem_(test) { return /^ssamts/.test(String(test)) ? 5 : 7; }
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -36,6 +39,7 @@ function doGet(e) {
     else if (p.action === 'olysubmit') out = olysubmit_(p);
     else if (p.action === 'close') out = close_(p);
     else if (p.action === 'delete') out = delete_(p);
+    else if (p.action === 'report') out = report_(p);
     else if (p.action === 'version') out = { ok: true, version: VERSION };
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
@@ -74,7 +78,11 @@ function tab_(name, headers) {
   }
   return sh;
 }
-function sheet_() { return tab_(SHEET_NAME, HEADERS); }
+function sheet_() {
+  var sh = tab_(SHEET_NAME, HEADERS);
+  if (sh.getRange(1, 9).getValue() === '') sh.getRange(1, 9).setValue('answers');
+  return sh;
+}
 function olySheet_() { return tab_(OLY_SHEET, OLY_HEADERS); }
 
 function clean_(s, n) {
@@ -85,7 +93,8 @@ function clean_(s, n) {
 function submit_(p) {
   var test = clean_(p.test, 64), name = clean_(p.name, 40), attempt = clean_(p.attempt, 40);
   var score = Number(p.score), max = Number(p.max), seconds = Math.round(Number(p.seconds));
-  var key = String(p.key || '');
+  var key = String(p.key || ''), answers = String(p.answers || '');
+  if (!/^[01-]{0,100}$/.test(answers)) answers = '';
   if (key && !KEY_RE.test(key)) return { ok: false, error: 'bad key' };
   if (!/^[a-z0-9-]+$/.test(test) || !name || !attempt) return { ok: false, error: 'bad entry' };
   if (!isFinite(score) || !isFinite(max) || score < 0 || max <= 0 || score > max || !(seconds >= 0)) {
@@ -100,46 +109,70 @@ function submit_(p) {
       var ids = sh.getRange(2, 7, last - 1, 1).getValues();
       for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === attempt) return { ok: true, duplicate: true };
     }
-    sh.appendRow([new Date(), test, name, score, max, seconds, attempt, key]);
+    sh.appendRow([new Date(), test, name, score, max, seconds, attempt, key, answers]);
   } finally {
     lock.releaseLock();
   }
   return { ok: true };
 }
 
-// Best score per person for one test: auto-graded rows plus fully graded olympiad rows.
+// One entry per person (name plus password fingerprint): only that person's first attempt counts.
+// Also returns the score distribution and per-problem solve rates of the counted attempts.
 function board_(test) {
-  var best = {};
-  function add(row) {
-    var k = row.name.toLowerCase(), cur = best[k];
-    if (!cur || row.score > cur.score || (row.score === cur.score && row.seconds < cur.seconds)) best[k] = row;
-  }
+  var first = {}, olyFirst = {};
+  function keep(map, k, row) { var cur = map[k]; if (!cur || row.at < cur.at) map[k] = row; }
   var sh = sheet_(), last = sh.getLastRow();
   if (last > 1) {
-    sh.getRange(2, 1, last - 1, 7).getValues().forEach(function (r) {
+    sh.getRange(2, 1, last - 1, 9).getValues().forEach(function (r) {
       if (String(r[1]) !== test) return;
-      add({ at: new Date(r[0]).getTime(), name: String(r[2]), score: Number(r[3]), max: Number(r[4]),
-            seconds: Number(r[5]), attempt: String(r[6]) });
+      keep(first, String(r[2]).trim().toLowerCase() + '|' + String(r[7] || ''), {
+        at: new Date(r[0]).getTime(), name: String(r[2]), score: Number(r[3]), max: Number(r[4]),
+        seconds: Number(r[5]), attempt: String(r[6]), answers: String(r[8] || '') });
     });
   }
-  var pending = 0, os = olySheet_(), olast = os.getLastRow();
+  var os = olySheet_(), olast = os.getLastRow();
   if (olast > 1) {
     os.getRange(2, 1, olast - 1, 14).getValues().forEach(function (r) {
       if (String(r[1]) !== test) return;
-      var n = Number(r[6]) || 0, total = 0, graded = n > 0;
+      var n = Number(r[6]) || 0, pts = [], graded = n > 0;
       for (var j = 0; j < n; j++) {
         var v = r[8 + j];
         if (v === '' || v === null || !isFinite(Number(v))) { graded = false; break; }
-        total += Number(v);
+        pts.push(Number(v));
       }
-      if (!graded) { pending++; return; }
-      add({ at: new Date(r[0]).getTime(), name: String(r[2]), score: total, max: 7 * n,
-            seconds: Number(r[5]), attempt: String(r[3]) });
+      keep(olyFirst, String(r[2]).trim().toLowerCase() + '|' + String(r[4] || ''), {
+        at: new Date(r[0]).getTime(), name: String(r[2]), seconds: Number(r[5]), attempt: String(r[3]), n: n, pts: graded ? pts : null });
     });
   }
-  var rows = Object.keys(best).map(function (k) { return best[k]; });
-  rows.sort(function (a, b) { return (b.score - a.score) || (a.seconds - b.seconds) || (a.at - b.at); });
-  return { ok: true, rows: rows.slice(0, 200), pending: pending };
+  var rows = Object.keys(first).map(function (k) { return first[k]; }), pending = 0;
+  Object.keys(olyFirst).forEach(function (k) {
+    var o = olyFirst[k];
+    if (!o.pts) { pending++; return; }
+    rows.push({ at: o.at, name: o.name, score: o.pts.reduce(function (t, x) { return t + x; }, 0), max: perProblem_(test) * o.n,
+                seconds: o.seconds, attempt: o.attempt, pts: o.pts });
+  });
+  rows.sort(function (a, b) { return (b.score - a.score) || (a.at - b.at); });
+  var problems = [], withAnswers = rows.filter(function (r) { return r.answers; });
+  if (withAnswers.length) {
+    var len = Math.max.apply(null, withAnswers.map(function (r) { return r.answers.length; }));
+    for (var q = 0; q < len; q++) {
+      var c = 0, tot = 0;
+      withAnswers.forEach(function (r) { var ch = r.answers.charAt(q); if (ch) { tot++; if (ch === '1') c++; } });
+      problems.push({ n: q + 1, correct: c, total: tot });
+    }
+  } else {
+    var graded = rows.filter(function (r) { return r.pts; });
+    if (graded.length) {
+      for (var p = 0; p < graded[0].pts.length; p++) {
+        var sum = 0;
+        graded.forEach(function (r) { sum += r.pts[p] || 0; });
+        problems.push({ n: p + 1, avg: Math.round(sum / graded.length * 100) / 100, total: graded.length });
+      }
+    }
+  }
+  var out = rows.map(function (r) { return { at: r.at, name: r.name, score: r.score, max: r.max, seconds: r.seconds, attempt: r.attempt }; });
+  return { ok: true, rows: out.slice(0, 200), pending: pending,
+           stats: { count: rows.length, max: rows.length ? rows[0].max : 0, scores: rows.map(function (r) { return r.score; }), problems: problems } };
 }
 
 // Removes a person's entries for one test, if the name and password fingerprint match.
@@ -300,4 +333,12 @@ function delete_(p) {
     if (f.getId() === fid) { f.setTrashed(true); return { ok: true }; }
   }
   return { ok: false, error: 'not found' };
+}
+
+// "Report a problem" messages from results pages go to the Reports tab.
+function report_(p) {
+  var test = clean_(p.test, 64), problem = clean_(p.problem, 10), message = clean_(p.message, 1500), contact = clean_(p.contact, 120);
+  if (!/^[a-z0-9-]+$/.test(test) || !message) return { ok: false, error: 'bad report' };
+  tab_('Reports', ['time', 'test', 'problem', 'message', 'contact']).appendRow([new Date(), test, problem, message, contact]);
+  return { ok: true };
 }

@@ -32,6 +32,8 @@ OLY_DAYS = [{"title": "Day 1", "minutes": 270, "from": 1, "to": 3},
             {"title": "Day 2", "minutes": 270, "from": 4, "to": 6}]
 
 # --------------------------------------------------------------------------- tests
+RELAY_SECTIONS = [{"title": "Relay 1", "minutes": 6, "from": 1, "to": 3}, {"title": "Relay 2", "minutes": 6, "from": 4, "to": 6}]
+
 TESTS = [
     dict(id="ssamc-2026-10a", comp="ssamc", track="10", year=2026, version="A", title="2026 SSAMC 10A", format="mc", minutes=75,
          tex="2026_SSAMC/A/P_2026ssamc-10a.tex", sol="2026_SSAMC/A/S_2026ssamc-10a.tex",
@@ -45,6 +47,9 @@ TESTS = [
     dict(id="ssamc-2026-12a", comp="ssamc", track="12", year=2026, version="A", title="2026 SSAMC 12A", format="mc", minutes=75,
          tex="2026_SSAMC/A/P_2026ssamc-12a.tex", sol="2026_SSAMC/A/S_2026ssamc-12a.tex",
          pdf=["2026_SSAMC/A/P_2026ssamc-12a.pdf", "2026_SSAMC/A/S_2026ssamc-12a.pdf"]),
+    dict(id="ssamc-2027-8", comp="ssamc", track="8", year=2027, version="", title="2027 SSAMC 8", format="mc", minutes=40,
+         tex="2027_SSAMC8/P_2027ssamc8.tex", sol="2027_SSAMC8/S_2027ssamc8.tex",
+         pdf=["2027_SSAMC8/P_2027ssamc8.pdf", "2027_SSAMC8/S_2027ssamc8.pdf"], scoring={"correct": 1, "blank": 0, "max": 25}),
     dict(id="ssaimme-2027", comp="ssaimme", track="aime", year=2027, version="", title="2027 SSAIMME", format="aime",
          tex="2027_SSAIMME/P_2027ssaimme.tex", key="540,012,330,791,990,060,231,160,156,030,038,067,506,760,224",
          pdf=["2027_SSAIMME/P_2027ssaimme.pdf", "2027_SSAIMME/S_2027ssaimme.pdf"]),
@@ -57,10 +62,29 @@ TESTS = [
     dict(id="ssammo-2027", comp="ssajmmo", track="mmo", year=2027, version="", title="2027 SSAMMO",
          format="olympiad", minutes=270, tex="2027_SSAMMO/P_2027ssammo.tex", sections=OLY_DAYS,
          pdf=["2027_SSAMMO/P_2027ssammo.pdf", "2027_SSAMMO/S_2027ssammo.pdf"]),
+    dict(id="ssamts-2027", comp="ssamts", track="rounds", year=2027, version="1", title="2027 SSAMTS Round 1",
+         format="olympiad", minutes=43200, tex="2027_SSAMTS/P_2027ssamts.tex", scoring={"max": 25},
+         pdf=["2027_SSAMTS/P_2027ssamts.pdf", "2027_SSAMTS/S_2027ssamts.pdf"],
+         note="Five problems, 5 points each, and 30 days to work on them. Problem 1 just needs an answer; the other four need full proofs."),
+    dict(id="ssarml-2027-individual", comp="ssarml", track="individual", year=2027, version="", title="2027 SSARML Individual Round",
+         format="short", tex="2027_SSARML/P_2027ssarml_individual.tex", sol="2027_SSARML/S_2027ssarml_individual.tex",
+         sections=[{"title": "Pair %d" % (i + 1), "minutes": 10, "from": 2 * i + 1, "to": 2 * i + 2} for i in range(5)],
+         pdf=["2027_SSARML/P_2027ssarml_individual.pdf", "2027_SSARML/S_2027ssarml_individual.pdf"]),
+    dict(id="ssarml-2027-team", comp="ssarml", track="team", year=2027, version="", title="2027 SSARML Team Round",
+         format="short", minutes=20, tex="2027_SSARML/P_2027ssarml_team.tex", sol="2027_SSARML/S_2027ssarml_team.tex",
+         pdf=["2027_SSARML/P_2027ssarml_team.pdf", "2027_SSARML/S_2027ssarml_team.pdf"]),
+    dict(id="ssarml-2027-relay", comp="ssarml", track="relay", year=2027, version="", title="2027 SSARML Relays",
+         format="short", relay=True, scoring={"max": 10}, sections=RELAY_SECTIONS, tex="2027_SSARML/P_2027ssarml_relay.tex", sol="2027_SSARML/S_2027ssarml_relay.tex",
+         pdf=["2027_SSARML/P_2027ssarml_relay.pdf", "2027_SSARML/S_2027ssarml_relay.pdf"],
+         note="Two relays of three problems, 6 minutes each. Your answer to each problem is the T in the next one. Hand a relay in within 3 minutes for 5 points, or by 6 minutes for 3."),
+    dict(id="ssarml-2027-power", comp="ssarml", track="power", year=2027, version="", title="2027 SSARML Power Round",
+         format="olympiad", minutes=60, tex="2027_SSARML/P_2027ssarml_power.tex",
+         pdf=["2027_SSARML/P_2027ssarml_power.pdf", "2027_SSARML/S_2027ssarml_power.pdf"],
+         note="Racking the Balls: five proofs in 60 minutes. The setup and the labeled rack are at the top of Problem 1."),
     dict(id="ssamo-2026-prelims", comp="ssamo", track="prelims", year=2026, version="", title="2026 SSAMO Individual Prelims",
          format="short", minutes=60, tex=S26 + "/individual.tex", sol=S26 + "/individual_solution.tex",
          pdf=[S26 + "/individual.pdf", S26 + "/individual_solution.pdf"],
-         note="Scored here as one point per problem. The official SSAMO formula weights each problem by how many contestants solve it."),
+         note="Here every problem is worth 1 point. (The real SSAMO weights each problem by how many people solve it.)"),
     dict(id="ssamo-2026-finals", comp="ssamo", track="finals", year=2026, version="", title="2026 SSAMO Individual Finals",
          format="olympiad", minutes=75, tex=S26 + "/individual_finals.tex",
          pdf=[S26 + "/individual_finals.pdf", S26 + "/individual_finals_solution.pdf"]),
@@ -70,25 +94,26 @@ TESTS = [
     dict(id="ssamo-2026-guts", comp="ssamo", track="guts", year=2026, version="", title="2026 SSAMO Guts Round",
          format="guts", minutes=75, tex=S26 + "/guts.tex", sol=S26 + "/guts_solution.tex",
          pdf=[S26 + "/guts.pdf", S26 + "/guts_solution.pdf"],
-         note="In 2026 the guts round was 75 minutes. In 2027 it is 45 minutes."),
+         note="The 2026 guts round was 75 minutes; in 2027 it is 45."),
 ]
 
 CATALOG = {"competitions": [
     {"id": "ssamc", "short": "SSAMC", "name": "Shady Side Academy Mathematics Competition",
-     "about": "Mock AMC 10 and 12 tests.",
+     "about": "Mock AMC 8s, 10s, and 12s.",
      "tracks": [
+         {"id": "8", "name": "SSAMC 8", "about": "For students in grade 8 and below.", "tests": []},
          {"id": "10", "name": "SSAMC 10", "about": "For students in grade 10 and below.", "tests": []},
          {"id": "12", "name": "SSAMC 12", "about": "For students in grade 12 and below.", "tests": []}]},
     {"id": "ssaimme", "short": "SSAIMME", "name": "Shady Side Academy Invitational Mock Mathematics Examination",
-     "about": "Mock AIME tests. (2027-- format)",
+     "about": "Mock AIMEs in the new 2027 format: two sections, with 8 and 7 problems.",
      "tracks": [{"id": "aime", "name": "SSAIMME", "about": "Answers are integers from 000 to 999.", "tests": []}]},
     {"id": "ssajmmo", "short": "SSA(J)MMO", "name": "Shady Side Academy (Junior) Mock Mathematics Olympiad",
-     "about": "Mock USA(J)MOs.",
+     "about": "Mock USAMOs and USAJMOs: six proofs over two days.",
      "tracks": [
-         {"id": "mmo", "name": "SSAMMO", "about": "Olympiad level.", "tests": []},
-         {"id": "jmmo", "name": "SSAJMMO", "about": "Junior olympiad level.", "tests": []}]},
+         {"id": "mmo", "name": "SSAMMO", "about": "The full olympiad, like the USAMO.", "tests": []},
+         {"id": "jmmo", "name": "SSAJMMO", "about": "The junior olympiad, like the USAJMO.", "tests": []}]},
     {"id": "ssamo", "short": "SSAMO", "name": "Shady Side Academy Mathematics Olympiad",
-     "about": "Individual prelims/finals, team round, guts round.",
+     "about": "Our very own olympiad: individual prelims and finals, a team round, and a guts round.",
      "link": {"href": "https://sites.google.com/view/ssamo-ssa-mathematics-olympiad/home", "label": "SSAMO website"},
      "tracks": [
          {"id": "prelims", "group": "Individual", "name": "Individual Prelims",
@@ -183,6 +208,23 @@ OLYMPIAD_PREVIEW = [
     r"Prove that among any six people, there are three who all know one another or three who are all strangers to one another. (Knowing someone is mutual.)",
 ]
 
+# New competitions (their real tests are added to TESTS like any other) and the errata list.
+CATALOG["competitions"] += [
+    {"id": "ssamts", "short": "SSAMTS", "name": "Shady Side Academy Mathematical Talent Search",
+     "about": "Mock USAMTS rounds: five proofs, and a whole month to write them up.",
+     "tracks": [{"id": "rounds", "name": "SSAMTS Rounds", "about": "Each round has five proofs and a 30-day window.", "tests": []}]},
+    {"id": "ssarml", "short": "SSARML", "name": "Shady Side Academy Regional Math League",
+     "about": "Mock ARML: individual pairs, a team round, relays, and a Power Round.",
+     "tracks": [{"id": "individual", "name": "Individual Round", "about": "Ten problems in five timed pairs.", "tests": []},
+                {"id": "team", "name": "Team Round", "about": "Ten problems, worked together.", "tests": []},
+                {"id": "relay", "name": "Relays", "about": "Two relays of three problems, 6 minutes each.", "tests": []},
+                {"id": "power", "name": "Power Round", "about": "Five proofs on one theme, worked as a team.", "tests": []}]},
+]
+# Corrections shown on the Errata page, newest first. Example:
+#   {"test": "ssaimme-2027", "problem": 7, "date": "2027-01-05", "text": "The answer is 064, not 046."}
+ERRATA = []
+CATALOG["errata"] = ERRATA
+
 # --------------------------------------------------------------------------- format previews
 # Each preview has the same number of problems, sections, and rounds as the real test.
 SSAMC_PREVIEW = [('What is the value of $2 + 0 + 2 + 7$?', ['$9$', '$10$', '$11$', '$12$', '$13$'], 'C'), ('What is $20 \\times 27$?', ['$530$', '$540$', '$550$', '$560$', '$570$'], 'B'), ('What is the remainder when $2027$ is divided by $9$?', ['$2$', '$3$', '$4$', '$5$', '$6$'], 'A'), ('How many positive divisors does $2026$ have?', ['$0$', '$1$', '$2$', '$3$', '$4$'], 'E'), ('What is the sum of the interior angles of a hexagon, in degrees?', ['$690$', '$700$', '$710$', '$720$', '$730$'], 'D'), ('What is the average of the integers from $1$ to $99$, inclusive?', ['$30$', '$40$', '$50$', '$60$', '$70$'], 'C'), ('A right triangle has legs of length $20$ and $21$. What is the length of its hypotenuse?', ['$28$', '$29$', '$30$', '$31$', '$32$'], 'B'), ('In how many ways can a group of $2$ people be chosen from $7$ people?', ['$21$', '$22$', '$23$', '$24$', '$25$'], 'A'), ('What is the smallest prime number greater than $100$?', ['$61$', '$71$', '$81$', '$91$', '$101$'], 'E'), ('What is $2^{10} - 2^{9}$?', ['$482$', '$492$', '$502$', '$512$', '$522$'], 'D'), ('How many positive integers at most $100$ are divisible by $3$ or by $5$?', ['$27$', '$37$', '$47$', '$57$', '$67$'], 'C'), ('If $x + \\frac{1}{x} = 3$, what is $x^2 + \\frac{1}{x^2}$?', ['$6$', '$7$', '$8$', '$9$', '$10$'], 'B'), ('How many distinct arrangements of the letters of the word LEVEL are there?', ['$30$', '$40$', '$50$', '$60$', '$70$'], 'A'), ('What is the sum of the solutions of $x^2 - 7x + 12 = 0$?', ['$3$', '$4$', '$5$', '$6$', '$7$'], 'E'), ('What is $7^4$?', ['$2101$', '$2201$', '$2301$', '$2401$', '$2501$'], 'D'), ('A square has area $2025$. What is its perimeter?', ['$160$', '$170$', '$180$', '$190$', '$200$'], 'C'), ('How many diagonals does a convex decagon have?', ['$25$', '$35$', '$45$', '$55$', '$65$'], 'B'), ('What is $1 + 3 + 5 + \\cdots + 99$?', ['$2500$', '$2600$', '$2700$', '$2800$', '$2900$'], 'A'), ('What is the greatest common divisor of $2024$ and $2026$?', ['$2$', '$3$', '$4$', '$5$', '$6$'], 'A'), ('How many zeros are at the end of $25!$?', ['$3$', '$4$', '$5$', '$6$', '$7$'], 'D'), ('A cube has surface area $150$. What is its volume?', ['$105$', '$115$', '$125$', '$135$', '$145$'], 'C'), ('How many integers $n$ with $1 \\le n \\le 2027$ have the property that $n^2$ ends in the digit $6$?', ['$396$', '$406$', '$416$', '$426$', '$436$'], 'B'), ('Two fair coins are flipped. What is the probability that both land heads?', ['$\\frac{1}{8}$', '$\\frac{1}{4}$', '$\\frac{1}{3}$', '$\\frac{1}{2}$', '$\\frac{3}{4}$'], 'B'), ('What is $2027^2 - 2026^2$?', ['$3653$', '$3753$', '$3853$', '$3953$', '$4053$'], 'E'), ('What is the units digit of $3^{2027}$?', ['$4$', '$5$', '$6$', '$7$', '$8$'], 'D')]
@@ -191,21 +233,41 @@ PRELIMS_PREVIEW = [('Compute $1 + 2 + 3 + \\cdots + 20$.', '210'), ('A rectangle
 TEAM_PREVIEW = [('The number $2027$ is prime. How many positive divisors does $2027^2$ have?', '3'), ('What is the sum of the roots of $x^2 - 13x + 27 = 0$?', '13'), ('How many zeros are at the end of $100!$?', '24'), ('How many positive integers $n \\le 100$ leave a remainder of $2$ when divided by $7$?', '15'), ('What is the area of an equilateral triangle with side length $2$?', '\\sqrt{3}'), ('How many subsets of $\\{1, 2, 3, 4, 5, 6\\}$ have an even number of elements?', '32'), ('Compute $\\frac{1}{1 \\cdot 2} + \\frac{1}{2 \\cdot 3} + \\cdots + \\frac{1}{9 \\cdot 10}$. Express your answer as a common fraction.', '\\frac{9}{10}'), ('Compute $\\log_2 64 + \\log_3 81$.', '10'), ('How many diagonals does a convex $12$-gon have?', '54'), ('What is the greatest common divisor of $2^{12} - 1$ and $2^{18} - 1$?', '63')]
 GUTS_PREVIEW = [('Compute $2^{10}$.', '1024'), ('How many diagonals does a regular hexagon have?', '9'), ('What is the remainder when $3^{100}$ is divided by $8$?', '1'), ('Find the area of a triangle with side lengths $13$, $14$, and $15$.', '84'), ('How many ordered pairs of positive integers $(a, b)$ satisfy $\\dfrac{1}{a} + \\dfrac{1}{b} = \\dfrac{1}{6}$?', '9'), ('What is the sum of the digits of $999 \\times 999$?', '27'), ('How many prime numbers are less than $50$?', '15'), ('What is the smallest positive integer with exactly $6$ positive divisors?', '12'), ('What is the largest integer $k$ such that $2^k$ divides $20!$?', '18'), ('In how many ways can a $2 \\times 8$ rectangle be tiled by $1 \\times 2$ dominoes?', '34'), ('Compute $1 \\cdot 1! + 2 \\cdot 2! + 3 \\cdot 3! + 4 \\cdot 4! + 5 \\cdot 5!$.', '719'), ('How many integers from $1$ to $1000$ are divisible by none of $2$, $3$, and $5$?', '266'), ('What is the remainder when $10^{100}$ is divided by $7$?', '4'), ('How many perfect squares divide $1000$?', '4'), ('What is the area of the region of points $(x, y)$ with $|x| + |y| \\le 3$?', '18')]
 FINALS_PREVIEW = ['Prove that one more than the product of any four consecutive integers is a perfect square.', 'Prove that the sum of the squares of five consecutive integers is never a perfect square.', 'Prove that among any five integers, there are three whose sum is divisible by $3$.']
+SSAMC8_PREVIEW = [('What is $2027 - 1999$?', ['$26$', '$27$', '$28$', '$29$', '$30$'], 'C'), ('What is $15\\%$ of $80$?', ['$11$', '$12$', '$13$', '$14$', '$15$'], 'B'), ('What is $7 \\times 8 + 9$?', ['$65$', '$75$', '$85$', '$95$', '$105$'], 'A'), ('A rectangle is $7$ units long and $4$ units wide. What is its perimeter?', ['$18$', '$19$', '$20$', '$21$', '$22$'], 'E'), ('What is the average of $4$, $8$, $12$, and $16$?', ['$7$', '$8$', '$9$', '$10$', '$11$'], 'D'), ('How many minutes are in $3.5$ hours?', ['$190$', '$200$', '$210$', '$220$', '$230$'], 'C'), ('What is $2^5$?', ['$22$', '$32$', '$42$', '$52$', '$62$'], 'B'), ('A triangle has base $10$ and height $6$. What is its area?', ['$30$', '$40$', '$50$', '$60$', '$70$'], 'A'), ('What is the least common multiple of $6$ and $8$?', ['$20$', '$21$', '$22$', '$23$', '$24$'], 'E'), ('How many edges does a cube have?', ['$9$', '$10$', '$11$', '$12$', '$13$'], 'D'), ('What is $\\frac{3}{8}$ of $64$?', ['$22$', '$23$', '$24$', '$25$', '$26$'], 'C'), ('What is the sum of the angles of a triangle, in degrees?', ['$170$', '$180$', '$190$', '$200$', '$210$'], 'B'), ('What is the smallest prime number greater than $89$?', ['$97$', '$107$', '$117$', '$127$', '$137$'], 'A'), ('What is $1 + 2 + 3 + \\cdots + 12$?', ['$38$', '$48$', '$58$', '$68$', '$78$'], 'E'), ('A $\\$48$ shirt is on sale for $25\\%$ off. What is the sale price, in dollars?', ['$6$', '$16$', '$26$', '$36$', '$46$'], 'D'), ('How many positive divisors does $36$ have?', ['$7$', '$8$', '$9$', '$10$', '$11$'], 'C'), ('What is $999 + 99 + 9$?', ['$1007$', '$1107$', '$1207$', '$1307$', '$1407$'], 'B'), ('A square has perimeter $36$. What is its area?', ['$81$', '$91$', '$101$', '$111$', '$121$'], 'A'), ('What is $\\frac{6!}{4!}$?', ['$30$', '$40$', '$50$', '$60$', '$70$'], 'A'), ('A class has $24$ students, and the ratio of boys to girls is $3 : 5$. How many girls are in the class?', ['$12$', '$13$', '$14$', '$15$', '$16$'], 'D'), ('How many two-digit positive integers are multiples of $7$?', ['$11$', '$12$', '$13$', '$14$', '$15$'], 'C'), ('A car travels $150$ miles in $2.5$ hours at a constant speed. What is its speed, in miles per hour?', ['$50$', '$60$', '$70$', '$80$', '$90$'], 'B'), ('What is the units digit of $7^4$?', ['$1$', '$2$', '$3$', '$4$', '$5$'], 'A'), ('In how many ways can the letters of the word MATH be arranged?', ['$20$', '$21$', '$22$', '$23$', '$24$'], 'E'), ('How many diagonals does a convex pentagon have?', ['$2$', '$3$', '$4$', '$5$', '$6$'], 'D')]
+SSAMTS_PREVIEW = ['Prove that for every positive integer $n$, the number $n^3 - n$ is divisible by $6$.', 'Prove that $\\sqrt{2} + \\sqrt{3}$ is irrational.', 'Ten points are placed inside a square of side length $1$. Prove that two of them are at distance at most $\\frac{\\sqrt 2}{3}$ from each other.', 'Let $n$ be a positive integer. Prove that among any $n + 1$ numbers chosen from $\\{1, 2, \\dots, 2n\\}$, there are two consecutive integers.', 'The legs of a right triangle are $a$ and $b$, and its hypotenuse is $c$. Prove that $a + b \\le c\\sqrt{2}$.']
+ARML_INDIVIDUAL_PREVIEW = [('Compute $2^8$.', '256'), ('Compute the smallest prime number greater than $50$.', '53'), ('The number $2027$ is prime. Compute the number of positive divisors of $2027^2$.', '3'), ('Compute the sum of the roots of $x^2 - 9x + 20 = 0$.', '9'), ('A right triangle has legs $8$ and $15$. Compute the length of its hypotenuse.', '17'), ('Compute the number of ways to choose $2$ people from a group of $10$.', '45'), ('Compute $\\frac{3}{4} + \\frac{5}{6}$. Express your answer as a common fraction.', '\\frac{19}{12}'), ('Compute the remainder when $2^{10}$ is divided by $11$.', '1'), ('A circle has circumference $10\\pi$. Compute its area.', '25\\pi'), ('Compute the number of perfect squares between $1$ and $100$, inclusive.', '10')]
+ARML_TEAM_PREVIEW = [('Compute the number of zeros at the end of $50!$.', '12'), ('Compute the least common multiple of $4$, $6$, and $10$.', '60'), ('Compute the sum of the first $20$ positive odd integers.', '400'), ('Compute the number of subsets of a $5$-element set, including the empty set.', '32'), ('Compute $\\left(1 + \\frac12\\right)\\left(1 + \\frac13\\right)\\cdots\\left(1 + \\frac19\\right)$.', '5'), ('Compute the number of diagonals of a convex octagon.', '20'), ('Compute the greatest common divisor of $84$ and $126$.', '42'), ('Two fair six-sided dice are rolled. Compute the probability that the sum is $7$. Express your answer as a common fraction.', '\\frac{1}{6}'), ('If $2^x = 32$, compute $x$.', '5'), ('Compute the distance between the points $(0, 0)$ and $(7, 24)$.', '25')]
+ARML_RELAY_PREVIEW = [('Compute the number of positive divisors of $72$.', '12'), ('Let $T = TNYWR$. Compute the number of diagonals of a convex polygon with $T$ sides.', '54'), ('Let $T = TNYWR$. Compute the remainder when $T^2$ is divided by $7$.', '4'), ('Compute $1 + 2 + 3 + \\cdots + 10$.', '55'), ('Let $T = TNYWR$. Compute the sum of the digits of $T^2$.', '10'), ('Let $T = TNYWR$. A rectangle has perimeter $4T$ and area $T^2$. Compute the length of its diagonal.', '10\\sqrt{2}')]
+ARML_POWER_PREVIEW = ['A triangle of dots has rows of $1, 2, \\dots, n$ dots. Prove that it contains exactly $\\frac{n(n+1)}{2}$ dots.', 'In a triangle of dots with $n$ rows, call two dots neighbors if they are next to each other in a row, or if one is directly below and to the left or right of the other. Prove that there are exactly $\\frac{3n(n-1)}{2}$ pairs of neighbors.', 'Prove that the dots of a triangle with $n$ rows can be colored with three colors so that no two neighbors have the same color.']
 PREVIEWS = [
     dict(id="ssamc-preview", comp="ssamc", track=None, label="SSAMC format preview", format="mc", minutes=75, items=SSAMC_PREVIEW,
-         note="25 warm-up problems in the real format: 75 minutes, five choices each, 6 points per correct answer and 1.5 per blank"),
+         note="25 warm-up problems in the real format: 75 minutes, five choices each, 6 points per right answer and 1.5 per blank."),
     dict(id="ssaimme-preview", comp="ssaimme", track="aime", label="SSAIMME format preview", format="aime", items=SSAIMME_PREVIEW,
-         note="15 warm-up problems in the real format: two 90-minute sections, integer answers from 000 to 999"),
+         note="15 warm-up problems in the real format: two 90-minute sections, with answers from 000 to 999."),
     dict(id="ssajmmo-preview", comp="ssajmmo", track=None, label="SSA(J)MMO format preview", format="olympiad", sections=OLY_DAYS,
-         items=OLYMPIAD_PREVIEW, note="Six classic warm-up proofs over two days, with the same photo upload as the real olympiad"),
+         items=OLYMPIAD_PREVIEW, note="Six classic warm-up proofs over two days, with the same photo upload as the real olympiad."),
     dict(id="ssamo-prelims-preview", comp="ssamo", track="prelims", label="Individual Prelims format preview", format="short", minutes=60,
-         items=PRELIMS_PREVIEW, note="15 warm-up short-answer problems in 60 minutes, like the real prelims"),
+         items=PRELIMS_PREVIEW, note="15 short-answer warm-ups in 60 minutes, just like the real prelims."),
     dict(id="ssamo-finals-preview", comp="ssamo", track="finals", label="Individual Finals format preview", format="olympiad", minutes=60,
-         items=FINALS_PREVIEW, note="3 warm-up proofs in 60 minutes, with the same photo upload as the real finals"),
+         items=FINALS_PREVIEW, note="3 warm-up proofs in 60 minutes, with the same photo upload as the real finals."),
     dict(id="ssamo-team-preview", comp="ssamo", track="team", label="Team Round format preview", format="short", minutes=30,
-         items=TEAM_PREVIEW, note="10 warm-up short-answer problems in 30 minutes, like the real team round"),
+         items=TEAM_PREVIEW, note="10 short-answer warm-ups in 30 minutes, just like the real team round."),
     dict(id="ssamo-guts-preview", comp="ssamo", track="guts", label="Guts Round format preview", format="guts", minutes=45,
-         items=GUTS_PREVIEW, note="15 warm-up problems in five rounds of three, 45 minutes, like the real guts round"),
+         items=GUTS_PREVIEW, note="15 warm-ups in five rounds of three, 45 minutes in all, just like the real guts round."),
+    dict(id="ssamc-8-preview", comp="ssamc", track="8", label="SSAMC 8 format preview", format="mc", minutes=40, items=SSAMC8_PREVIEW,
+         scoring={"correct": 1, "blank": 0, "max": 25},
+         note="25 warm-up problems in the real format: 40 minutes, five choices each, 1 point per right answer and no penalty for guessing."),
+    dict(id="ssamts-preview", comp="ssamts", track="rounds", label="SSAMTS format preview", format="olympiad", minutes=43200, scoring={"max": 25},
+         items=SSAMTS_PREVIEW, note="5 warm-up proofs with 30 days to write them, uploaded the same way as a real round."),
+    dict(id="ssarml-individual-preview", comp="ssarml", track="individual", label="Individual Round format preview", format="short",
+         sections=[{"title": "Pair %d" % (i + 1), "minutes": 10, "from": 2 * i + 1, "to": 2 * i + 2} for i in range(5)],
+         items=ARML_INDIVIDUAL_PREVIEW, note="10 warm-ups in five pairs, 10 minutes per pair, just like the real individual round."),
+    dict(id="ssarml-team-preview", comp="ssarml", track="team", label="Team Round format preview", format="short", minutes=20,
+         items=ARML_TEAM_PREVIEW, note="10 warm-ups in 20 minutes, just like the real team round."),
+    dict(id="ssarml-relay-preview", comp="ssarml", track="relay", label="Relays format preview", format="short", relay=True, scoring={"max": 10}, sections=RELAY_SECTIONS,
+         items=ARML_RELAY_PREVIEW, note="Two warm-up relays of three problems, 6 minutes each, scored like the real thing: 5 points if you hand in by 3 minutes, 3 points by 6."),
+    dict(id="ssarml-power-preview", comp="ssarml", track="power", label="Power Round format preview", format="olympiad", minutes=60,
+         items=ARML_POWER_PREVIEW, note="3 warm-up proofs on one theme in 60 minutes, uploaded the same way as the real Power Round."),
 ]
 
 # --------------------------------------------------------------------------- LaTeX helpers
@@ -275,7 +337,7 @@ def body_of(tex):
 
 
 def problem_items(body):
-    marks = list(re.finditer(r"\\item\[(\d+)\.\]", body))
+    marks = list(re.finditer(r"\\item\[(\d+)(-\d+)?\.\]", body))
     res = []
     for k, m in enumerate(marks):
         chunk = body[m.end():marks[k + 1].start()] if k + 1 < len(marks) else body[m.end():]
@@ -288,7 +350,7 @@ def problem_items(body):
                 break
             else:
                 depth -= 1
-        res.append((int(m.group(1)), chunk))
+        res.append((k + 1 if m.group(2) else int(m.group(1)), chunk))
     return res
 
 
@@ -769,6 +831,10 @@ def build_from_tex(t):
             p["html"] += '<ol class="choices-list">%s</ol>' % "".join(
                 "<li>(%s) %s</li>" % (L, conv.fragment(c)) for L, c in zip("ABCDE", choices))
         problems.append(p)
+    m = re.search(r"%%INTRO-START(.*?)%%INTRO-END", src, re.S)
+    if m and problems:
+        intro = conv.statement(strip_comments(m.group(1)), 0)
+        problems[0]["html"] = '<div class="setting">' + intro + '</div><hr>' + problems[0]["html"]
     return problems
 
 
@@ -817,12 +883,14 @@ def main():
         else:
             sections = [{"title": t["title"], "minutes": t["minutes"], "from": 1, "to": N}]
         rounds = None
-        if fmt == "guts":
+        if fmt == "guts" and t.get("rounds"):
+            rounds = t["rounds"]
+        elif fmt == "guts":
             per = N // 5
             assert per * 5 == N, (t["id"], N)
             rounds = [{"title": "Round %d" % (i + 1), "points": GUTS_POINTS[i], "from": i * per + 1, "to": (i + 1) * per}
                       for i in range(5)]
-        scoring = {"mc": MC, "aime": {"correct": 1, "max": N}, "short": {"correct": 1, "max": N},
+        scoring = t.get("scoring") or {"mc": MC, "aime": {"correct": 1, "max": N}, "short": {"correct": 1, "max": N},
                    "guts": {"max": sum(r["points"] * (r["to"] - r["from"] + 1) for r in rounds) if rounds else 0},
                    "olympiad": {"max": 7 * N}}[fmt]
         preview = bool(t.get("preview"))
@@ -835,11 +903,15 @@ def main():
                 "key": obfuscate(raw_key) if key else "", "preview": preview, "leaderboard": board}
         if rounds:
             data["rounds"] = rounds
+        if t.get("relay"):
+            data["relay"] = True
         write_js(os.path.join(ROOT, "data", "tests", t["id"] + ".js"), "SSA.register(", data)
         entry = {"id": t["id"], "label": t["title"], "year": t["year"], "version": t["version"], "format": fmt,
                  "questions": N, "sections": sections, "scoring": scoring, "preview": preview, "leaderboard": board}
         if rounds:
             entry["rounds"] = rounds
+        if t.get("relay"):
+            entry["relay"] = True
         if t.get("note"):
             entry["note"] = t["note"]
         if t.get("real"):
@@ -875,12 +947,12 @@ def main():
                         {"title": "Section II", "minutes": 90, "from": 9, "to": 15}]
         else:
             sections = [{"title": pv["label"], "minutes": pv["minutes"], "from": 1, "to": N}]
-        rounds = None
-        if fmt == "guts":
+        rounds = pv.get("rounds")
+        if fmt == "guts" and not rounds:
             per = N // 5
             rounds = [{"title": "Round %d" % (i + 1), "points": GUTS_POINTS[i], "from": i * per + 1, "to": (i + 1) * per}
                       for i in range(5)]
-        scoring = {"mc": MC, "aime": {"correct": 1, "max": N}, "short": {"correct": 1, "max": N},
+        scoring = pv.get("scoring") or {"mc": MC, "aime": {"correct": 1, "max": N}, "short": {"correct": 1, "max": N},
                    "guts": {"max": sum(r["points"] * (r["to"] - r["from"] + 1) for r in rounds) if rounds else 0},
                    "olympiad": {"max": 7 * N}}[fmt]
         comp = comps[pv["comp"]]
@@ -892,6 +964,8 @@ def main():
                  "sections": sections, "scoring": scoring, "preview": True, "leaderboard": False, "note": pv["note"]}
         if rounds:
             data["rounds"] = entry["rounds"] = rounds
+        if pv.get("relay"):
+            data["relay"] = entry["relay"] = True
         write_js(os.path.join(ROOT, "data", "tests", pv["id"] + ".js"), "SSA.register(", data)
         if pv["track"]:
             next(tr for tr in comp["tracks"] if tr["id"] == pv["track"])["preview"] = entry
