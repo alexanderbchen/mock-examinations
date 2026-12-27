@@ -48,9 +48,10 @@
   function clock(ms) {
     const s = Math.max(0, Math.ceil(ms / 1000));
     const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    if (h >= 48) return `${Math.floor(h / 24)}d ${String(h % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
     return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(r).padStart(2, '0');
   }
-  const durationText = (min) => (min > 90 ? `${min / 60} hours` : `${min} minutes`);
+  const durationText = (min) => (min >= 2880 && min % 1440 === 0 ? `${min / 1440} days` : min > 90 ? `${min / 60} hours` : `${min} minutes`);
   const dateText = (t) => new Date(t).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
   const fmtScore = (x) => (Number.isInteger(x) ? String(x) : Number(x).toFixed(1));
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -256,7 +257,8 @@
   }
 
   // ------------------------------------------------------------------ leaderboard
-  const byRank = (a, b) => (b.score - a.score) || (a.seconds - b.seconds) || (a.at - b.at);
+  const byRank = (a, b) => (b.score - a.score) || (a.at - b.at);
+  const rankAt = (rows, i) => { let k = i; while (k > 0 && Number(rows[k - 1].score) === Number(rows[i].score)) k--; return k + 1; };
   const LB = {
     shared() { return !!CONFIG.leaderboardEndpoint; },
     jsonp(params, ms) {
@@ -279,7 +281,7 @@
       for (const r of rows) {
         const k = String(r.name).trim().toLowerCase();
         const c = m.get(k);
-        if (!c || r.score > c.score || (r.score === c.score && r.seconds < c.seconds)) m.set(k, r);
+        if (!c || (r.at || 0) < (c.at || 0)) m.set(k, r);
       }
       return [...m.values()].sort(byRank);
     },
@@ -305,7 +307,7 @@
       if (this.shared()) {
         try {
           const r = await this.jsonp({ action: 'board', test });
-          if (r && r.ok && Array.isArray(r.rows)) return { shared: true, rows: r.rows.slice().sort(byRank), pending: Number(r.pending) || 0 };
+          if (r && r.ok && Array.isArray(r.rows)) return { shared: true, rows: r.rows.slice().sort(byRank), pending: Number(r.pending) || 0, stats: r.stats || null };
         } catch (e) { /* fall back to this device */ }
       }
       return { shared: false, failed: this.shared(), rows: this.best(this.local(test)) };
@@ -322,7 +324,7 @@
       const s = document.createElement('script');
       s.src = `data/tests/${encodeURIComponent(id)}.js`;
       s.onload = () => (TESTS[id] ? resolve(TESTS[id]) : reject(new Error('The test file loaded but is empty.')));
-      s.onerror = () => reject(new Error('The test could not be loaded. Check your connection and try again.'));
+      s.onerror = () => reject(new Error('The test didn\u2019t load. Check your connection and try again.'));
       document.head.append(s);
     });
   }
@@ -406,8 +408,9 @@
     }
     if (parts[0] === 't') return renderBriefing(parts[1]);
     if (parts[0] === 'r') return renderResults(parts[1]);
+    if (parts[0] === 'errata') return renderErrata();
     if (parts[0] === 'l') return parts[1] ? renderBoard(parts[1]) : renderBoards();
-    if (parts[0] === 'exam') return renderMissing('That test is not in progress. Pick a test and press Start.');
+    if (parts[0] === 'exam') return renderMissing('That test isn\u2019t running right now. Pick a test and press Start.');
     return renderMissing();
   }
   function markNav(parts) {
@@ -420,7 +423,15 @@
       if (f) key = f.comp.id;
     }
     document.querySelectorAll('.nav-links a[data-nav]').forEach((a) => a.classList.toggle('active', a.dataset.nav === key));
+    document.querySelectorAll('.nav-group').forEach((g) => g.classList.toggle('active', !!g.querySelector('a.active')));
   }
+  function closeMenus() { document.querySelectorAll('.nav-group.open').forEach((g) => { g.classList.remove('open'); g.querySelector('.nav-group-btn').setAttribute('aria-expanded', 'false'); }); }
+  document.querySelectorAll('.nav-group-btn').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation(); const g = b.parentElement, open = !g.classList.contains('open'); closeMenus();
+    if (open) { g.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+  }));
+  document.addEventListener('click', closeMenus);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
 
   // ------------------------------------------------------------------ page building blocks
   function crumbs(items) {
@@ -458,15 +469,16 @@
   }
 
   // ------------------------------------------------------------------ pages
+  const ORDER = ['ssamc', 'ssaimme', 'ssajmmo', 'ssamts', 'ssamo', 'ssarml'];
+  const orderedComps = () => CAT.competitions.slice().sort((x, y) => (ORDER.indexOf(x.id) + 99 * (ORDER.indexOf(x.id) < 0)) - (ORDER.indexOf(y.id) + 99 * (ORDER.indexOf(y.id) < 0)));
   function renderHome() {
     setTitle('');
     const recent = store.get('history', []).slice(0, 6);
-    const comps = el('ul', { class: 'entries' }, CAT.competitions.map((c) => {
+    const comps = el('ul', { class: 'entries' }, orderedComps().map((c) => {
       const n = countTests(c);
       const tag = n.real ? plural(n.real, 'test') : 'preview';
       return el('li', {}, el('a', { class: 'entry', href: `#/c/${c.id}` },
         el('span', { class: 'entry-head' }, el('span', { class: 'entry-title' }, c.short), el('span', { class: 'tag' }, tag)),
-        el('span', { class: 'entry-sub' }, c.name),
         el('span', { class: 'entry-desc' }, c.about)));
     }));
     setPage(
@@ -474,14 +486,14 @@
         el('div', { class: 'hero-main' },
           el('p', { class: 'eyebrow' }, el('a', { href: CONFIG.teamUrl, target: '_blank', rel: 'noopener' }, 'Shady Side Academy Math Team')),
           el('h1', { class: 'title' }, 'SSA Mock Exams'),
-          el('p', { class: 'subtitle' }, 'Timed practice tests in the style of the AMC, AIME, and USA(J)MO, and past rounds of our own SSAMO.'),
+          el('p', { class: 'subtitle' }, 'Timed practice tests in the style of the AMC, AIME, USA(J)MO, USAMTS, and ARML, plus past rounds of our very own SSAMO.'),
           el('p', { class: 'meta' }, alexify('Written by Alex Chen, Ryan Gong, and the 2026–27 math team')),
           el('p', { class: 'abstract' }, el('span', { class: 'abs-label' }, 'How it works.'),
-            'Choose a test and press Start. The problems open in full screen with a timer. When you submit, answers are graded right away, and you can put your score on the leaderboard or take the test anonymously.'),
-          el('p', { class: 'meta' }, "Hihi! :] Welcome to SSA Mock Exams! A collection of timed practice tests inspired by the AMC, AIME, USA(J)MO, and our very own SSAMO. Whether you're warming up, challenging yourself, or preparing for competition season, there's something here for every math enthusiast. Happy problem-solving!"),
+            'Pick a test and press Start. The problems open in full screen with a timer running. When you submit, everything is graded right away, and you can put your score on the leaderboard or keep it anonymous.'),
+          el('p', { class: 'meta' }, "Hihi! :] Welcome to SSA Mock Exams! A collection of timed practice tests inspired by the AMC, AIME, USA(J)MO, USAMTS, ARML, and our very own SSAMO. Whether you're warming up, challenging yourself, or preparing for competition season, there's something here for every math enthusiast. Happy problem-solving!"),
           el('p', { class: 'meta' }, "We hope these mocks help you discover a few new favorite problems, sharpen your problem-solving, and have fun along the way. Good luck, and thanks for stopping by!")),
         el('aside', { class: 'toc', 'aria-label': 'Contents' }, el('h3', {}, 'Contents'),
-          el('ol', {}, CAT.competitions.map((c) => el('li', {}, el('div', {}, el('a', { href: `#/c/${c.id}` }, `${c.short} - ${c.name}`), el('span', { class: 'toc-desc' }, c.about)))),
+          el('ol', {}, orderedComps().map((c) => el('li', {}, el('div', {}, el('a', { href: `#/c/${c.id}` }, c.short), el('span', { class: 'toc-desc' }, c.about)))),
             el('li', {}, el('div', {}, el('a', { href: '#/l' }, 'Leaderboards'))))))))),
       band('Competitions', comps),
       recent.length ? band('Your recent results', [el('ul', { class: 'entries' }, recent.map((h) => el('li', { class: 'entry-row' }, el('a', { class: 'entry', href: `#/r/${h.id}` },
@@ -539,7 +551,7 @@
       const res = await LB.remove(t.id, name, await passHash(pass));
       go.disabled = false;
       if (res.ok && res.removed) { msg.textContent = res.removed === 1 ? 'Your score was removed from the leaderboard.' : `${res.removed} scores were removed from the leaderboard.`; pw.value = ''; setTimeout(refresh, 1200); }
-      else msg.textContent = res.error === 'network' ? 'The leaderboard could not be reached. Try again in a moment.' : 'No score matched that name and password.';
+      else msg.textContent = res.error === 'network' ? 'Couldn\u2019t reach the leaderboard. Try again in a moment.' : 'No score matched that name and password.';
     });
     return el('div', { class: 'remove-form' }, el('label', { class: 'field' }, el('span', {}, 'Name'), nm), el('label', { class: 'field' }, el('span', {}, 'Password'), pwBox.wrap), go, msg);
   }
@@ -583,6 +595,88 @@
         el('span', { class: 'linkrow' }, el('a', { class: 'chip', href: `#/t/${pv.id}` }, 'Try it'))))];
   }
 
+  function aimeText(r) {
+    if (r.format !== 'mc' || r.comp !== 'SSAMC') return '';
+    const f = findTest(r.testId), lvl = f && f.track ? String(f.track.id) : '';
+    if (lvl === '8') return '';
+    if (lvl !== '10' && lvl !== '12') return 'On the real AMC, 100 points on the AMC 10 or 85 on the AMC 12 qualifies for the AIME.';
+    const cut = lvl === '10' ? 100 : 85;
+    return `On the real AMC ${lvl}, ${cut} points qualifies for the AIME. ` + (r.score >= cut ? 'Your score would qualify.' : `You were ${fmtScore(cut - r.score)} points short.`);
+  }
+
+  function statsBlock(st) {
+    if (!st || !st.count) return null;
+    const max = Number(st.max) || 0, scores = (st.scores || []).map(Number);
+    const perPoint = max > 0 && max <= 25 && Number.isInteger(max);
+    const nb = perPoint ? max + 1 : 10, width = perPoint ? 1 : max / 10;
+    const bins = Array.from({ length: nb }, () => 0);
+    scores.forEach((x) => { const i = perPoint ? Math.round(x) : Math.min(nb - 1, Math.floor(x / width)); if (i >= 0 && i < nb) bins[i]++; });
+    const top = Math.max(1, ...bins);
+    const lab = (i) => (perPoint ? String(i) : `${fmtScore(Math.round(i * width * 10) / 10)}+`);
+    const sorted = scores.slice().sort((x, y) => x - y), n = sorted.length;
+    const mid = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    const mean = sorted.reduce((t, x) => t + x, 0) / n;
+    const hist = el('div', { class: 'hist', role: 'img', 'aria-label': 'Score distribution' }, bins.map((c, i) =>
+      el('div', { class: 'hist-col', title: `${lab(i)}: ${c}` }, el('span', { class: 'hist-n' }, c ? String(c) : ''),
+        el('span', { class: 'hist-bar', style: `height:${Math.round((c / top) * 100)}%` }), el('span', { class: 'hist-l' }, lab(i)))));
+    const probs = (st.problems || []).filter((p) => p.total);
+    const graded = probs.length && probs[0].avg != null;
+    const per = graded && max && (st.problems || []).length ? Math.round(max / st.problems.length) : 7;
+    const solve = probs.length ? el('div', { class: 'solve' }, probs.map((p) => {
+      const frac = graded ? p.avg / per : p.correct / p.total;
+      return el('div', { class: 'solve-row' }, el('span', { class: 'mono' }, `P${p.n}`),
+        el('span', { class: 'solve-bar' }, el('i', { style: `width:${Math.round(frac * 100)}%` })),
+        el('span', { class: 'mono' }, graded ? `${p.avg} / ${per}` : `${Math.round(frac * 100)}%`));
+    })) : null;
+    return el('div', { class: 'stats' },
+      el('h3', { class: 'sub-h' }, 'Score distribution'),
+      el('p', { class: 'fine' }, `${plural(st.count, 'counted attempt')}. Median ${Math.round(mid * 10) / 10}, average ${Math.round(mean * 10) / 10}.`),
+      hist,
+      solve ? [el('h3', { class: 'sub-h' }, graded ? 'Average score per problem' : 'Solve rate per problem'), solve] : null);
+  }
+
+  function openReport(testId, count) {
+    if (!LB.shared()) { toast('Reports need the shared leaderboard, which is not connected.'); return; }
+    const pick = el('select', { class: 'input' }, el('option', { value: '' }, 'The whole test'),
+      Array.from({ length: count }, (_, i) => el('option', { value: String(i + 1) }, `Problem ${i + 1}`)));
+    const msg = el('textarea', { class: 'input', rows: 5, maxlength: 1500, placeholder: 'What looks wrong, and what did you expect?' });
+    const who = el('input', { class: 'input', type: 'text', maxlength: 120, placeholder: 'Optional: your name or email, if you want a reply' });
+    const send = el('button', { class: 'btn', type: 'button' }, 'Send report');
+    send.addEventListener('click', async () => {
+      if (!msg.value.trim()) { toast('Please describe the problem first.'); return; }
+      send.disabled = true;
+      try {
+        const r = await LB.jsonp({ action: 'report', test: testId, problem: pick.value, message: msg.value.trim(), contact: who.value.trim() });
+        if (r && r.ok) { closeModal(false); toast('Thank you. Your report was sent to the organizers.'); return; }
+        toast(r && /unknown action/i.test(String(r.error)) ? 'Reports need the newest leaderboard script.' : 'The report could not be sent. Please try again.');
+      } catch (e) { toast('The report could not be sent. Please try again.'); }
+      send.disabled = false;
+    });
+    modalEl.replaceChildren(el('div', { class: 'modal-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'modal-title' },
+      el('h2', { id: 'modal-title' }, 'Report a problem'),
+      el('p', { class: 'fine' }, 'Found a typo, a wrong answer, or a bug? Let us know! Fixes are listed on the ', el('a', { href: '#/errata', onclick: () => closeModal(false) }, 'errata page'), '.'),
+      el('label', { class: 'field' }, el('span', {}, 'Which problem'), pick),
+      el('label', { class: 'field' }, el('span', {}, 'What is wrong'), msg),
+      el('label', { class: 'field' }, el('span', {}, 'Contact (optional)'), who),
+      el('div', { class: 'modal-actions' }, el('button', { class: 'btn ghost', type: 'button', onclick: () => closeModal(false) }, 'Cancel'), send)));
+    modalEl.hidden = false;
+  }
+
+  function renderErrata() {
+    setTitle('Errata');
+    const list = (CAT.errata || []).slice().sort((x, y) => String(y.date).localeCompare(String(x.date)));
+    const body = list.length
+      ? el('ul', { class: 'entries errata' }, list.map((e) => {
+        const f = findTest(e.test);
+        return el('li', { class: 'card' }, el('p', { class: 'eyebrow' }, `${f ? f.test.label : e.test}${e.problem ? `, Problem ${e.problem}` : ''} \u00b7 ${e.date}`), el('p', {}, e.text));
+      }))
+      : el('p', { class: 'note' }, 'No corrections so far.');
+    setPage(pageHead({ trail: [{ label: 'Home', href: '#/' }, { label: 'Errata' }], eyebrow: 'Corrections', title: 'Errata',
+      subtitle: 'Mistakes people found in our tests after release, and how we fixed them.' }),
+    band('Corrections', [body, el('p', { class: 'fine' }, 'Found a mistake? Use Report a problem on your results page, or email ',
+      el('a', { href: 'mailto:ssamoteam@gmail.com' }, 'ssamoteam@gmail.com'), '.')]));
+  }
+
   function testRow(t) {
     return el('li', { class: 'entry-row' },
       el('a', { class: 'entry', href: `#/t/${t.id}` },
@@ -620,11 +714,12 @@
   function factRows(c, t) {
     const time = t.sections.length > 1 ? t.sections.map((s) => `${s.title}: ${durationText(s.minutes)}`).join('; ') : durationText(t.sections[0].minutes);
     const rows = [['Problems', t.preview && t.real ? `${t.questions} sample (the real round has ${t.real})` : String(t.questions)], ['Time', time]];
-    if (t.format === 'mc') rows.push(['Answers', 'Multiple choice, A to E'], ['Scoring', '6 per correct answer, 1.5 per blank, 0 per wrong answer']);
+    if (t.format === 'mc') rows.push(['Answers', 'Multiple choice, A to E'], ['Scoring', t.scoring && t.scoring.blank === 0 ? `${t.scoring.correct} point per correct answer, no penalty for wrong answers` : '6 per correct answer, 1.5 per blank, 0 per wrong answer']);
     if (t.format === 'aime') rows.push(['Answers', 'Integers from 000 to 999'], ['Scoring', '1 point per correct answer']);
-    if (t.format === 'short') rows.push(['Answers', 'Short answer: numbers, fractions, radicals, and π'], ['Scoring', '1 point per correct answer']);
+    if (t.format === 'short') rows.push(['Answers', 'Short answer: numbers, fractions, radicals, and π'], ['Scoring', t.relay ? 'Only the last answer of each relay counts: 5 points if you hand the relay in within 3 minutes, 3 points after that' : '1 point per correct answer']);
+    if (t.relay) rows.push(['Relays', `${t.sections.length} relays of 3 problems, ${durationText(t.sections[0].minutes)} each, with a stop in between. Your answer to each problem is the T in the next one.`]);
     if (t.format === 'guts') rows.push(['Rounds', `${t.rounds.length} rounds, worth ${t.rounds.map((r) => r.points).join(', ')} points per problem`], ['Answers', 'Short answer: numbers, fractions, radicals, and π']);
-    if (t.format === 'olympiad') rows.push(['Answers', 'Written proofs, uploaded as photos or a PDF'], ['Scoring', c.id === 'ssamo' ? '0 to 7 per problem, graded by the organizers' : 'Graded by the organizers']);
+    if (t.format === 'olympiad') rows.push(['Answers', 'Written proofs, uploaded as photos or a PDF'], ['Scoring', `0 to ${c.id === 'ssamts' ? 5 : 7} points per problem, graded by the organizers`]);
     return rows;
   }
   function ruleList(t) {
@@ -679,7 +774,7 @@
       el('h3', {}, 'Start'),
       el('fieldset', { class: 'who' }, el('legend', {}, 'How do you want to take it?'),
         el('label', { class: 'opt' }, named, el('span', {}, el('b', {}, 'With my name'),
-          el('small', {}, boardable ? 'Your score goes on the leaderboard under this name.' : 'Your name appears on your score report.'))),
+          el('small', {}, boardable ? 'Shown publicly on the leaderboard. A first name and last initial, or a nickname, is fine.' : 'Your name appears on your score report.'))),
         el('label', { class: 'opt' }, anon, el('span', {}, el('b', {}, 'Anonymously'),
           el('small', {}, boardable ? 'Your score stays private and does not go on the leaderboard.' : 'Your score report says Anonymous.')))),
       nameField, passField, start,
@@ -707,7 +802,7 @@
     }
     setPage(
       pageHead({ trail: [{ label: 'Home', href: '#/' }, { label: 'Leaderboards' }], eyebrow: 'Leaderboards', title: 'Leaderboards',
-        subtitle: 'The best score per person on each test. Ties go to the faster time. Students who test anonymously are not listed.' }),
+        subtitle: 'Each person\u2019s first attempt on each test. Ties go to the faster time, and anonymous attempts aren\u2019t listed.' }),
       band('Tests', content));
     app.focus({ preventScroll: true });
   }
@@ -718,9 +813,9 @@
     const wait = graded && res.pending ? ` ${plural(res.pending, 'submission')} ${res.pending === 1 ? 'is' : 'are'} waiting to be graded.` : '';
     if (!res.rows.length) return el('p', { class: 'note' }, graded
       ? (res.shared ? 'No graded submissions yet.' + wait : 'Olympiad scores appear here once the shared leaderboard is connected and the organizers grade the submissions.')
-      : res.shared ? 'No scores yet. Take the test with your name to be the first.' : 'No scores saved on this device yet.');
+      : res.shared ? 'No scores yet. Take the test with your name and be the first!' : 'No scores saved on this device yet.');
     const rows = res.rows.slice(0, 100).map((r, i) => el('tr', { class: me && r.attempt === me ? 'me' : null },
-      el('td', { class: 'mono' }, String(i + 1)),
+      el('td', { class: 'mono' }, String(rankAt(res.rows, i))),
       el('td', {}, alexify(r.name)),
       el('td', { class: 'mono' }, `${t.format === 'mc' ? fmtScore(Number(r.score)) : r.score} / ${r.max}`),
       el('td', { class: 'mono' }, clock(Number(r.seconds) * 1000)),
@@ -730,7 +825,7 @@
       el('div', { class: 'tablewrap' }, el('table', { class: 'booktabs' },
         el('thead', {}, el('tr', {}, ['Rank', 'Name', 'Score', 'Time', 'Date'].concat(free ? [''] : []).map((h) => el('th', {}, h)))),
         el('tbody', {}, rows))),
-      el('p', { class: 'fine' }, res.shared ? (graded ? 'Graded by the organizers, 0 to 7 points per problem. Best score per person; ties go to the faster time.' + wait : 'Best score per person. Ties go to the faster time.')
+      el('p', { class: 'fine' }, res.shared ? (graded ? `Graded by the organizers, 0 to ${String(t.comp || t.id || '').startsWith('ssamts') ? 5 : 7} points per problem. Only your first submission counts, and equal scores share a rank.` + wait : 'Only the first attempt per person counts. Equal scores share a rank.')
         : res.failed ? 'The shared leaderboard could not be reached, so this shows scores saved on this device.'
           : free ? 'The leaderboard isn\u2019t connected, so this shows scores saved in this browser, and any of them can be removed.' : 'This shows scores saved in this browser.')];
   }
@@ -748,7 +843,7 @@
       LB.shared() ? band('Remove your score', removeForm(t, () => renderBoard(id)), true) : null);
     const res = await LB.board(id);
     if (location.hash !== '#/l/' + id) return;
-    holder.replaceChildren(...[].concat(boardTable(res, t, null, () => renderBoard(id))));
+    holder.replaceChildren(...[].concat(boardTable(res, t, null, () => renderBoard(id)), statsBlock(res.stats) || []));
   }
 
   // ------------------------------------------------------------------ attempt lifecycle
@@ -848,7 +943,8 @@
   function cellLabel(n) { const r = roundOf(n); return r ? `${r.i + 1}.${n - r.from + 1}` : String(n); }
   function finishLabel() {
     const t = ctx.test, a = ctx.attempt;
-    if (t.format === 'guts' && (a.round || 0) < t.rounds.length - 1) return `Submit Round ${(a.round || 0) + 1}`;
+    if (t.format === 'guts' && (a.round || 0) < t.rounds.length - 1) return t.relay ? 'Pass your answer on' : `Submit Round ${(a.round || 0) + 1}`;
+    if (t.relay) return `Hand in ${t.sections[a.section].title}`;
     if (a.section < t.sections.length - 1) return `Finish ${t.sections[a.section].title}`;
     return t.preview ? 'Submit the preview' : 'Submit the test';
   }
@@ -1059,7 +1155,12 @@
     const t = ctx.test, a = ctx.attempt;
     const locked = isLocked(p.n);
     const r = t.format === 'guts' ? roundOf(p.n) : null;
-    const label = r ? `Round ${r.i + 1}, Problem ${p.n - r.from + 1}.` : `Problem ${p.n}.`;
+    const rs = t.relay ? t.sections.findIndex((s) => p.n >= s.from && p.n <= s.to) : -1;
+    const relayPos = rs >= 0 ? p.n - t.sections[rs].from : -1;
+    const prevT = relayPos > 0 ? ctx.attempt.answers[p.n - 1] : null;
+    const label = relayPos >= 0
+      ? `Problem ${rs + 1}-${relayPos + 1}.` + (relayPos > 0 ? ` (T is your answer to Problem ${rs + 1}-${relayPos}: ${prevT == null || prevT === '' ? 'no answer yet' : prevT}.)` : '')
+      : r ? `Round ${r.i + 1}, Problem ${p.n - r.from + 1}.` : `Problem ${p.n}.`;
     const head = el('div', { class: 'prob-head' },
       el('span', { class: 'prob-n', id: `pn-${p.n}` }, label, r ? el('span', { class: 'prob-pts' }, plural(r.points, 'point')) : null),
       locked ? el('span', { class: 'tag' }, 'submitted')
@@ -1207,6 +1308,10 @@
     const sec = ctx.test.sections[ctx.attempt.section];
     const left = ctx.attempt.endsAt - Date.now();
     ctx.ui.timer.textContent = clock(left);
+    if (ctx.test.relay) {
+      const a = ctx.attempt, st = (a.sectionStarts || [])[a.section] ?? (a.section === 0 ? a.startedAt : null), half = a.relayHalf || (a.relayHalf = []);
+      if (st && Date.now() - st >= 180000 && !half[a.section]) { half[a.section] = true; saveAttempt(); toast('3 minutes are up, so a correct answer on this relay is now worth 3 points instead of 5.'); }
+    }
     ctx.ui.fuse.style.transform = `scaleX(${Math.max(0, Math.min(1, left / (sec.minutes * 60000)))})`;
     ctx.ui.bar.dataset.state = left < 120000 ? 'critical' : left < 600000 ? 'low' : 'ok';
     checkReminders(sec, left);
@@ -1265,6 +1370,7 @@
   function endSection(timeUp) {
     if (!ctx || ctx.finishing) return;
     const a = ctx.attempt;
+    (a.sectionEnds || (a.sectionEnds = []))[a.section] = Date.now();
     if (a.section < ctx.test.sections.length - 1) {
       a.section += 1;
       a.status = 'between';
@@ -1289,6 +1395,7 @@
       fs.enter();
       const a = ctx.attempt;
       a.status = 'active';
+      a.breakEndsAt = null;
       a.endsAt = Date.now() + next.minutes * 60000;
       a.sectionStarts.push(Date.now());
       saveAttempt();
@@ -1296,11 +1403,25 @@
       document.body.classList.remove('is-paused');
       renderExam();
     });
+    const brk = t.format === 'aime' ? 10 : 0;
+    const breakNote = el('p', { class: 'note between-break' });
+    let breakTimer = null;
+    function tickBreak() {
+      const a = ctx && ctx.attempt;
+      if (!a || !document.body.contains(breakNote)) { clearInterval(breakTimer); return; }
+      if (!a.breakEndsAt) { a.breakEndsAt = Date.now() + brk * 60000; saveAttempt(); }
+      const ms = a.breakEndsAt - Date.now();
+      if (ms <= 0) { clearInterval(breakTimer); go.click(); return; }
+      breakNote.textContent = `You may take an optional break of up to ${brk} minutes, like the real AIME. Break time left: ${clock(ms)}. ${next.title} starts by itself when the break ends.`;
+      if (!breakTimer) breakTimer = setInterval(tickBreak, 1000);
+    }
     setPage(el('section', { class: 'between exam' },
       el('p', { class: 'eyebrow' }, t.title),
       el('h1', {}, timeUp ? `Time is up for ${prev.title}` : `${prev.title} is finished`),
-      el('p', {}, `Your work on problems ${prev.from}–${prev.to} is locked. ${next.title} has problems ${next.from}–${next.to} and lasts ${durationText(next.minutes)}. Its timer starts when you press the button.`),
+      el('p', {}, t.relay ? `${prev.title} is handed in and locked. Take a breath! ${next.title} is three more problems in ${durationText(next.minutes)}, and its clock starts when you press the button.` : `Your work on problems ${prev.from}–${prev.to} is locked. ${next.title} has problems ${next.from}–${next.to} and lasts ${durationText(next.minutes)}. Its timer starts when you press the button.`),
+      brk ? breakNote : null,
       go));
+    if (brk) tickBreak();
   }
 
   // ------------------------------------------------------------------ lockdown, copy and screenshot deterrents
@@ -1376,6 +1497,7 @@
   }
   function onVisibility() { if (document.visibilityState === 'hidden') { shield(true); violation('Switched to another tab or app'); } }
   function onBlur() {
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return; // phones and tablets: only real page exits count
     if (lock.picking) return;
     shield(true);
     setTimeout(() => { if (!document.hasFocus()) violation('Clicked outside the test window'); }, 400);
@@ -1458,7 +1580,7 @@
       id: a.id, testId: t.id, title: t.title, comp: t.comp, compName: t.compName, format: t.format, name: a.name,
       anonymous: !!a.anonymous, leaderboard: !!t.leaderboard, preview: !!t.preview, pass: a.pass || '',
       startedAt: a.startedAt, submittedAt: a.submittedAt, reason: a.reason, violations: a.violations, pdf: t.pdf,
-      sections: t.sections.map((s) => ({ title: s.title, from: s.from, to: s.to }))
+      sections: t.sections.map((s) => ({ title: s.title, from: s.from, to: s.to })), relay: !!t.relay
     };
     if (t.format === 'olympiad') {
       const rows = t.problems.map((p) => ({ n: p.n, files: (ctx.files[p.n] || []).map((f) => f.name).concat(((ctx.remote || {})[p.n] || []).map((f) => f.name + ' (phone)')) }));
@@ -1487,9 +1609,25 @@
       }
       return row;
     });
-    const score = t.format === 'mc' ? correct * t.scoring.correct + blank * t.scoring.blank : t.format === 'guts' ? points : correct;
+    let relayPts = 0, relayBy = null;
+    if (t.relay) {
+      const starts = a.sectionStarts || [], ends = a.sectionEnds || [];
+      relayBy = t.sections.map((s, j) => {
+        const st = starts[j] ?? (j === 0 ? a.startedAt : null), en = ends[j] ?? (j === t.sections.length - 1 ? a.submittedAt : null);
+        const fast = st != null && en != null && en - st <= 180500;
+        let got = 0;
+        rows.forEach((row) => {
+          if (row.n < s.from || row.n > s.to) return;
+          row.relay = j + 1; row.k = row.n - s.from + 1; row.scored = row.n === s.to;
+          row.worth = row.scored ? (fast ? 5 : 3) : 0; row.points = row.scored && row.status === 'correct' ? row.worth : 0; got += row.points;
+        });
+        relayPts += got;
+        return { title: s.title, correct: got, of: 5 };
+      });
+    }
+    const score = t.relay ? relayPts : t.format === 'mc' ? correct * t.scoring.correct + blank * t.scoring.blank : t.format === 'guts' ? points : correct;
     const groups = t.format === 'guts' ? t.rounds : t.sections;
-    const bySection = groups.length > 1 ? groups.map((s) => ({
+    const bySection = t.relay ? relayBy : groups.length > 1 ? groups.map((s) => ({
       title: s.title, of: s.to - s.from + 1,
       correct: rows.filter((r) => r.n >= s.from && r.n <= s.to && r.status === 'correct').length
     })) : [];
@@ -1519,7 +1657,8 @@
     if (t.format === 'olympiad') await deliverOlympiad(r);
     if (t.leaderboard && t.format !== 'olympiad' && !a.anonymous && a.name) {
       pendingSubmit = (a.pass ? passHash(a.pass) : Promise.resolve('')).then((key) => LB.submit({ test: t.id, name: a.name, score: r.score, max: r.max,
-        seconds: Math.round((a.submittedAt - a.startedAt) / 1000), attempt: a.id, at: a.submittedAt, key }));
+        seconds: Math.round((a.submittedAt - a.startedAt) / 1000), attempt: a.id, at: a.submittedAt, key,
+        answers: r.rows.map((x) => (x.status === 'correct' ? '1' : x.status === 'wrong' ? '0' : '-')).join('') }));
     }
     store.del('active');
     store.del('attempt/' + a.id);
@@ -1582,6 +1721,11 @@
       head = ['Problem', 'Files', 'Status'];
       body = r.rows.map((row) => el('tr', {}, el('td', { class: 'mono' }, String(row.n)), el('td', {}, row.files.join(', ') || '—'),
         el('td', {}, el('span', { class: `tag ${row.files.length ? 'tag--sent' : ''}` }, row.files.length ? 'uploaded' : 'no upload'))));
+    } else if (r.relay) {
+      head = ['Relay', 'Problem', 'Your answer', 'Correct answer', 'Points'];
+      body = r.rows.map((row) => el('tr', {}, el('td', { class: 'mono' }, String(row.relay)), el('td', { class: 'mono' }, `${row.relay}-${row.k}`),
+        el('td', { class: 'mono' }, shown(row)), el('td', {}, right(row)),
+        el('td', {}, row.scored ? el('span', { class: `tag ${row.status === 'correct' ? 'tag--ok' : row.status === 'wrong' ? 'tag--bad' : ''}` }, `${row.points} of ${row.worth}`) : el('span', { class: 'tag' }, 'not scored'))));
     } else if (r.format === 'guts') {
       head = ['Round', 'Problem', 'Your answer', 'Correct answer', 'Points'];
       body = r.rows.map((row) => el('tr', {}, el('td', { class: 'mono' }, String(row.round)), el('td', { class: 'mono' }, String(row.k)),
@@ -1650,11 +1794,13 @@
     const big = el('span', { class: 'pl-num' }, '—');
     const sub = el('p', { class: 'pl-sub' }, r.anonymous ? 'You took this test anonymously, so your score is not on the leaderboard.' : 'Checking the leaderboard…');
     const rows = el('ol', { class: 'pl-rows' });
+    const statsBox = el('div', { class: 'pl-stats' });
+    const showStats = (res) => statsBox.replaceChildren(...[].concat(statsBlock(res && res.stats) || []));
     const node = el('section', { class: 'place', 'aria-label': 'Leaderboard place' },
       el('div', { class: 'rv-inner' },
         el('p', { class: 'eyebrow' }, 'Leaderboard'),
         el('p', { class: 'pl-label' }, r.anonymous ? 'Not ranked' : 'Your place'),
-        el('p', { class: 'pl-score' }, big), sub, rows,
+        el('p', { class: 'pl-score' }, big), sub, rows, statsBox,
         r.pass ? el('p', { class: 'fine' }, `Your leaderboard password is ${r.pass}. It is also on your score report.`) : null,
         el('p', { class: 'fine' }, el('a', { href: `#/l/${r.testId}` }, 'Open the full leaderboard'))));
     let data = null, seen = false, played = false;
@@ -1667,16 +1813,21 @@
       requestAnimationFrame(f);
       const lo = Math.max(0, i - 2), hi = Math.min(n, i + 3);
       res.rows.slice(lo, hi).forEach((x, k) => rows.append(el('li', { class: lo + k === i ? 'me' : null, style: `--d:${300 + k * 110}ms` },
-        el('span', { class: 'mono' }, '#' + (lo + k + 1)), el('span', {}, alexify(x.name)),
+        el('span', { class: 'mono' }, '#' + rankAt(res.rows, lo + k)), el('span', {}, alexify(x.name)),
         el('span', { class: 'mono' }, `${r.format === 'mc' ? fmtScore(Number(x.score)) : x.score} / ${x.max}`))));
       requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('done')));
     }
     return {
       node,
       update(res, i, best) {
-        if (i < 0) { sub.textContent = 'Your score was saved.'; return; }
+        showStats(res);
+        if (i < 0) {
+          const again = r.name && res.rows.some((x) => String(x.name).trim().toLowerCase() === String(r.name).trim().toLowerCase());
+          sub.textContent = again ? 'Only your first attempt counts on the leaderboard, so this one was practice.' : 'Your score was saved.';
+          return;
+        }
         data = { res, i };
-        sub.textContent = `${best ? 'Your best score ranks' : 'You rank'} ${i + 1} of ${res.rows.length} ${res.shared ? 'on the leaderboard' : 'among scores saved on this device'}.`;
+        sub.textContent = `${best ? 'Your first attempt ranks' : 'You rank'} ${rankAt(res.rows, i)} of ${res.rows.length} ${res.shared ? 'on the leaderboard' : 'among scores saved on this device'}.`;
         play();
       },
       observe() {
@@ -1699,6 +1850,7 @@
         r.sent === false ? el('p', { class: 'note' }, 'The automatic copy could not be sent, so please send the zip file yourself.') : null]
       : [el('p', { class: 'score-line' }, el('span', { class: 'score-num' }, r.format === 'mc' ? fmtScore(r.score) : String(r.score)), el('span', { class: 'score-max' }, `/ ${r.max}`)),
         el('p', { class: 'score-detail' }, `${r.correct} correct, ${r.wrong} incorrect, ${r.blank} blank.`),
+        aimeText(r) ? el('p', { class: 'note' }, aimeText(r)) : null,
         r.bySection && r.bySection.length ? el('p', { class: 'split' }, r.bySection.map((s) => `${s.title}: ${s.correct} of ${s.of}`).join('   ')) : null];
     const fresh = !r.revealed && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!r.revealed) { r.revealed = true; store.set('result/' + id, r); }
@@ -1731,6 +1883,7 @@
         try { const files = await idb.get('files:' + r.id); download(zipName(r), await buildZip(r, files || {})); } catch (e) { toast(e.message || 'The receipt could not be built in this browser.'); }
       } }, 'Download your receipt')
         : el('button', { class: 'btn', type: 'button', onclick: () => download(`${r.testId}_score_report.html`, reportHTML(r), 'text/html') }, 'Download your score report'),
+      el('button', { class: 'btn ghost', type: 'button', onclick: () => openReport(r.testId, r.rows.length) }, 'Report a problem'),
       r.pdf ? el('a', { class: 'btn ghost', href: r.pdf.problems, target: '_blank', rel: 'noopener' }, 'Problems (PDF)') : null,
       r.pdf ? el('a', { class: 'btn ghost', href: r.pdf.solutions, target: '_blank', rel: 'noopener' }, 'Solutions (PDF)') : null);
     setPage(
@@ -1775,7 +1928,7 @@ tr.correct td:last-child{color:#2f6b3a}tr.wrong td:last-child{color:#9b2c2c}tr.b
 h2{font-weight:600;font-size:20px;margin:28px 0 6px}a{color:#2e3a8c}</style></head><body>
 <h1>${esc(r.title)}</h1><p class="sub">${esc(r.compName)}</p>
 <p><b>Name:</b> ${esc(r.anonymous || !r.name ? 'Anonymous' : r.name)}<br><b>Started:</b> ${esc(dateText(r.startedAt))}<br><b>Submitted:</b> ${esc(dateText(r.submittedAt))} (${esc(r.reason)})<br><b>Time used:</b> ${esc(clock(r.submittedAt - r.startedAt))}${r.pass ? `<br><b>Leaderboard password:</b> ${esc(r.pass)} (you need it to remove this score from the leaderboard)` : ''}</p>
-<p class="big">${summary}</p>${split}
+<p class="big">${summary}</p>${split}${aimeText(r) ? `<p class="sub">${esc(aimeText(r))}</p>` : ''}
 <table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
 <h2>Recorded exits from full screen or the test window</h2>${vio}
 ${r.pdf ? `<h2>Links</h2><p><a href="${esc(abs(r.pdf.problems))}">Problems (PDF)</a> &nbsp;|&nbsp; <a href="${esc(abs(r.pdf.solutions))}">Solutions (PDF)</a></p>` : ''}
