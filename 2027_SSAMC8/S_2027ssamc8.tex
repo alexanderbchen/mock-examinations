@@ -1,0 +1,787 @@
+\documentclass[11pt,oneside]{amsart}
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{11pt}
+
+% ---- ONE SOURCE, TWO DOCUMENTS -------------------------------------
+% \solutionstrue  -> solutions manual (also prints the answer key)
+% \solutionsfalse -> contest booklet  (no solutions, no key)
+\newif\ifsolutions
+\solutionstrue
+\ifsolutions
+  \newcommand{\doctype}{Solutions}
+\else
+  \newcommand{\doctype}{Problems}
+\fi
+% --------------------------------------------------------------------
+
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\interiorangle}[1]{\angle_{\text{int}}\left(#1\right)}
+\newcommand{\sol}{\noindent\textbf{\underline{\emph{Solution:}}} \, }
+
+% Answer row: bold letter, roman value, breakable glue so long
+% choices wrap instead of running into the margin.
+\newcommand{\chsep}{\hspace{1em plus 1fil minus 0.25em}}
+\newcommand{\choices}[5]{%
+  \par\smallskip
+  \begin{center}
+  \textbf{(A)}\;#1\chsep\textbf{(B)}\;#2\chsep\textbf{(C)}\;#3%
+  \chsep\textbf{(D)}\;#4\chsep\textbf{(E)}\;#5
+  \end{center}
+  \par\smallskip}
+\newcommand{\ansbox}[2]{\boxed{\textbf{(#1)}\ \ #2}}
+
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2027 AMC 8 Mock Test \MakeUppercase{\doctype}: 2027 SSAMC 8}
+\author{Alex Chen \qquad Ryan Gong \\\\ \underline{The 2026-2027 Shady Side Academy Math Club/Team}}
+\begin{document}
+\begin{center}
+    \textsc{2nd Annual Shady Side Academy Mathematics Competition}
+\end{center}
+
+\smallskip
+
+\maketitle
+
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+
+\smallskip
+
+\begin{enumerate}
+    \item This is a twenty-five question multiple choice test. Each question is followed by answers marked A, B, C, D and E. Only one of these is correct.
+
+    \medskip
+
+    \item Mark your answer to each problem on the \href{https://alexanderbchen.github.io/mock-examinations/\#/t/ssamc-2027-8}{SSAMC 8 Answer Form} with the letter corresponding to your chosen answer choice. Use ``blank'' to indicate the option of not answering.
+
+    \medskip
+
+    \item  SCORING: You will receive 1 point for each correct answer. There is no penalty for wrong answers, so it never hurts to guess.
+
+    \medskip
+
+    \item  No aids are permitted other than scratch paper, graph paper, rulers, compass, protractors, and erasers. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problems on the test will require the use of a calculator.
+
+    \medskip
+
+    \item Figures are not necessarily drawn to scale.
+
+    \medskip
+
+    \item When you are ready, begin working on the problems. You will have 40 minutes to complete the test.
+
+    \medskip
+
+    \item Good luck! Remember not to spend too much time on any problem, and don't be discouraged if you cannot solve them. Remember that this is simply a Mock Test and is likely to be significantly more difficult than the actual AMC 8.
+\end{enumerate}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\vspace{1.5cm}
+{\Huge \textbf{2027 AMC 8 Mock: 1$^{\text{st}}$ SSAMC 8}}\\
+\smallskip
+\ifsolutions
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+\else
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+\fi
+\vspace{1.25cm}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen, Ryan Gong, and the 2026-27 Shady Side Academy Math Team alone. All problem statements are our own; where a problem dresses up a classical result, the solution says so. This mock test is free of charge to everyone and it is for the purposes of individual study only. We would like to encourage students to discuss the problems in private and/or public domains and forums. However, \textbf{commercial use of any kind is strictly prohibited.}\\[0.5em] \textbf{Syllabus:} SSAMC 8 stays inside the official AMC 8 syllabus: arithmetic, counting, probability, number theory, and geometry without trigonometry.}}
+
+\newpage
+
+\begin{enumerate}
+
+    %==================== PROBLEM 1 ====================
+    \item[1.] Leon can paint a fence by himself in $6$ hours, and Jeff can paint the same fence by himself in $4$ hours. Leon starts painting at noon. Later Jeff joins him, and working together they finish the fence at exactly 3:00 PM. At what time did Jeff join Leon?
+
+    \choices{1:00 PM}{1:15 PM}{1:30 PM}{1:45 PM}{2:00 PM} %A
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Leon paints for all $3$ hours, which is $\frac{3}{6} = \frac{1}{2}$ of the fence. Jeff paints the other half at $\frac{1}{4}$ of the fence per hour, which takes him $2$ hours. So he started at $\ansbox{A}{\text{1:00 PM}}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 2 ====================
+    \item[2.] What is the sum of the digits of $10^{2027} - 2027$?
+
+    \choices{$18207$}{$18224$}{$18233$}{$18240$}{$18242$} %C
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Write $$10^{2027} - 2027 = \left(10^{2027} - 1\right) - 2026.$$ The number $10^{2027} - 1$ is a string of $2027$ nines, and subtracting $2026$ changes only its last four digits, since $9999 - 2026 = 7973$. So $10^{2027} - 2027$ is $2023$ nines followed by $7973$, and its digit sum is $$9 \cdot 2023 + 7 + 9 + 7 + 3 = 18207 + 26 = \ansbox{C}{18233}.$$
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 3 ====================
+    \item[3.] How many three-digit positive integers have digits whose product is $24$?
+
+    \choices{$15$}{$16$}{$18$}{$19$}{$21$} %E
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol The three digits are between $1$ and $9$ and multiply to $24 = 2^3 \cdot 3$. The possible sets of digits are $$\{1, 3, 8\}, \quad \{1, 4, 6\}, \quad \{2, 3, 4\}, \quad \{2, 2, 6\}.$$ Each of the first three sets can be arranged in $3! = 6$ orders, and the last in $3$ orders, for a total of $6 + 6 + 6 + 3 = \ansbox{E}{21}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 4 ====================
+    \item[4.] A list of five positive integers has mean $12$ and median $13$, and its only mode is $15$. What is the largest possible difference between the largest and smallest numbers in the list?
+
+    \choices{$10$}{$11$}{$12$}{$13$}{$15$} %A
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Write the list in increasing order as $a \le b \le 13 \le d \le e$, with sum $5 \cdot 12 = 60$. The mode $15$ appears at least twice and is larger than the median, so $d = e = 15$, and it cannot appear a third time without changing the median. Then $$a + b = 60 - 13 - 15 - 15 = 17.$$ If $a = b$ or $b = 13$, another number would also appear twice and tie with $15$, so $a < b \le 12$. The smallest possible $a$ is $5$, with the list $5, 12, 13, 15, 15$, and the difference is $15 - 5 = \ansbox{A}{10}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 5 ====================
+    \item[5.] The product of three consecutive positive integers is $16$ times their sum. What is the sum of the squares of the three integers?
+
+    \choices{$77$}{$110$}{$125$}{$145$}{$149$} %E
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Call the integers $n$, $n + 1$, and $n + 2$. Their sum is $3(n + 1)$, so $$n(n + 1)(n + 2) = 16 \cdot 3(n + 1) \quad \Longrightarrow \quad n(n + 2) = 48,$$ which gives $n = 6$. The integers are $6$, $7$, and $8$, and $36 + 49 + 64 = \ansbox{E}{149}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 6 ====================
+    \item[6.] What are the last two digits of $7^{2027}$?
+
+    \choices{$07$}{$23$}{$43$}{$63$}{$83$} %C
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol The powers $7^2 = 49$, $7^3 = 343$, and $7^4 = 2401$ show that $7^4$ ends in $01$, so the last two digits of the powers of $7$ repeat every $4$ steps. Since $2027 = 4 \cdot 506 + 3$, the number $7^{2027}$ ends in the same two digits as $7^3 = 343$, namely $\ansbox{C}{43}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 7 ====================
+    \item[7.] What is the smallest positive multiple of $7$ that has exactly $12$ positive divisors?
+
+    \choices{$42$}{$60$}{$63$}{$72$}{$84$} %E
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol A number $p^a q^b r^c \cdots$ (with different primes $p, q, r, \dots$) has $(a + 1)(b + 1)(c + 1) \cdots$ divisors. Since $12 = 12 = 6 \cdot 2 = 4 \cdot 3 = 3 \cdot 2 \cdot 2$, the number has one of the forms $p^{11}$, $p^5 q$, $p^3 q^2$, or $p^2 q r$. Using the prime $7$ and the smallest other primes, the smallest choices are $$7^{11}, \qquad 2^5 \cdot 7 = 224, \qquad 2^3 \cdot 7^2 = 392, \qquad 2^2 \cdot 3 \cdot 7 = 84.$$ The smallest is $\ansbox{E}{84}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 8 ====================
+    \item[8.] Between 12:00 noon and 12:00 midnight, how many times do the hour hand and the minute hand of a clock form a right angle?
+
+    \choices{$11$}{$22$}{$23$}{$24$}{$44$} %B
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol The minute hand turns $360^\circ$ per hour and the hour hand turns $30^\circ$ per hour, so the minute hand gains $330^\circ$ on the hour hand every hour. In $12$ hours it gains $$12 \cdot 330^\circ = 3960^\circ = 11 \cdot 360^\circ,$$ so it laps the hour hand $11$ times. During each lap, the angle from the hour hand to the minute hand passes through $90^\circ$ once and through $270^\circ$ once, and each of these is a right angle. At noon and at midnight the hands point the same way, so neither endpoint adds a right angle. The total is $2 \cdot 11 = \ansbox{B}{22}$.
+    
+    \medskip
+    
+For example, at 3:00 the hands form a right angle.
+\begin{center}
+\begin{tikzpicture}[scale=1.15, line cap=round, line join=round]
+\draw[thick] (0,0) circle (1.6);
+\draw (0.725,1.256) -- (0.800,1.386); \node at (0.610,1.057) {\small 1};
+\draw (1.256,0.725) -- (1.386,0.800); \node at (1.057,0.610) {\small 2};
+\draw (1.450,0.000) -- (1.600,0.000); \node at (1.220,0.000) {\small 3};
+\draw (1.256,-0.725) -- (1.386,-0.800); \node at (1.057,-0.610) {\small 4};
+\draw (0.725,-1.256) -- (0.800,-1.386); \node at (0.610,-1.057) {\small 5};
+\draw (0.000,-1.450) -- (0.000,-1.600); \node at (0.000,-1.220) {\small 6};
+\draw (-0.725,-1.256) -- (-0.800,-1.386); \node at (-0.610,-1.057) {\small 7};
+\draw (-1.256,-0.725) -- (-1.386,-0.800); \node at (-1.057,-0.610) {\small 8};
+\draw (-1.450,-0.000) -- (-1.600,-0.000); \node at (-1.220,-0.000) {\small 9};
+\draw (-1.256,0.725) -- (-1.386,0.800); \node at (-1.057,0.610) {\small 10};
+\draw (-0.725,1.256) -- (-0.800,1.386); \node at (-0.610,1.057) {\small 11};
+\draw (-0.000,1.450) -- (-0.000,1.600); \node at (-0.000,1.220) {\small 12};
+\draw[very thick, ->, >=latex] (0,0) -- (0,1.3); \draw[very thick, ->, >=latex] (0,0) -- (0.9,0);
+\draw (0.28,0) -- (0.28,0.28) -- (0,0.28);
+\fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 9 ====================
+    \item[9.] Alex has $15$ pool balls numbered $1$ through $15$. Ball number $k$ drops into a pocket on its $k$th hit. Alex hits the balls one at a time in the order $1, 2, 3, \dots, 15$, then starts over at ball $1$, always skipping balls that have already dropped. On which hit does ball $12$ drop?
+
+    \choices{$100$}{$105$}{$110$}{$111$}{$120$} %D
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Call one trip through the balls a pass. Ball $j$ drops during pass $j$, so pass $r$ hits exactly the balls $r, r + 1, \dots, 15$, which is $16 - r$ hits. Passes $1$ through $11$ use $$15 + 14 + 13 + \cdots + 5 = \frac{(15 + 5) \cdot 11}{2} = 110$$ hits. Pass $12$ begins with ball $12$, and that hit is its $12$th, so ball $12$ drops on hit number $\ansbox{D}{111}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 10 ====================
+    \item[10.] Square $ABCD$ has side length $12$. Point $E$ lies on side $\overline{CD}$ with $DE = 4$, and segment $\overline{AE}$ meets diagonal $\overline{BD}$ at $F$, as shown. What is the area of triangle $DEF$?
+\begin{center}
+\begin{tikzpicture}[scale=0.42, line cap=round, line join=round]
+\draw[thick] (0,0) -- (12,0) -- (12,12) -- (0,12) -- cycle;
+\draw[thick] (0,12) -- (4,0); \draw[thick] (12,12) -- (0,0); \fill (3,3) circle (5pt);
+\node[above left] at (0,12) {$A$}; \node[above right] at (12,12) {$B$}; \node[below right] at (12,0) {$C$}; \node[below left] at (0,0) {$D$};
+\node[below] at (4,0) {$E$}; \node[right] at (3.3,3) {$F$};
+\end{tikzpicture}
+\end{center}
+
+    \choices{$6$}{$7$}{$8$}{$9$}{$12$} %A
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Since $\overline{DE}$ is parallel to $\overline{AB}$, triangle $FED$ is similar to triangle $FAB$, with ratio $$\frac{DE}{BA} = \frac{4}{12} = \frac{1}{3}.$$ So $DF$ is one quarter of $DB$. Point $B$ is $12$ units above line $CD$, so $F$ is $\frac{12}{4} = 3$ units above it. Triangle $DEF$ has base $DE = 4$ and height $3$, so its area is $\frac{1}{2} \cdot 4 \cdot 3 = \ansbox{A}{6}$.
+    
+    \medskip
+    
+The shaded triangles are similar with ratio $1 : 3$.
+\begin{center}
+\begin{tikzpicture}[scale=0.42, line cap=round, line join=round]
+\fill[blue!15] (0,0) -- (4,0) -- (3,3) -- cycle; \fill[orange!20] (0,12) -- (12,12) -- (3,3) -- cycle;
+\draw[thick] (0,0) -- (12,0) -- (12,12) -- (0,12) -- cycle;
+\draw[thick] (0,12) -- (4,0); \draw[thick] (12,12) -- (0,0); \fill (3,3) circle (5pt);
+\node[above left] at (0,12) {$A$}; \node[above right] at (12,12) {$B$}; \node[below right] at (12,0) {$C$}; \node[below left] at (0,0) {$D$};
+\node[below] at (4,0) {$E$}; \node[right] at (3.3,3) {$F$};
+\draw[dashed] (3,3) -- (3,0); \node[left] at (3,1.4) {\small $3$}; \node[below] at (2,-0.9) {\small $4$}; \node[above] at (6,12.2) {\small $12$};
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 11 ====================
+    \item[11.] Points $A$, $B$, $C$, $D$, and $E$ lie on a line in that order, with $AB = 1$, $BC = 2$, $CD = 3$, and $DE = 4$. Point $P$ lies on the same line. What is the smallest possible value of $$PA^2 + PB^2 + PC^2 + PD^2 + PE^2?$$
+
+    \choices{$60$}{$66$}{$70$}{$74$}{$80$} %B
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Place the points on a number line at $A = 0$, $B = 1$, $C = 3$, $D = 6$, and $E = 10$, and let $P = x$. The sum is $$x^2 + (x - 1)^2 + (x - 3)^2 + (x - 6)^2 + (x - 10)^2 = 5x^2 - 40x + 146 = 5(x - 4)^2 + 66.$$ This is smallest when $x = 4$, where it equals $\ansbox{B}{66}$.
+    
+    \medskip
+    
+The best point $P$ is at $4$, the average of the five positions.
+\begin{center}
+\begin{tikzpicture}[scale=0.75, line cap=round, line join=round]
+\draw[thick] (-0.5,0) -- (10.5,0);
+\fill (0,0) circle (3pt); \node[above] at (0,0.12) {$A$}; \node[below] at (0,-0.12) {\small $0$};
+\fill (1,0) circle (3pt); \node[above] at (1,0.12) {$B$}; \node[below] at (1,-0.12) {\small $1$};
+\fill (3,0) circle (3pt); \node[above] at (3,0.12) {$C$}; \node[below] at (3,-0.12) {\small $3$};
+\fill (6,0) circle (3pt); \node[above] at (6,0.12) {$D$}; \node[below] at (6,-0.12) {\small $6$};
+\fill (10,0) circle (3pt); \node[above] at (10,0.12) {$E$}; \node[below] at (10,-0.12) {\small $10$};
+\fill[red!70!black] (4,0) circle (3.5pt); \node[above, red!70!black] at (4,0.12) {$P$}; \node[below, red!70!black] at (4,-0.12) {\small $4$};
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 12 ====================
+    \item[12.] Each shot that Alex takes sinks a ball with probability $\frac{1}{2}$, independently of his other shots. He keeps shooting until he sinks balls on two shots in a row. What is the expected number of shots he takes?
+
+    \choices{$3$}{$4$}{$\frac{9}{2}$}{$5$}{$6$} %E
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Let $E$ be the expected number of shots still needed at the start or right after a miss, and let $F$ be the expected number still needed right after a sink that did not finish the game. One more shot either misses or sinks, so $$E = 1 + \frac{1}{2}E + \frac{1}{2}F \qquad \text{and} \qquad F = 1 + \frac{1}{2} \cdot 0 + \frac{1}{2}E.$$ Substituting the second equation into the first gives $E = \frac{3}{2} + \frac{3}{4}E$, so $E = \ansbox{E}{6}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 13 ====================
+    \item[13.] Ryan lines up the $15$ pool balls numbered $1$ through $15$ in a row so that the numbers on every two neighboring balls add up to a perfect square. What is the sum of the numbers on the two balls at the ends of the row?
+
+    \choices{$9$}{$16$}{$17$}{$24$}{$25$} %C
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Two different balls add up to at most $15 + 14 = 29$, so every neighboring pair adds up to $4$, $9$, $16$, or $25$. Ball $8$ can only be next to ball $1$ (to make $9$), since $16 - 8 = 8$ is the same ball and $25 - 8 = 17$ is too big. Similarly, ball $9$ can only be next to ball $7$ (to make $16$). A ball in the middle of the row has two neighbors, so balls $8$ and $9$ must be the two ends, and the answer is $8 + 9 = \ansbox{C}{17}$. Such a row exists: $$8, 1, 15, 10, 6, 3, 13, 12, 4, 5, 11, 14, 2, 7, 9.$$
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 14 ====================
+    \item[14.] How many subsets of $\{1, 2, 3, \dots, 10\}$, including the empty set, contain no two consecutive integers?
+
+    \choices{$89$}{$144$}{$233$}{$512$}{$1024$} %B
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Let $s_n$ be the number of such subsets of $\{1, 2, \dots, n\}$. A good subset either leaves out $n$, giving $s_{n-1}$ choices, or contains $n$, in which case it leaves out $n - 1$, giving $s_{n-2}$ choices. So $s_n = s_{n-1} + s_{n-2}$, with $s_1 = 2$ and $s_2 = 3$. Continuing, $$s_3, s_4, \dots, s_{10} = 5, \ 8, \ 13, \ 21, \ 34, \ 55, \ 89, \ 144,$$ so the answer is $\ansbox{B}{144}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 15 ====================
+    \item[15.] Point $F$ lies inside regular pentagon $ABCDE$ so that triangle $ABF$ is equilateral, as shown. What is the degree measure of $\angle FCD$?
+\begin{center}
+\begin{tikzpicture}[scale=1.3, line cap=round, line join=round]
+\draw[thick] (-1.000,0.000) -- (1.000,0.000) -- (1.618,1.902) -- (0.000,3.078) -- (-1.618,1.902) -- cycle;
+\draw[thick] (-1.000,0.000) -- (0.000,1.732) -- (1.000,0.000);
+\draw[thick] (0.000,1.732) -- (1.618,1.902);
+\node[below left] at (-1.000,0.000) {$A$};
+\node[below right] at (1.000,0.000) {$B$};
+\node[right] at (1.618,1.902) {$C$};
+\node[above] at (0.000,3.078) {$D$};
+\node[left] at (-1.618,1.902) {$E$};
+\node[left] at (0.000,1.732) {$F$};
+\end{tikzpicture}
+\end{center}
+
+    \choices{$36^\circ$}{$39^\circ$}{$42^\circ$}{$45^\circ$}{$48^\circ$} %C
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Each interior angle of a regular pentagon is $108^\circ$. Since triangle $ABF$ is equilateral, $$\angle FBC = 108^\circ - 60^\circ = 48^\circ,$$ and $BF = AB = BC$. So triangle $BCF$ is isosceles, and $$\angle BCF = \frac{180^\circ - 48^\circ}{2} = 66^\circ.$$ Therefore $\angle FCD = 108^\circ - 66^\circ = \ansbox{C}{42^\circ}$.
+    
+    \medskip
+    
+\begin{center}
+\begin{tikzpicture}[scale=1.3, line cap=round, line join=round]
+\draw[thick] (-1.000,0.000) -- (1.000,0.000) -- (1.618,1.902) -- (0.000,3.078) -- (-1.618,1.902) -- cycle;
+\draw[thick] (-1.000,0.000) -- (0.000,1.732) -- (1.000,0.000);
+\draw[thick] (0.000,1.732) -- (1.618,1.902);
+\node[below left] at (-1.000,0.000) {$A$};
+\node[below right] at (1.000,0.000) {$B$};
+\node[right] at (1.618,1.902) {$C$};
+\node[above] at (0.000,3.078) {$D$};
+\node[left] at (-1.618,1.902) {$E$};
+\node[left] at (0.000,1.732) {$F$};
+\draw[black, thick] (1.130,0.399) arc (72.00:120.00:0.42); \node[black] at (0.927,0.696) {\scriptsize $48^\circ$};
+\draw[black, thick] (1.121,1.849) arc (186.06:252.00:0.50); \node[black] at (0.958,1.367) {\scriptsize $66^\circ$};
+\draw[red!70!black, thick] (1.116,2.267) arc (144.00:186.06:0.62); \node[red!70!black] at (0.671,2.155) {\scriptsize $42^\circ$};
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 16 ====================
+    \item[16.] A bug walks from $(0, 0)$ to $(4, 4)$, moving one unit right or one unit up at each step. The points $(1, 1)$ and $(3, 3)$ are blocked, and the bug cannot visit them. How many different paths can the bug take?
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw[gray!60] (0,0) grid (4,4);
+\fill (0,0) circle (1.8pt);
+\fill (0,1) circle (1.8pt);
+\fill (0,2) circle (1.8pt);
+\fill (0,3) circle (1.8pt);
+\fill (0,4) circle (1.8pt);
+\fill (1,0) circle (1.8pt);
+\draw[red!70!black, thick] (0.85,0.85) -- (1.15,1.15) (0.85,1.15) -- (1.15,0.85);
+\fill (1,2) circle (1.8pt);
+\fill (1,3) circle (1.8pt);
+\fill (1,4) circle (1.8pt);
+\fill (2,0) circle (1.8pt);
+\fill (2,1) circle (1.8pt);
+\fill (2,2) circle (1.8pt);
+\fill (2,3) circle (1.8pt);
+\fill (2,4) circle (1.8pt);
+\fill (3,0) circle (1.8pt);
+\fill (3,1) circle (1.8pt);
+\fill (3,2) circle (1.8pt);
+\draw[red!70!black, thick] (2.85,2.85) -- (3.15,3.15) (2.85,3.15) -- (3.15,2.85);
+\fill (3,4) circle (1.8pt);
+\fill (4,0) circle (1.8pt);
+\fill (4,1) circle (1.8pt);
+\fill (4,2) circle (1.8pt);
+\fill (4,3) circle (1.8pt);
+\fill (4,4) circle (1.8pt);
+\node[below left] at (0,0) {\small $(0,0)$}; \node[above right] at (4,4) {\small $(4,4)$};
+\end{tikzpicture}
+\end{center}
+
+    \choices{$10$}{$12$}{$13$}{$14$}{$16$} %D
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Without any blocks there are $\binom{8}{4} = 70$ paths. A path through $(1, 1)$ is a path to $(1, 1)$ followed by a path from there to $(4, 4)$, so there are $\binom{2}{1}\binom{6}{3} = 40$ such paths. By the same reasoning, $40$ paths pass through $(3, 3)$, and $\binom{2}{1}\binom{4}{2}\binom{2}{1} = 24$ pass through both. By inclusion-exclusion, $$70 - 40 - 40 + 24 = \ansbox{D}{14}.$$
+    
+    \medskip
+    
+Each number in the picture counts the paths to that point: it is the sum of the numbers to its left and below it, and the blocked points count as $0$.
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw[gray!60] (0,0) grid (4,4);
+\fill (0,0) circle (1.8pt);
+\node[above right, blue!60!black] at (0,0) {\small $1$};
+\fill (0,1) circle (1.8pt);
+\node[above right, blue!60!black] at (0,1) {\small $1$};
+\fill (0,2) circle (1.8pt);
+\node[above right, blue!60!black] at (0,2) {\small $1$};
+\fill (0,3) circle (1.8pt);
+\node[above right, blue!60!black] at (0,3) {\small $1$};
+\fill (0,4) circle (1.8pt);
+\node[above right, blue!60!black] at (0,4) {\small $1$};
+\fill (1,0) circle (1.8pt);
+\node[above right, blue!60!black] at (1,0) {\small $1$};
+\draw[red!70!black, thick] (0.85,0.85) -- (1.15,1.15) (0.85,1.15) -- (1.15,0.85);
+\fill (1,2) circle (1.8pt);
+\node[above right, blue!60!black] at (1,2) {\small $1$};
+\fill (1,3) circle (1.8pt);
+\node[above right, blue!60!black] at (1,3) {\small $2$};
+\fill (1,4) circle (1.8pt);
+\node[above right, blue!60!black] at (1,4) {\small $3$};
+\fill (2,0) circle (1.8pt);
+\node[above right, blue!60!black] at (2,0) {\small $1$};
+\fill (2,1) circle (1.8pt);
+\node[above right, blue!60!black] at (2,1) {\small $1$};
+\fill (2,2) circle (1.8pt);
+\node[above right, blue!60!black] at (2,2) {\small $2$};
+\fill (2,3) circle (1.8pt);
+\node[above right, blue!60!black] at (2,3) {\small $4$};
+\fill (2,4) circle (1.8pt);
+\node[above right, blue!60!black] at (2,4) {\small $7$};
+\fill (3,0) circle (1.8pt);
+\node[above right, blue!60!black] at (3,0) {\small $1$};
+\fill (3,1) circle (1.8pt);
+\node[above right, blue!60!black] at (3,1) {\small $2$};
+\fill (3,2) circle (1.8pt);
+\node[above right, blue!60!black] at (3,2) {\small $4$};
+\draw[red!70!black, thick] (2.85,2.85) -- (3.15,3.15) (2.85,3.15) -- (3.15,2.85);
+\fill (3,4) circle (1.8pt);
+\node[above right, blue!60!black] at (3,4) {\small $7$};
+\fill (4,0) circle (1.8pt);
+\node[above right, blue!60!black] at (4,0) {\small $1$};
+\fill (4,1) circle (1.8pt);
+\node[above right, blue!60!black] at (4,1) {\small $3$};
+\fill (4,2) circle (1.8pt);
+\node[above right, blue!60!black] at (4,2) {\small $7$};
+\fill (4,3) circle (1.8pt);
+\node[above right, blue!60!black] at (4,3) {\small $7$};
+\fill (4,4) circle (1.8pt);
+\node[above right, blue!60!black] at (4,4) {\small $14$};
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 17 ====================
+    \item[17.] A pool rack holds $15$ balls in rows of $1, 2, 3, 4,$ and $5$, as shown. Seven of the balls are solids, seven are stripes, and one is the black $8$-ball. In an official rack, the $8$-ball is in the middle of the third row, and the two back corners (shaded) hold one solid and one stripe. Balls of the same kind look alike. How many different-looking official racks have exactly three solids in the back row?
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw (0.000,0.000) circle (0.47);
+\draw (-0.500,-0.866) circle (0.47);
+\draw (0.500,-0.866) circle (0.47);
+\draw (-1.000,-1.732) circle (0.47);
+\fill (0.000,-1.732) circle (0.47); \node[white] at (0.000,-1.732) {\small\textbf{8}};
+\draw (1.000,-1.732) circle (0.47);
+\draw (-1.500,-2.598) circle (0.47);
+\draw (-0.500,-2.598) circle (0.47);
+\draw (0.500,-2.598) circle (0.47);
+\draw (1.500,-2.598) circle (0.47);
+\draw[very thick, fill=gray!30] (-2.000,-3.464) circle (0.47);
+\draw (-1.000,-3.464) circle (0.47);
+\draw (0.000,-3.464) circle (0.47);
+\draw (1.000,-3.464) circle (0.47);
+\draw[very thick, fill=gray!30] (2.000,-3.464) circle (0.47);
+\end{tikzpicture}
+\end{center}
+
+    \choices{$504$}{$756$}{$924$}{$1260$}{$1512$} %B
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol The back corners hold one solid and one stripe, in $2$ ways. The back row needs three solids, so exactly two of its three middle spots hold solids, in $\binom{3}{2} = 3$ ways. The back row then has $3$ solids and $2$ stripes, which leaves $4$ solids and $5$ stripes for the $9$ spots outside the back row and the $8$-ball's spot, in $\binom{9}{4} = 126$ ways. The total is $$2 \cdot 3 \cdot 126 = \ansbox{B}{756}.$$
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 18 ====================
+    \item[18.] Ryan sinks each shot he takes with probability $\frac{2}{3}$, independently of his other shots. He keeps shooting until he has either sunk $3$ balls or missed $2$ shots. What is the probability that he sinks $3$ balls?
+
+    \choices{$\frac{16}{27}$}{$\frac{2}{3}$}{$\frac{20}{27}$}{$\frac{8}{9}$}{$\frac{26}{27}$} %A
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Ryan sinks $3$ balls exactly when his third sink comes before his second miss, so he misses at most once along the way. If he never misses, the probability is $\left(\frac{2}{3}\right)^3 = \frac{8}{27}$. If he misses once, he takes $4$ shots, the last of which is his third sink; the miss is one of the first three shots, so this happens with probability $$3 \cdot \left(\frac{2}{3}\right)^3 \cdot \frac{1}{3} = \frac{8}{27}.$$ The total is $\frac{8}{27} + \frac{8}{27} = \ansbox{A}{\frac{16}{27}}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 19 ====================
+    \item[19.] How many triangles with positive area have all three vertices among the $16$ points of the $4 \times 4$ grid shown?
+\begin{center}
+\begin{tikzpicture}[scale=0.85, line cap=round, line join=round]
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2,3} \fill (\x,\y) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+
+    \choices{$500$}{$504$}{$512$}{$516$}{$520$} %D
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol There are $\binom{16}{3} = 560$ ways to choose three of the points. We subtract the choices that lie on a line. Each of the $4$ rows and $4$ columns contains $\binom{4}{3} = 4$ such triples, for $32$. The two long diagonals contain $4$ triples each, for $8$, and the four shorter diagonals with exactly three points contain $1$ each, for $4$. No other line passes through three of the points. The answer is $$560 - 32 - 8 - 4 = \ansbox{D}{516}.$$
+    
+    \medskip
+    
+Examples of the three kinds of lines through three or more points: a row, a long diagonal, and a short diagonal.
+\begin{center}
+\begin{tikzpicture}[scale=0.85, line cap=round, line join=round]
+\draw[blue!60!black, thick] (-0.3,0) -- (3.3,0); \draw[orange!85!black, thick] (-0.25,-0.25) -- (3.25,3.25); \draw[red!70!black, thick] (0.75,-0.25) -- (3.25,2.25);
+\foreach \x in {0,1,2,3} \foreach \y in {0,1,2,3} \fill (\x,\y) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 20 ====================
+    \item[20.] A pool table is a $6 \times 4$ rectangle with a pocket at each corner. A ball starts at the midpoint of one of the long sides and is shot at a $45^\circ$ angle to that side, as shown. The ball rolls in straight lines, and each time it hits a side it bounces off at the same angle at which it arrived. How far does the ball travel before it first returns to its starting point?
+\begin{center}
+\begin{tikzpicture}[scale=0.95, line cap=round, line join=round]
+\fill[green!12] (0,0) rectangle (6,4); \draw[very thick] (0,0) rectangle (6,4);
+\foreach \p in {(0,0),(6,0),(0,4),(6,4)} \fill \p circle (5pt);
+\fill[red!70!black] (3,0) circle (3pt); \draw[->, >=latex, thick, red!70!black] (3,0) -- (4.2,1.2); \node[below] at (3,0) {\small start};
+\node[below] at (1.5,-0.05) {\small $6$}; \node[left] at (0,2) {\small $4$};
+\end{tikzpicture}
+\end{center}
+
+    \choices{$12\sqrt{2}$}{$16\sqrt{2}$}{$20\sqrt{2}$}{$24\sqrt{2}$}{$48\sqrt{2}$} %D
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol At a $45^\circ$ angle the ball moves the same distance across as it moves up or down, so we can follow the two directions separately. Across, the ball starts at the middle of a width of $6$, and it is back at the middle after every $6$ units of sideways travel. Up and down, it bounces between two sides $4$ apart, and it is back on its starting side after every $8$ units. Both happen together for the first time after $24$ units, since $24$ is the least common multiple of $6$ and $8$. (The ball never falls into a pocket: a corner needs an odd multiple of $3$ units of sideways travel together with a multiple of $4$ units of vertical travel, and these are never equal.) The ball travels $24$ units in each direction, for a distance of $$\sqrt{24^2 + 24^2} = \ansbox{D}{24\sqrt{2}}.$$
+    
+    \medskip
+    
+The picture shows the ball's whole path before it returns to the start.
+\begin{center}
+\begin{tikzpicture}[scale=0.95, line cap=round, line join=round]
+\fill[green!12] (0,0) rectangle (6,4); \draw[very thick] (0,0) rectangle (6,4);
+\foreach \p in {(0,0),(6,0),(0,4),(6,4)} \fill \p circle (5pt);
+\draw[red!70!black, thick] (3.000,0.000) -- (6.000,3.000) -- (5.000,4.000) -- (1.000,0.000) -- (0.000,1.000) -- (3.000,4.000) -- (6.000,1.000) -- (5.000,0.000) -- (1.000,4.000) -- (0.000,3.000) -- (3.000,0.000);
+\fill[red!70!black] (3,0) circle (3pt); \node[below] at (3,0) {\small start};
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 21 ====================
+    \item[21.] How many ordered pairs $(a, b)$ of positive integers satisfy $$\frac{1}{a} + \frac{1}{b} = \frac{1}{2028}?$$
+
+    \choices{$75$}{$81$}{$90$}{$108$}{$150$} %A
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Both $a$ and $b$ must be larger than $2028$. Clearing denominators gives $2028(a + b) = ab$, which rearranges to $$(a - 2028)(b - 2028) = 2028^2.$$ So each pair corresponds to a way of writing $2028^2$ as a product of two positive integers, with $a - 2028$ equal to the first factor. Since $2028 = 2^2 \cdot 3 \cdot 13^2$, we have $2028^2 = 2^4 \cdot 3^2 \cdot 13^4$, which has $(4 + 1)(2 + 1)(4 + 1) = \ansbox{A}{75}$ positive divisors, and each divisor gives exactly one pair.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 22 ====================
+    \item[22.] A bag contains $7$ solid balls and $7$ striped balls. Ryan draws balls from the bag one at a time, at random and without replacement, until he has drawn all $7$ solids. What is the expected number of striped balls he draws?
+
+    \choices{$5$}{$6$}{$\frac{49}{8}$}{$\frac{13}{2}$}{$7$} %C
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Fix one striped ball, and look only at it and the $7$ solids. Each of these $8$ balls is equally likely to be the last of them to leave the bag. The striped ball is drawn before Ryan stops exactly when it is not the last of the $8$, which has probability $\frac{7}{8}$. The expected number of striped balls drawn is the sum of these probabilities over all $7$ striped balls: $$7 \cdot \frac{7}{8} = \ansbox{C}{\frac{49}{8}}.$$
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 23 ====================
+    \item[23.] At how many moments from 12:00 noon up to, but not including, 12:00 midnight is the following true: if the hour hand and the minute hand of a clock were swapped, the clock would show a time that actually occurs?
+
+    \choices{$132$}{$143$}{$144$}{$154$}{$156$} %B
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Measure each hand by how many minute marks it is past the $12$, a number from $0$ up to $60$. The minute hand moves $12$ times as fast as the hour hand, so a position with the hour hand at $h$ and the minute hand at $m$ actually occurs exactly when $m$ and $12h$ differ by a multiple of $60$. After the swap we also need $h$ and $12m$ to differ by a multiple of $60$. Then $h$ differs from $12m$, and hence from $12 \cdot 12h = 144h$, by a multiple of $60$, so $143h$ is a multiple of $60$: $$h = \frac{60k}{143}, \qquad k = 0, 1, 2, \dots, 142.$$ Each such $h$ gives one moment (the hour hand's position determines the time), and at each of them the swap works, since $m = 12h$ gives $12m = 144h = h + 143h$. So there are $\ansbox{B}{143}$ moments.
+    
+    \medskip
+    
+One of the moments, at about 4:11:45. Swapping the hands $H$ and $M$ gives the hands at about 2:20:59, which is also a real time.
+\begin{center}
+\begin{tikzpicture}[scale=1.15, line cap=round, line join=round]
+\draw[thick] (0,0) circle (1.6);
+\draw (0.725,1.256) -- (0.800,1.386); \node at (0.610,1.057) {\small 1};
+\draw (1.256,0.725) -- (1.386,0.800); \node at (1.057,0.610) {\small 2};
+\draw (1.450,0.000) -- (1.600,0.000); \node at (1.220,0.000) {\small 3};
+\draw (1.256,-0.725) -- (1.386,-0.800); \node at (1.057,-0.610) {\small 4};
+\draw (0.725,-1.256) -- (0.800,-1.386); \node at (0.610,-1.057) {\small 5};
+\draw (0.000,-1.450) -- (0.000,-1.600); \node at (0.000,-1.220) {\small 6};
+\draw (-0.725,-1.256) -- (-0.800,-1.386); \node at (-0.610,-1.057) {\small 7};
+\draw (-1.256,-0.725) -- (-1.386,-0.800); \node at (-1.057,-0.610) {\small 8};
+\draw (-1.450,-0.000) -- (-1.600,-0.000); \node at (-1.220,-0.000) {\small 9};
+\draw (-1.256,0.725) -- (-1.386,0.800); \node at (-1.057,0.610) {\small 10};
+\draw (-0.725,1.256) -- (-0.800,1.386); \node at (-0.610,1.057) {\small 11};
+\draw (-0.000,1.450) -- (-0.000,1.600); \node at (-0.000,1.220) {\small 12};
+\draw[very thick, ->, >=latex] (0,0) -- (0.689,-0.498); \node at (0.366,-0.501) {\small $H$};
+\draw[very thick, ->, >=latex, red!70!black] (0,0) -- (1.225,0.434); \node[red!70!black] at (0.792,0.524) {\small $M$};
+\fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 24 ====================
+    \item[24.] Alex has $15$ pool balls numbered $1$ through $15$ on a table, and ball number $k$ falls into a pocket on its $k$th hit. Each turn, Alex hits one ball of his choice that is still on the table. After each hit, he writes down the number of balls still on the table. What is the smallest possible sum of all the numbers he writes down?
+
+    \choices{$560$}{$600$}{$640$}{$650$}{$665$} %E
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Suppose ball $b$ falls on hit number $t_b$. Ball $b$ is still on the table after each of the hits $1, 2, \dots, t_b - 1$ and after none of the later ones, so it is counted exactly $t_b - 1$ times. The sum Alex writes is therefore $$(t_1 + t_2 + \cdots + t_{15}) - 15.$$ If the balls fall in the order $b_1, b_2, \dots, b_{15}$, the $j$th ball to fall cannot fall until the first $j$ balls to fall have received all their hits, so its hit number is at least $b_1 + b_2 + \cdots + b_j$. Adding these, $$t_1 + \cdots + t_{15} \ge 15b_1 + 14b_2 + \cdots + 1 \cdot b_{15},$$ and the right side is smallest when the largest multipliers go with the smallest numbers, that is, $b_j = j$. Then it equals $$\sum_{j=1}^{15} j(16 - j) = 16 \cdot 120 - 1240 = 680,$$ and Alex reaches this by hitting ball $1$ until it falls, then ball $2$, and so on. The smallest sum is $680 - 15 = \ansbox{E}{665}$.
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+    %==================== PROBLEM 25 ====================
+    \item[25.] The centers of the $15$ balls in a pool rack form the triangular array of points shown. How many equilateral triangles have all three of their vertices among these $15$ points?
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\draw[gray!45] (0.000,0.000) circle (0.47); \fill (0.000,0.000) circle (2.6pt);
+\draw[gray!45] (-0.500,-0.866) circle (0.47); \fill (-0.500,-0.866) circle (2.6pt);
+\draw[gray!45] (0.500,-0.866) circle (0.47); \fill (0.500,-0.866) circle (2.6pt);
+\draw[gray!45] (-1.000,-1.732) circle (0.47); \fill (-1.000,-1.732) circle (2.6pt);
+\draw[gray!45] (0.000,-1.732) circle (0.47); \fill (0.000,-1.732) circle (2.6pt);
+\draw[gray!45] (1.000,-1.732) circle (0.47); \fill (1.000,-1.732) circle (2.6pt);
+\draw[gray!45] (-1.500,-2.598) circle (0.47); \fill (-1.500,-2.598) circle (2.6pt);
+\draw[gray!45] (-0.500,-2.598) circle (0.47); \fill (-0.500,-2.598) circle (2.6pt);
+\draw[gray!45] (0.500,-2.598) circle (0.47); \fill (0.500,-2.598) circle (2.6pt);
+\draw[gray!45] (1.500,-2.598) circle (0.47); \fill (1.500,-2.598) circle (2.6pt);
+\draw[gray!45] (-2.000,-3.464) circle (0.47); \fill (-2.000,-3.464) circle (2.6pt);
+\draw[gray!45] (-1.000,-3.464) circle (0.47); \fill (-1.000,-3.464) circle (2.6pt);
+\draw[gray!45] (0.000,-3.464) circle (0.47); \fill (0.000,-3.464) circle (2.6pt);
+\draw[gray!45] (1.000,-3.464) circle (0.47); \fill (1.000,-3.464) circle (2.6pt);
+\draw[gray!45] (2.000,-3.464) circle (0.47); \fill (2.000,-3.464) circle (2.6pt);
+\end{tikzpicture}
+\end{center}
+
+    \choices{$20$}{$27$}{$30$}{$35$}{$40$} %D
+
+    \ifsolutions
+    \vspace{0.5cm}
+
+    \sol Call a triangle of points with a horizontal bottom side and its third vertex above it \emph{upright}. Every equilateral triangle $T$ with vertices among the points sits inside exactly one upright triangle $U$ with one vertex of $T$ on each side of $U$ (if $T$ is upright, then $U = T$). Conversely, an upright triangle of side $s$ holds exactly $s$ such triangles: for $j = 0, 1, \dots, s - 1$, take the point $j$ steps from each corner, always moving counterclockwise around $U$. The rack contains $10$ upright triangles of side $1$, $6$ of side $2$, $3$ of side $3$, and $1$ of side $4$, so the number of equilateral triangles is $$10 \cdot 1 + 6 \cdot 2 + 3 \cdot 3 + 1 \cdot 4 = \ansbox{D}{35}.$$
+    
+    \medskip
+    
+An upright triangle of side $3$ (blue) and the two tilted equilateral triangles inside it (red and orange).
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\draw[gray!45] (0.000,0.000) circle (0.47); \fill (0.000,0.000) circle (2.6pt);
+\draw[gray!45] (-0.500,-0.866) circle (0.47); \fill (-0.500,-0.866) circle (2.6pt);
+\draw[gray!45] (0.500,-0.866) circle (0.47); \fill (0.500,-0.866) circle (2.6pt);
+\draw[gray!45] (-1.000,-1.732) circle (0.47); \fill (-1.000,-1.732) circle (2.6pt);
+\draw[gray!45] (0.000,-1.732) circle (0.47); \fill (0.000,-1.732) circle (2.6pt);
+\draw[gray!45] (1.000,-1.732) circle (0.47); \fill (1.000,-1.732) circle (2.6pt);
+\draw[gray!45] (-1.500,-2.598) circle (0.47); \fill (-1.500,-2.598) circle (2.6pt);
+\draw[gray!45] (-0.500,-2.598) circle (0.47); \fill (-0.500,-2.598) circle (2.6pt);
+\draw[gray!45] (0.500,-2.598) circle (0.47); \fill (0.500,-2.598) circle (2.6pt);
+\draw[gray!45] (1.500,-2.598) circle (0.47); \fill (1.500,-2.598) circle (2.6pt);
+\draw[gray!45] (-2.000,-3.464) circle (0.47); \fill (-2.000,-3.464) circle (2.6pt);
+\draw[gray!45] (-1.000,-3.464) circle (0.47); \fill (-1.000,-3.464) circle (2.6pt);
+\draw[gray!45] (0.000,-3.464) circle (0.47); \fill (0.000,-3.464) circle (2.6pt);
+\draw[gray!45] (1.000,-3.464) circle (0.47); \fill (1.000,-3.464) circle (2.6pt);
+\draw[gray!45] (2.000,-3.464) circle (0.47); \fill (2.000,-3.464) circle (2.6pt);
+\draw[blue!60!black, very thick] (-0.500,-0.866) -- (-2.000,-3.464) -- (1.000,-3.464) -- cycle;
+\draw[red!70!black, very thick] (-1.000,-1.732) -- (-1.000,-3.464) -- (0.500,-2.598) -- cycle;
+\draw[orange!85!black, very thick] (-1.500,-2.598) -- (0.000,-3.464) -- (0.000,-1.732) -- cycle;
+\end{tikzpicture}
+\end{center}
+    \fi
+
+    \ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+\end{enumerate}
+
+\ifsolutions
+\newpage
+\section*{Answer Key}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{*{13}{c}}
+\hline
+1&2&3&4&5&6&7&8&9&10&11&12&13\\
+\textbf{B}&\textbf{C}&\textbf{D}&\textbf{A}&\textbf{D}&\textbf{C}&\textbf{E}&\textbf{A}&\textbf{E}&\textbf{B}&\textbf{C}&\textbf{A}&\textbf{D}\\
+\hline
+14&15&16&17&18&19&20&21&22&23&24&25&\\
+\textbf{B}&\textbf{D}&\textbf{E}&\textbf{A}&\textbf{B}&\textbf{D}&\textbf{C}&\textbf{C}&\textbf{B}&\textbf{A}&\textbf{E}&\textbf{E}&\\
+\hline
+\end{tabular}
+\end{center}
+\fi
+
+\end{document}
