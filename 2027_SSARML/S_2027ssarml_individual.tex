@@ -1,0 +1,244 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\newif\ifsolutions
+\solutionstrue
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small 2027 SSARML INDIVIDUAL \ifsolutions SOLUTIONS\else PROBLEMS\fi}
+\rhead{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\sol}{\textbf{\underline{\textit{Solution:}}}\ }
+\newcommand{\ans}{\par\smallskip\noindent\textbf{Answer:}\ }
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large \textbf{Shady Side Academy Regional Math League}}\\[8pt]
+{\LARGE \textbf{2027 SSARML}}\\[6pt]
+{\large Individual Round\ifsolutions\ --- Solutions\fi}
+\end{center}
+\vspace{0.8cm}
+
+\ifsolutions These are the official solutions. Any correct answer written in an equivalent form earns full credit.\else \textbf{Instructions.} This round has ten problems in five pairs: Problems $1$ and $2$, then $3$ and $4$, and so on. You have $10$ minutes for each pair, and you may not return to a pair after its time is up. Write only the answers; no calculators are allowed. Each correct answer is worth $1$ point.\fi
+\vfill
+\begin{center}Written by Alex Chen\end{center}
+\newpage
+\begin{enumerate}[leftmargin=*, itemsep=0pt]
+%==================== PROBLEM 1 ====================
+\item[1.] Compute the number of ordered triples $(a, b, c)$ of positive integers such that $\text{lcm}(a, b, c) = 2028^2$.
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol Since $2028^2 = 2^4 \cdot 3^2 \cdot 13^4$, we can choose the exponent of each prime separately.
+
+For a prime that appears to the power $e$, the exponents of that prime in $a$, $b$, $c$ are three numbers from $0$ to $e$ whose largest is exactly $e$. There are $(e + 1)^3$ triples of numbers from $0$ to $e$, and $e^3$ of them never reach $e$, so $(e + 1)^3 - e^3$ of them work.
+
+Multiplying over the three primes, $$(5^3 - 4^3)(3^3 - 2^3)(5^3 - 4^3) = 61 \cdot 19 \cdot 61 = 70699.$$\ans $\boxed{70699}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 2 ====================
+\item[2.] Compute the sum of all positive integers $n$ such that $n^2 + 2028$ is a perfect square.
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol Write $n^2 + 2028 = m^2$, so that $$(m - n)(m + n) = 2028.$$
+
+The two factors have the same parity and their product is even, so both are even. Writing $m - n = 2u$ and $m + n = 2v$ gives $$uv = 507 = 3 \cdot 13^2, \qquad u < v.$$
+
+The pairs are $(u, v) = (1, 507), (3, 169), (13, 39)$, and $n = v - u$ gives $506$, $166$, and $26$. Their sum is $$506 + 166 + 26 = 698.$$\ans $\boxed{698}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 3 ====================
+\item[3.] A fair coin is flipped repeatedly until four consecutive flips come up heads, tails, heads, tails, in that order. Compute the expected number of flips.
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol Keep track of the longest ending of the flips so far that is also a beginning of $HTHT$. It is always one of $\varnothing$, $H$, $HT$, $HTH$; let $e_0, e_1, e_2, e_3$ be the expected numbers of further flips from these four states.
+
+A tail at the start changes nothing, a head after $H$ leaves the ending $H$, a tail after $HT$ starts over, and a head after $HTH$ leaves the ending $H$. So $$e_0 = 1 + \frac{e_0 + e_1}{2}, \qquad e_1 = 1 + \frac{e_1 + e_2}{2}, \qquad e_2 = 1 + \frac{e_3 + e_0}{2}, \qquad e_3 = 1 + \frac{e_1}{2}.$$
+
+The first two equations give $e_0 = e_1 + 2$ and $e_1 = e_2 + 2$. Substituting into the third equation, $$e_2 = 1 + \frac{1}{2}\left(1 + \frac{e_1}{2}\right) + \frac{1}{2}\left(e_1 + 2\right) = \frac{5}{2} + \frac{3}{4}e_1,$$ so $e_1 = e_2 + 2 = \frac{9}{2} + \frac{3}{4}e_1$. Hence $e_1 = 18$ and $e_0 = 20$.\ans $\boxed{20}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 4 ====================
+\item[4.] Let $\omega = \cos\frac{2\pi}{2027} + i\sin\frac{2\pi}{2027}$. Compute $$\sum_{k=1}^{2026} \frac{1}{1 + \omega^k + \omega^{2k}}.$$
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol For $x = \omega^k$ we can write $$\frac{1}{1 + x + x^2} = \frac{1 - x}{1 - x^3}.$$
+
+Since $3$ does not divide $2027$, as $k$ runs from $1$ to $2026$ the number $y = x^3$ runs over all $2027$th roots of unity except $1$. Also $3 \cdot 676 = 2028 \equiv 1 \pmod{2027}$, so $x = y^{676}$, and the sum becomes $$\sum_{y \ne 1} \frac{1 - y^{676}}{1 - y} = \sum_{y \ne 1}\left(1 + y + y^2 + \cdots + y^{675}\right).$$
+
+All $2027$ roots of unity add up to $0$, so $\sum_{y \ne 1} y^j = -1$ for each $j$ from $1$ to $675$. The sum is therefore $$2026 - 675 = 1351.$$\ans $\boxed{1351}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 5 ====================
+\item[5.] Square $ABCD$ has side length $2$. Point $P$ lies inside the square so that $PA = PB$ and $\angle APB = 150^\circ$. Compute the area of triangle $PCD$.
+\begin{center}
+\begin{tikzpicture}[scale=2.1, line cap=round, line join=round]
+\draw[thick] (0,0) rectangle (2,2);
+\draw (0,0) -- (1.000,0.268) -- (2,0); \draw (1.000,0.268) -- (2,2); \draw (1.000,0.268) -- (0,2);
+\draw (0.787,0.211) arc (195:345:0.22);
+\node[below left] at (0,0) {$A$}; \node[below right] at (2,0) {$B$}; \node[above right] at (2,2) {$C$}; \node[above left] at (0,2) {$D$}; \fill (1.000,0.268) circle (1.4pt); \node[above] at (1.000,0.318) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol Since $PA = PB$, the point $P$ lies on the perpendicular bisector of $\overline{AB}$, which splits $\angle APB$ into two angles of $75^\circ$. Half of $AB$ is $1$, so the distance from $P$ to $\overline{AB}$ is $$\frac{1}{\tan 75^\circ} = \frac{1}{2 + \sqrt{3}} = 2 - \sqrt{3},$$ using $\tan 75^\circ = \tan(45^\circ + 30^\circ) = 2 + \sqrt{3}$.
+
+So the distance from $P$ to $\overline{CD}$ is $2 - (2 - \sqrt{3}) = \sqrt{3}$, and $$[PCD] = \frac{1}{2} \cdot 2 \cdot \sqrt{3} = \sqrt{3},$$ which is also the area of an equilateral triangle with side $2$.
+\begin{center}
+\begin{tikzpicture}[scale=2.1, line cap=round, line join=round]
+\fill[blue!12] (1.000,0.268) -- (2,2) -- (0,2) -- cycle;
+\draw[thick] (0,0) rectangle (2,2);
+\draw (0,0) -- (1.000,0.268) -- (2,0); \draw (1.000,0.268) -- (2,2); \draw (1.000,0.268) -- (0,2);
+\draw (0.787,0.211) arc (195:345:0.22);
+\node[below left] at (0,0) {$A$}; \node[below right] at (2,0) {$B$}; \node[above right] at (2,2) {$C$}; \node[above left] at (0,2) {$D$}; \fill (1.000,0.268) circle (1.4pt); \node[above] at (1.000,0.318) {$P$};
+\draw[dashed] (1.000,0.268) -- (1,2); \node[right] at (1,1.2) {\small $\sqrt{3}$};
+\node[below] at (1,-0.02) {\small $2 - \sqrt{3}$ above $AB$};
+\end{tikzpicture}
+\end{center}\ans $\boxed{\sqrt{3}}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 6 ====================
+\item[6.] Compute the number of $7$-element subsets of $\{1, 2, \dots, 14\}$ whose elements have a sum divisible by $7$.
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol Split $\{1, \dots, 14\}$ into the blocks $B_1 = \{1, \dots, 7\}$ and $B_2 = \{8, \dots, 14\}$.
+
+Suppose a $7$-element subset $S$ is neither $B_1$ nor $B_2$, so it contains $m$ elements of $B_1$ with $1 \le m \le 6$. Shift the elements of $S \cap B_1$ cyclically within $B_1$, sending $x \mapsto x + 1$ and $7 \mapsto 1$. Each shift changes the sum by $m$ modulo $7$, and $\gcd(m, 7) = 1$, so the $7$ shifts of $S$ have $7$ different sums modulo $7$, and exactly one of them has sum divisible by $7$.
+
+These groups of $7$ cover every subset except $B_1$ and $B_2$, whose sums $28$ and $77$ are both divisible by $7$. The count is $$\frac{\binom{14}{7} - 2}{7} + 2 = \frac{3430}{7} + 2 = 492.$$\ans $\boxed{492}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 7 ====================
+\item[7.] Compute the number of ways to color each cell of a $2 \times 10$ grid black or white so that no $2 \times 2$ block of four cells is all one color.
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol Read the grid column by column. A $2 \times 2$ block is all one color exactly when two neighboring columns are both all black or both all white.
+
+Let $x_n$ be the number of good colorings of the first $n$ columns that end in a one-color column, and $y_n$ the number that end in a two-color column. A one-color column can follow anything except a column of its own color, and a two-color column can follow anything, so $$x_{n+1} = x_n + 2y_n, \qquad y_{n+1} = 2(x_n + y_n), \qquad x_1 = y_1 = 2.$$
+
+The totals $x_n + y_n$ for $n = 1, 2, \dots, 10$ are $$4, \ 14, \ 50, \ 178, \ 634, \ 2258, \ 8042, \ 28642, \ 102010, \ 363314.$$\ans $\boxed{363314}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 8 ====================
+\item[8.] Compute the number of ordered triples $(a, b, c)$ of positive integers with $a + b + c = 2027$ such that $a$, $b$, and $c$ are the side lengths of a triangle.
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol There are $\binom{2026}{2} = 2051325$ ordered triples of positive integers with sum $2027$.
+
+A triple fails to be a triangle exactly when its largest number is at least the sum of the other two, which means it is at least $1014$. Only one of the three numbers can be that large. If $a \ge 1014$, write $a = 1013 + a'$; then $$a' + b + c = 1014, \qquad a', b, c \ge 1,$$ which has $\binom{1013}{2} = 512578$ solutions, and the same holds for $b$ and for $c$.
+
+The answer is $$2051325 - 3 \cdot 512578 = 513591.$$\ans $\boxed{513591}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 9 ====================
+\item[9.] Compute the number of triangles whose vertices are vertices of a regular $2027$-gon and whose interiors contain the center of the polygon. (The picture shows a regular $11$-gon and one triangle that contains its center.)
+\begin{center}
+\begin{tikzpicture}[scale=2.2, line cap=round, line join=round]
+\draw[thick] (0.000,1.000) -- (-0.541,0.841) -- (-0.910,0.415) -- (-0.990,-0.142) -- (-0.756,-0.655) -- (-0.282,-0.959) -- (0.282,-0.959) -- (0.756,-0.655) -- (0.990,-0.142) -- (0.910,0.415) -- (0.541,0.841) -- cycle;
+\fill (0,0) circle (1.6pt); \node[below right] at (0,0) {\small $O$};
+\draw[blue!60!black, thick] (0.000,1.000) -- (-0.756,-0.655) -- (0.756,-0.655) -- cycle;
+\fill (0.000,1.000) circle (1.2pt);
+\fill (-0.541,0.841) circle (1.2pt);
+\fill (-0.910,0.415) circle (1.2pt);
+\fill (-0.990,-0.142) circle (1.2pt);
+\fill (-0.756,-0.655) circle (1.2pt);
+\fill (-0.282,-0.959) circle (1.2pt);
+\fill (0.282,-0.959) circle (1.2pt);
+\fill (0.756,-0.655) circle (1.2pt);
+\fill (0.990,-0.142) circle (1.2pt);
+\fill (0.910,0.415) circle (1.2pt);
+\fill (0.541,0.841) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol Let $n = 2027$. Since $n$ is odd, no side of such a triangle passes through the center, so a triangle fails to contain the center exactly when its three vertices lie within a half of the circle.
+
+For such a bad triangle, call its \emph{first} vertex the one from which the other two are among the next $\frac{n - 1}{2} = 1013$ vertices counterclockwise. Each bad triangle has exactly one first vertex, so there are $n\binom{1013}{2}$ bad triangles, and $$\binom{2027}{3} - 2027\binom{1013}{2} = 1386011925 - 1038995606 = 347016319.$$
+
+In the $11$-gon below, the red triangle lies within a half of the circle and misses the center, while the blue one contains it.
+\begin{center}
+\begin{tikzpicture}[scale=2.2, line cap=round, line join=round]
+\draw[thick] (0.000,1.000) -- (-0.541,0.841) -- (-0.910,0.415) -- (-0.990,-0.142) -- (-0.756,-0.655) -- (-0.282,-0.959) -- (0.282,-0.959) -- (0.756,-0.655) -- (0.990,-0.142) -- (0.910,0.415) -- (0.541,0.841) -- cycle;
+\fill (0,0) circle (1.6pt); \node[below right] at (0,0) {\small $O$};
+\draw[blue!60!black, thick] (0.000,1.000) -- (-0.756,-0.655) -- (0.756,-0.655) -- cycle;
+\draw[red!70!black, thick] (-0.541,0.841) -- (-0.910,0.415) -- (-0.282,-0.959) -- cycle;
+\fill (0.000,1.000) circle (1.2pt);
+\fill (-0.541,0.841) circle (1.2pt);
+\fill (-0.910,0.415) circle (1.2pt);
+\fill (-0.990,-0.142) circle (1.2pt);
+\fill (-0.756,-0.655) circle (1.2pt);
+\fill (-0.282,-0.959) circle (1.2pt);
+\fill (0.282,-0.959) circle (1.2pt);
+\fill (0.756,-0.655) circle (1.2pt);
+\fill (0.990,-0.142) circle (1.2pt);
+\fill (0.910,0.415) circle (1.2pt);
+\fill (0.541,0.841) circle (1.2pt);
+\end{tikzpicture}
+\end{center}\ans $\boxed{347016319}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 10 ====================
+\item[10.] Compute the number of ordered pairs $(a, b)$ of positive integers with $a, b \le 2027$ such that $\frac{a^2 + b^2}{ab + 1}$ is an integer.
+
+\ifsolutions
+\vspace{0.25cm}
+
+\sol Suppose $\frac{a^2 + b^2}{ab + 1} = k$ is an integer, and fix $k$ and $b$. Then $a$ is a root of $$x^2 - kb\,x + \left(b^2 - k\right) = 0,$$ whose other root is $kb - a = \frac{b^2 - k}{a}$. If $a \ge b$, this other root is a smaller nonnegative integer, so the pair can be shrunk. Repeating, we eventually reach a pair containing $0$, which forces $k = t^2$ for some positive integer $t$. (This is the classic ``Vieta jumping'' argument.)
+
+Running the descent backward, the solutions with $k = t^2$ are exactly the pairs of consecutive terms, in either order, of the sequence $$x_0 = 0, \qquad x_1 = t, \qquad x_{n+1} = t^2 x_n - x_{n-1}.$$
+
+Now we count the pairs with both entries at most $2027$:
+\begin{itemize}
+\item $t = 1$: the sequence is $0, 1, 1, 0, \dots$, which gives only $(1, 1)$.
+\item $t = 2$: the sequence is $0, 2, 8, 30, 112, 418, 1560, 5822, \dots$, which gives $5$ pairs.
+\item $t = 3$: $0, 3, 27, 240, 2133, \dots$ gives $2$ pairs, and $t = 4$: $0, 4, 64, 1020, 16256, \dots$ gives $2$ pairs.
+\item $5 \le t \le 12$: only $(t, t^3)$ fits, since $t^5 - t > 2027$, which gives $8$ pairs. For $t \ge 13$, already $t^3 > 2027$.
+\end{itemize}
+
+Counting both orders except for $(1, 1)$, the total is $$1 + 2(5 + 2 + 2 + 8) = 35.$$\ans $\boxed{35}$
+\fi
+
+\ifsolutions\vspace{0.75cm}\else\vspace{1.1cm}\fi
+
+\end{enumerate}
+\end{document}

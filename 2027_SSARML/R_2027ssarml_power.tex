@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Shady Side Academy Regional Math League}\rhead{\small Power Round Grading Rubric}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\sloppy
+\newcommand{\pts}[1]{\par\smallskip\hangindent=5.2em\hangafter=1\makebox[5.2em][l]{\textbf{#1}}}
+\begin{document}
+\begin{center}{\large \textbf{Shady Side Academy Regional Math League}}\\[4pt]{\Large \textbf{Power Round Grading Rubric}}\\[3pt]{2027}\end{center}
+\medskip
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]\item The grading rubric is designed to be both specific and flexible. For common solution methods, it gives a specific allocation of points so that graders are consistent. Less common methods may not fit the rubric closely; for those, judge the amount of constructive progress, including any intermediate results mentioned below.\item Any correct and complete solution earns $7$ points, even if its method does not divide neatly into the steps below.\item A team's justification must be rigorous and reasonably clear to earn full credit. If there is a meaningful gap in the argument, or a key step is unclear, deduct points accordingly.\item Teams may quote earlier problems and parts without proof, even if they did not solve them.\item Award a total of $1$ point for a correct answer or statement with little or no explanation.\end{enumerate}
+
+
+\bigskip
+
+\noindent\textbf{Problem 1:}
+
+Note: Part (a) is worth $3$ points and part (b) is worth $4$ points.
+
+\pts{1 point:} In (a), team handles the corners: which corner holds the solid ($2$ ways), and which solid and which stripe go there ($7 \cdot 7$ ways).
+\pts{1 point:} In (a), team places the remaining $12$ balls in $12!$ ways.
+\pts{1 point:} In (a), team combines these into $98 \cdot 12!$.
+\pts{2 points:} In (b), team shows that the corners can be filled in $2$ ways.
+\pts{2 points:} In (b), team counts the $\binom{12}{6} = 924$ ways to place the other balls and concludes $1848$.
+
+Withhold $1$ point from a solution that counts the two corner orders as one (and so finds half the correct total) but is otherwise correct.
+
+
+
+\bigskip
+
+\noindent\textbf{Problem 2:}
+
+\pts{2 points:} Team splits the $14$ spots around the center into six groups whose spots are pairwise neighbors, for example $\{A, B, C\}$, $\{D, F, G\}$, $\{E, H, I\}$, $\{J, K\}$, $\{L, M\}$, $\{N\}$. Any partition that works earns these points.
+\pts{2 points:} Team checks that every two spots in each group are neighbors. Naming the neighboring pairs is enough; simply asserting that the groups work is not.
+\pts{2 points:} Team applies the pigeonhole principle to the seven solids.
+\pts{1 point:} Team notes that the same argument applies to the seven stripes.
+
+Note: A partition into seven or more groups proves nothing, and earns at most $1$ point.
+
+
+
+\bigskip
+
+\noindent\textbf{Problem 3:}
+
+Note: Part (a) is worth $3$ points and part (b) is worth $4$ points.
+
+\pts{1 point:} In (a), team gives a correct set of six marked spots, such as $A, D, E, J, L, N$.
+\pts{2 points:} In (a), team checks that no two of the six are neighbors.
+\pts{1 point:} In (b), team obtains the bound of $6$ from the six groups of Problem 2.
+\pts{2 points:} In (b), team handles the corners: if $N$ is unmarked, only the five groups other than $\{N\}$ can hold marks, and if $J$ is unmarked, the mirror image of the groups works the same way. Award $1$ point if only one of the two cases is treated and the other is not mentioned.
+\pts{1 point:} In (b), team gives an example with five marks in which $J$ and $N$ are not both marked.
+
+
+
+\bigskip
+
+\noindent\textbf{Problem 4:}
+
+\pts{1 point:} Team introduces the upward triangles (a spot together with the two spots directly behind it) and notes that their spots are pairwise neighbors.
+\pts{2 points:} Team proves that every pair of neighbors lies in exactly one upward triangle. Award $1$ point if the solution only shows that each pair lies in at least one triangle, since then the same-kind pairs found in different triangles might coincide.
+\pts{1 point:} Team counts the $\frac{n(n-1)}{2}$ upward triangles.
+\pts{1 point:} Team concludes the lower bound.
+\pts{2 points:} Team gives a construction for every $n$, such as alternating rows of solids and stripes, and checks that each upward triangle then contains exactly one same-kind pair. Award $1$ point for a construction given only for particular values of $n$.
+
+
+
+\bigskip
+
+\noindent\textbf{Problem 5:}
+
+\pts{2 points:} Team identifies the seven upward triangles that avoid the center.
+\pts{2 points:} Team concludes that every filling has at least $7$ same-kind pairs (quoting the reasoning of Problem 4 is enough).
+\pts{2 points:} Team gives an official filling with exactly $7$ same-kind pairs, such as solids on $A, B, E, F, G, J, M$.
+\pts{1 point:} Team checks that the example has exactly $7$ same-kind pairs.
+
+Note: A filling that is not official earns at most $1$ of the $3$ points for the example. A weaker bound proved by a different argument, such as $5$ from double counting all ten triangles that avoid the center, earns $2$ of the $4$ points for the bound.
+
+\end{document}

@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\newif\ifsolutions
+\solutionsfalse
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small 2027 SSARML TEAM \ifsolutions SOLUTIONS\else PROBLEMS\fi}
+\rhead{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\sol}{\textbf{\underline{\textit{Solution:}}}\ }
+\newcommand{\ans}{\par\smallskip\noindent\textbf{Answer:}\ }
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large \textbf{Shady Side Academy Regional Math League}}\\[8pt]
+{\LARGE \textbf{2027 SSARML}}\\[6pt]
+{\large Team Round\ifsolutions\ --- Solutions\fi}
+\end{center}
+\vspace{0.8cm}
+
+\ifsolutions These are the official solutions. Any correct answer written in an equivalent form earns full credit.\else \textbf{Instructions.} This round has ten problems, and your team has $20$ minutes to solve them together, handing in one answer per problem. Write only the answers; no calculators are allowed. Each correct answer is worth $1$ point.\fi
+\vfill
+\begin{center}Written by Alex Chen\end{center}
+\newpage
+\begin{enumerate}[leftmargin=*, itemsep=0pt]
+%==================== PROBLEM 1 ====================
+\item[1.] Compute the number of ordered pairs $(a, b)$ of positive integers such that $$\frac{1}{a} + \frac{1}{b} + \frac{1}{ab} = \frac{1}{2027}.$$
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Multiplying by $2027ab$ gives $$2027(a + b + 1) = ab \qquad \Longleftrightarrow \qquad (a - 2027)(b - 2027) = 2027 + 2027^2 = 2027 \cdot 2028.$$
+
+Both factors are positive: if both were negative, each would be greater than $-2027$, and their product would be less than $2027^2$.
+
+So the pairs correspond to the positive divisors of $2027 \cdot 2028 = 2027 \cdot 2^2 \cdot 3 \cdot 13^2$, and there are $$2 \cdot 3 \cdot 2 \cdot 3 = 36$$ of them.\ans $\boxed{36}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 2 ====================
+\item[2.] Compute $$\sum_{k=0}^{2027} \frac{(-1)^k}{k + 2}\binom{2027}{k}.$$
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Let $n = 2027$. The identity $$\frac{1}{k + 2}\binom{n}{k} = \frac{k + 1}{(n + 1)(n + 2)}\binom{n + 2}{k + 2},$$ with $j = k + 2$, turns the sum into $$\frac{1}{(n + 1)(n + 2)} \sum_{j=2}^{n+2} (-1)^j (j - 1)\binom{n + 2}{j}.$$
+
+Over all $j$ from $0$ to $n + 2$, both $\sum (-1)^j j\binom{n+2}{j}$ and $\sum (-1)^j \binom{n+2}{j}$ equal $0$. The terms $j = 0$ and $j = 1$ of the inner sum are $-1$ and $0$, so the sum from $j = 2$ is $1$, and the answer is $$\frac{1}{2028 \cdot 2029} = \frac{1}{4114812}.$$\ans $\boxed{\frac{1}{4114812}}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 3 ====================
+\item[3.] Point $P$ lies inside equilateral triangle $ABC$, with $PA = 5$, $PB = 12$, and $PC = 13$. Compute the area of triangle $ABC$.
+\begin{center}
+\begin{tikzpicture}[scale=0.42, line cap=round, line join=round]
+\draw[thick] (0.000,0.000) -- (16.520,0.000) -- (8.260,14.307) -- cycle;
+\draw (4.659,1.816) -- (0.000,0.000) (4.659,1.816) -- (16.520,0.000) (4.659,1.816) -- (8.260,14.307);
+\fill (0.000,0.000) circle (3.5pt); \node[below left] at (0.000,0.000) {$A$};
+\fill (16.520,0.000) circle (3.5pt); \node[below right] at (16.520,0.000) {$B$};
+\fill (8.260,14.307) circle (3.5pt); \node[above] at (8.260,14.307) {$C$};
+\fill (4.659,1.816) circle (3.5pt); \node[left] at (4.659,1.816) {$P$};
+\node[above left] at (2.329,0.908) {\small $5$}; \node[below] at (10.589,0.908) {\small $12$}; \node[left] at (6.459,8.062) {\small $13$};
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Rotate the plane by $60^\circ$ about $B$ so that $A$ goes to $C$, and let $P$ go to $P'$.
+\begin{itemize}
+\item $BP' = BP = 12$ and $\angle PBP' = 60^\circ$, so triangle $BPP'$ is equilateral and $PP' = 12$.
+\item The rotation sends $\overline{AP}$ to $\overline{CP'}$, so $P'C = PA = 5$.
+\item Triangle $PP'C$ has sides $12$, $5$, $13$, so $\angle PP'C = 90^\circ$ and $\angle BP'C = 60^\circ + 90^\circ = 150^\circ$.
+\end{itemize}
+
+By the law of cosines in triangle $BP'C$, $$BC^2 = 12^2 + 5^2 - 2 \cdot 12 \cdot 5 \cos 150^\circ = 169 + 60\sqrt{3},$$ so $$[ABC] = \frac{\sqrt{3}}{4}\left(169 + 60\sqrt{3}\right) = \frac{180 + 169\sqrt{3}}{4}.$$
+\begin{center}
+\begin{tikzpicture}[scale=0.42, line cap=round, line join=round]
+\fill[blue!10] (16.520,0.000) -- (4.659,1.816) -- (12.162,11.181) -- cycle; \fill[red!10] (4.659,1.816) -- (12.162,11.181) -- (8.260,14.307) -- cycle;
+\draw[thick] (0.000,0.000) -- (16.520,0.000) -- (8.260,14.307) -- cycle;
+\draw (4.659,1.816) -- (0.000,0.000) (4.659,1.816) -- (16.520,0.000) (4.659,1.816) -- (8.260,14.307);
+\fill (0.000,0.000) circle (3.5pt); \node[below left] at (0.000,0.000) {$A$};
+\fill (16.520,0.000) circle (3.5pt); \node[below right] at (16.520,0.000) {$B$};
+\fill (8.260,14.307) circle (3.5pt); \node[above] at (8.260,14.307) {$C$};
+\fill (4.659,1.816) circle (3.5pt); \node[left] at (4.659,1.816) {$P$};
+\node[above left] at (2.329,0.908) {\small $5$}; \node[below] at (10.589,0.908) {\small $12$}; \node[left] at (6.459,8.062) {\small $13$};
+\draw[blue!60!black, thick] (4.659,1.816) -- (12.162,11.181) -- (16.520,0.000);
+\draw[red!70!black, thick] (12.162,11.181) -- (8.260,14.307);
+\fill (12.162,11.181) circle (3.5pt); \node[right] at (12.162,11.181) {$P'$};
+\node[right] at (10.211,12.744) {\small $5$}; \node[below right] at (14.341,5.590) {\small $12$};
+\end{tikzpicture}
+\end{center}\ans $\boxed{\frac{180 + 169\sqrt{3}}{4}}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 4 ====================
+\item[4.] Compute the number of ways to tile a $4 \times 8$ rectangle with $16$ dominoes, where each domino is a $1 \times 2$ or $2 \times 1$ rectangle. (One tiling is shown.)
+\begin{center}
+\begin{tikzpicture}[scale=0.6, line cap=round, line join=round]
+\draw[thick, fill=blue!18] (0.06,2.06) rectangle (0.94,3.94);
+\draw[thick, fill=orange!30] (0.06,1.06) rectangle (1.94,1.94);
+\draw[thick, fill=orange!30] (0.06,0.06) rectangle (1.94,0.94);
+\draw[thick, fill=orange!30] (1.06,3.06) rectangle (2.94,3.94);
+\draw[thick, fill=orange!30] (1.06,2.06) rectangle (2.94,2.94);
+\draw[thick, fill=blue!18] (2.06,0.06) rectangle (2.94,1.94);
+\draw[thick, fill=blue!18] (3.06,2.06) rectangle (3.94,3.94);
+\draw[thick, fill=blue!18] (3.06,0.06) rectangle (3.94,1.94);
+\draw[thick, fill=orange!30] (4.06,3.06) rectangle (5.94,3.94);
+\draw[thick, fill=blue!18] (4.06,1.06) rectangle (4.94,2.94);
+\draw[thick, fill=orange!30] (4.06,0.06) rectangle (5.94,0.94);
+\draw[thick, fill=orange!30] (5.06,2.06) rectangle (6.94,2.94);
+\draw[thick, fill=orange!30] (5.06,1.06) rectangle (6.94,1.94);
+\draw[thick, fill=orange!30] (6.06,3.06) rectangle (7.94,3.94);
+\draw[thick, fill=orange!30] (6.06,0.06) rectangle (7.94,0.94);
+\draw[thick, fill=blue!18] (7.06,1.06) rectangle (7.94,2.94);
+\draw[red!70!black, very thick, dashed] (3,-0.25) -- (3,4.25) (4,-0.25) -- (4,4.25);
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Call a vertical line between two columns a \emph{fault line} if no domino crosses it; the tiling in the problem has two (dashed). Cutting a tiling at its first fault line splits it into a tiling of a $4 \times k$ block with no fault line, followed by any tiling of the remaining $4 \times (n - k)$ rectangle.
+
+So if $f_n$ counts the tilings of a $4 \times n$ rectangle and $g_k$ counts the fault-free tilings of a $4 \times k$ block, then $$f_n = \sum_{k=1}^{n} g_k f_{n-k}, \qquad f_0 = 1.$$
+
+The fault-free blocks with $k \le 4$ are drawn below, so $g_1 = 1$, $g_2 = 4$, $g_3 = 2$, and $g_4 = 3$. For longer blocks the same check shows that a fault-free block is one of the staggered ``brick wall'' patterns, so $g_k = 2$ for odd $k \ge 3$ and $g_k = 3$ for even $k \ge 4$.
+\begin{center}
+\begin{tikzpicture}[scale=0.42, line cap=round, line join=round]
+\draw[thick, fill=blue!18] (0.06,2.06) rectangle (0.94,3.94);
+\draw[thick, fill=blue!18] (0.06,0.06) rectangle (0.94,1.94);
+\draw[thick, fill=blue!18] (2.46,2.06) rectangle (3.34,3.94);
+\draw[thick, fill=orange!30] (2.46,1.06) rectangle (4.34,1.94);
+\draw[thick, fill=orange!30] (2.46,0.06) rectangle (4.34,0.94);
+\draw[thick, fill=blue!18] (3.46,2.06) rectangle (4.34,3.94);
+\draw[thick, fill=orange!30] (5.06,3.06) rectangle (6.94,3.94);
+\draw[thick, fill=blue!18] (5.06,1.06) rectangle (5.94,2.94);
+\draw[thick, fill=orange!30] (5.06,0.06) rectangle (6.94,0.94);
+\draw[thick, fill=blue!18] (6.06,1.06) rectangle (6.94,2.94);
+\draw[thick, fill=orange!30] (7.66,3.06) rectangle (9.54,3.94);
+\draw[thick, fill=orange!30] (7.66,2.06) rectangle (9.54,2.94);
+\draw[thick, fill=blue!18] (7.66,0.06) rectangle (8.54,1.94);
+\draw[thick, fill=blue!18] (8.66,0.06) rectangle (9.54,1.94);
+\draw[thick, fill=orange!30] (10.26,3.06) rectangle (12.14,3.94);
+\draw[thick, fill=orange!30] (10.26,2.06) rectangle (12.14,2.94);
+\draw[thick, fill=orange!30] (10.26,1.06) rectangle (12.14,1.94);
+\draw[thick, fill=orange!30] (10.26,0.06) rectangle (12.14,0.94);
+\draw[thick, fill=blue!18] (13.66,2.06) rectangle (14.54,3.94);
+\draw[thick, fill=orange!30] (13.66,1.06) rectangle (15.54,1.94);
+\draw[thick, fill=orange!30] (13.66,0.06) rectangle (15.54,0.94);
+\draw[thick, fill=orange!30] (14.66,3.06) rectangle (16.54,3.94);
+\draw[thick, fill=orange!30] (14.66,2.06) rectangle (16.54,2.94);
+\draw[thick, fill=blue!18] (15.66,0.06) rectangle (16.54,1.94);
+\draw[thick, fill=orange!30] (17.26,3.06) rectangle (19.14,3.94);
+\draw[thick, fill=orange!30] (17.26,2.06) rectangle (19.14,2.94);
+\draw[thick, fill=blue!18] (17.26,0.06) rectangle (18.14,1.94);
+\draw[thick, fill=orange!30] (18.26,1.06) rectangle (20.14,1.94);
+\draw[thick, fill=orange!30] (18.26,0.06) rectangle (20.14,0.94);
+\draw[thick, fill=blue!18] (19.26,2.06) rectangle (20.14,3.94);
+\draw[thick, fill=blue!18] (21.66,2.06) rectangle (22.54,3.94);
+\draw[thick, fill=orange!30] (21.66,1.06) rectangle (23.54,1.94);
+\draw[thick, fill=orange!30] (21.66,0.06) rectangle (23.54,0.94);
+\draw[thick, fill=orange!30] (22.66,3.06) rectangle (24.54,3.94);
+\draw[thick, fill=orange!30] (22.66,2.06) rectangle (24.54,2.94);
+\draw[thick, fill=orange!30] (23.66,1.06) rectangle (25.54,1.94);
+\draw[thick, fill=orange!30] (23.66,0.06) rectangle (25.54,0.94);
+\draw[thick, fill=blue!18] (24.66,2.06) rectangle (25.54,3.94);
+\draw[thick, fill=orange!30] (26.26,3.06) rectangle (28.14,3.94);
+\draw[thick, fill=blue!18] (26.26,1.06) rectangle (27.14,2.94);
+\draw[thick, fill=orange!30] (26.26,0.06) rectangle (28.14,0.94);
+\draw[thick, fill=orange!30] (27.26,2.06) rectangle (29.14,2.94);
+\draw[thick, fill=orange!30] (27.26,1.06) rectangle (29.14,1.94);
+\draw[thick, fill=orange!30] (28.26,3.06) rectangle (30.14,3.94);
+\draw[thick, fill=orange!30] (28.26,0.06) rectangle (30.14,0.94);
+\draw[thick, fill=blue!18] (29.26,1.06) rectangle (30.14,2.94);
+\draw[thick, fill=orange!30] (30.86,3.06) rectangle (32.74,3.94);
+\draw[thick, fill=orange!30] (30.86,2.06) rectangle (32.74,2.94);
+\draw[thick, fill=blue!18] (30.86,0.06) rectangle (31.74,1.94);
+\draw[thick, fill=orange!30] (31.86,1.06) rectangle (33.74,1.94);
+\draw[thick, fill=orange!30] (31.86,0.06) rectangle (33.74,0.94);
+\draw[thick, fill=orange!30] (32.86,3.06) rectangle (34.74,3.94);
+\draw[thick, fill=orange!30] (32.86,2.06) rectangle (34.74,2.94);
+\draw[thick, fill=blue!18] (33.86,0.06) rectangle (34.74,1.94);
+\end{tikzpicture}
+\end{center}
+The recurrence now gives $$f_1, f_2, \dots, f_8 = 1, \ 5, \ 11, \ 36, \ 95, \ 281, \ 781, \ 2245;$$ for example, $$f_8 = 781 + 4 \cdot 281 + 2 \cdot 95 + 3 \cdot 36 + 2 \cdot 11 + 3 \cdot 5 + 2 \cdot 1 + 3 \cdot 1 = 2245.$$\ans $\boxed{2245}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 5 ====================
+\item[5.] Compute the number of subsets of $\{1, 2, \dots, 15\}$, including the empty set, that do not contain two different elements whose sum is a perfect square.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Join two numbers when their sum is $4$, $9$, $16$, or $25$. The resulting graph is the path $$8 - 1 - 15 - 10 - 6 - 3 - 13 - 12 - 4 - 5 - 11 - 14 - 2 - 7 - 9$$ together with one extra edge, $1 - 3$. We need the sets that contain no two joined numbers.
+
+A path with $m$ vertices has $F_{m+2}$ such sets, where $F_1 = F_2 = 1$ are the Fibonacci numbers, so the path alone gives $F_{17} = 1597$. From these we remove the sets that contain both $1$ and $3$. Such a set avoids $8$, $15$, $6$, and $13$, so it is a good set of the single vertex $10$ ($2$ choices) together with a good set of the path $12 - 4 - 5 - 11 - 14 - 2 - 7 - 9$ ($F_{10} = 55$ choices).
+
+The answer is $$1597 - 2 \cdot 55 = 1487.$$\ans $\boxed{1487}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 6 ====================
+\item[6.] A fair coin is flipped repeatedly until one of the sequences $HHTT$ or $HTHT$ appears as four consecutive flips. Compute the probability that $HHTT$ appears first.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Keep track of the longest ending of the flips that begins either pattern, and let $p_w$ be the probability that $HHTT$ wins from ending $w$. Looking one flip ahead, $$p_{HH} = \frac{p_{HH} + p_{HHT}}{2}, \qquad p_{HHT} = \frac{p_{HTH} + 1}{2}, \qquad p_{HTH} = \frac{p_{HH} + 0}{2},$$ because $HHTH$ ends in $HTH$, $HTHH$ ends in $HH$, and $HTHT$ is a loss. These give $p_{HH} = p_{HHT} = \frac{2}{3}$ and $p_{HTH} = \frac{1}{3}$.
+
+Next, $$p_{HT} = \frac{p_{HTH} + p_{\varnothing}}{2}, \qquad p_{H} = \frac{p_{HH} + p_{HT}}{2}, \qquad p_{\varnothing} = p_H,$$ since a tail at the start changes nothing. Substituting, $p_{\varnothing} = \frac{5}{12} + \frac{1}{4}p_{\varnothing}$, so $p_{\varnothing} = \frac{5}{9}$.\ans $\boxed{\frac{5}{9}}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 7 ====================
+\item[7.] A rectangular room is $2027$ meters long and $2026$ meters wide, and its walls are mirrors. A laser beam is fired from one corner at a $45^\circ$ angle to the walls. It reflects off the walls until it reaches a corner, where it stops. Compute the number of points inside the room (not on its walls) where the beam crosses its own path. (The picture shows the beam in a $5 \times 4$ room, where it crosses its path at the $6$ marked points.)
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\fill[blue!6] (0,0) rectangle (5,4);
+\draw[gray!50] (0,0) grid (5,4);
+\draw[line width=2.5pt, gray] (0,0) rectangle (5,4);
+\draw[red!70!black, thick] (0.000,0.000) -- (1.000,1.000) -- (2.000,2.000) -- (3.000,3.000) -- (4.000,4.000) -- (5.000,3.000) -- (4.000,2.000) -- (3.000,1.000) -- (2.000,0.000) -- (1.000,1.000) -- (0.000,2.000) -- (1.000,3.000) -- (2.000,4.000) -- (3.000,3.000) -- (4.000,2.000) -- (5.000,1.000) -- (4.000,0.000) -- (3.000,1.000) -- (2.000,2.000) -- (1.000,3.000) -- (0.000,4.000);
+\fill[blue!60!black] (1.000,1.000) circle (3.5pt);
+\fill[blue!60!black] (2.000,2.000) circle (3.5pt);
+\fill[blue!60!black] (3.000,3.000) circle (3.5pt);
+\fill[blue!60!black] (4.000,2.000) circle (3.5pt);
+\fill[blue!60!black] (3.000,1.000) circle (3.5pt);
+\fill[blue!60!black] (1.000,3.000) circle (3.5pt);
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Put the room at $[0, 2027] \times [0, 2026]$ with the beam starting at $(0, 0)$. Reflecting the room instead of the beam unfolds the path into the segment from $(0, 0)$ to $(L, L)$, where $L = 2027 \cdot 2026$, folded back into the room.
+\begin{itemize}
+\item The unfolded path passes through the points $(t, t)$, and folding keeps the parity of each coordinate, so the beam only visits lattice points with $x + y$ even.
+\item Between lattice points the beam runs along diagonals of unit squares, and since $2027$ and $2026$ are relatively prime, it runs through each unit square exactly once. So it crosses itself only at lattice points, and passes through each lattice point at most twice, once along each diagonal.
+\end{itemize}
+
+The interior lattice points it visits come from the $t$ between $1$ and $L - 1$ that are multiples of neither $2027$ nor $2026$, which gives $$(2027 - 1)(2026 - 1) = 2026 \cdot 2025 \text{ visits}.$$ There are $\frac{2026 \cdot 2025}{2}$ interior lattice points with $x + y$ even, each visited at most twice, so each one is visited exactly twice and is a crossing. The answer is $$\frac{2026 \cdot 2025}{2} = 2051325.$$
+
+In the $5 \times 4$ room, the crossings (filled) are exactly the $6$ interior lattice points with $x + y$ even (circled).
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\fill[blue!6] (0,0) rectangle (5,4);
+\draw[gray!50] (0,0) grid (5,4);
+\draw[line width=2.5pt, gray] (0,0) rectangle (5,4);
+\draw[red!70!black, thick] (0.000,0.000) -- (1.000,1.000) -- (2.000,2.000) -- (3.000,3.000) -- (4.000,4.000) -- (5.000,3.000) -- (4.000,2.000) -- (3.000,1.000) -- (2.000,0.000) -- (1.000,1.000) -- (0.000,2.000) -- (1.000,3.000) -- (2.000,4.000) -- (3.000,3.000) -- (4.000,2.000) -- (5.000,1.000) -- (4.000,0.000) -- (3.000,1.000) -- (2.000,2.000) -- (1.000,3.000) -- (0.000,4.000);
+\draw[blue!60!black] (1.000,1.000) circle (5pt);
+\draw[blue!60!black] (1.000,3.000) circle (5pt);
+\draw[blue!60!black] (2.000,2.000) circle (5pt);
+\draw[blue!60!black] (3.000,1.000) circle (5pt);
+\draw[blue!60!black] (3.000,3.000) circle (5pt);
+\draw[blue!60!black] (4.000,2.000) circle (5pt);
+\fill[blue!60!black] (1.000,1.000) circle (3.5pt);
+\fill[blue!60!black] (2.000,2.000) circle (3.5pt);
+\fill[blue!60!black] (3.000,3.000) circle (3.5pt);
+\fill[blue!60!black] (4.000,2.000) circle (3.5pt);
+\fill[blue!60!black] (3.000,1.000) circle (3.5pt);
+\fill[blue!60!black] (1.000,3.000) circle (3.5pt);
+\end{tikzpicture}
+\end{center}\ans $\boxed{2051325}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 8 ====================
+\item[8.] Fifteen lily pads are arranged in a triangle, in rows of $1, 2, 3, 4,$ and $5$, with neighboring pads touching as shown. A frog starts on the pad in the front row. Each second, it jumps to a pad that touches its current pad, chosen uniformly at random. Compute the expected number of jumps the frog makes until it first lands on one of the two back corners.
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line cap=round, line join=round]
+\draw (0.000,0.000) circle (0.47);
+\draw (-0.500,-0.866) circle (0.47);
+\draw (0.500,-0.866) circle (0.47);
+\draw (-1.000,-1.732) circle (0.47);
+\draw (0.000,-1.732) circle (0.47);
+\draw (1.000,-1.732) circle (0.47);
+\draw (-1.500,-2.598) circle (0.47);
+\draw (-0.500,-2.598) circle (0.47);
+\draw (0.500,-2.598) circle (0.47);
+\draw (1.500,-2.598) circle (0.47);
+\draw (-2.000,-3.464) circle (0.47);
+\draw (-1.000,-3.464) circle (0.47);
+\draw (0.000,-3.464) circle (0.47);
+\draw (1.000,-3.464) circle (0.47);
+\draw (2.000,-3.464) circle (0.47);
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol By left-right symmetry, pads in mirror positions have the same expected number of remaining jumps. Label the unknowns as in the picture; the back corners are $0$.
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line cap=round, line join=round]
+\draw (0.000,0.000) circle (0.47); \node at (0.000,0.000) {$a$};
+\draw (-0.500,-0.866) circle (0.47); \node at (-0.500,-0.866) {$b$};
+\draw (0.500,-0.866) circle (0.47); \node at (0.500,-0.866) {$b$};
+\draw (-1.000,-1.732) circle (0.47); \node at (-1.000,-1.732) {$c$};
+\draw (0.000,-1.732) circle (0.47); \node at (0.000,-1.732) {$d$};
+\draw (1.000,-1.732) circle (0.47); \node at (1.000,-1.732) {$c$};
+\draw (-1.500,-2.598) circle (0.47); \node at (-1.500,-2.598) {$e$};
+\draw (-0.500,-2.598) circle (0.47); \node at (-0.500,-2.598) {$f$};
+\draw (0.500,-2.598) circle (0.47); \node at (0.500,-2.598) {$f$};
+\draw (1.500,-2.598) circle (0.47); \node at (1.500,-2.598) {$e$};
+\draw[fill=gray!30] (-2.000,-3.464) circle (0.47); \node at (-2.000,-3.464) {$0$};
+\draw (-1.000,-3.464) circle (0.47); \node at (-1.000,-3.464) {$g$};
+\draw (0.000,-3.464) circle (0.47); \node at (0.000,-3.464) {$h$};
+\draw (1.000,-3.464) circle (0.47); \node at (1.000,-3.464) {$g$};
+\draw[fill=gray!30] (2.000,-3.464) circle (0.47); \node at (2.000,-3.464) {$0$};
+\end{tikzpicture}
+\end{center}
+Averaging over the neighbors of each pad gives $$a = 1 + b, \qquad b = 1 + \frac{a + b + c + d}{4},$$ $$c = 1 + \frac{b + d + e + f}{4}, \qquad d = 1 + \frac{b + c + f}{3},$$ $$e = 1 + \frac{c + f + g}{4}, \qquad f = 1 + \frac{c + d + e + f + g + h}{6},$$ $$g = 1 + \frac{e + f + h}{4}, \qquad h = 1 + \frac{f + g}{2}.$$
+
+Solving from the bottom up (express $h$, then $g$, in terms of $e$ and $f$, and so on) gives $$a = \frac{1030}{41}, \quad b = \frac{989}{41}, \quad c = \frac{858}{41}, \quad d = \frac{915}{41},$$ $$e = \frac{589}{41}, \quad f = \frac{775}{41}, \quad g = \frac{559}{41}, \quad h = \frac{708}{41}.$$\ans $\boxed{\frac{1030}{41}}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 9 ====================
+\item[9.] Compute the largest positive integer $n$ such that $n$ divides $a^{25} - a$ for every integer $a$.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Let $p$ be a prime that divides $n$.
+\begin{itemize}
+\item Taking $a = p$: since $p^2$ does not divide $p^{25} - p$, the number $n$ has no repeated prime factor.
+\item Taking $a$ to be a primitive root modulo $p$, an integer whose powers leave every nonzero remainder modulo $p$: we need $a^{24} \equiv 1 \pmod p$, so $p - 1$ divides $24$.
+\end{itemize}
+
+So $p - 1 \in \{1, 2, 4, 6, 12, 24\}$, which gives $p \in \{2, 3, 5, 7, 13\}$, since $25$ is not prime. Conversely, for each of these primes and every integer $a$, Fermat's little theorem gives $$a^{25} = a \cdot \left(a^{p-1}\right)^{24/(p-1)} \equiv a \pmod p$$ when $p \nmid a$, and the congruence is clear when $p \mid a$. So the answer is $$2 \cdot 3 \cdot 5 \cdot 7 \cdot 13 = 2730.$$\ans $\boxed{2730}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 10 ====================
+\item[10.] Place the numbers $1, 2, \dots, 15$ in the $15$ circles of the triangle shown, one number per circle, so that each number not in the bottom row equals the positive difference of the two numbers in the circles directly below it. This can be done. Compute the number in the top circle.
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line cap=round, line join=round]
+\draw (0.000,0.000) circle (0.47);
+\draw (-0.500,-0.866) circle (0.47);
+\draw (0.500,-0.866) circle (0.47);
+\draw (-1.000,-1.732) circle (0.47);
+\draw (0.000,-1.732) circle (0.47);
+\draw (1.000,-1.732) circle (0.47);
+\draw (-1.500,-2.598) circle (0.47);
+\draw (-0.500,-2.598) circle (0.47);
+\draw (0.500,-2.598) circle (0.47);
+\draw (1.500,-2.598) circle (0.47);
+\draw (-2.000,-3.464) circle (0.47);
+\draw (-1.000,-3.464) circle (0.47);
+\draw (0.000,-3.464) circle (0.47);
+\draw (1.000,-3.464) circle (0.47);
+\draw (2.000,-3.464) circle (0.47);
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Every number not in the bottom row equals the larger of the two numbers below it minus the smaller one.
+
+\textbf{The key idea.} Start at the top and walk down, always stepping to the larger of the two numbers below. If the numbers on this path are $m_1, m_2, \dots, m_5$ and the smaller numbers passed by along the way are $s_1, \dots, s_4$, then $m_{k+1} = m_k + s_k$, so $$m_5 = m_1 + s_1 + s_2 + s_3 + s_4.$$ The five numbers on the right are different numbers from $1$ to $15$ whose sum is $m_5 \le 15$. But the smallest possible sum of five different positive integers is $1 + 2 + 3 + 4 + 5 = 15$. So these five numbers are exactly $1, 2, 3, 4, 5$, and the path ends at $m_5 = 15$.
+
+\textbf{What this tells us.} The top number is at most $5$. Each of rows $2$ to $5$ contains exactly one number from $1$ to $5$ (the passed-by number $s_k$), sitting next to the path. Every other number is at least $6$, and the path climbs from the top to $15$ in the bottom row.
+
+\textbf{Finding the triangle.} These facts cut the search down to a short one by hand. The bottom row holds $15$, its small neighbor $s_4$, and three numbers from $6$ to $14$, and the row above must again contain exactly one small number. Trying the possible values of $s_4$ and working upward row by row, the only way to finish is the triangle below, or its mirror image. The path is shown in red and the passed-by numbers $4, 2, 1, 3$ in blue.
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line cap=round, line join=round]
+\draw[red!70!black, line width=2pt] (0.000,0.000) -- (0.500,-0.866);
+\draw[red!70!black, line width=2pt] (0.500,-0.866) -- (0.000,-1.732);
+\draw[red!70!black, line width=2pt] (0.000,-1.732) -- (0.500,-2.598);
+\draw[red!70!black, line width=2pt] (0.500,-2.598) -- (0.000,-3.464);
+\draw[fill=red!18] (0.000,0.000) circle (0.47); \node at (0.000,0.000) {$5$};
+\draw[fill=blue!15] (-0.500,-0.866) circle (0.47); \node at (-0.500,-0.866) {$4$};
+\draw[fill=red!18] (0.500,-0.866) circle (0.47); \node at (0.500,-0.866) {$9$};
+\draw[fill=white] (-1.000,-1.732) circle (0.47); \node at (-1.000,-1.732) {$7$};
+\draw[fill=red!18] (0.000,-1.732) circle (0.47); \node at (0.000,-1.732) {$11$};
+\draw[fill=blue!15] (1.000,-1.732) circle (0.47); \node at (1.000,-1.732) {$2$};
+\draw[fill=white] (-1.500,-2.598) circle (0.47); \node at (-1.500,-2.598) {$8$};
+\draw[fill=blue!15] (-0.500,-2.598) circle (0.47); \node at (-0.500,-2.598) {$1$};
+\draw[fill=red!18] (0.500,-2.598) circle (0.47); \node at (0.500,-2.598) {$12$};
+\draw[fill=white] (1.500,-2.598) circle (0.47); \node at (1.500,-2.598) {$10$};
+\draw[fill=white] (-2.000,-3.464) circle (0.47); \node at (-2.000,-3.464) {$6$};
+\draw[fill=white] (-1.000,-3.464) circle (0.47); \node at (-1.000,-3.464) {$14$};
+\draw[fill=red!18] (0.000,-3.464) circle (0.47); \node at (0.000,-3.464) {$15$};
+\draw[fill=blue!15] (1.000,-3.464) circle (0.47); \node at (1.000,-3.464) {$3$};
+\draw[fill=white] (2.000,-3.464) circle (0.47); \node at (2.000,-3.464) {$13$};
+\end{tikzpicture}
+\end{center}
+The top number is therefore $5$.\ans $\boxed{5}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+\end{enumerate}
+\end{document}

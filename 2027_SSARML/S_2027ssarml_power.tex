@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\newif\ifsolutions
+\solutionstrue
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small 2027 SSARML POWER ROUND \ifsolutions SOLUTIONS\else PROBLEMS\fi}
+\rhead{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\sol}{\textbf{\underline{\textit{Solution:}}}\ }
+\newcommand{\ans}{\par\smallskip\noindent\textbf{Answer:}\ }
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large \textbf{Shady Side Academy Regional Math League}}\\[8pt]
+{\LARGE \textbf{2027 SSARML}}\\[6pt]
+{\large Power Round: Racking the Balls\ifsolutions\ --- Solutions\fi}
+\end{center}
+\vspace{0.8cm}
+
+\ifsolutions These are the official solutions. Any correct answer written in an equivalent form earns full credit.\else \textbf{Instructions.} Your team has $60$ minutes for five problems on one theme. Write complete proofs, and start each problem on a new page. You may use the result of an earlier problem or part in a later one, even if you did not prove it. Each problem is worth $7$ points.\fi
+\vfill
+\begin{center}Written by Alex Chen\end{center}
+\newpage
+\textbf{The setting.} A \emph{rack} is the arrangement of $15$ spots shown, in rows of $1, 2, 3, 4,$ and $5$. We label the spots $A$ (front), $B, C$ (row $2$), $D$, the center, $E$ (row $3$), $F, G, H, I$ (row $4$), and $J, K, L, M, N$ (the back row), from left to right. Two spots are \emph{neighbors} if balls placed on them touch: two spots next to each other in the same row, or a spot and either of the two spots directly behind it.
+
+A \emph{filling} places the black $8$-ball on the center spot, and seven solids and seven stripes on the other $14$ spots. A filling is \emph{official} if the back corners $J$ and $N$ hold one solid and one stripe.
+\begin{center}
+\begin{tikzpicture}[scale=1.15, line cap=round, line join=round]
+\draw (0.000,0.000) circle (0.47);
+\node at (0.000,0.000) {\small A};
+\draw (-0.500,-0.866) circle (0.47);
+\node at (-0.500,-0.866) {\small B};
+\draw (0.500,-0.866) circle (0.47);
+\node at (0.500,-0.866) {\small C};
+\draw (-1.000,-1.732) circle (0.47);
+\node at (-1.000,-1.732) {\small D};
+\fill (0.000,-1.732) circle (0.47); \node[white] at (0.000,-1.732) {\small\textbf{8}};
+\draw (1.000,-1.732) circle (0.47);
+\node at (1.000,-1.732) {\small E};
+\draw (-1.500,-2.598) circle (0.47);
+\node at (-1.500,-2.598) {\small F};
+\draw (-0.500,-2.598) circle (0.47);
+\node at (-0.500,-2.598) {\small G};
+\draw (0.500,-2.598) circle (0.47);
+\node at (0.500,-2.598) {\small H};
+\draw (1.500,-2.598) circle (0.47);
+\node at (1.500,-2.598) {\small I};
+\draw (-2.000,-3.464) circle (0.47);
+\node at (-2.000,-3.464) {\small J};
+\draw (-1.000,-3.464) circle (0.47);
+\node at (-1.000,-3.464) {\small K};
+\draw (0.000,-3.464) circle (0.47);
+\node at (0.000,-3.464) {\small L};
+\draw (1.000,-3.464) circle (0.47);
+\node at (1.000,-3.464) {\small M};
+\draw (2.000,-3.464) circle (0.47);
+\node at (2.000,-3.464) {\small N};
+\end{tikzpicture}
+\end{center}
+You may use the result of an earlier problem or part in a later one, even if you did not prove it.
+\bigskip
+
+\begin{enumerate}[leftmargin=*, itemsep=0pt]
+%==================== PROBLEM 1 ====================
+\item[1.] \textbf{(a)} [$3$ points] Suppose the solids are numbered $1$ to $7$ and the stripes $9$ to $15$, so that all $15$ balls are different. Show that there are exactly $98 \cdot 12!$ official fillings. \textbf{(b)} [$4$ points] Now treat balls of the same kind as identical. Show that there are exactly $1848$ official fillings.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol (a) The $8$-ball's spot is fixed. We choose which back corner gets the solid ($2$ ways), which solid goes there ($7$ ways), and which stripe goes in the other corner ($7$ ways). The remaining $12$ balls then fill the remaining $12$ spots in $12!$ ways, for a total of $$2 \cdot 7 \cdot 7 \cdot 12! = 98 \cdot 12!.$$
+
+(b) The corners hold one solid and one stripe in $2$ ways. The other $12$ spots hold the remaining $6$ solids and $6$ stripes in $\binom{12}{6} = 924$ ways, so the number of official fillings is $$2 \cdot 924 = 1848.$$ \hfill$\blacksquare$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 2 ====================
+\item[2.] Prove that in every filling, some two solids are neighbors and some two stripes are neighbors.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Split the $14$ spots other than the center into the six groups $$\{A, B, C\}, \quad \{D, F, G\}, \quad \{E, H, I\}, \quad \{J, K\}, \quad \{L, M\}, \quad \{N\},$$ shaded in different colors below.
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\draw[fill=blue!25] (0.000,0.000) circle (0.47);
+\node at (0.000,0.000) {\small A};
+\draw[fill=blue!25] (-0.500,-0.866) circle (0.47);
+\node at (-0.500,-0.866) {\small B};
+\draw[fill=blue!25] (0.500,-0.866) circle (0.47);
+\node at (0.500,-0.866) {\small C};
+\draw[fill=red!25] (-1.000,-1.732) circle (0.47);
+\node at (-1.000,-1.732) {\small D};
+\fill (0.000,-1.732) circle (0.47); \node[white] at (0.000,-1.732) {\small\textbf{8}};
+\draw[fill=green!30] (1.000,-1.732) circle (0.47);
+\node at (1.000,-1.732) {\small E};
+\draw[fill=red!25] (-1.500,-2.598) circle (0.47);
+\node at (-1.500,-2.598) {\small F};
+\draw[fill=red!25] (-0.500,-2.598) circle (0.47);
+\node at (-0.500,-2.598) {\small G};
+\draw[fill=green!30] (0.500,-2.598) circle (0.47);
+\node at (0.500,-2.598) {\small H};
+\draw[fill=green!30] (1.500,-2.598) circle (0.47);
+\node at (1.500,-2.598) {\small I};
+\draw[fill=orange!35] (-2.000,-3.464) circle (0.47);
+\node at (-2.000,-3.464) {\small J};
+\draw[fill=orange!35] (-1.000,-3.464) circle (0.47);
+\node at (-1.000,-3.464) {\small K};
+\draw[fill=violet!25] (0.000,-3.464) circle (0.47);
+\node at (0.000,-3.464) {\small L};
+\draw[fill=violet!25] (1.000,-3.464) circle (0.47);
+\node at (1.000,-3.464) {\small M};
+\draw[fill=gray!35] (2.000,-3.464) circle (0.47);
+\node at (2.000,-3.464) {\small N};
+\end{tikzpicture}
+\end{center}
+Within each group, every two spots are neighbors:
+\begin{itemize}
+\item $A, B, C$ form the front triangle;
+\item $D$ touches both $F$ and $G$, which touch each other, and $E$ touches both $H$ and $I$, which touch each other;
+\item $J, K$ and $L, M$ are next to each other in the back row.
+\end{itemize}
+
+The seven solids lie in these six groups, so by the pigeonhole principle two of them are in the same group, and those two are neighbors. The same argument applies to the seven stripes. \hfill$\blacksquare$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 3 ====================
+\item[3.] Some of the $14$ spots other than the center are marked so that no two marked spots are neighbors. \textbf{(a)} [$3$ points] Show that $6$ spots can be marked. \textbf{(b)} [$4$ points] Prove that if $J$ and $N$ are not both marked, then at most $5$ spots are marked, and show that $5$ is possible.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol (a) Mark $A, D, E, J, L, N$, shaded below.
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\draw[fill=gray!45] (0.000,0.000) circle (0.47);
+\node at (0.000,0.000) {\small A};
+\draw (-0.500,-0.866) circle (0.47);
+\node at (-0.500,-0.866) {\small B};
+\draw (0.500,-0.866) circle (0.47);
+\node at (0.500,-0.866) {\small C};
+\draw[fill=gray!45] (-1.000,-1.732) circle (0.47);
+\node at (-1.000,-1.732) {\small D};
+\fill (0.000,-1.732) circle (0.47); \node[white] at (0.000,-1.732) {\small\textbf{8}};
+\draw[fill=gray!45] (1.000,-1.732) circle (0.47);
+\node at (1.000,-1.732) {\small E};
+\draw (-1.500,-2.598) circle (0.47);
+\node at (-1.500,-2.598) {\small F};
+\draw (-0.500,-2.598) circle (0.47);
+\node at (-0.500,-2.598) {\small G};
+\draw (0.500,-2.598) circle (0.47);
+\node at (0.500,-2.598) {\small H};
+\draw (1.500,-2.598) circle (0.47);
+\node at (1.500,-2.598) {\small I};
+\draw[fill=gray!45] (-2.000,-3.464) circle (0.47);
+\node at (-2.000,-3.464) {\small J};
+\draw (-1.000,-3.464) circle (0.47);
+\node at (-1.000,-3.464) {\small K};
+\draw[fill=gray!45] (0.000,-3.464) circle (0.47);
+\node at (0.000,-3.464) {\small L};
+\draw (1.000,-3.464) circle (0.47);
+\node at (1.000,-3.464) {\small M};
+\draw[fill=gray!45] (2.000,-3.464) circle (0.47);
+\node at (2.000,-3.464) {\small N};
+\end{tikzpicture}
+\end{center}
+Their neighbors are:
+\begin{itemize}
+\item $A$: $B$, $C$; \quad $D$: $B$, the center, $F$, $G$; \quad $E$: $C$, the center, $H$, $I$;
+\item $J$: $F$, $K$; \quad $L$: $G$, $H$, $K$, $M$; \quad $N$: $I$, $M$.
+\end{itemize}
+None of these is marked, so no two marked spots are neighbors.
+
+(b) By Problem 2, each of the six groups contains at most one marked spot, which already gives at most $6$. Suppose $N$ is not marked; if instead $J$ is not marked, use the mirror image of the six groups, in which $\{J\}$ is the group with one spot. Then all marked spots lie in the five groups other than $\{N\}$, so at most $5$ spots are marked. Marking $A, D, E, J, L$ achieves $5$, by part (a). 
+
+\hfill$\blacksquare$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 4 ====================
+\item[4.] A rack with $n$ rows has spots in rows of $1, 2, \dots, n$, with neighbors defined in the same way. Each spot holds a solid or a stripe, in any numbers, with no $8$-ball. Prove that at least $\frac{n(n-1)}{2}$ pairs of neighboring spots hold balls of the same kind, and show that this number can be achieved for every $n \ge 2$.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol For a spot in row $k$ with $k < n$, its \emph{upward triangle} consists of it and the two spots directly behind it. These three spots are pairwise neighbors.
+
+\textbf{Every pair of neighbors lies in exactly one upward triangle.} Two adjacent spots in row $k + 1$ lie in the triangle of the spot in front of both of them, and a spot together with a spot directly behind it lies in the triangle of the front spot. So the upward triangles split the neighboring pairs into groups of three, and there are $$1 + 2 + \cdots + (n - 1) = \frac{n(n-1)}{2}$$ of them.
+
+\textbf{The bound.} Each upward triangle holds three balls of two kinds, so two of them are the same kind, which gives a same-kind neighboring pair inside that triangle. Different triangles give different pairs, so there are at least $\frac{n(n-1)}{2}$ same-kind pairs.
+
+\textbf{The construction.} Put solids in the odd-numbered rows and stripes in the even-numbered rows. In each upward triangle, the two back spots are in the same row and hold the same kind, while the front spot holds the other kind, so each triangle contains exactly one same-kind pair. 
+
+\hfill$\blacksquare$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 5 ====================
+\item[5.] Prove that every filling has at least $7$ pairs of neighboring balls of the same kind, and find an official filling with exactly $7$ such pairs.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Of the $10$ upward triangles of the rack, $3$ contain the center: those of $B$, $C$, and the center itself. The other seven are $$\{A, B, C\}, \ \{D, F, G\}, \ \{E, H, I\}, \ \{F, J, K\}, \ \{G, K, L\}, \ \{H, L, M\}, \ \{I, M, N\}.$$ None of them contains the $8$-ball, so as in Problem 4 each one contains a same-kind pair, and these pairs are all different. Hence every filling has at least $7$ same-kind neighboring pairs.
+
+For the second part, put solids on $A, B, E, F, G, J$, and $M$ (shaded below) and stripes on the other spots. Exactly one back corner holds a solid, so the filling is official, and checking the $24$ neighboring pairs that avoid the center shows that exactly $7$ of them hold the same kind. \hfill$\blacksquare$
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\draw[fill=gray!45] (0.000,0.000) circle (0.47);
+\node at (0.000,0.000) {\small A};
+\draw[fill=gray!45] (-0.500,-0.866) circle (0.47);
+\node at (-0.500,-0.866) {\small B};
+\draw (0.500,-0.866) circle (0.47);
+\node at (0.500,-0.866) {\small C};
+\draw (-1.000,-1.732) circle (0.47);
+\node at (-1.000,-1.732) {\small D};
+\fill (0.000,-1.732) circle (0.47); \node[white] at (0.000,-1.732) {\small\textbf{8}};
+\draw[fill=gray!45] (1.000,-1.732) circle (0.47);
+\node at (1.000,-1.732) {\small E};
+\draw[fill=gray!45] (-1.500,-2.598) circle (0.47);
+\node at (-1.500,-2.598) {\small F};
+\draw[fill=gray!45] (-0.500,-2.598) circle (0.47);
+\node at (-0.500,-2.598) {\small G};
+\draw (0.500,-2.598) circle (0.47);
+\node at (0.500,-2.598) {\small H};
+\draw (1.500,-2.598) circle (0.47);
+\node at (1.500,-2.598) {\small I};
+\draw[fill=gray!45] (-2.000,-3.464) circle (0.47);
+\node at (-2.000,-3.464) {\small J};
+\draw (-1.000,-3.464) circle (0.47);
+\node at (-1.000,-3.464) {\small K};
+\draw (0.000,-3.464) circle (0.47);
+\node at (0.000,-3.464) {\small L};
+\draw[fill=gray!45] (1.000,-3.464) circle (0.47);
+\node at (1.000,-3.464) {\small M};
+\draw (2.000,-3.464) circle (0.47);
+\node at (2.000,-3.464) {\small N};
+\end{tikzpicture}
+\end{center}
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+\end{enumerate}
+\end{document}

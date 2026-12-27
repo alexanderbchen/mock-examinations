@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\newif\ifsolutions
+\solutionsfalse
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small 2027 SSARML RELAYS \ifsolutions SOLUTIONS\else PROBLEMS\fi}
+\rhead{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\newcommand{\sol}{\textbf{\underline{\textit{Solution:}}}\ }
+\newcommand{\ans}{\par\smallskip\noindent\textbf{Answer:}\ }
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large \textbf{Shady Side Academy Regional Math League}}\\[8pt]
+{\LARGE \textbf{2027 SSARML}}\\[6pt]
+{\large Relays\ifsolutions\ --- Solutions\fi}
+\end{center}
+\vspace{0.8cm}
+
+\ifsolutions These are the official solutions. Any correct answer written in an equivalent form earns full credit.\else \textbf{Instructions.} There are two relays of three problems each, numbered 1-1 to 1-3 and 2-1 to 2-3. In each relay, the answer to the first problem is the number $T$ used in the second, and the answer to the second is the $T$ used in the third (TNYWR means ``the number you will receive''). Only the final answer of each relay is scored, $5$ points each. You have $6$ minutes per relay ($12$ minutes in total on the site).\fi
+\vfill
+\begin{center}Written by Alex Chen\end{center}
+\newpage
+\begin{enumerate}[leftmargin=*, itemsep=0pt]
+%==================== PROBLEM 1-1 ====================
+\item[1-1.] Compute the largest prime factor of $2027 \cdot 2025 + 1$.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Since $$2027 \cdot 2025 + 1 = (2026 + 1)(2026 - 1) + 1 = 2026^2 = 2^2 \cdot 1013^2,$$ the largest prime factor is $1013$.\ans $\boxed{1013}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 1-2 ====================
+\item[1-2.] Let $T = \text{TNYWR}$. Compute the number of ordered pairs $(x, y)$ of integers such that $x^2 - y^2 = T$.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol With $T = 1013$, which is prime, $$(x - y)(x + y) = 1013$$ forces $\{x - y, x + y\}$ to be $\{1, 1013\}$ or $\{-1, -1013\}$, in either order.
+
+Both factors are odd, so each of these $4$ choices gives integers $x$ and $y$, and there are $4$ pairs.\ans $\boxed{4}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 1-3 ====================
+\item[1-3.] Let $T = \text{TNYWR}$. Compute the number of ways to place $T$ rooks on a $T \times T$ chessboard so that no two rooks share a row or a column and no rook lies on the diagonal from the top-left corner to the bottom-right corner. (For example, the picture shows such a placement on a $5 \times 5$ board, with the diagonal shaded.)
+\begin{center}
+\begin{tikzpicture}[scale=0.8, line cap=round, line join=round]
+\draw[fill=gray!35] (0,4) rectangle (1,5);
+\draw[fill=white] (1,4) rectangle (2,5);
+\draw[fill=white] (2,4) rectangle (3,5);
+\draw[fill=white] (3,4) rectangle (4,5);
+\draw[fill=white] (4,4) rectangle (5,5);
+\draw[fill=white] (0,3) rectangle (1,4);
+\draw[fill=gray!35] (1,3) rectangle (2,4);
+\draw[fill=white] (2,3) rectangle (3,4);
+\draw[fill=white] (3,3) rectangle (4,4);
+\draw[fill=white] (4,3) rectangle (5,4);
+\draw[fill=white] (0,2) rectangle (1,3);
+\draw[fill=white] (1,2) rectangle (2,3);
+\draw[fill=gray!35] (2,2) rectangle (3,3);
+\draw[fill=white] (3,2) rectangle (4,3);
+\draw[fill=white] (4,2) rectangle (5,3);
+\draw[fill=white] (0,1) rectangle (1,2);
+\draw[fill=white] (1,1) rectangle (2,2);
+\draw[fill=white] (2,1) rectangle (3,2);
+\draw[fill=gray!35] (3,1) rectangle (4,2);
+\draw[fill=white] (4,1) rectangle (5,2);
+\draw[fill=white] (0,0) rectangle (1,1);
+\draw[fill=white] (1,0) rectangle (2,1);
+\draw[fill=white] (2,0) rectangle (3,1);
+\draw[fill=white] (3,0) rectangle (4,1);
+\draw[fill=gray!35] (4,0) rectangle (5,1);
+\fill (1.5,4.5) circle (0.32); \node[white] at (1.5,4.5) {\small\textbf{R}};
+\fill (0.5,3.5) circle (0.32); \node[white] at (0.5,3.5) {\small\textbf{R}};
+\fill (3.5,2.5) circle (0.32); \node[white] at (3.5,2.5) {\small\textbf{R}};
+\fill (4.5,1.5) circle (0.32); \node[white] at (4.5,1.5) {\small\textbf{R}};
+\fill (2.5,0.5) circle (0.32); \node[white] at (2.5,0.5) {\small\textbf{R}};
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol With $T = 4$, the placements correspond to the permutations of $\{1, 2, 3, 4\}$ with no fixed points.
+
+By inclusion-exclusion there are $$4! - \binom{4}{1}3! + \binom{4}{2}2! - \binom{4}{3}1! + 1 = 24 - 24 + 12 - 4 + 1 = 9.$$
+One of the $9$ placements on the $4 \times 4$ board:
+\begin{center}
+\begin{tikzpicture}[scale=0.8, line cap=round, line join=round]
+\draw[fill=gray!35] (0,3) rectangle (1,4);
+\draw[fill=white] (1,3) rectangle (2,4);
+\draw[fill=white] (2,3) rectangle (3,4);
+\draw[fill=white] (3,3) rectangle (4,4);
+\draw[fill=white] (0,2) rectangle (1,3);
+\draw[fill=gray!35] (1,2) rectangle (2,3);
+\draw[fill=white] (2,2) rectangle (3,3);
+\draw[fill=white] (3,2) rectangle (4,3);
+\draw[fill=white] (0,1) rectangle (1,2);
+\draw[fill=white] (1,1) rectangle (2,2);
+\draw[fill=gray!35] (2,1) rectangle (3,2);
+\draw[fill=white] (3,1) rectangle (4,2);
+\draw[fill=white] (0,0) rectangle (1,1);
+\draw[fill=white] (1,0) rectangle (2,1);
+\draw[fill=white] (2,0) rectangle (3,1);
+\draw[fill=gray!35] (3,0) rectangle (4,1);
+\fill (1.5,3.5) circle (0.32); \node[white] at (1.5,3.5) {\small\textbf{R}};
+\fill (0.5,2.5) circle (0.32); \node[white] at (0.5,2.5) {\small\textbf{R}};
+\fill (3.5,1.5) circle (0.32); \node[white] at (3.5,1.5) {\small\textbf{R}};
+\fill (2.5,0.5) circle (0.32); \node[white] at (2.5,0.5) {\small\textbf{R}};
+\end{tikzpicture}
+\end{center}
+\ans $\boxed{9}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+\newpage
+%==================== PROBLEM 2-1 ====================
+\item[2-1.] Compute the number of positive integers $n$ such that $n + 20$ divides $n^2 + 20$.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Since $$n^2 + 20 = (n + 20)(n - 20) + 420,$$ we need $n + 20$ to divide $420 = 2^2 \cdot 3 \cdot 5 \cdot 7$, with $n + 20 \ge 21$.
+
+The divisors of $420$ that are at least $21$ are $$21, \ 28, \ 30, \ 35, \ 42, \ 60, \ 70, \ 84, \ 105, \ 140, \ 210, \ 420,$$ so there are $12$ values of $n$.\ans $\boxed{12}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 2-2 ====================
+\item[2-2.] Let $T = \text{TNYWR}$. Compute the number of subsets of $\{1, 2, \dots, T\}$, including the empty set, that contain no two consecutive integers. (For example, the shaded cells show the subset $\{1, 3, 6, 9\}$ of $\{1, 2, \dots, 10\}$, which has no two consecutive integers.)
+\begin{center}
+\begin{tikzpicture}[scale=0.8, line cap=round, line join=round]
+\draw[fill=blue!25] (0,0) rectangle (1,1); \node[below] at (0.5,0) {\small $1$};
+\draw[fill=white] (1,0) rectangle (2,1); \node[below] at (1.5,0) {\small $2$};
+\draw[fill=blue!25] (2,0) rectangle (3,1); \node[below] at (2.5,0) {\small $3$};
+\draw[fill=white] (3,0) rectangle (4,1); \node[below] at (3.5,0) {\small $4$};
+\draw[fill=white] (4,0) rectangle (5,1); \node[below] at (4.5,0) {\small $5$};
+\draw[fill=blue!25] (5,0) rectangle (6,1); \node[below] at (5.5,0) {\small $6$};
+\draw[fill=white] (6,0) rectangle (7,1); \node[below] at (6.5,0) {\small $7$};
+\draw[fill=white] (7,0) rectangle (8,1); \node[below] at (7.5,0) {\small $8$};
+\draw[fill=blue!25] (8,0) rectangle (9,1); \node[below] at (8.5,0) {\small $9$};
+\draw[fill=white] (9,0) rectangle (10,1); \node[below] at (9.5,0) {\small $10$};
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol With $T = 12$, let $s_n$ count such subsets of $\{1, \dots, n\}$. A subset either leaves out $n$, or contains $n$ and leaves out $n - 1$, so $$s_n = s_{n-1} + s_{n-2}, \qquad s_1 = 2, \quad s_2 = 3.$$
+
+Continuing, $s_3, \dots, s_{12} = 5, 8, 13, 21, 34, 55, 89, 144, 233, 377$, so the answer is $377$.\ans $\boxed{377}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 2-3 ====================
+\item[2-3.] Let $T = \text{TNYWR}$. Compute the number of integers $n$ with $1 \le n \le T$ such that $T$ divides $n^2 - n$.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol With $T = 377 = 13 \cdot 29$, we need both $13$ and $29$ to divide $n(n - 1)$. Since $n$ and $n - 1$ share no factor, this means $$n \equiv 0 \text{ or } 1 \pmod{13} \qquad \text{and} \qquad n \equiv 0 \text{ or } 1 \pmod{29}.$$
+
+By the Chinese remainder theorem, each of the $4$ combinations gives exactly one $n$ between $1$ and $377$, so the answer is $4$.\ans $\boxed{4}$
+\fi
+
+\ifsolutions\vspace{0.9cm}\else\vspace{1.1cm}\fi
+
+\end{enumerate}
+\end{document}
