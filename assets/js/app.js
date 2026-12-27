@@ -1631,7 +1631,7 @@
       title: s.title, of: s.to - s.from + 1,
       correct: rows.filter((r) => r.n >= s.from && r.n <= s.to && r.status === 'correct').length
     })) : [];
-    return Object.assign(base, { rows, correct, wrong, blank, score, max: t.scoring.max, bySection });
+    return Object.assign(base, { rows, correct, wrong, blank, score, max: t.scoring.max, bySection, perCorrect: t.scoring.correct, perBlank: t.scoring.blank || 0 });
   }
   function scoreText(r) {
     if (r.format === 'olympiad') return `${r.uploaded} of ${r.max} uploaded`;
@@ -1744,8 +1744,12 @@
     let run = 0;
     return r.rows.map((row) => {
       if (r.format === 'olympiad') run += row.files.length ? 1 : 0;
-      else if (r.format === 'guts') run += row.points;
-      else if (r.format === 'mc') run += row.status === 'correct' ? 6 : row.status === 'blank' ? 1.5 : 0;
+      else if (r.format === 'guts' || r.relay) run += row.points || 0;
+      else if (r.format === 'mc') {
+        // each test's own scoring: SSAMC 8 is 1 per right answer and 0 per blank, SSAMC 10/12 is 6 and 1.5
+        const amc8 = r.max === r.rows.length, c = r.perCorrect ?? (amc8 ? 1 : 6), b = r.perBlank ?? (amc8 ? 0 : 1.5);
+        run += row.status === 'correct' ? c : row.status === 'blank' ? b : 0;
+      }
       else run += row.status === 'correct' ? 1 : 0;
       return run;
     });
@@ -1760,7 +1764,7 @@
     const max = r.max || 1, final = olymp ? r.uploaded : r.score;
     const fmt = (x) => (r.format === 'mc' ? fmtScore(Math.round(x * 2) / 2) : String(Math.round(x)));
     const kind = (row) => (olymp ? (row.files.length ? 'ok' : 'blank') : row.status === 'correct' ? 'ok' : row.status === 'wrong' ? 'bad' : 'blank');
-    const label = (row) => (r.format === 'guts' ? `${row.round}.${row.k}` : String(row.n));
+    const label = (row) => (r.relay ? `${row.relay}-${row.k}` : r.format === 'guts' ? `${row.round}.${row.k}` : String(row.n));
     const num = el('span', { class: 'rv-num' + (animate ? '' : ' final') }, animate ? '0' : fmt(final));
     const bar = el('span', { class: 'rv-bar' }, el('i'));
     const bubs = r.rows.map((row) => el('span', { class: 'bub' + (animate ? '' : ' on ' + kind(row)) }, label(row)));
