@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\newif\ifsolutions
+\solutionsfalse
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small 2027 SSAMTS \ifsolutions SOLUTIONS\else PROBLEMS\fi: ROUND 1}
+\rhead{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\sol}{\textbf{\underline{\textit{Solution:}}}\ }
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\Large \textbf{Shady Side Academy Mathematical Talent Search}}\\[8pt]
+{\LARGE \textbf{2027 SSAMTS}}\\[6pt]
+{\large Round 1\ifsolutions\ --- Solutions\fi}
+\end{center}
+\vspace{0.8cm}
+\ifsolutions
+These are the official solutions to Round 1. A different correct proof earns full credit as long as it is complete and every step is justified.
+\else
+\textbf{Instructions.} This round has five problems, and you have $30$ days from the time you start to submit your solutions. Problem 1 needs only an answer. Every other problem needs a complete proof, written so that a reader can check every step.
+
+Start each problem on a new page and write your name on every page, then upload your pages through the SSA Mock Exams site. You may use books, notes, and calculators or computers for computation, but all of your work must be your own: do not discuss the problems with anyone, and do not ask an AI tool for help, until your window has closed. Each problem is worth $7$ points.
+\fi
+\vfill
+\begin{center}Written by Alex Chen\end{center}
+\newpage
+\begin{enumerate}[leftmargin=*, itemsep=0pt]
+
+%==================== PROBLEM 1 ====================
+\item[1.] Each cell of the $8 \times 8$ grid below holds a lamp, and the shaded lamps are on. Pressing a lamp switches every lamp in its row and every lamp in its column, including the pressed lamp itself, from on to off or from off to on. For example, in a $4 \times 4$ grid, pressing the lamp marked with a dot changes the left picture into the right one:
+\begin{center}
+\begin{tikzpicture}[scale=0.55, line cap=round, line join=round]
+\fill[yellow!75!orange] (3,1) rectangle (4,2);
+\fill[yellow!75!orange] (0,3) rectangle (1,4);
+\fill[yellow!75!orange] (1,2) rectangle (2,3);
+\fill[yellow!75!orange] (3,3) rectangle (4,4);
+\fill[yellow!75!orange] (2,0) rectangle (3,1);
+\fill[yellow!75!orange] (0,0) rectangle (1,1);
+\draw[thick, shift={(0,0)}] (0,0) grid (4,4);
+\fill (2.5,2.5) circle (4pt);
+\draw[->, >=latex, very thick] (4.6,2) -- (6.4,2); \node[above] at (5.5,2) {\small press};
+\fill[yellow!75!orange] (9,2) rectangle (10,3);
+\fill[yellow!75!orange] (7,3) rectangle (8,4);
+\fill[yellow!75!orange] (10,3) rectangle (11,4);
+\fill[yellow!75!orange] (7,0) rectangle (8,1);
+\fill[yellow!75!orange] (10,1) rectangle (11,2);
+\fill[yellow!75!orange] (9,3) rectangle (10,4);
+\fill[yellow!75!orange] (9,1) rectangle (10,2);
+\fill[yellow!75!orange] (7,2) rectangle (8,3);
+\fill[yellow!75!orange] (10,2) rectangle (11,3);
+\draw[thick, shift={(7,0)}] (0,0) grid (4,4);
+\draw[very thick] (9.5,2.5) circle (5pt);
+\end{tikzpicture}
+\end{center}
+Find a set of lamps in the $8 \times 8$ grid such that pressing each lamp of the set once turns all $64$ lamps off.
+\begin{center}
+\begin{tikzpicture}[scale=0.62, line cap=round, line join=round]
+\draw[thick] (0,0) grid (8,8);
+\fill[yellow!75!orange] (2,7) rectangle (3,8);
+\fill[yellow!75!orange] (3,7) rectangle (4,8);
+\fill[yellow!75!orange] (4,7) rectangle (5,8);
+\fill[yellow!75!orange] (0,6) rectangle (1,7);
+\fill[yellow!75!orange] (1,6) rectangle (2,7);
+\fill[yellow!75!orange] (5,6) rectangle (6,7);
+\fill[yellow!75!orange] (6,6) rectangle (7,7);
+\fill[yellow!75!orange] (7,6) rectangle (8,7);
+\fill[yellow!75!orange] (3,5) rectangle (4,6);
+\fill[yellow!75!orange] (4,5) rectangle (5,6);
+\fill[yellow!75!orange] (5,5) rectangle (6,6);
+\fill[yellow!75!orange] (3,4) rectangle (4,5);
+\fill[yellow!75!orange] (4,4) rectangle (5,5);
+\fill[yellow!75!orange] (5,4) rectangle (6,5);
+\fill[yellow!75!orange] (3,3) rectangle (4,4);
+\fill[yellow!75!orange] (4,3) rectangle (5,4);
+\fill[yellow!75!orange] (5,3) rectangle (6,4);
+\fill[yellow!75!orange] (3,2) rectangle (4,3);
+\fill[yellow!75!orange] (4,2) rectangle (5,3);
+\fill[yellow!75!orange] (5,2) rectangle (6,3);
+\fill[yellow!75!orange] (0,1) rectangle (1,2);
+\fill[yellow!75!orange] (6,1) rectangle (7,2);
+\fill[yellow!75!orange] (0,0) rectangle (1,1);
+\fill[yellow!75!orange] (2,0) rectangle (3,1);
+\fill[yellow!75!orange] (3,0) rectangle (4,1);
+\fill[yellow!75!orange] (4,0) rectangle (5,1);
+\fill[yellow!75!orange] (6,0) rectangle (7,1);
+\draw[thick] (0,0) grid (8,8);
+\end{tikzpicture}
+\end{center}
+There is a unique solution, but you do not need to prove that your answer is the only one possible. You merely need to find an answer that satisfies the conditions of the problem. (Note: In any other SSAMTS problem, you need to provide a full proof. Only in this problem is an answer without justification acceptable.)
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol The unique answer is the set of $15$ dark cells below, which form the letter $\pi$.
+\begin{center}
+\begin{tikzpicture}[scale=0.62, line cap=round, line join=round]
+\draw[thick] (0,0) grid (8,8);
+\fill[black!75] (0,6) rectangle (1,7);
+\fill[black!75] (1,6) rectangle (2,7);
+\fill[black!75] (2,6) rectangle (3,7);
+\fill[black!75] (3,6) rectangle (4,7);
+\fill[black!75] (4,6) rectangle (5,7);
+\fill[black!75] (5,6) rectangle (6,7);
+\fill[black!75] (6,6) rectangle (7,7);
+\fill[black!75] (7,6) rectangle (8,7);
+\fill[black!75] (2,5) rectangle (3,6);
+\fill[black!75] (5,5) rectangle (6,6);
+\fill[black!75] (2,4) rectangle (3,5);
+\fill[black!75] (5,4) rectangle (6,5);
+\fill[black!75] (2,3) rectangle (3,4);
+\fill[black!75] (5,3) rectangle (6,4);
+\fill[black!75] (2,2) rectangle (3,3);
+\fill[black!75] (5,2) rectangle (6,3);
+\fill[black!75] (1,1) rectangle (2,2);
+\fill[black!75] (5,1) rectangle (6,2);
+\fill[black!75] (7,1) rectangle (8,2);
+\fill[black!75] (0,0) rectangle (1,1);
+\fill[black!75] (6,0) rectangle (7,1);
+\draw[thick] (0,0) grid (8,8);
+\end{tikzpicture}
+\end{center}
+Here is why. Pressing a lamp twice undoes itself, and the order of presses does not matter, so an answer is a set of lamps. The key observation is that in an $8 \times 8$ grid, pressing all $15$ lamps in row $i$ and column $j$ switches exactly one lamp, the one in row $i$ and column $j$. Indeed, that lamp is switched by all $15$ presses, an odd number. Any other lamp in row $i$ is switched by the $8$ presses in row $i$ and by none of the others, and the same holds for any other lamp in column $j$. A lamp in neither row $i$ nor column $j$ is switched by exactly two presses: the one in its own column and row $i$, and the one in its own row and column $j$. Every number except the first is even, so only lamp $(i, j)$ changes.
+
+So to turn off each lit lamp separately, we press every lamp in its row and column. Adding up these instructions, the lamp in row $i$ and column $j$ must be pressed exactly when the number of lit lamps in its row and column together (counting it once) is odd. Checking this for each of the $64$ lamps gives the $15$ dark cells above. The same reasoning shows the answer is unique: any valid set of presses switches each lit lamp an odd number of times and every other lamp an even number of times, and this forces each lamp to be pressed or not as described.
+\fi
+
+\ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 2 ====================
+\item[2.] A pool table is a $p \times q$ rectangle, where $p$ and $q$ are positive integers, with a pocket at each of its four corners. Lines parallel to the sides divide the table into $pq$ unit squares. A ball starts in one corner pocket and is shot at a $45^\circ$ angle to the sides. It rolls in straight lines, and each time it hits a side it bounces off at the same angle at which it arrived, until it falls into a pocket. (The picture shows the path on a $3 \times 2$ table.) Prove that the ball passes through the interior of every unit square if and only if $p$ and $q$ are relatively prime.
+\begin{center}
+\begin{tikzpicture}[scale=1.3, line cap=round, line join=round]
+\draw[gray!60, dashed] (1,0) -- (1,2) (2,0) -- (2,2) (0,1) -- (3,1);
+\draw[very thick] (0,0) rectangle (3,2);
+\foreach \p in {(0,0),(3,0),(0,2),(3,2)} \fill \p circle (3pt);
+\draw[red!70!black, thick, ->, >=latex] (0,0) -- (2,2) -- (3,1) -- (2,0) -- (0,2);
+\end{tikzpicture}
+\end{center}
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Put the table in the coordinate plane with corners $(0, 0)$, $(p, 0)$, $(p, q)$, and $(0, q)$, and let the ball start at $(0, 0)$, moving in the direction of the vector $(1, 1)$.
+
+Instead of bouncing the ball, reflect the table. Tile the plane with copies of the table by reflecting it again and again across the lines $x = kp$ and $y = kq$ for all integers $k$. Then the ball's path becomes the straight ray $y = x$ with $x \ge 0$, and folding the plane back onto the table recovers the real path. A point folds onto a corner of the table exactly when both of its coordinates are multiples of $p$ and $q$ respectively, so the ray first reaches a pocket at $(L, L)$, where $L = \operatorname{lcm}(p, q)$. Hence the ball's path is the folded image of the segment from $(0, 0)$ to $(L, L)$.
+
+This segment passes through the interiors of exactly the $L$ unit squares $$S_i = [i, i + 1] \times [i, i + 1], \qquad i = 0, 1, \dots, L - 1,$$ and meets every other unit square in at most a corner. On each copy of the table, folding is a reflection, so it maps each $S_i$ onto a unit square of the table. Therefore the ball passes through the interior of a unit square of the table exactly when that square is the image of some $S_i$.
+
+To describe the folding, fix a positive integer $m$. For an integer $i$, let $r$ be the remainder when $i$ is divided by $2m$, and define $$c_m(i) = \begin{cases} r & \text{if } r < m, \\ 2m - 1 - r & \text{if } r \ge m. \end{cases}$$ Folding the real line onto $[0, m]$ sends the interval $[i, i + 1]$ onto $[c_m(i), c_m(i) + 1]$. So $S_i$ folds onto the unit square in column $c_p(i)$ and row $c_q(i)$, numbering the columns and rows from $0$.
+
+\noindent\textbf{Claim.} {\it For all integers $i$ and $j$, we have $c_m(i) = c_m(j)$ if and only if $i \equiv j \pmod{2m}$ or $i + j \equiv -1 \pmod{2m}$.}
+\begin{proof}
+The value $c_m(i)$ depends only on the remainder $r$ of $i$ modulo $2m$. As $r$ runs through $0, 1, \dots, 2m - 1$, the function takes each of the values $0, 1, \dots, m - 1$ exactly twice, at $r$ and at $2m - 1 - r$. So two remainders give the same value exactly when they are equal or add up to $2m - 1$.
+\end{proof}
+
+Suppose first that $d = \gcd(p, q) > 1$. Then $L = \frac{pq}{d} < pq$, so the ball passes through the interiors of at most $L$ of the $pq$ unit squares, and it misses at least one.
+
+Now suppose $\gcd(p, q) = 1$, so that $L = pq$. We show that $S_0, S_1, \dots, S_{pq - 1}$ fold onto $pq$ different squares. Then they fold onto every square of the table, and the ball passes through all of them. Suppose instead that $0 \le i < j \le pq - 1$ and $S_i$ and $S_j$ fold onto the same square, so $c_p(i) = c_p(j)$ and $c_q(i) = c_q(j)$. By the claim, one of the following holds.
+\begin{itemize}
+\item $i \equiv j$ modulo both $2p$ and $2q$. Since $p$ and $q$ are relatively prime, $\operatorname{lcm}(2p, 2q) = 2pq$, so $2pq$ divides $j - i$. This is impossible because $0 < j - i < pq$.
+\item $i + j \equiv -1$ modulo both $2p$ and $2q$. Then $2pq$ divides $i + j + 1$. This is impossible because $2 \le i + j + 1 \le 2pq - 2$.
+\item One congruence of each kind holds, say $i \equiv j \pmod{2p}$ and $i + j \equiv -1 \pmod{2q}$ (the case with $p$ and $q$ swapped is the same). Then $j - i$ is even and $j + i$ is odd. But $j + i$ and $j - i$ differ by $2i$, so they have the same parity, a contradiction.
+\end{itemize}
+Every case is impossible, so the ball passes through the interior of every unit square exactly when $\gcd(p, q) = 1$. \hfill$\blacksquare$
+
+\medskip
+The picture shows the $3 \times 2$ example: on the left, the squares $S_0, \dots, S_5$ on the line $y = x$ through the reflected tables (thick lines), and on the right, the square of the table onto which each one folds.
+\begin{center}\begin{tikzpicture}[scale=0.75]
+\foreach \x in {0,3,6} \draw[thick] (\x,0) -- (\x,6);
+\foreach \y in {0,2,4,6} \draw[thick] (0,\y) -- (6,\y);
+\draw[gray!50] (0,0) grid (6,6);
+\fill[blue!12] (0,0) rectangle (1,1); \node at (0.5,0.5) {\small $S_{0}$};
+\fill[blue!12] (1,1) rectangle (2,2); \node at (1.5,1.5) {\small $S_{1}$};
+\fill[blue!12] (2,2) rectangle (3,3); \node at (2.5,2.5) {\small $S_{2}$};
+\fill[blue!12] (3,3) rectangle (4,4); \node at (3.5,3.5) {\small $S_{3}$};
+\fill[blue!12] (4,4) rectangle (5,5); \node at (4.5,4.5) {\small $S_{4}$};
+\fill[blue!12] (5,5) rectangle (6,6); \node at (5.5,5.5) {\small $S_{5}$};
+\draw[red!70!black, thick] (0,0) -- (6,6);
+\begin{scope}[xshift=8.5cm, yshift=2cm]
+\draw[gray!60] (0,0) grid (3,2);
+\draw[very thick] (0,0) rectangle (3,2);
+\node at (0.5,0.5) {\small $S_{0}$};
+\node at (1.5,1.5) {\small $S_{1}$};
+\node at (2.5,1.5) {\small $S_{2}$};
+\node at (2.5,0.5) {\small $S_{3}$};
+\node at (1.5,0.5) {\small $S_{4}$};
+\node at (0.5,1.5) {\small $S_{5}$};
+\node at (1.5,-0.7) {\small the table};\end{scope}
+\end{tikzpicture}\end{center}
+\fi
+
+\ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 3 ====================
+\item[3.] A tutor works with $2027$ students, numbered $1$ through $2027$. Student $k$ needs exactly $k$ minutes of help in total, which may be split into one-minute sessions at any times. During each minute, the tutor helps exactly one student who still needs help, and at the end of each minute she writes down the number of students who still need help. When every student is finished, she adds up all of the numbers she has written down. Find, with proof, all possible values of this sum.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Let $n = 2027$ and $N = 1 + 2 + \cdots + n = 2055378$, the total number of minutes. Record a schedule as a sequence $w_1, w_2, \dots, w_N$, where $w_i$ is the student helped during minute $i$, so each student $k$ appears exactly $k$ times. Let $t_k$ be the minute in which student $k$ finishes, which is the position of the last $k$ in the sequence.
+
+\noindent\textbf{Claim 1.} {\it The sum is $S = (t_1 + t_2 + \cdots + t_n) - n$.}
+\begin{proof}
+At the end of minute $i$, the students who still need help are exactly those with $t_k > i$. So student $k$ is counted at the end of minutes $1, 2, \dots, t_k - 1$ and never again, which is $t_k - 1$ times.
+\end{proof}
+
+\noindent\textbf{Claim 2.} {\it $S \ge \binom{n+2}{3} - n$, and equality is possible.}
+\begin{proof}
+List the students in the order they finish, as $k_1, k_2, \dots, k_n$. When student $k_j$ finishes, every minute of help for $k_1, \dots, k_j$ has already happened, so $t_{k_j} \ge k_1 + k_2 + \cdots + k_j$. Adding these inequalities gives $$t_1 + t_2 + \cdots + t_n \ge n k_1 + (n - 1) k_2 + \cdots + 1 \cdot k_n.$$ The numbers $k_1, \dots, k_n$ are $1, \dots, n$ in some order, and the multipliers decrease, so by the rearrangement inequality the right side is at least $$n \cdot 1 + (n - 1) \cdot 2 + \cdots + 1 \cdot n = \sum_{i=1}^{n} (1 + 2 + \cdots + i) = \sum_{i=1}^{n} \binom{i + 1}{2} = \binom{n + 2}{3}.$$ Equality holds when the tutor helps student $1$ for one minute, then student $2$ for two minutes, and so on.
+\end{proof}
+
+\noindent\textbf{Claim 3.} {\it $S \le (n - 1)N$, and equality is possible.}
+\begin{proof}
+The numbers $t_1, \dots, t_n$ are $n$ different minutes between $1$ and $N$, so their sum is at most $N + (N - 1) + \cdots + (N - n + 1) = nN - \frac{n(n - 1)}{2}$. Hence $$S \le nN - \frac{n(n - 1)}{2} - n = nN - \frac{n(n + 1)}{2} = (n - 1)N.$$ Equality holds when the tutor first gives every student all but one of their minutes, in any order, and then finishes the students one at a time during the last $n$ minutes.
+\end{proof}
+
+\noindent\textbf{Claim 4.} {\it Swapping two consecutive entries of the sequence changes $S$ by at most $1$.}
+\begin{proof}
+Swapping two equal entries changes nothing, so suppose $w_i = a$ and $w_{i+1} = b$ with $a \ne b$. After the swap, only $t_a$ and $t_b$ can change. If position $i$ held the last $a$, then $t_a$ increases from $i$ to $i + 1$, and otherwise $t_a$ stays the same. If position $i + 1$ held the last $b$, then $t_b$ decreases from $i + 1$ to $i$, and otherwise $t_b$ stays the same. So $S$ changes by $1$, by $-1$, or not at all.
+\end{proof}
+
+Any sequence can be turned into any other sequence with the same entries by swapping consecutive entries one pair at a time (for example, by bubble sort). Start from a schedule that achieves the minimum in Claim 2 and move to one that achieves the maximum in Claim 3. By Claim 4, the sum changes by at most $1$ at each step, so it passes through every integer between the minimum and the maximum.
+
+Therefore the possible sums are exactly the integers from $\binom{2029}{3} - 2027 = 1390118627$ to $2026 \cdot 2055378 = 4164195828$, inclusive. \hfill$\blacksquare$
+\fi
+
+\ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 4 ====================
+\item[4.] Let $ABC$ be a triangle with no two sides of equal length, and let $\omega$ be its incircle. For each vertex, draw the circle whose diameter is the altitude from that vertex. The circle on the altitude from $A$ and the circle $\omega$ have two common external tangents; let them meet at $X$. Define $Y$ and $Z$ in the same way, using the altitudes from $B$ and $C$. Prove that the lines $AX$, $BY$, and $CZ$ pass through a common point, and that this point lies on the line through the incenter and the centroid of triangle $ABC$.
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Let $a = BC$, $b = CA$, $c = AB$, let $s$ be the semiperimeter, let $I$ and $r$ be the incenter and inradius, and let $G$ be the centroid. We work first with vertex $A$. Let $H_A$ be the foot of the altitude from $A$, let $\Gamma_A$ be the circle with diameter $\overline{AH_A}$, let $\omega$ touch $\overline{BC}$ at $T$, and let $T'$ be the point of $\omega$ diametrically opposite $T$. Let the excircle opposite $A$ touch $\overline{BC}$ at $D_A$. Recall that $BT = CD_A = s - b$ and $CT = BD_A = s - c$, so $T$ and $D_A$ are symmetric about the midpoint $A'$ of $\overline{BC}$, and $T \ne D_A$ because $b \ne c$. Call the side of line $BC$ containing $A$ the upper side. The whole configuration for vertex $A$ looks like this:
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw[thick] (2.200,4.600) -- (0.000,0.000) -- (7.000,0.000) -- cycle;
+\draw (2.725,1.718) circle (1.718);
+\draw[blue!60!black, thick] (2.200,2.300) circle (2.300);
+\draw[gray] (8.451,-1.438) arc (52:128:6.783);
+\draw[dashed] (2.200,4.600) -- (2.200,0.000);
+\draw[dashed] (2.725,0.000) -- (2.725,3.435);
+\fill[black] (2.200,4.600) circle (1.7pt); \node[above, black] at (2.200,4.600) {$A$};
+\fill[black] (0.000,0.000) circle (1.7pt); \node[below left, black] at (0.000,0.000) {$B$};
+\fill[black] (7.000,0.000) circle (1.7pt); \node[below right, black] at (7.000,0.000) {$C$};
+\fill[black] (2.725,0.000) circle (1.7pt); \node[below, black] at (2.725,0.000) {$T$};
+\fill[black] (2.725,3.435) circle (1.7pt); \node[above right, black] at (2.725,3.435) {$T'$};
+\fill[black] (2.200,0.000) circle (1.7pt); \node[below left, black] at (2.200,0.000) {$H_A$};
+\fill[black] (4.275,0.000) circle (1.7pt); \node[below right, black] at (4.275,0.000) {$D_A$};
+\fill[black] (2.725,1.718) circle (1.7pt); \node[left, black] at (2.725,1.718) {$I$};
+\node[gray] at (6.175,-0.550) {\small excircle};
+\node[blue!60!black] at (-0.250,3.500) {$\Gamma_A$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Claim 1.} {\it The points $A$, $T'$, and $D_A$ are collinear.}
+\begin{proof}
+The incircle and the excircle opposite $A$ are both tangent to lines $AB$ and $AC$, and their centers lie on the bisector of angle $A$, so a homothety centered at $A$ with positive ratio maps $\omega$ onto the excircle. Such a homothety preserves directions, so it maps the highest point of $\omega$, which is $T'$, to the highest point of the excircle. The excircle lies below line $BC$ and touches it at $D_A$, so its highest point is $D_A$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw[gray!70] (2.200,4.600) -- (0.000,0.000) -- (7.000,0.000) -- cycle;
+\draw (2.725,1.718) circle (1.718);
+\draw[red!70!black, thick] (8.451,-1.438) arc (52:128:6.783);
+\draw[red!70!black, thick] (2.200,4.600) -- (4.524,-0.552);
+\fill[red!70!black] (2.200,4.600) circle (1.7pt); \node[above, red!70!black] at (2.200,4.600) {$A$};
+\fill[black] (0.000,0.000) circle (1.7pt); \node[below left, black] at (0.000,0.000) {$B$};
+\fill[black] (7.000,0.000) circle (1.7pt); \node[below right, black] at (7.000,0.000) {$C$};
+\fill[red!70!black] (2.725,3.435) circle (1.7pt); \node[above right, red!70!black] at (2.725,3.435) {$T'$};
+\fill[red!70!black] (4.275,0.000) circle (1.7pt); \node[below right, red!70!black] at (4.275,0.000) {$D_A$};
+\fill[black] (2.725,1.718) circle (1.7pt); \node[left, black] at (2.725,1.718) {$I$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Claim 2.} {\it The point $X$ is $D_A$.}
+\begin{proof}
+Both $T'$ and $A$ lie on the upper side of $BC$, and by Claim 1 they lie on one line through $D_A$, so they are on the same ray from $D_A$. Let $h$ be the homothety centered at $D_A$, with positive ratio, that sends $T'$ to $A$. It maps line $TT'$, which is perpendicular to $BC$, to the parallel line through $A$, which is line $AH_A$, and it maps line $BC$ to itself. So it sends $T$ to $H_A$, and it maps the diameter $\overline{T'T}$ of $\omega$ onto the segment $\overline{AH_A}$, a diameter of $\Gamma_A$ (the two red segments in the figure). A homothety maps circles to circles, so $h(\omega) = \Gamma_A$. In particular, $D_A$, $I$, and the midpoint of $\overline{AH_A}$ are collinear, which is the lemma from before.
+
+The point $D_A$ lies on line $BC$ and differs from $T$, so it is outside $\omega$, and there are two tangent lines from $D_A$ to $\omega$: line $BC$ and one more (the blue lines). The homothety $h$ maps each of them to itself, because they pass through its center, so each one is also tangent to $\Gamma_A$. A homothety with positive ratio maps each side of a line through its center to the same side, so each of these lines has $\omega$ and $\Gamma_A$ on the same side: both are common external tangents. The radius of $\Gamma_A$ is $\frac{AH_A}{2} = \frac{\Delta}{a}$, which is larger than $r = \frac{\Delta}{s}$, where $\Delta$ is the area, so the circles are different and the two external tangents are exactly these two lines. They meet at $D_A$, so $X = D_A$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw[gray!70] (2.200,4.600) -- (0.000,0.000) -- (7.000,0.000) -- cycle;
+\draw (2.725,1.718) circle (1.718);
+\draw[blue!60!black, thick] (2.200,2.300) circle (2.300);
+\draw[very thick, blue!60!black] (-0.4,0) -- (7.4,0);
+\draw[blue!60!black, thick] (4.213,-0.597) -- (4.614,3.283);
+\draw[red!70!black, very thick] (2.725,0.000) -- (2.725,3.435); \draw[red!70!black, very thick] (2.200,0.000) -- (2.200,4.600);
+\draw[dashed] (4.275,0.000) -- (2.200,4.600);
+\fill[red!70!black] (2.200,4.600) circle (1.7pt); \node[above, red!70!black] at (2.200,4.600) {$A$};
+\fill[red!70!black] (2.200,0.000) circle (1.7pt); \node[below left, red!70!black] at (2.200,0.000) {$H_A$};
+\fill[red!70!black] (2.725,0.000) circle (1.7pt); \node[below, red!70!black] at (2.725,0.000) {$T$};
+\fill[red!70!black] (2.725,3.435) circle (1.7pt); \node[right, red!70!black] at (2.725,3.435) {$T'$};
+\fill[blue!60!black] (4.275,0.000) circle (1.7pt); \node[below right, blue!60!black] at (4.275,0.000) {$X = D_A$};
+\fill[black] (2.725,1.718) circle (1.7pt); \node[left, black] at (2.725,1.718) {$I$};
+\end{tikzpicture}
+\end{center}
+From now on we relabel $X = D_A$. In the same way, $Y = D_B$ and $Z = D_C$, the points where the excircles opposite $B$ and $C$ touch $\overline{CA}$ and $\overline{AB}$. Since $BX = s - c$, $XC = s - b$, $CY = s - a$, $YA = s - c$, $AZ = s - b$, and $ZB = s - a$, we have $$\frac{BX}{XC} \cdot \frac{CY}{YA} \cdot \frac{AZ}{ZB} = \frac{s - c}{s - b} \cdot \frac{s - a}{s - c} \cdot \frac{s - b}{s - a} = 1,$$ so by Ceva's theorem the lines $AX$, $BY$, $CZ$ pass through a common point $P$.
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw[thick] (2.200,4.600) -- (0.000,0.000) -- (7.000,0.000) -- cycle;
+\draw[red!70!black, thick] (2.200,4.600) -- (4.275,0.000) (0.000,0.000) -- (5.286,1.642) (7.000,0.000) -- (1.024,2.141);
+\fill[black] (2.200,4.600) circle (1.7pt); \node[above, black] at (2.200,4.600) {$A$};
+\fill[black] (0.000,0.000) circle (1.7pt); \node[below left, black] at (0.000,0.000) {$B$};
+\fill[black] (7.000,0.000) circle (1.7pt); \node[below right, black] at (7.000,0.000) {$C$};
+\fill[black] (4.275,0.000) circle (1.7pt); \node[below, black] at (4.275,0.000) {$X$};
+\fill[black] (5.286,1.642) circle (1.7pt); \node[above right, black] at (5.286,1.642) {$Y$};
+\fill[black] (1.024,2.141) circle (1.7pt); \node[left, black] at (1.024,2.141) {$Z$};
+\fill[red!70!black] (3.749,1.165) circle (1.7pt); \node[below right, red!70!black] at (3.749,1.165) {$P$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Claim 3.} {\it The line through $A'$ and $I$ is parallel to line $AX$.}
+\begin{proof}
+In triangle $TT'D_A$ (shaded), the point $A'$ is the midpoint of $\overline{TD_A}$ and $I$ is the midpoint of $\overline{TT'}$. So $\overline{A'I}$ is a midline, parallel to $\overline{T'D_A}$, which lies on line $AX$ by Claim 1.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw[gray!70] (2.200,4.600) -- (0.000,0.000) -- (7.000,0.000) -- cycle;
+\draw[gray!70] (2.725,1.718) circle (1.718);
+\fill[orange!20] (2.725,0.000) -- (2.725,3.435) -- (4.275,0.000) -- cycle; \draw[orange!80!black, thick] (2.725,0.000) -- (2.725,3.435) -- (4.275,0.000) -- cycle;
+\draw[dashed] (2.200,4.600) -- (2.725,3.435);
+\draw[red!70!black, very thick] (3.500,0.000) -- (2.261,2.748);
+\fill[black] (2.200,4.600) circle (1.7pt); \node[above, black] at (2.200,4.600) {$A$};
+\fill[black] (2.725,0.000) circle (1.7pt); \node[below, black] at (2.725,0.000) {$T$};
+\fill[black] (2.725,3.435) circle (1.7pt); \node[above left, black] at (2.725,3.435) {$T'$};
+\fill[black] (4.275,0.000) circle (1.7pt); \node[below right, black] at (4.275,0.000) {$D_A$};
+\fill[red!70!black] (3.500,0.000) circle (1.7pt); \node[below, red!70!black] at (3.500,0.000) {$A'$};
+\fill[red!70!black] (2.725,1.718) circle (1.7pt); \node[left, red!70!black] at (2.725,1.718) {$I$};
+\end{tikzpicture}
+\end{center}
+Let $g$ be the homothety centered at $G$ with ratio $-\frac{1}{2}$. It sends $A$, $B$, $C$ to the midpoints $A'$, $B'$, $C'$ of the opposite sides (the dashed triangle). So it sends line $AX$ to the line through $A'$ parallel to $AX$, which passes through $I$ by Claim 3. In the same way, it sends lines $BY$ and $CZ$ to lines through $I$ (the three red lines). The point $g(P)$ lies on all three image lines. The images of the distinct lines $AX$ and $BY$ are distinct lines, and both pass through $I$, so they meet only at $I$. Hence $g(P) = I$. A homothety centered at $G$ moves each point along its line through $G$, so $P$, $G$, and $I$ are collinear (the blue dashed line). \hfill$\blacksquare$
+\begin{center}
+\begin{tikzpicture}[scale=1.0, line cap=round, line join=round]
+\draw[thick] (2.200,4.600) -- (0.000,0.000) -- (7.000,0.000) -- cycle;
+\draw[gray] (2.200,4.600) -- (4.275,0.000) (0.000,0.000) -- (5.286,1.642) (7.000,0.000) -- (1.024,2.141);
+\draw[dashed] (3.500,0.000) -- (4.600,2.300) -- (1.100,2.300) -- cycle;
+\draw[red!70!black, thick] (3.694,-0.429) -- (2.377,2.490);
+\draw[red!70!black, thick] (5.069,2.446) -- (1.882,1.455);
+\draw[red!70!black, thick] (0.694,2.446) -- (3.457,1.455);
+\draw[blue!60!black, thick, dashed] (4.159,0.944) -- (2.213,1.994);
+\fill[black] (2.200,4.600) circle (1.7pt); \node[above, black] at (2.200,4.600) {$A$};
+\fill[black] (0.000,0.000) circle (1.7pt); \node[below left, black] at (0.000,0.000) {$B$};
+\fill[black] (7.000,0.000) circle (1.7pt); \node[below right, black] at (7.000,0.000) {$C$};
+\fill[black] (3.500,0.000) circle (1.7pt); \node[below, black] at (3.500,0.000) {$A'$};
+\fill[black] (4.600,2.300) circle (1.7pt); \node[above right, black] at (4.600,2.300) {$B'$};
+\fill[black] (1.100,2.300) circle (1.7pt); \node[left, black] at (1.100,2.300) {$C'$};
+\fill[black] (3.749,1.165) circle (1.7pt); \node[below right, black] at (3.749,1.165) {$P$};
+\fill[blue!60!black] (3.067,1.533) circle (1.7pt); \node[right, blue!60!black] at (3.067,1.533) {$G$};
+\fill[red!70!black] (2.725,1.718) circle (1.7pt); \node[above left, red!70!black] at (2.725,1.718) {$I$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Remark.} The common point is the Nagel point of the triangle, and the line through it, the incenter, and the centroid is called the Nagel line.
+\fi
+
+\ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+%==================== PROBLEM 5 ====================
+\item[5.] Call a set of integers \emph{balanced} if the sum of its elements is divisible by $2027$, and \emph{square-balanced} if the sum of the squares of its elements is divisible by $2027$. Prove that the set $\{1, 2, \dots, 2027\}$ has exactly as many balanced subsets as square-balanced subsets. (The empty set counts as both. The number $2027$ is prime.)
+
+\ifsolutions
+\vspace{0.5cm}
+
+\sol Let $p = 2027$ and $\zeta = \cos\frac{2\pi}{p} + i\sin\frac{2\pi}{p}$, so that $\zeta^m = 1$ exactly when $p$ divides $m$. For a function $f$ from the integers to the integers, let $N_f$ be the number of subsets $S$ of $\{1, \dots, p\}$ for which $\sum_{x \in S} f(x)$ is divisible by $p$. We must show $N_f = N_g$ for $f(x) = x$ and $g(x) = x^2$.
+
+\noindent\textbf{Claim 1.} {\it $N_f = \frac{1}{p}\sum_{t=0}^{p-1} \prod_{x=1}^{p}\left(1 + \zeta^{t f(x)}\right)$.}
+\begin{proof}
+Expanding the product gives $\prod_{x=1}^{p} (1 + \zeta^{t f(x)}) = \sum_S \zeta^{t \sigma(S)}$, where $\sigma(S) = \sum_{x \in S} f(x)$. For a fixed integer $m$, the sum $\sum_{t=0}^{p-1} \zeta^{tm}$ equals $p$ when $p$ divides $m$, and $0$ otherwise (it is a geometric series with ratio $\zeta^m \ne 1$). So summing over $t$ counts each subset with $p \mid \sigma(S)$ exactly $p$ times and every other subset $0$ times.
+\end{proof}
+
+The term $t = 0$ equals $2^p$ for both $f$ and $g$, so it is enough to show that for every $t$ not divisible by $p$, the two products both equal $2$.
+
+\noindent\textbf{Claim 2.} {\it $\prod_{u=1}^{p-1} (1 + \zeta^u) = 1$, and so $\prod_{x=1}^{p}(1 + \zeta^{tx}) = 2$ whenever $p \nmid t$.}
+\begin{proof}
+The numbers $\zeta^u$ for $1 \le u \le p - 1$ are the roots of $1 + z + \cdots + z^{p-1}$, so $\prod_{u=1}^{p-1} (z - \zeta^u) = 1 + z + \cdots + z^{p-1}$. At $z = -1$, the right side is $1 - 1 + 1 - \cdots + 1 = 1$ because $p$ is odd, and the left side is $(-1)^{p-1}\prod_{u=1}^{p-1}(1 + \zeta^u) = \prod_{u=1}^{p-1}(1 + \zeta^u)$. For the second statement, as $x$ runs from $1$ to $p$, the number $tx$ takes every residue modulo $p$ once; residue $0$ gives the factor $2$, and the others give the product just computed.
+\end{proof}
+
+Now let $Q$ be the set of nonzero squares modulo $p$, and let $R$ be the set of nonzero non-squares. We use four facts.
+\begin{itemize}
+\item With $m = \frac{p - 1}{2}$, the squares $1^2, 2^2, \dots, m^2$ are different modulo $p$ (if $x^2 \equiv y^2$, then $p$ divides $(x - y)(x + y)$), and $(p - x)^2 \equiv x^2$. So $|Q| = |R| = m$, and as $x$ runs from $1$ to $p - 1$, the square $x^2$ takes each value in $Q$ exactly twice.
+\item The number $-1$ is not a square: if $x^2 \equiv -1$, then $x$ would have order $4$ modulo $p$, so $4$ would divide $p - 1 = 2026$ by Fermat's little theorem, which is false.
+\item If $t \in Q$, then multiplying by $t$ maps $Q$ onto $Q$; if $t \in R$, it maps $Q$ onto $R$. Indeed, multiplication by $t$ is one-to-one, a product of two squares is a square, and if $t q \equiv q'$ with $q, q' \in Q$, then $t \equiv q' q^{-1}$ is a square. In particular, $R = \{-q : q \in Q\}$.
+\item The sum of the elements of $Q$ is divisible by $p$, because $$1^2 + 2^2 + \cdots + m^2 = \frac{m(m + 1)(2m + 1)}{6} = \frac{p(p^2 - 1)}{24},$$ and $24$ divides $p^2 - 1 = (p - 1)(p + 1)$ for a prime $p > 3$.
+\end{itemize}
+
+\noindent\textbf{Claim 3.} {\it $\prod_{x=1}^{p}(1 + \zeta^{t x^2}) = 2$ whenever $p \nmid t$.}
+\begin{proof}
+Let $A = \prod_{q \in Q} (1 + \zeta^q)$ and $B = \prod_{u \in R} (1 + \zeta^u)$. By Claim 2, $AB = 1$. Using $R = \{-q : q \in Q\}$ and the last fact, $$B = \prod_{q \in Q}\left(1 + \zeta^{-q}\right) = \prod_{q \in Q} \zeta^{-q}\left(\zeta^q + 1\right) = \zeta^{-\sum_{q \in Q} q} \, A = A.$$ So $A^2 = B^2 = AB = 1$. By the first fact, the factor for $x = p$ is $2$ and the other factors give $\prod_{q \in Q} (1 + \zeta^{tq})^2$. By the third fact this is $A^2$ if $t \in Q$ and $B^2$ if $t \in R$; either way it is $1$, and the whole product is $2$.
+\end{proof}
+
+By Claims 1, 2, and 3, both $N_f$ and $N_g$ equal $\frac{1}{p}\left(2^p + 2(p - 1)\right)$, so the two numbers are equal. \hfill$\blacksquare$
+
+\medskip
+\noindent\textbf{Remark.} The fact that $2027$ leaves remainder $3$ when divided by $4$ is essential: it is what makes $-1$ a non-square. For the prime $13$, for example, $\{1, \dots, 13\}$ has $632$ balanced subsets but $740$ square-balanced ones.
+\fi
+
+\ifsolutions\vspace{0.7cm}\else\vspace{1.1cm}\fi
+
+\end{enumerate}
+\end{document}

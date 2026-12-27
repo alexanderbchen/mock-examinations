@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Shady Side Academy Mathematical Talent Search}\rhead{\small Round 1 Grading Rubric}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\sloppy
+\newcommand{\pts}[1]{\par\smallskip\hangindent=5.2em\hangafter=1\makebox[5.2em][l]{\textbf{#1}}}
+\begin{document}
+\begin{center}{\large \textbf{Shady Side Academy Mathematical Talent Search}}\\[4pt]{\Large \textbf{Round 1 Grading Rubric}}\\[3pt]{2027}\end{center}
+\medskip
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]\item The grading rubric is designed to be both specific and flexible. For common solution methods, it gives a specific allocation of points so that graders are consistent. Less common methods may not fit the rubric closely; for those, judge the amount of constructive progress, including any intermediate results mentioned below.\item Any correct and complete solution earns $5$ points, even if its method does not divide neatly into the steps below.\item A student's justification must be rigorous and reasonably clear to earn $5$ points. If there is a meaningful gap in the argument, or a key step is unclear, deduct points accordingly.\item Students may use a computer for routine computation if they state their inputs and outputs clearly. Computer checks of small cases are not a substitute for a proof and earn no credit on their own.\item For Problems $2$ through $5$, award a total of $1$ point for a correct answer or statement with little or no explanation.\end{enumerate}
+
+
+\bigskip
+
+\noindent\textbf{Problem 1/1:}
+
+Award $5$ points for the correct set of $15$ presses (the cells forming the letter $\pi$). No justification is required.
+
+Withhold $1$ point for each lamp that is incorrectly pressed or incorrectly left unpressed, down to a minimum of $0$ points.
+
+
+
+\bigskip
+
+\noindent\textbf{Problem 2/1:}
+
+\pts{1 point:} Student unfolds the ball's path by reflecting the table, and describes the path as the straight segment from $(0, 0)$ to $(L, L)$ with $L = \operatorname{lcm}(p, q)$, folded back onto the table.
+\pts{1 point:} Student proves that when $\gcd(p, q) > 1$ the ball misses some unit square, for example because the path meets only $L < pq$ unit squares.
+\pts{1 point:} Student describes how the squares of the unfolded plane fold onto the squares of the table, for example with the rule $c_m(i)$ and the lemma that $c_m(i) = c_m(j)$ exactly when $i \equiv j$ or $i + j \equiv -1 \pmod{2m}$.
+\pts{2 points:} Student proves that when $\gcd(p, q) = 1$, the $pq$ squares on the path fold onto different squares of the table. Award $1$ point if the cases $i \equiv j$ and $i + j \equiv -1$ (modulo both $2p$ and $2q$) are handled but the mixed case is missing or wrong. The mixed case is settled by parity: $j - i$ and $j + i$ have the same parity.
+
+Note: Solutions that only check small tables earn at most $1$ point.
+
+
+
+\pagebreak
+
+\noindent\textbf{Problem 3/1:}
+
+\pts{1 point:} Student shows that the sum equals $(t_1 + \cdots + t_n) - n$, where $t_k$ is the minute in which student $k$ finishes, or finds an equivalent way to count the sum.
+\pts{1 point:} Student proves the minimum $\binom{2029}{3} - 2027 = 1390118627$, with a schedule that achieves it.
+\pts{1 point:} Student proves the maximum $2026 \cdot 2055378 = 4164195828$, with a schedule that achieves it.
+\pts{2 points:} Student proves that every integer between the minimum and the maximum is possible. Award $1$ point for showing that swapping two consecutive minutes changes the sum by at most $1$, and $1$ point for connecting any two schedules by such swaps.
+
+Note: A student who finds only the minimum and maximum, without showing that every value in between occurs, can earn at most $3$ points.
+
+
+
+\bigskip
+
+\noindent\textbf{Problem 4/1:}
+
+\pts{1 point:} Student proves that $A$, $T'$, and $D_A$ are collinear, where $T'$ is the point of the incircle opposite its touch point with $\overline{BC}$ and $D_A$ is the touch point of the excircle opposite $A$.
+\pts{2 points:} Student proves that $X$ is $D_A$. Award $1$ point for showing that a homothety centered at $D_A$ maps the incircle onto the circle on the altitude (equivalently, that $D_A$, $I$, and the midpoint of the altitude are collinear with the right ratio), and $1$ point for concluding that the two external tangents meet at $D_A$.
+\pts{1 point:} Student proves that $AX$, $BY$, $CZ$ are concurrent, for example by Ceva's theorem.
+\pts{1 point:} Student proves that the common point lies on line $IG$, for example by showing $A'I \parallel AD_A$ and using the homothety at $G$ with ratio $-\frac{1}{2}$.
+
+
+
+\bigskip
+
+\noindent\textbf{Problem 5/1:}
+
+\pts{1 point:} Student writes each count with a roots-of-unity filter, such as $$N = \frac{1}{p}\sum_{t=0}^{p-1} \prod_{x=1}^{p} \left(1 + \zeta^{t f(x)}\right).$$
+\pts{1 point:} Student shows that for $f(x) = x$ and every $t \not\equiv 0$, the product equals $2$, using $\prod_{u=1}^{p-1}(1 + \zeta^u) = 1$.
+\pts{2 points:} Student shows that for $f(x) = x^2$ and every $t \not\equiv 0$, the product also equals $2$. Award $1$ point for reducing the product to $2A^2$ or $2B^2$, where $A$ and $B$ are the products over the quadratic residues and non-residues, and $1$ point for proving $A = B$ (using that $-1$ is a non-residue and that the residues add up to a multiple of $p$).
+\pts{1 point:} Student completes the comparison and concludes that the two counts are equal.
+
+Note: Checking the statement for small primes, by hand or by computer, earns no credit. A solution that never uses the fact that $2027 \equiv 3 \pmod 4$ cannot be correct, since the statement fails for primes such as $13$.
+
+\end{document}
