@@ -24,12 +24,12 @@
  */
 var SHEET_NAME = 'Scores';
 var OLY_SHEET = 'Olympiad';
-var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers'];
-var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'total'];
+var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers', 'removed'];
+var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'total', 'removed'];
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16}|g[0-9a-f]{64})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'google-3';
+var VERSION = 'google-4';
 var CLIENT_ID = '69247996361-blp0mjms0rac72p206fdg8rikbk699fm.apps.googleusercontent.com';   // the Google sign-in client ID; empty = leaderboard passwords, as before
 var ID_SALT = 'SSA-mocks-google-2027';
 
@@ -90,9 +90,14 @@ function tab_(name, headers) {
 function sheet_() {
   var sh = tab_(SHEET_NAME, HEADERS);
   if (sh.getRange(1, 9).getValue() === '') sh.getRange(1, 9).setValue('answers');
+  if (sh.getRange(1, 10).getValue() === '') sh.getRange(1, 10).setValue('removed');
   return sh;
 }
-function olySheet_() { return tab_(OLY_SHEET, OLY_HEADERS); }
+function olySheet_() {
+  var sh = tab_(OLY_SHEET, OLY_HEADERS);
+  if (sh.getRange(1, 16).getValue() === '') sh.getRange(1, 16).setValue('removed');
+  return sh;
+}
 
 function clean_(s, n) {
   return String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -137,16 +142,16 @@ function board_(test) {
   function keep(map, k, row) { var cur = map[k]; if (!cur || row.at < cur.at) map[k] = row; }
   var sh = sheet_(), last = sh.getLastRow();
   if (last > 1) {
-    sh.getRange(2, 1, last - 1, 9).getValues().forEach(function (r) {
+    sh.getRange(2, 1, last - 1, 10).getValues().forEach(function (r) {
       if (String(r[1]) !== test) return;
       keep(first, who_(r[2], r[7]), {
         at: new Date(r[0]).getTime(), name: String(r[2]), score: Number(r[3]), max: Number(r[4]),
-        seconds: Number(r[5]), attempt: String(r[6]), answers: String(r[8] || '') });
+        seconds: Number(r[5]), attempt: String(r[6]), answers: String(r[8] || ''), removed: String(r[9] || '') !== '' });
     });
   }
   var os = olySheet_(), olast = os.getLastRow();
   if (olast > 1) {
-    os.getRange(2, 1, olast - 1, 14).getValues().forEach(function (r) {
+    os.getRange(2, 1, olast - 1, 16).getValues().forEach(function (r) {
       if (String(r[1]) !== test) return;
       var n = Number(r[6]) || 0, pts = [], graded = n > 0;
       for (var j = 0; j < n; j++) {
@@ -155,7 +160,8 @@ function board_(test) {
         pts.push(Number(v));
       }
       keep(olyFirst, who_(r[2], r[4]), {
-        at: new Date(r[0]).getTime(), name: String(r[2]), seconds: Number(r[5]), attempt: String(r[3]), n: n, pts: graded ? pts : null });
+        at: new Date(r[0]).getTime(), name: String(r[2]), seconds: Number(r[5]), attempt: String(r[3]), n: n, pts: graded ? pts : null,
+        removed: String(r[15] || '') !== '' });
     });
   }
   var rows = Object.keys(first).map(function (k) { return first[k]; }), pending = 0;
@@ -163,7 +169,7 @@ function board_(test) {
     var o = olyFirst[k];
     if (!o.pts) { pending++; return; }
     rows.push({ at: o.at, name: o.name, score: o.pts.reduce(function (t, x) { return t + x; }, 0), max: perProblem_(test) * o.n,
-                seconds: o.seconds, attempt: o.attempt, pts: o.pts });
+                seconds: o.seconds, attempt: o.attempt, pts: o.pts, removed: o.removed });
   });
   rows.sort(function (a, b) { return (b.score - a.score) || (a.at - b.at); });
   var problems = [], withAnswers = rows.filter(function (r) { return r.answers; });
@@ -184,7 +190,8 @@ function board_(test) {
       }
     }
   }
-  var out = rows.map(function (r) { return { at: r.at, name: r.name, score: r.score, max: r.max, seconds: r.seconds, attempt: r.attempt }; });
+  // Removed scores stay in the stats and still count as that person's first attempt; they just aren't listed.
+  var out = rows.filter(function (r) { return !r.removed; }).map(function (r) { return { at: r.at, name: r.name, score: r.score, max: r.max, seconds: r.seconds, attempt: r.attempt }; });
   return { ok: true, rows: out.slice(0, 200), pending: pending,
            stats: { count: rows.length, max: rows.length ? rows[0].max : 0, scores: rows.map(function (r) { return r.score; }), problems: problems } };
 }
@@ -430,19 +437,23 @@ function auth_(p) {
   }
   return { ok: true, practice: hasCounted_(test, key) };
 }
-// Removes every score and proof submission that this Google account has on one test.
+// Takes this Google account's name and score off one test's leaderboard. The rows stay in the sheet, marked
+// "removed", so the attempt still counts as the account's first and any retake stays practice.
 function removeByKey_(test, key) {
   if (!/^[a-z0-9-]+$/.test(test)) return { ok: false, error: 'bad request' };
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var removed = 0;
-    [[sheet_(), 7], [olySheet_(), 4]].forEach(function (spec) {
+    [[sheet_(), 7, 10], [olySheet_(), 4, 16]].forEach(function (spec) {
       var sh = spec[0], last = sh.getLastRow();
       if (last < 2) return;
-      var v = sh.getRange(2, 1, last - 1, spec[1] + 1).getValues();
-      for (var i = v.length - 1; i >= 0; i--) {
-        if (String(v[i][1]) === test && String(v[i][spec[1]]) === key) { sh.deleteRow(i + 2); removed++; }
+      var v = sh.getRange(2, 1, last - 1, spec[2]).getValues();
+      for (var i = 0; i < v.length; i++) {
+        if (String(v[i][1]) === test && String(v[i][spec[1]]) === key && String(v[i][spec[2] - 1] || '') === '') {
+          sh.getRange(i + 2, spec[2]).setValue('yes');
+          removed++;
+        }
       }
     });
     return { ok: true, removed: removed };
