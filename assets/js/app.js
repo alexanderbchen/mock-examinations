@@ -668,13 +668,15 @@
     const body = list.length
       ? el('ul', { class: 'entries errata' }, list.map((e) => {
         const f = findTest(e.test);
-        return el('li', { class: 'card' }, el('p', { class: 'eyebrow' }, `${f ? f.test.label : e.test}${e.problem ? `, Problem ${e.problem}` : ''} \u00b7 ${e.date}`), el('p', {}, e.text));
+        return el('li', { class: 'card' }, el('p', { class: 'eyebrow' }, `${f ? f.test.label : e.test}${e.problem ? `, Problem ${e.problem}` : ''} \u00b7 ${e.date}`), el('p', {}, e.text),
+          e.figure ? el('img', { class: 'fig', src: e.figure, alt: 'Figure for this correction', loading: 'lazy', style: `width:${Math.min(680, Number(e.width) || 420)}px` }) : null);
       }))
       : el('p', { class: 'note' }, 'No corrections so far.');
     setPage(pageHead({ trail: [{ label: 'Home', href: '#/' }, { label: 'Errata' }], eyebrow: 'Corrections', title: 'Errata',
       subtitle: 'Mistakes people found in our tests after release, and how we fixed them.' }),
     band('Corrections', [body, el('p', { class: 'fine' }, 'Found a mistake? Use Report a problem on your results page, or email ',
       el('a', { href: 'mailto:ssamoteam@gmail.com' }, 'ssamoteam@gmail.com'), '.')]));
+    typeset(document.getElementById('app'));
   }
 
   function testRow(t) {
