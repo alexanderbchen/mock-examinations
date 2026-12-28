@@ -576,9 +576,13 @@
       const gBox = el('div', { class: 'gsi' });
       const msg = el('p', { class: 'fine' }, 'Sign in with the Google account you took the test with, and your score comes off the leaderboard.');
       googleButton(gBox, async (cred) => {
-        msg.textContent = 'Checking…';
+        const sure = await confirmModal({ title: 'Remove your score?',
+          body: 'Your name and score will come off this test\u2019s leaderboard. This still counts as your first attempt, so if you take the test again, it\u2019ll be practice and won\u2019t go on the leaderboard.',
+          confirm: 'Remove my score', cancel: 'Keep it' });
+        if (!sure) { msg.textContent = 'Nothing was removed.'; return; }
+        msg.textContent = 'Removing…';
         const res = await LB.removeGoogle(t.id, cred);
-        if (res.ok && res.removed) { msg.textContent = res.removed === 1 ? 'Your score was removed from the leaderboard.' : `${res.removed} scores were removed from the leaderboard.`; setTimeout(refresh, 1200); }
+        if (res.ok && res.removed) { msg.textContent = 'Your name and score are off the leaderboard. Later attempts on this test will still be practice.'; setTimeout(refresh, 1200); }
         else msg.textContent = res.error === 'network' ? 'Couldn\u2019t reach the leaderboard. Try again in a moment.' : 'That Google account doesn\u2019t have a score on this test.';
       });
       return el('div', { class: 'remove-form' }, gBox, msg);
@@ -810,8 +814,11 @@
       if (!r || !r.ok) { toast(r && r.error === 'network' ? 'Couldn\u2019t reach the leaderboard. Try again in a moment.' : `That sign-in didn\u2019t work${r && r.error ? ` (${r.error})` : ''}. Try again.`); gStarted = false; signed = null; googleButton(gBox, onCred); return; }
       signed = { attempt: att, practice: !!r.practice };
       const who = jwtClaims(cred);
-      gBox.replaceChildren(el('p', { class: 'signed-in' }, `Signed in as ${who.email || 'your Google account'}`),
-        r.practice ? el('p', { class: 'fine' }, 'This Google account already has a score on this test, so this attempt will be practice and won\u2019t change the leaderboard.') : null);
+      const again = el('div', { class: 'gsi' });
+      gBox.replaceChildren(...[el('p', { class: 'signed-in' }, `Signed in as ${who.email || 'your Google account'}`),
+        r.practice ? el('p', { class: 'fine' }, 'This Google account already has a score on this test, so this attempt will be practice and won\u2019t change the leaderboard.') : null,
+        el('p', { class: 'fine' }, 'Wrong account? Pick a different one here:'), again].filter(Boolean));
+      googleButton(again, onCred);
     };
     const sync = () => {
       nameField.hidden = anon.checked;
