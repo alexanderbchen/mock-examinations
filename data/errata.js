@@ -10,5 +10,5 @@
 //   { test: "ssamc-2027-8", problem: 14, date: "2027-01-05", text: "Choice (D) was misprinted as 46°. It should be 45°." },
 
 window.SSA_ERRATA = [
-  { test: "ssamc-2027-8", problem: 14, date: "2027-01-05", text: "Choice (D) was misprinted as 46°. It should be 45°." },
+  
 ];
