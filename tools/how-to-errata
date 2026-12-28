@@ -1,4 +1,0 @@
-ERRATA = [
-    {"test": "ssamc-2027-8", "problem": 14, "date": "2026-12-28",
-     "text": "Choice (D) was misprinted as 46°. It should be 45°, and the answer key was already right."},
-]
