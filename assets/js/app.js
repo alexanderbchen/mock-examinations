@@ -6,6 +6,7 @@
   const CONFIG = {
     autoSubmitAfterViolations: 3,  // recorded exits before the test submits itself; 0 = never
     leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbw7GnrDiRptnqhy5Aqe-w-rK9YBRYWs4Zrr5OvJNuTGQLN875pLcgaE8v1ou6scBL6p_A/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
+    googleClientId: '',   // Google sign-in client ID (ends in .apps.googleusercontent.com); empty = leaderboard passwords instead
     olympiadEndpoint: '',          // optional URL that accepts multipart POSTs of uploaded solutions
     maxUploadMB: 20,
     authorUrl: 'https://alexanderbchen.github.io',
@@ -292,6 +293,12 @@
       if (!this.shared()) return null;
       try { const r = await this.jsonp(Object.assign({ action: 'submit' }, entry)); return !!(r && r.ok); } catch (e) { return false; }
     },
+    async auth(test, attempt, credential) {
+      try { const r = await this.jsonp({ action: 'auth', test, attempt, credential }); return r || { ok: false }; } catch (e) { return { ok: false, error: 'network' }; }
+    },
+    async removeGoogle(test, credential) {
+      try { const r = await this.jsonp({ action: 'remove', test, credential }); return r && r.ok ? r : { ok: false, removed: 0, error: r && r.error }; } catch (e) { return { ok: false, error: 'network' }; }
+    },
     forgetLocal(test, name) {
       const who = String(name).trim().toLowerCase();
       store.set('board/' + test, this.local(test).filter((x) => String(x.name).trim().toLowerCase() !== who));
@@ -538,7 +545,44 @@
     store.set('history', id ? hist.filter((h) => h.id !== id) : []);
     renderHome();
   }
+  // ------------------------------------------------------------------ Google sign-in
+  const GOOGLE = () => !!CONFIG.googleClientId && LB.shared();
+  let gisReady = null;
+  function loadGIS() {
+    if (!gisReady) gisReady = new Promise((resolve, reject) => {
+      if (window.google && window.google.accounts && window.google.accounts.id) { resolve(); return; }
+      const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+      sc.onload = () => resolve(); sc.onerror = () => { gisReady = null; reject(new Error('gis')); };
+      document.head.append(sc);
+    });
+    return gisReady;
+  }
+  function jwtClaims(t) {
+    try {
+      const p = String(t).split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(p + '='.repeat((4 - p.length % 4) % 4)), (ch) => ch.charCodeAt(0))));
+    } catch (e) { return {}; }
+  }
+  async function googleButton(box, onCredential) {
+    box.replaceChildren(el('p', { class: 'fine' }, 'Loading Google sign-in…'));
+    try { await loadGIS(); } catch (e) { box.replaceChildren(el('p', { class: 'fine' }, 'Google sign-in didn\u2019t load. Check your connection and refresh, or take the test anonymously.')); return; }
+    box.replaceChildren();
+    window.google.accounts.id.initialize({ client_id: CONFIG.googleClientId, callback: (r) => onCredential(r.credential), auto_select: false, cancel_on_tap_outside: true });
+    window.google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', text: 'signin_with', shape: 'rectangular' });
+  }
+
   function removeForm(t, refresh) {
+    if (GOOGLE()) {
+      const gBox = el('div', { class: 'gsi' });
+      const msg = el('p', { class: 'fine' }, 'Sign in with the Google account you took the test with, and your score comes off the leaderboard.');
+      googleButton(gBox, async (cred) => {
+        msg.textContent = 'Checking…';
+        const res = await LB.removeGoogle(t.id, cred);
+        if (res.ok && res.removed) { msg.textContent = res.removed === 1 ? 'Your score was removed from the leaderboard.' : `${res.removed} scores were removed from the leaderboard.`; setTimeout(refresh, 1200); }
+        else msg.textContent = res.error === 'network' ? 'Couldn\u2019t reach the leaderboard. Try again in a moment.' : 'That Google account doesn\u2019t have a score on this test.';
+      });
+      return el('div', { class: 'remove-form' }, gBox, msg);
+    }
     const nm = el('input', { type: 'text', maxlength: '40', placeholder: 'The name you used', autocomplete: 'name' });
     const pwBox = passwordInput({ placeholder: 'Your leaderboard password' });
     const pw = pwBox.input;
@@ -755,7 +799,26 @@
     const pass = passBox.input;
     const passField = el('label', { class: 'field', for: 'cand-pass' }, el('span', {}, 'Leaderboard password'), passBox.wrap,
       el('small', { class: 'field-note' }, 'You need it to remove your score from the leaderboard later. It is printed on your score report.'));
-    const sync = () => { nameField.hidden = anon.checked; passField.hidden = anon.checked || !boardable; };
+    let signed = null, gStarted = false;
+    const gBox = el('div', { class: 'gsi' });
+    const gField = el('div', { class: 'field' }, el('span', {}, 'Sign in'), gBox,
+      el('small', { class: 'field-note' }, 'Only the first attempt from each Google account counts on the leaderboard. Your email isn\u2019t saved or shown publicly.'));
+    const onCred = async (cred) => {
+      const att = uid();
+      gBox.replaceChildren(el('p', { class: 'fine' }, 'Checking your sign-in…'));
+      const r = await LB.auth(id, att, cred);
+      if (!r || !r.ok) { toast(r && r.error === 'network' ? 'Couldn\u2019t reach the leaderboard. Try again in a moment.' : 'That sign-in didn\u2019t work. Try again.'); gStarted = false; signed = null; googleButton(gBox, onCred); return; }
+      signed = { attempt: att, practice: !!r.practice };
+      const who = jwtClaims(cred);
+      gBox.replaceChildren(el('p', { class: 'signed-in' }, `Signed in as ${who.email || 'your Google account'}`),
+        r.practice ? el('p', { class: 'fine' }, 'This Google account already has a score on this test, so this attempt will be practice and won\u2019t change the leaderboard.') : null);
+    };
+    const sync = () => {
+      nameField.hidden = anon.checked;
+      passField.hidden = anon.checked || !boardable || GOOGLE();
+      gField.hidden = anon.checked || !boardable || !GOOGLE();
+      if (!gField.hidden && !gStarted) { gStarted = true; googleButton(gBox, onCred); }
+    };
     named.addEventListener('change', sync);
     anon.addEventListener('change', sync);
     sync();
@@ -765,7 +828,13 @@
       const nm = name.value.trim().replace(/\s+/g, ' ');
       const pw = pass.value.trim();
       if (!isAnon && !nm) { toast('Enter your name, or choose to take the test anonymously.'); name.focus(); return; }
+      if (!isAnon && boardable && GOOGLE()) {
+        if (!signed) { toast('Sign in with Google first, or choose to take the test anonymously.'); return; }
+        honorModal(() => beginAttempt(id, nm, false, start, '', signed.attempt), () => beginAttempt(id, '', true, start, ''));
+        return;
+      }
       if (!isAnon && boardable && pw.length < 4) { toast('Choose a leaderboard password of at least 4 characters.'); pass.focus(); return; }
+      if (!isAnon && boardable) { honorModal(() => beginAttempt(id, nm, false, start, pw), () => beginAttempt(id, '', true, start, '')); return; }
       beginAttempt(id, isAnon ? '' : nm, isAnon, start, isAnon || !boardable ? '' : pw);
     });
     const trail = [{ label: 'Home', href: '#/' }, { label: c.short, href: `#/c/${c.id}` }];
@@ -779,7 +848,7 @@
           el('small', {}, boardable ? 'Shown publicly on the leaderboard. A first name and last initial, or a nickname, is fine.' : 'Your name appears on your score report.'))),
         el('label', { class: 'opt' }, anon, el('span', {}, el('b', {}, 'Anonymously'),
           el('small', {}, boardable ? 'Your score stays private and does not go on the leaderboard.' : 'Your score report says Anonymous.')))),
-      nameField, passField, start,
+      nameField, passField, gField, start,
       el('p', { class: 'fine' }, 'The problems appear only after you press Start.'));
     setPage(
       pageHead({ trail, eyebrow: c.short, title: t.label, subtitle: t.note || (tr ? tr.about : c.about), meta: credit }),
@@ -804,7 +873,7 @@
     }
     setPage(
       pageHead({ trail: [{ label: 'Home', href: '#/' }, { label: 'Leaderboards' }], eyebrow: 'Leaderboards', title: 'Leaderboards',
-        subtitle: 'Each person\u2019s first attempt on each test. Ties go to the faster time, and anonymous attempts aren\u2019t listed.' }),
+        subtitle: 'The top 25 first attempts on each test. Ties go to the faster time, and anonymous attempts aren\u2019t listed.' }),
       band('Tests', content));
     app.focus({ preventScroll: true });
   }
@@ -816,7 +885,7 @@
     if (!res.rows.length) return el('p', { class: 'note' }, graded
       ? (res.shared ? 'No graded submissions yet.' + wait : 'Olympiad scores appear here once the shared leaderboard is connected and the organizers grade the submissions.')
       : res.shared ? 'No scores yet. Take the test with your name and be the first!' : 'No scores saved on this device yet.');
-    const rows = res.rows.slice(0, 100).map((r, i) => el('tr', { class: me && r.attempt === me ? 'me' : null },
+    const rows = res.rows.slice(0, 25).map((r, i) => el('tr', { class: me && r.attempt === me ? 'me' : null },
       el('td', { class: 'mono' }, String(rankAt(res.rows, i))),
       el('td', {}, alexify(r.name)),
       el('td', { class: 'mono' }, `${t.format === 'mc' ? fmtScore(Number(r.score)) : r.score} / ${r.max}`),
@@ -849,7 +918,7 @@
   }
 
   // ------------------------------------------------------------------ attempt lifecycle
-  async function beginAttempt(id, name, anonymous, button, pass) {
+  async function beginAttempt(id, name, anonymous, button, pass, preId) {
     fs.enter(); // must run inside the click
     button.disabled = true;
     button.textContent = 'Loading the test…';
@@ -858,7 +927,7 @@
       if (!anonymous) store.set('name', name);
       const now = Date.now();
       const a = {
-        id: uid(), testId: id, name, anonymous, pass: pass || '', startedAt: now, section: 0, round: 0, status: 'active',
+        id: preId || uid(), testId: id, name, anonymous, pass: pass || '', startedAt: now, section: 0, round: 0, status: 'active',
         endsAt: now + t.sections[0].minutes * 60000, sectionStarts: [now], answers: {}, flags: {}, violations: [],
         upToken: t.format === 'olympiad' ? randToken() : ''
       };
@@ -1567,6 +1636,20 @@
       modalEl.hidden = false;
       yes.focus();
     });
+  }
+  // The honor code before a leaderboard attempt. Each button starts the test from its own click,
+  // because the browser only allows full screen right after a click.
+  function honorModal(onAccept, onDecline) {
+    modalResolve = null;
+    const yes = el('button', { class: 'btn', type: 'button', onclick: () => { closeModal(true); onAccept(); } }, 'I agree, start the test');
+    const no = el('button', { class: 'btn ghost', type: 'button', onclick: () => { closeModal(false); onDecline(); } }, 'No thanks, take it anonymously');
+    modalEl.replaceChildren(el('div', { class: 'modal-card', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'modal-title' },
+      el('h2', { id: 'modal-title' }, 'One quick promise'),
+      el('p', {}, 'I\u2019ll take this test on my own, in one sitting, without looking at the solutions or getting help from anyone or anything: no people, AI, calculators, or internet.'),
+      el('p', {}, 'I know only my first attempt counts, and that this is just a mock, so the only person I\u2019d be fooling is me :]'),
+      el('div', { class: 'modal-actions' }, no, yes)));
+    modalEl.hidden = false;
+    yes.focus();
   }
   function closeModal(v) {
     if (modalEl.hidden) return;
