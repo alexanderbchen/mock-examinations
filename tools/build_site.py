@@ -222,7 +222,10 @@ CATALOG["competitions"] += [
 ]
 # Corrections shown on the Errata page, newest first. Example:
 #   {"test": "ssaimme-2027", "problem": 7, "date": "2027-01-05", "text": "The answer is 064, not 046."}
-ERRATA = []
+ERRATA = [
+    {"test": "ssamc-2027-8", "problem": 14, "date": "2026-12-28",
+     "text": "Choice (D) was misprinted as 46°. It should be 45°, and the answer key was already right."},
+]
 CATALOG["errata"] = ERRATA
 
 # --------------------------------------------------------------------------- format previews
