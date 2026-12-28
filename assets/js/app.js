@@ -6,7 +6,7 @@
   const CONFIG = {
     autoSubmitAfterViolations: 3,  // recorded exits before the test submits itself; 0 = never
     leaderboardEndpoint: 'https://script.google.com/macros/s/AKfycbw7GnrDiRptnqhy5Aqe-w-rK9YBRYWs4Zrr5OvJNuTGQLN875pLcgaE8v1ou6scBL6p_A/exec',       // Google Apps Script web app URL (see tools/leaderboard.gs); empty = scores stay on each device
-    googleClientId: '',   // Google sign-in client ID (ends in .apps.googleusercontent.com); empty = leaderboard passwords instead
+    googleClientId: '69247996361-blp0mjms0rac72p206fdg8rikbk699fm.apps.googleusercontent.com',   // Google sign-in client ID (ends in .apps.googleusercontent.com); empty = leaderboard passwords instead
     olympiadEndpoint: '',          // optional URL that accepts multipart POSTs of uploaded solutions
     maxUploadMB: 20,
     authorUrl: 'https://alexanderbchen.github.io',
