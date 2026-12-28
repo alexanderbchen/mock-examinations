@@ -29,7 +29,7 @@ var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problem
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16}|g[0-9a-f]{64})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'google-2';
+var VERSION = 'google-3';
 var CLIENT_ID = '69247996361-blp0mjms0rac72p206fdg8rikbk699fm.apps.googleusercontent.com';   // the Google sign-in client ID; empty = leaderboard passwords, as before
 var ID_SALT = 'SSA-mocks-google-2027';
 
@@ -449,4 +449,11 @@ function removeByKey_(test, key) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Run this once from the editor (pick it in the function dropdown, then click Run) so Google asks for
+// permission to "connect to an external service", which the sign-in check needs. It changes nothing.
+function authorizeOnce() {
+  UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo', { method: 'post', payload: { id_token: 'x' }, muteHttpExceptions: true });
+  Logger.log('All set: the script can now check Google sign-ins.');
 }
