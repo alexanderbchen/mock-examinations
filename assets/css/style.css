@@ -491,3 +491,7 @@ body.in-exam .nav, body.in-exam .site-footer { display: none; }
 @media (hover: hover) { .nav-group:hover .nav-menu { display: block; } }
 .nav-links .nav-menu a { display: block; padding: .45rem .9rem; border-bottom: 0; }
 .nav-links .nav-menu a.active { border-bottom: 0; background: var(--tint); }
+
+/* Google sign-in on the start card */
+.gsi { margin: .35rem 0 .15rem; min-height: 44px; }
+.signed-in { font-weight: 600; margin: .3rem 0; }
