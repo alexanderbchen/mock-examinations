@@ -15,15 +15,23 @@
  *    and type the scores in the P1, P2, ... columns. A row appears on the leaderboard as soon as
  *    every problem of that test has a score. Delete a row to remove the submission.
  * Uploaded photos go to the Drive folder "SSA Mock Exams uploads", one subfolder per test and attempt.
+ *
+ * Google sign-in: put the site's OAuth client ID in CLIENT_ID below (the same one as googleClientId in assets/js/app.js).
+ * Students then sign in with Google before a leaderboard attempt, and only the first attempt from each Google account
+ * counts, whatever name they type. The "Tickets" tab records which account started each attempt; it stores a scrambled
+ * ID, never the email. This version checks sign-ins with Google, so Google will ask you to allow it to
+ * "connect to an external service" when you deploy.
  */
 var SHEET_NAME = 'Scores';
 var OLY_SHEET = 'Olympiad';
 var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers'];
 var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'total'];
 var FOLDER_NAME = 'SSA Mock Exams uploads';
-var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16})$/;
+var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16}|g[0-9a-f]{64})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'olympiad-5';
+var VERSION = 'google-1';
+var CLIENT_ID = '69247996361-blp0mjms0rac72p206fdg8rikbk699fm.apps.googleusercontent.com';   // the Google sign-in client ID; empty = leaderboard passwords, as before
+var ID_SALT = 'SSA-mocks-google-2027';
 
 // Points per proof problem: SSAMTS problems are out of 5, every other proof test is out of 7.
 function perProblem_(test) { return /^ssamts/.test(String(test)) ? 5 : 7; }
@@ -40,7 +48,8 @@ function doGet(e) {
     else if (p.action === 'close') out = close_(p);
     else if (p.action === 'delete') out = delete_(p);
     else if (p.action === 'report') out = report_(p);
-    else if (p.action === 'version') out = { ok: true, version: VERSION };
+    else if (p.action === 'auth') out = auth_(p);
+    else if (p.action === 'version') out = { ok: true, version: VERSION, google: !!CLIENT_ID };
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
     out = { ok: false, error: String(err) };
@@ -94,6 +103,11 @@ function submit_(p) {
   var test = clean_(p.test, 64), name = clean_(p.name, 40), attempt = clean_(p.attempt, 40);
   var score = Number(p.score), max = Number(p.max), seconds = Math.round(Number(p.seconds));
   var key = String(p.key || ''), answers = String(p.answers || '');
+  if (CLIENT_ID) {
+    var tk = ticketKey_(test, attempt);
+    if (!tk) return { ok: false, error: 'not signed in' };
+    key = tk;
+  }
   if (!/^[01-]{0,100}$/.test(answers)) answers = '';
   if (key && !KEY_RE.test(key)) return { ok: false, error: 'bad key' };
   if (!/^[a-z0-9-]+$/.test(test) || !name || !attempt) return { ok: false, error: 'bad entry' };
@@ -125,7 +139,7 @@ function board_(test) {
   if (last > 1) {
     sh.getRange(2, 1, last - 1, 9).getValues().forEach(function (r) {
       if (String(r[1]) !== test) return;
-      keep(first, String(r[2]).trim().toLowerCase() + '|' + String(r[7] || ''), {
+      keep(first, who_(r[2], r[7]), {
         at: new Date(r[0]).getTime(), name: String(r[2]), score: Number(r[3]), max: Number(r[4]),
         seconds: Number(r[5]), attempt: String(r[6]), answers: String(r[8] || '') });
     });
@@ -140,7 +154,7 @@ function board_(test) {
         if (v === '' || v === null || !isFinite(Number(v))) { graded = false; break; }
         pts.push(Number(v));
       }
-      keep(olyFirst, String(r[2]).trim().toLowerCase() + '|' + String(r[4] || ''), {
+      keep(olyFirst, who_(r[2], r[4]), {
         at: new Date(r[0]).getTime(), name: String(r[2]), seconds: Number(r[5]), attempt: String(r[3]), n: n, pts: graded ? pts : null });
     });
   }
@@ -177,6 +191,11 @@ function board_(test) {
 
 // Removes a person's entries for one test, if the name and password fingerprint match.
 function remove_(p) {
+  if (p.credential) {
+    var gk = verifyGoogle_(p.credential);
+    if (!gk) return { ok: false, error: 'bad sign-in' };
+    return removeByKey_(clean_(p.test, 64), gk);
+  }
   var test = clean_(p.test, 64), name = clean_(p.name, 40).toLowerCase(), key = String(p.key || '');
   if (!test || !name || !KEY_RE.test(key)) return { ok: false, error: 'bad request' };
   var lock = LockService.getScriptLock();
@@ -277,6 +296,11 @@ function olysubmit_(p) {
   var seconds = Math.round(Number(p.seconds)), problems = Math.round(Number(p.problems));
   if (!id || !name || !(seconds >= 0) || !(problems >= 1 && problems <= 6)) return { ok: false, error: 'bad entry' };
   if (key && !KEY_RE.test(key)) return { ok: false, error: 'bad key' };
+  if (CLIENT_ID) {
+    var tk = ticketKey_(id.test, id.attempt);
+    if (!tk) return { ok: false, error: 'not signed in' };
+    key = tk;
+  }
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -341,4 +365,87 @@ function report_(p) {
   if (!/^[a-z0-9-]+$/.test(test) || !message) return { ok: false, error: 'bad report' };
   tab_('Reports', ['time', 'test', 'problem', 'message', 'contact']).appendRow([new Date(), test, problem, message, contact]);
   return { ok: true };
+}
+
+// ------------------------------------------------------------------ Google sign-in
+// A person is their Google account when they signed in (keys starting with "g"), and their name plus
+// password fingerprint otherwise (older scores).
+function who_(name, key) {
+  key = String(key || '');
+  return /^g/.test(key) ? key : String(name).trim().toLowerCase() + '|' + key;
+}
+function sha256Hex_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
+    .map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('');
+}
+// Asks Google whether a sign-in is real and meant for this site. Returns the account's scrambled key, or null.
+function verifyGoogle_(cred) {
+  cred = String(cred || '');
+  if (!CLIENT_ID || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(cred)) return null;
+  var res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred), { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) return null;
+  var c = JSON.parse(res.getContentText());
+  if (c.aud !== CLIENT_ID) return null;
+  if (c.iss !== 'accounts.google.com' && c.iss !== 'https://accounts.google.com') return null;
+  if (!(Number(c.exp) * 1000 > Date.now())) return null;
+  if (String(c.email_verified) !== 'true') return null;
+  return 'g' + sha256Hex_(String(c.sub) + '|' + ID_SALT);
+}
+function ticketSheet_() { return tab_('Tickets', ['time', 'test', 'attempt', 'key']); }
+function ticketKey_(test, attempt) {
+  var sh = ticketSheet_(), last = sh.getLastRow();
+  if (last < 2) return '';
+  var v = sh.getRange(2, 1, last - 1, 4).getValues();
+  for (var i = 0; i < v.length; i++) if (String(v[i][2]) === attempt && String(v[i][1]) === test) return String(v[i][3]);
+  return '';
+}
+// True if this account already has a score (or a proof submission) on this test.
+function hasCounted_(test, key) {
+  var found = false;
+  [[sheet_(), 7], [olySheet_(), 4]].forEach(function (spec) {
+    var sh = spec[0], last = sh.getLastRow();
+    if (found || last < 2) return;
+    sh.getRange(2, 1, last - 1, spec[1] + 1).getValues().forEach(function (r) {
+      if (String(r[1]) === test && String(r[spec[1]]) === key) found = true;
+    });
+  });
+  return found;
+}
+// The site calls this right after a student signs in, before the test starts.
+function auth_(p) {
+  if (!CLIENT_ID) return { ok: false, error: 'sign-in is not set up' };
+  var test = clean_(p.test, 64), attempt = clean_(p.attempt, 40);
+  if (!/^[a-z0-9-]+$/.test(test) || !/^[a-z0-9]+$/.test(attempt)) return { ok: false, error: 'bad request' };
+  var key = verifyGoogle_(p.credential);
+  if (!key) return { ok: false, error: 'bad sign-in' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var have = ticketKey_(test, attempt);
+    if (have && have !== key) return { ok: false, error: 'attempt in use' };
+    if (!have) ticketSheet_().appendRow([new Date(), test, attempt, key]);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true, practice: hasCounted_(test, key) };
+}
+// Removes every score and proof submission that this Google account has on one test.
+function removeByKey_(test, key) {
+  if (!/^[a-z0-9-]+$/.test(test)) return { ok: false, error: 'bad request' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var removed = 0;
+    [[sheet_(), 7], [olySheet_(), 4]].forEach(function (spec) {
+      var sh = spec[0], last = sh.getLastRow();
+      if (last < 2) return;
+      var v = sh.getRange(2, 1, last - 1, spec[1] + 1).getValues();
+      for (var i = v.length - 1; i >= 0; i--) {
+        if (String(v[i][1]) === test && String(v[i][spec[1]]) === key) { sh.deleteRow(i + 2); removed++; }
+      }
+    });
+    return { ok: true, removed: removed };
+  } finally {
+    lock.releaseLock();
+  }
 }
