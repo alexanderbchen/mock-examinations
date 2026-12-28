@@ -222,7 +222,7 @@ CATALOG["competitions"] += [
 ]
 # Corrections shown on the Errata page, newest first. Example:
 #   {"test": "ssaimme-2027", "problem": 7, "date": "2027-01-05", "text": "The answer is 064, not 046."}
-ERRATA = [ ]
+ERRATA = []   # errata now live in data/errata.js, which the site loads directly (no rebuild needed)
 CATALOG["errata"] = ERRATA
 
 # --------------------------------------------------------------------------- format previews
