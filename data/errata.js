@@ -18,5 +18,5 @@
 //   { test: "ssamc-2027-8", problem: 10, date: "2027-01-07", text: "The figure was missing a label. Here is the fixed one:", figure: "assets/errata/ssamc-2027-8-p10.svg", width: 360 },
 
 window.SSA_ERRATA = [
-	{ test: "ssaimme-2027", problem: 7, date: "2027-01-06", text: String.raw`The probability is $\frac{86}{145}$, so the answer stays $231$.` },
+	
 ];
