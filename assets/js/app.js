@@ -664,7 +664,7 @@
 
   function renderErrata() {
     setTitle('Errata');
-    const list = (CAT.errata || []).slice().sort((x, y) => String(y.date).localeCompare(String(x.date)));
+    const list = (Array.isArray(window.SSA_ERRATA) ? window.SSA_ERRATA : (CAT.errata || [])).slice().sort((x, y) => String(y.date).localeCompare(String(x.date)));
     const body = list.length
       ? el('ul', { class: 'entries errata' }, list.map((e) => {
         const f = findTest(e.test);
