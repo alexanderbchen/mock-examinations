@@ -29,7 +29,7 @@ var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problem
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16}|g[0-9a-f]{64})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'google-1';
+var VERSION = 'google-2';
 var CLIENT_ID = '69247996361-blp0mjms0rac72p206fdg8rikbk699fm.apps.googleusercontent.com';   // the Google sign-in client ID; empty = leaderboard passwords, as before
 var ID_SALT = 'SSA-mocks-google-2027';
 
@@ -382,7 +382,8 @@ function sha256Hex_(s) {
 function verifyGoogle_(cred) {
   cred = String(cred || '');
   if (!CLIENT_ID || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(cred)) return null;
-  var res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred), { muteHttpExceptions: true });
+  // The token goes in the request body: Apps Script caps fetched web addresses at 2 KB, and tokens get close.
+  var res = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo', { method: 'post', payload: { id_token: cred }, muteHttpExceptions: true });
   if (res.getResponseCode() !== 200) return null;
   var c = JSON.parse(res.getContentText());
   if (c.aud !== CLIENT_ID) return null;
