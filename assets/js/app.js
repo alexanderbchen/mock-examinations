@@ -807,7 +807,7 @@
       const att = uid();
       gBox.replaceChildren(el('p', { class: 'fine' }, 'Checking your sign-in…'));
       const r = await LB.auth(id, att, cred);
-      if (!r || !r.ok) { toast(r && r.error === 'network' ? 'Couldn\u2019t reach the leaderboard. Try again in a moment.' : 'That sign-in didn\u2019t work. Try again.'); gStarted = false; signed = null; googleButton(gBox, onCred); return; }
+      if (!r || !r.ok) { toast(r && r.error === 'network' ? 'Couldn\u2019t reach the leaderboard. Try again in a moment.' : `That sign-in didn\u2019t work${r && r.error ? ` (${r.error})` : ''}. Try again.`); gStarted = false; signed = null; googleButton(gBox, onCred); return; }
       signed = { attempt: att, practice: !!r.practice };
       const who = jwtClaims(cred);
       gBox.replaceChildren(el('p', { class: 'signed-in' }, `Signed in as ${who.email || 'your Google account'}`),
