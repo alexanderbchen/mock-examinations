@@ -1116,7 +1116,7 @@
     if (!uploadCheck) {
       uploadCheck = LB.jsonp({ action: 'version' }).then(
         (r) => {
-          const ok = !!(r && r.ok && /^olympiad/.test(String(r.version || '')));
+          const ok = !!(r && r.ok && /^(olympiad|google)/.test(String(r.version || '')));
           if (!ok) uploadCheck = null; // ask again next time, so a fixed deployment is noticed without reloading
           return ok ? { ok: true } : { ok: false, msg: serverProblem(r && r.ok ? { error: 'unknown action' } : r) };
         },
@@ -1923,6 +1923,7 @@
   }
   function buildPlace(r) {
     const big = el('span', { class: 'pl-num' }, '—');
+    const plLabel = el('p', { class: 'pl-label' }, r.anonymous ? 'Not ranked' : 'Your place');
     const sub = el('p', { class: 'pl-sub' }, r.anonymous ? 'You took this test anonymously, so your score is not on the leaderboard.' : 'Checking the leaderboard…');
     const rows = el('ol', { class: 'pl-rows' });
     const statsBox = el('div', { class: 'pl-stats' });
@@ -1930,7 +1931,7 @@
     const node = el('section', { class: 'place', 'aria-label': 'Leaderboard place' },
       el('div', { class: 'rv-inner' },
         el('p', { class: 'eyebrow' }, 'Leaderboard'),
-        el('p', { class: 'pl-label' }, r.anonymous ? 'Not ranked' : 'Your place'),
+        plLabel,
         el('p', { class: 'pl-score' }, big), sub, rows, statsBox,
         r.pass ? el('p', { class: 'fine' }, `Your leaderboard password is ${r.pass}. It is also on your score report.`) : null,
         el('p', { class: 'fine' }, el('a', { href: `#/l/${r.testId}` }, 'Open the full leaderboard'))));
@@ -1950,8 +1951,9 @@
     }
     return {
       node,
-      update(res, i, best) {
+      update(res, i, best, note) {
         showStats(res);
+        if (note) { plLabel.textContent = 'Under review'; sub.textContent = note; return; }
         if (i < 0) {
           const again = r.name && res.rows.some((x) => String(x.name).trim().toLowerCase() === String(r.name).trim().toLowerCase());
           sub.textContent = again ? 'Only your first attempt counts on the leaderboard, so this one was practice.' : 'Your score was saved.';
@@ -1998,7 +2000,7 @@
       else {
         rank.textContent = 'Checking the leaderboard…';
         Promise.resolve(pendingSubmit).then(() => LB.board(r.testId)).then((res) => {
-          if ((res.review || []).includes(r.id)) { rank.textContent = 'Your score is under review because it came in really fast. It\u2019ll show up on the leaderboard once an organizer checks it.'; if (place) place.update(res, -1); return; }
+          if ((res.review || []).includes(r.id)) { rank.textContent = 'Your score is under review because it came in really fast. It\u2019ll show up on the leaderboard once an organizer checks it.'; if (place) place.update(res, -1, false, 'This score came in really fast, so an organizer will check it before it goes on the leaderboard.'); return; }
           let i = res.rows.findIndex((x) => x.attempt === r.id);
           const best = i < 0;
           if (best) i = res.rows.findIndex((x) => String(x.name).toLowerCase() === String(r.name).toLowerCase());
@@ -2010,7 +2012,7 @@
       }
     }
     const table = resultsTable(r);
-    // Grading rubric (SSAMMO, SSAJMMO). Results saved before a test had one look it up in the current test.
+    // Grading rubric, for tests that have one. Results saved before a test had one look it up in the current test.
     const rubricLink = (href) => el('a', { class: 'btn ghost', href, target: '_blank', rel: 'noopener' }, 'Rubric (PDF)');
     const rubric = r.pdf && r.pdf.rubric ? rubricLink(r.pdf.rubric) : el('span', { style: 'display:none' });
     if (!(r.pdf && r.pdf.rubric)) loadTest(r.testId).then((t) => { if (t.pdf && t.pdf.rubric) rubric.replaceWith(rubricLink(t.pdf.rubric)); }).catch(() => {});
