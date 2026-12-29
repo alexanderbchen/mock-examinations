@@ -234,6 +234,26 @@
     return { read };
   })();
 
+  // Binomial coefficients: C(2027, 1013), binom(2027, 1013), 2027 choose 1013, \binom{2027}{1013}, 2027!/(1013!1014!).
+  // Big ones like C(2027, 1013) (about 10^608) can't be compared as decimals, so they are read as the pair n, k.
+  function readBinom(src) {
+    const s = String(src || '').toLowerCase().replace(/\\/g, '').replace(/\s+/g, '').replace(/[{[]/g, '(').replace(/[}\]]/g, ')');
+    let m = /^[dt]?binom\((\d+)\)\((\d+)\)$/.exec(s) || /^(?:[dt]?binom|choose|c|ncr)\((\d+),(\d+)\)$/.exec(s)
+      || /^\(?(\d+)(?:choose|c|ncr)(\d+)\)?$/.exec(s);
+    if (m) return { n: +m[1], k: +m[2] };
+    m = /^(\d+)!\/\(?(\d+)!\*?(\d+)!\)?$/.exec(s) || /^(\d+)!\/(\d+)!\/(\d+)!$/.exec(s);
+    return m && +m[2] + +m[3] === +m[1] ? { n: +m[1], k: +m[2] } : null;
+  }
+  function binomValue(n, k) {
+    if (k < 0 || k > n) return 0;
+    k = Math.min(k, n - k);
+    let v = 1;
+    for (let i = 1; i <= k; i++) v = (v * (n - k + i)) / i;
+    return v;
+  }
+  const THOUSANDS = /^[-+]?\d{1,3}(,\d{3})+$/;  // 20,000,000 is one number, not three
+  const noDegrees = (s) => String(s).replace(/°|\^\s*\{?\s*\\?circ\s*\}?|\bdegrees?\b|\bdeg\b/gi, '').trim();  // 9° or 9 degrees reads as 9
+
   function checkShort(input, key) {
     const raw = String(input ?? '').trim();
     if (!raw) return 'blank';
@@ -241,20 +261,28 @@
       const m = /^\(?\s*([a-e])\s*\)?$/i.exec(raw);
       return m && m[1].toUpperCase() === key.letter ? 'correct' : 'wrong';
     }
-    let got;
-    try { got = MathIn.read(raw).values; } catch (e) { return 'wrong'; }
+    const b = readBinom(raw);
+    if (key.kind === 'binom') return b && b.n === key.n && (b.k === key.k || b.k === key.n - key.k) ? 'correct' : 'wrong';
     const near = (x, y) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(y));
-    if (key.kind === 'all') {
-      if (got.length !== key.vals.length) return 'wrong';
-      const used = new Set();
-      for (const v of got) {
-        const j = key.vals.findIndex((k, i) => !used.has(i) && near(v, k));
-        if (j < 0) return 'wrong';
-        used.add(j);
+    const judge = (got) => {
+      if (key.kind === 'all') {
+        if (got.length !== key.vals.length) return false;
+        const used = new Set();
+        for (const v of got) {
+          const j = key.vals.findIndex((k, i) => !used.has(i) && near(v, k));
+          if (j < 0) return false;
+          used.add(j);
+        }
+        return true;
       }
-      return 'correct';
-    }
-    return got.length === 1 && key.vals.some((k) => near(got[0], k)) ? 'correct' : 'wrong';
+      return got.length === 1 && key.vals.some((k) => near(got[0], k));
+    };
+    const tries = [];
+    try { tries.push(MathIn.read(raw).values); } catch (e) { /* not a plain expression */ }
+    if (noDegrees(raw) !== raw && noDegrees(raw)) try { tries.push(MathIn.read(noDegrees(raw)).values); } catch (e) { /* still unreadable */ }
+    if (THOUSANDS.test(raw)) tries.push([Number(raw.replace(/,/g, ''))]);
+    if (b && Number.isFinite(binomValue(b.n, b.k))) tries.push([binomValue(b.n, b.k)]);
+    return tries.some(judge) ? 'correct' : 'wrong';
   }
 
   // ------------------------------------------------------------------ leaderboard
@@ -314,7 +342,7 @@
       if (this.shared()) {
         try {
           const r = await this.jsonp({ action: 'board', test });
-          if (r && r.ok && Array.isArray(r.rows)) return { shared: true, rows: r.rows.slice().sort(byRank), pending: Number(r.pending) || 0, stats: r.stats || null };
+          if (r && r.ok && Array.isArray(r.rows)) return { shared: true, rows: r.rows.slice().sort(byRank), pending: Number(r.pending) || 0, stats: r.stats || null, review: Array.isArray(r.review) ? r.review : [] };
         } catch (e) { /* fall back to this device */ }
       }
       return { shared: false, failed: this.shared(), rows: this.best(this.local(test)) };
@@ -888,10 +916,12 @@
   function boardTable(res, t, me, onChange) {
     const free = !res.shared && !!onChange;
     const graded = t.format === 'olympiad';
+    const nRev = (res.review || []).length;
+    const held = nRev ? ` ${plural(nRev, 'score')} ${nRev === 1 ? 'is' : 'are'} under review for being really fast, and will show up once an organizer checks.` : '';
     const wait = graded && res.pending ? ` ${plural(res.pending, 'submission')} ${res.pending === 1 ? 'is' : 'are'} waiting to be graded.` : '';
     if (!res.rows.length) return el('p', { class: 'note' }, graded
       ? (res.shared ? 'No graded submissions yet.' + wait : 'Olympiad scores appear here once the shared leaderboard is connected and the organizers grade the submissions.')
-      : res.shared ? 'No scores yet. Take the test with your name and be the first!' : 'No scores saved on this device yet.');
+      : res.shared ? (nRev ? 'No scores on the board yet.' + held : 'No scores yet. Take the test with your name and be the first!') : 'No scores saved on this device yet.');
     const rows = res.rows.slice(0, 25).map((r, i) => el('tr', { class: me && r.attempt === me ? 'me' : null },
       el('td', { class: 'mono' }, String(rankAt(res.rows, i))),
       el('td', {}, alexify(r.name)),
@@ -905,7 +935,8 @@
         el('tbody', {}, rows))),
       el('p', { class: 'fine' }, res.shared ? (graded ? `Graded by the organizers, 0 to ${String(t.comp || t.id || '').startsWith('ssamts') ? 5 : 7} points per problem. Only your first submission counts, and equal scores share a rank.` + wait : 'Only the first attempt per person counts. Equal scores share a rank.')
         : res.failed ? 'The shared leaderboard could not be reached, so this shows scores saved on this device.'
-          : free ? 'The leaderboard isn\u2019t connected, so this shows scores saved in this browser, and any of them can be removed.' : 'This shows scores saved in this browser.')];
+          : free ? 'The leaderboard isn\u2019t connected, so this shows scores saved in this browser, and any of them can be removed.' : 'This shows scores saved in this browser.'),
+      held ? el('p', { class: 'fine' }, held.trim()) : null];
   }
 
   async function renderBoard(id) {
@@ -1295,9 +1326,13 @@
     const v = String(value || '').trim();
     if (!v) { box.replaceChildren(); return; }
     if (/^\(?\s*[a-e]\s*\)?$/i.test(v)) { box.replaceChildren(el('span', { class: 'lab' }, 'reads as'), `choice (${v.replace(/[()\s]/g, '').toUpperCase()})`); return; }
+    const b = readBinom(v);
     let parsed;
-    try { parsed = MathIn.read(v); } catch (e) {
-      box.replaceChildren(el('span', { class: 'lab' }, 'check the format'), 'Use / for fractions, sqrt( ) for roots, pi for π, and ^ for powers.');
+    if (b) parsed = { tex: `\\binom{${b.n}}{${b.k}}` };
+    else if (THOUSANDS.test(v)) parsed = { tex: v.replace(/,/g, '{,}') };
+    else if (noDegrees(v) !== v && noDegrees(v)) try { parsed = { tex: MathIn.read(noDegrees(v)).tex + '^\\circ' }; } catch (e) { parsed = null; }
+    if (!parsed) try { parsed = MathIn.read(v); } catch (e) {
+      box.replaceChildren(el('span', { class: 'lab' }, 'check the format'), 'Use / for fractions, sqrt( ) for roots, pi for π, ^ for powers, and C(n, k) for binomial coefficients.');
       return;
     }
     const out = el('span', {}, `\\(${parsed.tex}\\)`);
@@ -1963,6 +1998,7 @@
       else {
         rank.textContent = 'Checking the leaderboard…';
         Promise.resolve(pendingSubmit).then(() => LB.board(r.testId)).then((res) => {
+          if ((res.review || []).includes(r.id)) { rank.textContent = 'Your score is under review because it came in really fast. It\u2019ll show up on the leaderboard once an organizer checks it.'; if (place) place.update(res, -1); return; }
           let i = res.rows.findIndex((x) => x.attempt === r.id);
           const best = i < 0;
           if (best) i = res.rows.findIndex((x) => String(x.name).toLowerCase() === String(r.name).toLowerCase());
@@ -1974,6 +2010,10 @@
       }
     }
     const table = resultsTable(r);
+    // Grading rubric (SSAMMO, SSAJMMO). Results saved before a test had one look it up in the current test.
+    const rubricLink = (href) => el('a', { class: 'btn ghost', href, target: '_blank', rel: 'noopener' }, 'Rubric (PDF)');
+    const rubric = r.pdf && r.pdf.rubric ? rubricLink(r.pdf.rubric) : el('span', { style: 'display:none' });
+    if (!(r.pdf && r.pdf.rubric)) loadTest(r.testId).then((t) => { if (t.pdf && t.pdf.rubric) rubric.replaceWith(rubricLink(t.pdf.rubric)); }).catch(() => {});
     const links = el('div', { class: 'linkrow res-links' },
       olymp ? el('button', { class: 'btn', type: 'button', onclick: async () => {
         try { const files = await idb.get('files:' + r.id); download(zipName(r), await buildZip(r, files || {})); } catch (e) { toast(e.message || 'The receipt could not be built in this browser.'); }
@@ -1981,7 +2021,8 @@
         : el('button', { class: 'btn', type: 'button', onclick: () => download(`${r.testId}_score_report.html`, reportHTML(r), 'text/html') }, 'Download your score report'),
       el('button', { class: 'btn ghost', type: 'button', onclick: () => openReport(r.testId, r.rows.length) }, 'Report a problem'),
       r.pdf ? el('a', { class: 'btn ghost', href: r.pdf.problems, target: '_blank', rel: 'noopener' }, 'Problems (PDF)') : null,
-      r.pdf ? el('a', { class: 'btn ghost', href: r.pdf.solutions, target: '_blank', rel: 'noopener' }, 'Solutions (PDF)') : null);
+      r.pdf ? el('a', { class: 'btn ghost', href: r.pdf.solutions, target: '_blank', rel: 'noopener' }, 'Solutions (PDF)') : null,
+      rubric);
     setPage(
       rev.node, place ? place.node : null,
       pageHead({ trail: [{ label: 'Home', href: '#/' }, { label: r.comp }, { label: 'Results' }], eyebrow: r.comp, title: r.title,
@@ -2027,7 +2068,7 @@ h2{font-weight:600;font-size:20px;margin:28px 0 6px}a{color:#2e3a8c}</style></he
 <p class="big">${summary}</p>${split}${aimeText(r) ? `<p class="sub">${esc(aimeText(r))}</p>` : ''}
 <table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
 <h2>Recorded exits from full screen or the test window</h2>${vio}
-${r.pdf ? `<h2>Links</h2><p><a href="${esc(abs(r.pdf.problems))}">Problems (PDF)</a> &nbsp;|&nbsp; <a href="${esc(abs(r.pdf.solutions))}">Solutions (PDF)</a></p>` : ''}
+${r.pdf ? `<h2>Links</h2><p><a href="${esc(abs(r.pdf.problems))}">Problems (PDF)</a> &nbsp;|&nbsp; <a href="${esc(abs(r.pdf.solutions))}">Solutions (PDF)</a>${r.pdf.rubric ? ` &nbsp;|&nbsp; <a href="${esc(abs(r.pdf.rubric))}">Rubric (PDF)</a>` : ''}</p>` : ''}
 <p class="sub" style="margin-top:32px">SSA Mock Exams by <a href="${CONFIG.authorUrl}">Alex Chen</a> and Ryan Gong. Attempt ${esc(r.id)}.</p></body></html>`;
   }
 
