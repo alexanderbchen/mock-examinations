@@ -936,7 +936,7 @@
       el('p', { class: 'fine' }, res.shared ? (graded ? `Graded by the organizers, 0 to ${String(t.comp || t.id || '').startsWith('ssamts') ? 5 : 7} points per problem. Only your first submission counts, and equal scores share a rank.` + wait : 'Only the first attempt per person counts. Equal scores share a rank.')
         : res.failed ? 'The shared leaderboard could not be reached, so this shows scores saved on this device.'
           : free ? 'The leaderboard isn\u2019t connected, so this shows scores saved in this browser, and any of them can be removed.' : 'This shows scores saved in this browser.'),
-      held ? el('p', { class: 'fine' }, held.trim()) : null];
+      held ? el('p', { class: 'fine' }, held.trim()) : null].filter(Boolean);
   }
 
   async function renderBoard(id) {
@@ -952,7 +952,7 @@
       LB.shared() ? band('Remove your score', removeForm(t, () => renderBoard(id)), true) : null);
     const res = await LB.board(id);
     if (location.hash !== '#/l/' + id) return;
-    holder.replaceChildren(...[].concat(boardTable(res, t, null, () => renderBoard(id)), statsBlock(res.stats) || []));
+    holder.replaceChildren(...[].concat(boardTable(res, t, null, () => renderBoard(id)), statsBlock(res.stats) || []).filter(Boolean));
   }
 
   // ------------------------------------------------------------------ attempt lifecycle
