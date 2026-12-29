@@ -14,6 +14,10 @@
  *  - "Olympiad": one row per submitted proof test. Open the folder link, grade each problem 0 to 7 (0 to 5 for SSAMTS),
  *    and type the scores in the P1, P2, ... columns. A row appears on the leaderboard as soon as
  *    every problem of that test has a score. Delete a row to remove the submission.
+ *  - Scores that come in suspiciously fast (at least 5 right, at under 20 seconds per right answer, or 60 on the
+ *    SSAIMME) get "pending" in the review column and stay off the leaderboard and out of the stats. Change it to
+ *    "ok" to approve the score, or put "yes" in the removed column to reject it. Either way it stays that
+ *    person's first attempt.
  * Uploaded photos go to the Drive folder "SSA Mock Exams uploads", one subfolder per test and attempt.
  *
  * Google sign-in: put the site's OAuth client ID in CLIENT_ID below (the same one as googleClientId in assets/js/app.js).
@@ -24,12 +28,12 @@
  */
 var SHEET_NAME = 'Scores';
 var OLY_SHEET = 'Olympiad';
-var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers', 'removed'];
+var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers', 'removed', 'review'];
 var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'total', 'removed'];
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16}|g[0-9a-f]{64})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'google-4';
+var VERSION = 'google-5';
 var CLIENT_ID = '69247996361-blp0mjms0rac72p206fdg8rikbk699fm.apps.googleusercontent.com';   // the Google sign-in client ID; empty = leaderboard passwords, as before
 var ID_SALT = 'SSA-mocks-google-2027';
 
@@ -91,6 +95,7 @@ function sheet_() {
   var sh = tab_(SHEET_NAME, HEADERS);
   if (sh.getRange(1, 9).getValue() === '') sh.getRange(1, 9).setValue('answers');
   if (sh.getRange(1, 10).getValue() === '') sh.getRange(1, 10).setValue('removed');
+  if (sh.getRange(1, 11).getValue() === '') sh.getRange(1, 11).setValue('review');
   return sh;
 }
 function olySheet_() {
@@ -128,7 +133,10 @@ function submit_(p) {
       var ids = sh.getRange(2, 7, last - 1, 1).getValues();
       for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === attempt) return { ok: true, duplicate: true };
     }
-    sh.appendRow([new Date(), test, name, score, max, seconds, attempt, key, answers]);
+    // Too fast to be real? At least 5 right, at under 20 seconds per right answer (60 on the SSAIMME). Relays are meant to be fast.
+    var right = (answers.match(/1/g) || []).length, per = /^ssaimme/.test(test) ? 60 : 20;
+    var held = !/relay/.test(test) && right >= 5 && seconds < per * right;
+    sh.appendRow([new Date(), test, name, score, max, seconds, attempt, key, answers, '', held ? 'pending' : '']);
   } finally {
     lock.releaseLock();
   }
@@ -142,11 +150,12 @@ function board_(test) {
   function keep(map, k, row) { var cur = map[k]; if (!cur || row.at < cur.at) map[k] = row; }
   var sh = sheet_(), last = sh.getLastRow();
   if (last > 1) {
-    sh.getRange(2, 1, last - 1, 10).getValues().forEach(function (r) {
+    sh.getRange(2, 1, last - 1, 11).getValues().forEach(function (r) {
       if (String(r[1]) !== test) return;
       keep(first, who_(r[2], r[7]), {
         at: new Date(r[0]).getTime(), name: String(r[2]), score: Number(r[3]), max: Number(r[4]),
-        seconds: Number(r[5]), attempt: String(r[6]), answers: String(r[8] || ''), removed: String(r[9] || '') !== '' });
+        seconds: Number(r[5]), attempt: String(r[6]), answers: String(r[8] || ''), removed: String(r[9] || '') !== '',
+        held: String(r[10] || '') !== '' && String(r[10]).trim().toLowerCase() !== 'ok' });
     });
   }
   var os = olySheet_(), olast = os.getLastRow();
@@ -172,6 +181,9 @@ function board_(test) {
                 seconds: o.seconds, attempt: o.attempt, pts: o.pts, removed: o.removed });
   });
   rows.sort(function (a, b) { return (b.score - a.score) || (a.at - b.at); });
+  // Scores under review still count as first attempts, but stay off the board and out of the stats until approved.
+  var heldRows = rows.filter(function (r) { return r.held; });
+  rows = rows.filter(function (r) { return !r.held; });
   var problems = [], withAnswers = rows.filter(function (r) { return r.answers; });
   if (withAnswers.length) {
     var len = Math.max.apply(null, withAnswers.map(function (r) { return r.answers.length; }));
@@ -192,7 +204,7 @@ function board_(test) {
   }
   // Removed scores stay in the stats and still count as that person's first attempt; they just aren't listed.
   var out = rows.filter(function (r) { return !r.removed; }).map(function (r) { return { at: r.at, name: r.name, score: r.score, max: r.max, seconds: r.seconds, attempt: r.attempt }; });
-  return { ok: true, rows: out.slice(0, 200), pending: pending,
+  return { ok: true, rows: out.slice(0, 200), pending: pending, review: heldRows.map(function (r) { return r.attempt; }),
            stats: { count: rows.length, max: rows.length ? rows[0].max : 0, scores: rows.map(function (r) { return r.score; }), problems: problems } };
 }
 
