@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Shady Side Academy Mock Mathematics Olympiad}\rhead{\small 2027 SSAMMO Grading Rubric}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\sloppy
+\newcommand{\pts}[1]{\par\smallskip\hangindent=5.2em\hangafter=1\makebox[5.2em][l]{\textbf{#1}}}
+\newcommand{\fig}[1]{\begin{center}#1\\[2pt]{\small Labels as in the official solution.}\end{center}}
+\newenvironment{problem}[1]{\par\bigskip\noindent\begin{minipage}{\textwidth}\setlength{\parskip}{6pt}\noindent\textbf{Problem #1:}\par}{\end{minipage}\par}
+\begin{document}
+\begin{center}{\large \textbf{Shady Side Academy Mock Mathematics Olympiad}}\\[4pt]{\Large \textbf{SSAMMO Grading Rubric}}\\[3pt]{2027}\end{center}
+\medskip
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]\item The grading rubric is designed to be both specific and flexible. For common solution methods, it gives a specific allocation of points so that graders are consistent. Less common methods may not fit the rubric closely; for those, judge the amount of constructive progress, including any intermediate results mentioned below.\item Any correct and complete solution earns $7$ points, even if its method does not divide neatly into the steps below.\item A student's justification must be rigorous and reasonably clear to earn $7$ points. If there is a meaningful gap in the argument, or a key step is unclear, deduct points accordingly. A minor slip that doesn't break the argument, like a small arithmetic error or a missing trivial case, costs at most $1$ point.\item Points from different approaches don't add up. If a student tries more than one approach, grade the one that earns the most.\item Well-known results (for example the incenter--excenter lemma, the spiral similarity at the second intersection of two circles, Euler's formula $OI^2 = R^2 - 2Rr$, the reflection of the orthocenter in a side lying on the circumcircle, the nine-point circle, Euler's theorem, or the Chinese remainder theorem) can be quoted without proof, as long as they are stated correctly.\item Checking small cases is not a proof and earns no credit on its own, unless a problem below says otherwise.\item For Problems $1$, $2$, and $4$, award a total of $1$ point for a correct answer with little or no explanation (for Problem $4$, both families of solutions, including the additive functions). This point is not added to points earned from the items below.\end{enumerate}
+
+
+\begin{problem}{1}
+\pts{1 point:} Student states both answers: $N = F_{2027} - 1$ (with $F_1 = F_2 = 1$), and $1350$ lamps on.
+\pts{2 points:} Student proves that at most $F_{2027} - 1$ moves can be made, for example with the total weight $F_{2028 - c}$ of the ``free'' numbers $c$ (all numbers at most $c - 2$ to the left of $c$). Award $1$ point for the right notion of free numbers without a complete proof.
+\pts{3 points:} Student proves that $F_{2027} - 1$ moves are possible. Award $1$ point for a correct strategy for small rows or a correct starting order without proof, and $2$ points for a correct general procedure whose proof has a gap.
+\pts{1 point:} Student proves that in every game of $N$ moves each number $c \ge 3$ moves exactly $F_{c-2}$ times, and counts the lamps that are on.
+
+Note: The lamp count needs both halves: that a longest game exists, and that every longest game has the same move counts.
+\end{problem}
+
+\vfill
+
+\begin{problem}{2}
+\pts{2 points:} Student proves the upper bound: with $\varphi = \frac{1 + \sqrt 5}{2}$, the total weight $\sum \varphi^x$ of the chips never changes, so a chip at $m$ forces $\varphi^m \le N$. Award $1$ point if the weight is checked for only one of the two moves. (Move (i) needs $\varphi^3 - 2\varphi^2 + 1 = 0$, which is easy to skip.)
+\pts{1 point:} Student shows that it is enough to reach $m$ from the least integer that is at least $\varphi^m$, and identifies that integer: $L_m$ for even $m$ and $L_m + 1$ for odd $m$, where $L_m$ are the Lucas numbers, or an equivalent description.
+\pts{4 points:} Student gives a construction that puts a chip at $m$ from that many chips, for every $m \ge 1$, and proves that it works. Award $2$ points for a complete construction for only one parity of $m$, or $1$ point for correct constructions only for $m \le 4$.
+
+Note: The answer can be stated in any equivalent form, such as $m = \lfloor \log_\varphi N \rfloor$. A construction that uses more chips than the threshold above proves only a weaker bound, and earns at most $1$ point from the last item.
+\end{problem}
+
+\vfill
+
+\begin{problem}{3}
+\pts{2 points:} Student proves that $T_A$, $I$, $N_A$ are collinear, where $N_A$ is the midpoint of arc $BAC$. Citing this as a known property of the mixtilinear incircle, without proof, earns $1$ point.
+\pts{1 point:} Student proves that $P_A$, $I$, and the antipode $A'$ of $A$ are collinear (the circle $AEF$ has diameter $AI$).
+\pts{1 point:} Student introduces the inversion at $I$ that maps $\Omega$ to itself (power $R^2 - OI^2$, followed by the reflection in $I$), or an equivalent tool, and notes that it swaps the two ends of each chord through $I$.
+\pts{2 points:} Student proves that the circles through $I$, $A'$, $N_A$ (and their analogues) have a second common point, for example by reflecting in $O$ and comparing the powers of $I$.
+\pts{1 point:} Student concludes that the three lines are concurrent.
+
+Note: A complete computational solution (complex numbers, barycentric coordinates, or trigonometry) earns full credit. Partial computations earn points only for the steps above that they actually establish.
+\end{problem}
+
+\vfill
+
+\begin{problem}{4}
+\pts{1 point:} Student states the correct answer $C = \frac{1}{2^n}\binom{n-1}{k-1}$.
+\pts{2 points:} Student proves the lower bound, for example with the alternating sum over the $2^n$ corners of the cube. Award $1$ point for showing that every $f_i$ cancels in such a sum, and $1$ point for computing the contribution of $M_k$, namely $\pm\binom{n-1}{k-1}$.
+\pts{1 point:} Student writes $M_k(x)$ as a length-weighted sum over the intervals cut out by the coordinates (or an equivalent threshold representation).
+\pts{1 point:} Student expands the indicator ``at least $k$ signs are $+1$'' in the products $\prod_{i \in T} s_i$ and finds the top coefficient $\pm\frac{1}{2^n}\binom{n-1}{k-1}$.
+\pts{1 point:} Student shows that every term with $T \ne [n]$ depends only on the coordinates in $T$, and so can be absorbed into some $f_i$.
+\pts{1 point:} Student shows that the leftover term (an alternating sum of gaps) has absolute value at most $1$.
+
+Note: Solving only the case $n = 2$, or only $k = 1$, earns at most $2$ points. A construction that only works at the corners of the cube earns none of the last four points. Proofs that use integrals are fine if they are correct; this problem is shared by both tests and should be graded the same way.
+\end{problem}
+
+\vfill
+
+\begin{problem}{5}
+\pts{1 point:} Student proves that the circles $BCI_A$, $CAI_A$, $ABI_A$ have centers $M_A$, $N_B$, $N_C$ (the arc midpoints; $N_B$ and $N_C$ on the arcs containing $B$ and $C$).
+\pts{1 point:} Student proves that every admissible $\gamma_1$ passes through the second intersection $X'$ of line $M_AX$ with $\Omega$, and similarly for $\gamma_2$ and $\gamma_3$.
+\pts{2 points:} Student identifies $P_A$ as the internal center of similitude of $\Omega$ and the $A$-excircle and proves that its powers with respect to $\gamma_1$, $\gamma_2$, $\gamma_3$ are equal. Award $1$ point for identifying $P_A$ (or showing that it lies on the lines $M_AX$, $N_BY$, $N_CZ$) without the power computation.
+\pts{2 points:} Student proves that $AP_A$, $BP_B$, $CP_C$ pass through the internal center of similitude $W$ of $\Omega$ and the incircle (for example by Monge--d'Alembert or by composing homotheties). Quoting the theorem of Monge and d'Alembert correctly is fine.
+\pts{1 point:} Student proves that $W$ lies on the Euler line of $DEF$, which is $OI$. Citing that the Euler line of the intouch triangle is $OI$ without proof earns this point only together with a correct statement of the fact.
+
+Note: A solution that handles only one particular choice of the circles earns at most $5$ points.
+\end{problem}
+
+\vfill
+
+\begin{problem}{6}
+\pts{1 point:} Student shows that $k\!\uparrow\uparrow\!(h-1)$ modulo $d$ depends only on $k$ modulo $\operatorname{lcm}(d, \phi(d), \dots, \phi^{h-2}(d))$ for $k$ relatively prime to this number.
+\pts{2 points:} Student formulates a strengthened statement that can be proved by induction on the modulus, such as the fixed-point form $x \equiv u^{\varepsilon} \pmod m$ with $\varepsilon T_{h-1}(x) \equiv 1$, together with a coprimality side condition.
+\pts{2 points:} Student carries out the inductive step: the Chinese remainder construction and the compatibility modulo $\gcd(m, M)$.
+\pts{1 point:} Student proves that the new modulus is smaller, for example with the largest prime factor of $m$.
+\pts{1 point:} Student concludes the problem from the strengthened statement.
+
+Note: A complete proof for height $h = 2$ only (that $k^k$ takes every value relatively prime to $n$) earns $3$ points. An argument that tries to use a single $k$ for all heights cannot work (it fails for $n = 27$) and earns at most $1$ point.
+\end{problem}
+
+\end{document}
