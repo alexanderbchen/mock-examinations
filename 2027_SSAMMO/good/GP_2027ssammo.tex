@@ -1,0 +1,1231 @@
+\documentclass[11pt,oneside]{amsart}
+\PassOptionsToPackage{dvipsnames,svgnames}{xcolor}
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\usepackage{thmtools}
+\usepackage[framemethod=TikZ]{mdframed}
+% ---- boxes for claims and remarks ----
+\mdfdefinestyle{leftrule}{
+  topline=false, bottomline=false, rightline=false,
+  linewidth=2pt, innerleftmargin=10pt, innertopmargin=5pt,
+  innerbottommargin=5pt, innerrightmargin=0pt,
+  skipabove=7pt, skipbelow=7pt,
+  nobreak=true
+}
+\declaretheoremstyle[
+  headfont=\bfseries\sffamily\color{NavyBlue!80!black},
+  bodyfont=\normalfont,
+  mdframed={style=leftrule, linecolor=NavyBlue!70}
+]{thmbox}
+\declaretheoremstyle[
+  headfont=\bfseries\sffamily\color{ForestGreen!75!black},
+  bodyfont=\normalfont,
+  mdframed={style=leftrule, linecolor=ForestGreen!60}
+]{defbox}
+\declaretheoremstyle[
+  headfont=\bfseries\sffamily\color{BurntOrange!85!black},
+  bodyfont=\normalfont,
+  mdframed={style=leftrule, linecolor=BurntOrange!70}
+]{exbox}
+\declaretheorem[style=thmbox, name=Claim]{claim}
+\declaretheorem[style=thmbox, name=Claim, numbered=no]{claimx}
+\declaretheorem[style=defbox, name=Lemma]{lemma}
+\declaretheorem[style=exbox, name=Remark, numbered=no]{remarkbox}
+
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\setlength{\parindent}{11pt}
+% ---- ONE SOURCE, TWO DOCUMENTS -------------------------------------
+% \solutionstrue  -> solutions manual (also prints the answer key)
+% \solutionsfalse -> contest booklet  (no solutions, no key)
+\newif\ifsolutions
+\solutionsfalse
+\ifsolutions
+  \newcommand{\doctype}{Solutions}
+\else
+  \newcommand{\doctype}{Problems}
+\fi
+% ---- ANSWER FORM ----------------------------------------------------
+% Submission page for this test on the mock-exam website.
+\newcommand{\formlink}{https://alexanderbchen.github.io/mock-examinations/\#/t/ssammo-2027}
+% --------------------------------------------------------------------
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{ax}[theo]{Axiom}
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\sol}{\setcounter{claim}{0}\noindent\textbf{\underline{\emph{Solution:}}} \, }
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2027 USAMO Mock Test \MakeUppercase{\doctype}: 2027 SSAMMO}
+\author{Alex Chen \qquad Ryan Gong \\\\ \underline{The 2026-2027 Shady Side Academy Math Club/Team}}
+\raggedbottom
+\begin{document}
+\begin{center}
+    \textsc{1st Annual Shady Side Academy Mock Mathematics Olympiad}
+\end{center}
+\smallskip
+\maketitle
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\smallskip
+\begin{enumerate}
+    \item This is a six-problem examination held over two days. \textbf{Day 1} consists of Problems 1--3 and \textbf{Day 2} consists of Problems 4--6. Each day you will have \textbf{4.5 hours} to work on that day's three problems, and you may not work on the problems of one day during the time allotted to the other.
+    \medskip
+    \item Every problem requires a complete, rigorous proof. An answer without a proof earns little or no credit. Each problem is worth \textbf{7 points}, for a maximum total score of 42.
+    \medskip
+    \item Write your solutions on blank paper. Start each problem on a new sheet, write on one side only, and put your name and the problem number on every page. Then scan or photograph your work and upload it on the \href{\formlink}{SSAMMO Submission Page}.
+    \medskip
+    \item No aids are permitted other than writing and drawing tools: pens, pencils, erasers, rulers, and compasses. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problem requires any computation beyond what you can do by hand.
+    \medskip
+    \item Good luck! These problems are meant to be hard, and partial progress is valuable, so write down everything you can prove. Remember that this is simply a mock test: do not be discouraged if you cannot solve the later problems of each day.
+\end{enumerate}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\vspace{2.5cm}
+\begin{center}
+{\Huge \textbf{2027 USAMO Mock: 1$^{\text{st}}$ SSAMMO}}\\
+\end{center}
+\smallskip
+\ifsolutions
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+\else
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+\fi
+\vspace{1.4cm}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen, Ryan Gong, and the 2026-27 Shady Side Academy Math Team alone. All problem statements are our own; where a solution relies on a classical lemma, it says so. This mock test is not affiliated with or endorsed by the Mathematical Association of America.}}
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 1}} \\[0.3em]
+    {\small Problems 1--3 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 1 ====================
+    \item[1.] Let $ABC$ be an acute triangle with orthocenter $H$, and let $\omega$ be a circle through $H$ whose radius equals the circumradius of triangle $ABC$. Assume that $\omega$ is different from, and not tangent to, the circumcircles of triangles $BHC$, $CHA$, and $AHB$, and let it meet these three circles again at $D$, $E$, and $F$, respectively. Prove that the segments $AD$, $BE$, and $CF$ have a common midpoint, and that this point lies on the circle through the midpoints of $BC$, $CA$, and $AB$.
+\end{enumerate}
+\ifsolutions
+\medskip
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[black!35, dashed] (0.000,0.000) circle (2.900);
+\draw[blue!55!black] (0.000,-2.900) circle (2.900);
+\draw[green!45!black] (2.008,1.406) circle (2.900);
+\draw[orange!85!black] (-3.015,1.406) circle (2.900);
+\draw[red!70!black, thick] (1.034,2.416) circle (2.900);
+\draw[violet!80!black, densely dashed] (-0.252,-0.022) circle (1.450);
+\draw[thick] (-0.503,2.857) -- (-2.511,-1.450) -- (2.511,-1.450) -- cycle;
+\draw[violet!85!black] (-0.503,2.857) -- (1.537,-0.441);
+\draw[violet!85!black] (-2.511,-1.450) -- (3.545,3.866);
+\draw[violet!85!black] (2.511,-1.450) -- (-1.478,3.866);
+\fill[black] (-0.503,2.857) circle (1.5pt);
+\fill[black] (-2.511,-1.450) circle (1.5pt);
+\fill[black] (2.511,-1.450) circle (1.5pt);
+\fill[black] (-0.503,-0.044) circle (1.5pt);
+\fill[red!70!black] (1.537,-0.441) circle (1.5pt);
+\fill[red!70!black] (3.545,3.866) circle (1.5pt);
+\fill[red!70!black] (-1.478,3.866) circle (1.5pt);
+\fill[violet!85!black] (0.517,1.208) circle (1.5pt);
+\filldraw[fill=white, draw=violet!80!black] (0.000,-1.450) circle (1.4pt);
+\filldraw[fill=white, draw=violet!80!black] (1.004,0.703) circle (1.4pt);
+\filldraw[fill=white, draw=violet!80!black] (-1.507,0.703) circle (1.4pt);
+\node at (-0.503,3.236) {\small $A$};
+\node at (-2.823,-1.668) {\small $B$};
+\node at (2.783,-1.577) {\small $C$};
+\node at (-0.503,-0.424) {\small $H$};
+\node at (1.485,-0.736) {\small $D$};
+\node at (3.775,4.059) {\small $E$};
+\node at (-1.530,4.161) {\small $F$};
+\node at (0.897,1.208) {\small $M$};
+\node[red!70!black] at (2.997,4.879) {\small $\omega$};
+\end{tikzpicture}
+\end{center}
+
+    \medskip
+\sol Let $R$ be the circumradius of triangle $ABC$.
+
+\bigskip
+
+\begin{claim}
+The circumcircles of triangles $BHC$, $CHA$, and $AHB$ all have radius $R$.
+\end{claim}
+\begin{center}
+\begin{tikzpicture}[scale=1.15, line cap=round, line join=round]
+\fill[blue!8] (-1.732,-1.000) -- (-0.347,-0.030) -- (1.732,-1.000) -- cycle;
+\draw[blue!60!black, thick] (-0.000,-2.000) circle (2.000);
+\draw[thick] (-0.347,1.970) -- (-1.732,-1.000) -- (1.732,-1.000) -- cycle;
+\draw[blue!60!black] (-1.732,-1.000) -- (-0.347,-0.030) -- (1.732,-1.000);
+\draw[gray, dashed] (-0.347,-0.030) -- (0.592,0.628);
+\draw[gray, dashed] (-0.347,-0.030) -- (-1.113,0.327);
+\fill (-0.347,1.970) circle (1.5pt);
+\node at (-0.384,2.287) {$A$};
+\fill (-1.732,-1.000) circle (1.5pt);
+\node at (-2.005,-1.167) {$B$};
+\fill (1.732,-1.000) circle (1.5pt);
+\node at (2.014,-1.151) {$C$};
+\fill (-0.347,-0.030) circle (1.5pt) node[above right=0pt] {$H$};
+\fill[blue!60!black] (-0.000,-2.000) circle (1.4pt) node[below=2pt] {$O_A$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Look at the shaded triangle $BHC$ in the figure. Since $ABC$ is acute, $H$ lies inside it, and the altitudes give
+\[
+    \angle HBC = 90^\circ - \angle C \qquad\text{and}\qquad \angle HCB = 90^\circ - \angle B.
+\]
+Hence $\angle BHC = \angle B + \angle C = 180^\circ - \angle A$, so $\sin \angle BHC = \sin A$. By the law of sines in triangles $BHC$ and $ABC$, the circumradius of $BHC$ is
+\[
+    \frac{BC}{2\sin \angle BHC} = \frac{BC}{2 \sin A} = R.
+\]
+The other two circles are handled in the same way.
+\end{proof}
+\begin{claim}
+Let two distinct circles of radius $R$ pass through $H$, with centers $U$ and $V$, and suppose they are not tangent. With $H$ as the origin, their second intersection point is $U + V$.
+\end{claim}
+\begin{center}
+\begin{tikzpicture}[scale=1.5, line cap=round, line join=round]
+\draw[gray!70!black] (-0.676,1.450) circle (1.600);
+\draw[gray!70!black] (1.504,0.547) circle (1.600);
+\draw[green!45!black, thick] (0,0) -- (-0.676,1.450) -- (0.827,1.997) -- (1.504,0.547) -- cycle;
+\draw[green!45!black, dashed] (0,0) -- (0.827,1.997);
+\fill (0.000,0.000) circle (1.5pt);
+\node at (-0.138,-0.333) {$H$};
+\fill (-0.676,1.450) circle (1.5pt);
+\node at (-1.009,1.588) {$U$};
+\fill (1.504,0.547) circle (1.5pt);
+\node at (1.836,0.409) {$V$};
+\fill (0.827,1.997) circle (1.5pt);
+\node at (1.265,2.330) {$U + V$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Since $|U| = |V| = R$, the point $U + V$ satisfies
+\[
+    \big|(U + V) - U\big| = |V| = R \qquad\text{and}\qquad \big|(U + V) - V\big| = |U| = R,
+\]
+so it lies on both circles; in the figure, $H$, $U$, $U + V$, $V$ form a rhombus. It is not $H$, since $U + V = 0$ would make the two circles tangent at $H$. Two distinct circles have at most two common points, so this is the second intersection point.
+\end{proof}
+
+Now place the origin at $H$. Let $O_A$, $O_B$, $O_C$ be the centers of the circumcircles of $BHC$, $CHA$, $AHB$, and let $X$ be the center of $\omega$. By Claim 1, all four of these vectors have length $R$.
+
+\medskip
+
+The circumcircles of $CHA$ and $AHB$ are distinct, since otherwise $A$, $B$, $C$, $H$ would lie on one circle, which is impossible when $H$ is inside triangle $ABC$. They meet again at $A$, so Claim 2 gives $A = O_B + O_C$. In the same way $B = O_C + O_A$ and $C = O_A + O_B$, and Claim 2 also gives
+\[
+    D = X + O_A, \qquad E = X + O_B, \qquad F = X + O_C.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.75, line cap=round, line join=round]
+% circles
+\draw[blue!60!black, thick] (0.713,1.666) circle (2.000);
+\node[blue!60!black] at (2.273,3.226) {$\omega$};
+\draw[green!45!black, dashed, thick] (-0.174,-0.015) circle (1.000);
+% the four vectors of length R from H
+\draw[gray!75] (-0.347,-0.030) -- (0.000,-2.000);
+\draw[gray!75] (-0.347,-0.030) -- (1.385,0.970);
+\draw[gray!75] (-0.347,-0.030) -- (-2.079,0.970);
+\draw[gray!75] (-0.347,-0.030) -- (0.713,1.666);
+% A = O_B + O_C, B = O_C + O_A, C = O_A + O_B: a hexagon with all sides R
+\draw[green!50!black] (-0.347,1.970) -- (1.385,0.970) -- (1.732,-1.000) -- (0.000,-2.000) -- (-1.732,-1.000) -- (-2.079,0.970) -- cycle;
+% D = X + O_A
+\draw[orange!85!black] (0.713,1.666) -- (1.060,-0.304) -- (0.000,-2.000);
+% M is the midpoint of SX, N the midpoint of HS, and the midpoint of BC is the midpoint of S O_A
+\draw[violet, dashed] (0.000,0.000) -- (0.713,1.666);
+\draw[violet] (-0.347,-0.030) -- (0.000,0.000);
+\draw[gray, densely dotted] (0.000,0.000) -- (0.000,-2.000);
+% triangle and the three segments
+\draw[thick] (-0.347,1.970) -- (-1.732,-1.000) -- (1.732,-1.000) -- cycle;
+\draw[red!65!black] (-0.347,1.970) -- (1.060,-0.304);
+\draw[red!65!black] (-1.732,-1.000) -- (2.445,2.666);
+\draw[red!65!black] (1.732,-1.000) -- (-1.020,2.666);
+% points
+\fill (-0.347,1.970) circle (1.5pt) node[above left=1pt] {$A$};
+\fill (-1.732,-1.000) circle (1.5pt) node[below left=1pt] {$B$};
+\fill (1.732,-1.000) circle (1.5pt) node[below right=1pt] {$C$};
+\fill (1.060,-0.304) circle (1.5pt) node[below right=1pt] {$D$};
+\fill (2.445,2.666) circle (1.5pt) node[above right=1pt] {$E$};
+\fill (-1.020,2.666) circle (1.5pt) node[above left=1pt] {$F$};
+\fill (-0.347,-0.030) circle (1.5pt) node[left=2pt] {$H$};
+\fill[gray!40!black] (0.000,-2.000) circle (1.4pt) node[below=2pt] {$O_A$};
+\fill[gray!40!black] (1.385,0.970) circle (1.4pt) node[right=2pt] {$O_B$};
+\fill[gray!40!black] (-2.079,0.970) circle (1.4pt) node[left=2pt] {$O_C$};
+\fill[gray!40!black] (0.713,1.666) circle (1.4pt) node[right=2pt] {$X$};
+\fill[violet] (0.000,0.000) circle (1.5pt) node[below right=0pt] {$S$};
+\fill[green!45!black] (-0.174,-0.015) circle (1.4pt) node[below=2pt] {$N$};
+\filldraw[fill=white, draw=green!45!black] (0.000,-1.000) circle (1.3pt);
+\filldraw[fill=white, draw=green!45!black] (0.692,0.485) circle (1.3pt);
+\filldraw[fill=white, draw=green!45!black] (-1.040,0.485) circle (1.3pt);
+\fill[red!65!black] (0.356,0.833) circle (1.8pt) node[right=3pt] {$M$};
+\end{tikzpicture}
+\end{center}
+Let $S = O_A + O_B + O_C$. Then
+\[
+    A + D = B + E = C + F = S + X,
+\]
+so the three segments $AD$, $BE$, $CF$ have the common midpoint
+\[
+    M = \frac{S + X}{2}.
+\]
+For the second part, let $N = \frac{S}{2}$. The midpoint of $BC$ is
+\[
+    \frac{B + C}{2} = \frac{S + O_A}{2},
+\]
+whose distance from $N$ is $\frac{|O_A|}{2} = \frac R2$. In the same way, the midpoints of $CA$ and $AB$ are at distance $\frac R2$ from $N$. These three midpoints are not collinear, so the circle through them is the circle with center $N$ and radius $\frac R2$. Finally,
+\[
+    |M - N| = \frac{|X|}{2} = \frac R2,
+\]
+so $M$ lies on this circle (the dashed circle in the figure). \hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+The hard part is seeing that equal circles appear at all. Claim 1 shows that the circumcircles of $BHC$, $CHA$, and $AHB$ are three circles of radius $R$ through $H$, so together with $\omega$ there are four equal circles through one point. For equal circles through a common point, Claim 2 turns every second intersection point into the sum of two centers, and after that the problem is vector addition: $A + D$, $B + E$, and $C + F$ all equal $O_A + O_B + O_C + X$. The same picture explains the second part, since the three side midpoints and $M$ are all $\frac{S}{2}$ plus half of a vector of length $R$.
+\end{remarkbox}
+
+    \newpage
+\fi
+\bigskip
+\bigskip
+\bigskip
+
+%==================== PROBLEM 2 ====================
+\begin{enumerate}
+    \item[2.] An \emph{\textbf{ordered factorization}} of an integer $n \ge 2$ is a sequence $(d_1, d_2, \dots, d_k)$ of integers, each at least $2$, with $d_1 d_2 \cdots d_k = n$; here $k \ge 1$ and the order of the factors matters. For example, $12$ has the $8$ ordered factorizations
+\[
+    (12),\ (2,6),\ (6,2),\ (3,4),\ (4,3),\ (2,2,3),\ (2,3,2),\ (3,2,2).
+\]
+Let $h(n)$ be the number of ordered factorizations of $n$. Determine, in terms of $n$, the remainder when $h(n)$ is divided by $4$.
+\end{enumerate}
+\ifsolutions
+\medskip
+\sol Let $\omega(n)$ be the number of distinct prime factors of $n$. The answer is
+\[
+    \boxed{\, h(n) \equiv \begin{cases}
+        1 \pmod 4 & \text{if $n$ is squarefree and $\omega(n)$ is odd,} \\
+        3 \pmod 4 & \text{if $n$ is squarefree and $\omega(n)$ is even,} \\
+        2 \pmod 4 & \text{if $n = m^2$ for a squarefree $m \ge 2$,} \\
+        0 \pmod 4 & \text{otherwise.}
+    \end{cases} \,}
+\]
+For example, $h(12) = 8$, $h(36) = 26$, $h(30) = 13$, and $h(6) = 3$.
+
+Set $h(1) = 1$. We work with the Dirichlet convolution of functions on the positive integers,
+\[
+    (f * g)(n) = \sum_{d \mid n} f(d)\, g\!\left(\frac nd\right),
+\]
+which is commutative and associative. Let $\mathbf 1(n) = 1$ for all $n$, let $e(1) = 1$ and $e(n) = 0$ for $n \ge 2$, and let $\mu$ be the M\"obius function, so that $f * e = f$ and $\mu * \mathbf 1 = e$.
+
+\begin{claim}
+We have $h * \mathbf 1 = 2h - e$.
+\end{claim}
+\begin{proof}
+For $n = 1$ both sides equal $1$. For $n \ge 2$, sort the ordered factorizations of $n$ by their first factor $d_1 = \frac nd$, where $d$ is a divisor of $n$ with $d < n$. The remaining factors form an ordered factorization of $d$ if $d \ge 2$, and there are none if $d = 1$; in both cases there are $h(d)$ possibilities. So
+\[
+    h(n) = \sum_{d \mid n,\ d < n} h(d), \qquad\text{that is,}\qquad (h * \mathbf 1)(n) = h(n) + \sum_{d \mid n,\ d<n} h(d) = 2h(n). \qedhere
+\]
+\end{proof}
+
+\begin{claim}
+We have $h \equiv -\mu - 2(\mu * \mu) \pmod 4$, meaning that the two sides are congruent modulo $4$ at every $n$.
+\end{claim}
+\begin{proof}
+Convolving the identity of Claim 1 with $\mu$ gives $h = (h * \mathbf 1) * \mu = 2(h * \mu) - \mu$. Applying the same identity to $h * \mu$ in place of $h$ (convolve it with $\mu$ once more) gives $h * \mu = 2(h * \mu * \mu) - \mu * \mu$. Substituting,
+\[
+    h = 2\big(2(h * \mu * \mu) - \mu * \mu\big) - \mu = -\mu - 2(\mu * \mu) + 4(h * \mu * \mu),
+\]
+and every function here takes integer values.
+\end{proof}
+
+\begin{claim}
+The function $\mu * \mu$ is multiplicative, with
+\[
+    (\mu * \mu)(p) = -2, \qquad (\mu * \mu)(p^2) = 1, \qquad (\mu * \mu)(p^a) = 0 \ \text{ for } a \ge 3
+\]
+for every prime $p$. So $(\mu * \mu)(n)$ is odd exactly when every exponent in the factorization of $n$ equals $2$, and then it equals $1$.
+\end{claim}
+\begin{proof}
+The convolution of two multiplicative functions is multiplicative: if $\gcd(a, b) = 1$, the divisors of $ab$ are exactly the products of a divisor of $a$ and a divisor of $b$. On prime powers, $(\mu * \mu)(p^a) = \sum_{i=0}^{a} \mu(p^i)\mu(p^{a-i})$, and $\mu(p^i)$ vanishes for $i \ge 2$. For $a = 1$ the sum is $\mu(1)\mu(p) + \mu(p)\mu(1) = -2$; for $a = 2$ only $\mu(p)\mu(p) = 1$ survives; for $a \ge 3$ every term vanishes. Then $(\mu * \mu)(n)$ is a product of these values over the prime powers of $n$, which is odd only if every factor is $1$.
+\end{proof}
+
+Now we read off the answer from Claims 2 and 3.
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=3pt]
+    \item If $n$ is squarefree, then $\mu(n) = (-1)^{\omega(n)}$ and $(\mu * \mu)(n) = (-2)^{\omega(n)}$ is even, so $h(n) \equiv -(-1)^{\omega(n)} \pmod 4$, which is $1$ when $\omega(n)$ is odd and $3$ when it is even.
+    \item If $n = m^2$ with $m \ge 2$ squarefree, then $\mu(n) = 0$ and $(\mu * \mu)(n) = 1$, so $h(n) \equiv -2 \equiv 2 \pmod 4$.
+    \item Otherwise $n$ is not squarefree, so $\mu(n) = 0$, and some exponent of $n$ differs from $2$, so $(\mu*\mu)(n)$ is even; hence $h(n) \equiv 0 \pmod 4$. \hfill$\blacksquare$
+\end{itemize}
+
+\vfill
+\begin{remarkbox}
+The parity of $h(n)$ has a classical bijective proof: swapping the first two factors pairs up most ordered factorizations, and the unpaired ones begin with two equal factors $a, a$, which leads to the recursion $h(n) \equiv \sum_{a \ge 2,\ a^2 \mid n} h(n/a^2)$ modulo $2$ and to the answer ``$h(n)$ is odd exactly when $n$ is squarefree.'' Going one step further, to modulo $4$, is where the structure really shows. The recursion of Claim 1 says
+\[
+    h * (2e - \mathbf 1) = e, \qquad\text{so formally}\qquad h = \frac{1}{2 - \zeta} = -\mu\left(1 + 2\mu + 4\mu^{*2} + \cdots\right),
+\]
+where powers are taken with respect to $*$ and $\zeta$ stands for $\mathbf 1$. Modulo $2$ only the term $-\mu$ survives, which is the parity result; modulo $4$ the next term $-2\mu*\mu$ appears, and it is detected exactly by the squares of squarefree numbers. Claim 2 is this expansion, stopped after two terms.
+\end{remarkbox}
+
+    \newpage
+\fi
+\bigskip
+\bigskip
+\bigskip
+
+    %==================== PROBLEM 3 ====================
+\begin{enumerate}
+    \item[3.] Let $n \ge 2$ and $1 \le k \le n$ be integers. For $x_1, \dots, x_n \in [0, 1]$, let $M_k(x_1, \dots, x_n)$ denote the $k$-th largest of these numbers, counted with multiplicity. Find the smallest real number $C$ for which there exist functions $f_1, \dots, f_n \colon [0,1]^{n-1} \to \mathbb{R}$ such that
+\[
+    \left| \sum_{i=1}^{n} f_i(x_1, \dots, x_{i-1}, x_{i+1}, \dots, x_n) - M_k(x_1, \dots, x_n) \right| \le C
+\]
+for all $x_1, \dots, x_n \in [0, 1]$.
+\end{enumerate}
+\ifsolutions
+\medskip
+\bigskip
+\bigskip
+
+\sol The answer is
+\[
+    \boxed{\, C = \frac{1}{2^n}\binom{n-1}{k-1}. \,}
+\]
+Write $[n] = \{1, \dots, n\}$. For $S \subseteq [n]$, let $\vec 1_S$ be the corner of the cube $[0,1]^n$ whose $i$-th coordinate is $1$ for $i \in S$ and $0$ for $i \notin S$. A function of $x_1, \dots, x_n$ \emph{\textbf{ignores}} $x_i$ if its value does not depend on $x_i$; the $i$-th term of the sum ignores $x_i$.
+
+\bigskip
+\bigskip
+
+\noindent\textbf{The lower bound.} We test the inequality at the $2^n$ corners with the signs $(-1)^{n - |S|}$. The figure shows the case $n = 3$, $k = 2$: blue corners get the sign $+$, red corners the sign $-$.
+
+\bigskip
+
+\begin{center}
+\begin{tikzpicture}[scale=1.55, line cap=round, line join=round]
+\draw[black!45] (0.00,0.00) -- (2.00,0.00);
+\draw[black!45] (0.00,0.00) -- (0.85,0.75);
+\draw[black!45] (0.00,0.00) -- (0.00,2.00);
+\draw[black!45] (0.00,2.00) -- (2.00,2.00);
+\draw[black!45] (0.00,2.00) -- (0.85,2.75);
+\draw[black!45] (0.85,0.75) -- (2.85,0.75);
+\draw[black!45] (0.85,0.75) -- (0.85,2.75);
+\draw[black!45] (0.85,2.75) -- (2.85,2.75);
+\draw[black!45] (2.00,0.00) -- (2.85,0.75);
+\draw[black!45] (2.00,0.00) -- (2.00,2.00);
+\draw[black!45] (2.00,2.00) -- (2.85,2.75);
+\draw[black!45] (2.85,0.75) -- (2.85,2.75);
+\fill[red!70!black] (0.00,0.00) circle (2.6pt);
+\node[font=\scriptsize, text=black!65] at (-0.42,-0.24) {$(0,0,0)$};
+\node[font=\small] at (-0.42,-0.50) {$M_2 = 0$};
+\fill[blue!65!black] (0.00,2.00) circle (2.6pt);
+\node[font=\scriptsize, text=black!65] at (-0.42,2.24) {$(0,0,1)$};
+\node[font=\small] at (-0.42,2.50) {$M_2 = 0$};
+\fill[blue!65!black] (0.85,0.75) circle (2.6pt);
+\node[font=\scriptsize, text=black!65] at (0.43,0.51) {$(0,1,0)$};
+\node[font=\small] at (0.43,0.25) {$M_2 = 0$};
+\fill[red!70!black] (0.85,2.75) circle (2.6pt);
+\node[font=\scriptsize, text=black!65] at (0.43,2.99) {$(0,1,1)$};
+\node[font=\small] at (0.43,3.25) {$M_2 = 1$};
+\fill[blue!65!black] (2.00,0.00) circle (2.6pt);
+\node[font=\scriptsize, text=black!65] at (2.42,-0.24) {$(1,0,0)$};
+\node[font=\small] at (2.42,-0.50) {$M_2 = 0$};
+\fill[red!70!black] (2.00,2.00) circle (2.6pt);
+\node[font=\scriptsize, text=black!65] at (2.42,2.24) {$(1,0,1)$};
+\node[font=\small] at (2.42,2.50) {$M_2 = 1$};
+\fill[red!70!black] (2.85,0.75) circle (2.6pt);
+\node[font=\scriptsize, text=black!65] at (3.27,0.51) {$(1,1,0)$};
+\node[font=\small] at (3.27,0.25) {$M_2 = 1$};
+\fill[blue!65!black] (2.85,2.75) circle (2.6pt);
+\node[font=\scriptsize, text=black!65] at (3.27,2.99) {$(1,1,1)$};
+\node[font=\small] at (3.27,3.25) {$M_2 = 1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{claim}
+If $h$ ignores some coordinate, then $\displaystyle\sum_{S \subseteq [n]} (-1)^{n-|S|}\, h(\vec 1_S) = 0$.
+\end{claim}
+\begin{proof}
+Say $h$ ignores $x_i$. Pair each set $S$ with the set $S'$ obtained by adding $i$ to $S$ or removing it. The corners $\vec 1_S$ and $\vec 1_{S'}$ differ only in the $i$-th coordinate, so $h$ has the same value at both, while $|S|$ and $|S'|$ differ by $1$, so the two signs are opposite.
+\end{proof}
+
+\begin{claim}
+$\displaystyle\sum_{S \subseteq [n]} (-1)^{n-|S|}\, M_k(\vec 1_S) = (-1)^{n-k}\binom{n-1}{k-1}$.
+\end{claim}
+\begin{proof}
+At the corner $\vec 1_S$ the $k$-th largest coordinate is $1$ if $|S| \ge k$ and $0$ otherwise. So the sum equals $\sum_{j=k}^{n} (-1)^{n-j}\binom nj$. Writing $\binom nj = \binom{n-1}{j} + \binom{n-1}{j-1}$, every $\binom{n-1}{j}$ with $k \le j \le n - 1$ appears twice with opposite signs, and only $(-1)^{n-k}\binom{n-1}{k-1}$ remains.
+\end{proof}
+
+Let $E(x) = \sum_i f_i(\dots) - M_k(x)$, so that $|E| \le C$ everywhere. Applying Claim 1 to each $f_i$ and then Claim 2,
+\[
+    \sum_{S \subseteq [n]} (-1)^{n-|S|}\, E(\vec 1_S) = -(-1)^{n-k}\binom{n-1}{k-1}.
+\]
+The left side has $2^n$ terms, each of absolute value at most $C$, so
+\[
+    2^n C \;\ge\; \left|\sum_{S \subseteq [n]} (-1)^{n-|S|}\, E(\vec 1_S)\right| \;=\; \binom{n-1}{k-1}.
+\]
+
+\bigskip
+\bigskip
+
+\noindent\textbf{The construction.} For a vector of signs $s = (s_1, \dots, s_n) \in \{1, -1\}^n$, let $\varphi(s) = 1$ if at least $k$ of the $s_i$ are equal to $1$, and $\varphi(s) = 0$ otherwise.
+
+\begin{claim}
+There are real numbers $a_T$, one for each $T \subseteq [n]$, such that
+\[
+    \varphi(s) = \sum_{T \subseteq [n]} a_T \prod_{i \in T} s_i \quad \text{for every } s \in \{1,-1\}^n, \qquad\text{and}\qquad a_{[n]} = \frac{(-1)^{n-k}}{2^n}\binom{n-1}{k-1}.
+\]
+\end{claim}
+\begin{proof}
+Fix $u \in \{1, -1\}^n$. Each factor of $\prod_{i=1}^{n} \frac{1 + u_i s_i}{2}$ is $1$ if $s_i = u_i$ and $0$ if $s_i = -u_i$, so the product is $1$ when $s = u$ and $0$ otherwise. Therefore
+\[
+    \varphi(s) = \sum_{u \in \{1,-1\}^n} \varphi(u) \prod_{i=1}^{n} \frac{1 + u_i s_i}{2}.
+\]
+Expanding each product gives $\frac{1}{2^n}\sum_{T} \prod_{i \in T} u_i s_i$, so the identity holds with $$a_T = \frac{1}{2^n}\sum_{u} \varphi(u) \prod_{i \in T} u_i.$$ For $T = [n]$, a vector $u$ with exactly $j$ entries equal to $1$ has $\prod_i u_i = (-1)^{n-j}$, and the computation in Claim 2 gives the stated value of $a_{[n]}$.
+\end{proof}
+
+Now fix $x \in [0,1]^n$. Let $y_1 \le y_2 \le \dots \le y_n$ be its coordinates in increasing order, and set $y_0 = 0$ and $y_{n+1} = 1$. For $0 \le m \le n$, if $y_m < y_{m+1}$, pick any $t$ with $y_m < t < y_{m+1}$ and let $s^{(m)}$ be the sign vector with $s^{(m)}_i = 1$ if $x_i > t$ and $s^{(m)}_i = -1$ if $x_i < t$; it does not depend on the choice of $t$. For $T \subseteq [n]$ define
+\[
+    A_T(x) = \sum_{m=0}^{n} (y_{m+1} - y_m) \prod_{i \in T} s^{(m)}_i,
+\]
+where the terms with $y_m = y_{m+1}$ are $0$. In words: we cut $[0,1]$ at the coordinates, and on each piece we look at which coordinates lie above the piece. The figure shows $n = 3$, $k = 2$, and $x_2 < x_1 < x_3$.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round]
+\node[anchor=east, font=\scriptsize] at (-0.25,0.75) {coordinates above $t$:};
+\node[anchor=east, font=\scriptsize, text=red!70!black] at (-0.25,-0.5) {product of the signs:};
+\fill[blue!18] (0.00,0) rectangle (1.80,0.42);
+\node[font=\scriptsize] at (0.90,0.75) {$3$};
+\node[font=\small, text=red!70!black] at (0.90,-0.5) {$+$};
+\fill[blue!18] (1.80,0) rectangle (4.95,0.42);
+\node[font=\scriptsize] at (3.38,0.75) {$2$};
+\node[font=\small, text=red!70!black] at (3.38,-0.5) {$-$};
+\node[font=\scriptsize] at (6.08,0.75) {$1$};
+\node[font=\small, text=red!70!black] at (6.08,-0.5) {$+$};
+\node[font=\scriptsize] at (8.10,0.75) {$0$};
+\node[font=\small, text=red!70!black] at (8.10,-0.5) {$-$};
+\draw[thick] (0,0) -- (9.00,0);
+\draw (0,-0.1) -- (0,0.1); \node[font=\small] at (0,-0.28) {$0$}; \draw (9.00,-0.1) -- (9.00,0.1); \node[font=\small] at (9.00,-0.28) {$1$};
+\fill (1.80,0) circle (2pt); \node[font=\small] at (2.02,0.22) {$x_2$};
+\fill (4.95,0) circle (2pt); \node[font=\small] at (5.17,0.22) {$x_1$};
+\fill (7.20,0) circle (2pt); \node[font=\small] at (7.42,0.22) {$x_3$};
+\draw[decorate, decoration={brace, amplitude=5pt, mirror}] (0,-0.85) -- (4.95,-0.85) node[midway, below=6pt] {\small shaded length $= M_2 = x_1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{claim}
+We claim the following.
+\begin{enumerate}[label=\textup{(\alph*)}, leftmargin=2.2em, itemsep=3pt, topsep=4pt]
+    \item The pieces where $\varphi = 1$ have total length $M_k(x)$:
+    \[
+        \sum_{m=0}^{n} (y_{m+1} - y_m)\, \varphi\big(s^{(m)}\big) = M_k(x).
+    \]
+    \item If $T \ne [n]$, then $A_T(x)$ depends only on the coordinates $x_i$ with $i \in T$.
+    \item The leftover term is small: $|A_{[n]}(x)| \le 1$.
+\end{enumerate}
+\end{claim}
+\begin{proof}[Proof of (a)]
+On the $m$-th piece exactly $n - m$ coordinates lie above $t$, so $\varphi(s^{(m)}) = 1$ exactly when $m \le n - k$. These pieces fill the interval from $0$ to $y_{n-k+1}$, and $y_{n-k+1}$ is the $k$-th largest coordinate.
+\end{proof}
+\begin{proof}[Proof of (b)]
+As $t$ moves from $0$ to $1$, the product $\prod_{i \in T} s_i$ changes only when $t$ passes a coordinate $x_i$ with $i \in T$. If we merge neighboring pieces on which the product takes the same value, the weighted sum does not change. After merging, the pieces are cut out by $0$, $1$, and the coordinates $x_i$ with $i \in T$ alone, and the value of the product on each piece is determined by these coordinates.
+\end{proof}
+\begin{proof}[Proof of (c)]
+On the $m$-th piece exactly $m$ signs are $-1$, so
+\[
+    A_{[n]}(x) = (y_1 - y_0) - (y_2 - y_1) + (y_3 - y_2) - \cdots \pm (y_{n+1} - y_n).
+\]
+The gaps $y_{m+1} - y_m$ are nonnegative and add up to $1$. So $A_{[n]}(x)$ is at most the sum of the gaps with a plus sign, which is at most $1$, and at least minus the sum of the gaps with a minus sign, which is at least $-1$.
+\end{proof}
+
+Combining Claim 3 with Claim 4(a),
+\[
+    M_k(x) = \sum_{m=0}^{n} (y_{m+1} - y_m) \sum_{T} a_T \prod_{i \in T} s^{(m)}_i = \sum_{T \subseteq [n]} a_T A_T(x).
+\]
+Give each set $T \ne [n]$ to the smallest index $i(T)$ that is not in $T$, and let $f_i$ be the sum of $a_T A_T$ over the sets $T$ with $i(T) = i$. By Claim 4(b), $f_i$ ignores $x_i$, so it really is a function of the other $n - 1$ coordinates. Then
+\[
+    \sum_{i=1}^{n} f_i(\dots) - M_k(x) = -a_{[n]} A_{[n]}(x),
+\]
+and by Claim 4(c) its absolute value is at most $$|a_{[n]}| = \frac{1}{2^n}\binom{n-1}{k-1}.$$ Together with the lower bound, this proves the answer. \hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+For $n = 2$ and $k = 1$ this is the classical fact that $f(y) + g(x)$ cannot stay within less than $\frac14$ of $\max(x, y)$ on the unit square; the four corners already prove it, because
+\[
+    \big[E(0,0) + E(1,1)\big] - \big[E(0,1) + E(1,0)\big] = -\big[\max(0,0) + \max(1,1) - \max(0,1) - \max(1,0)\big] = 1.
+\] In general, a function on the corners of the cube is a combination of the products $\prod_{i \in T} s_i$, and a function that ignores some coordinate uses only products with $T \ne [n]$. So on the corners the best possible error is exactly the size of the top coefficient, which is Claim 3. The surprise is that the whole cube is no harder than its corners: cutting $[0,1]$ at the coordinates writes $M_k$ as an average of the function $\varphi$ on the corners, and the single term that cannot be absorbed, $A_{[n]}$, is an alternating sum of gaps, which never exceeds $1$.
+\end{remarkbox}
+
+    \newpage
+\fi
+
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 2}} \\[0.3em]
+    {\small Problems 4--6 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 4 ====================
+    \item[4.] For a positive integer $n$, let $D(n)$ be the number of distinct integers among
+\[
+    \left\lfloor \frac{n}{1} \right\rfloor, \ \left\lfloor \frac{n}{2} \right\rfloor, \ \left\lfloor \frac{n}{3} \right\rfloor, \ \dots, \ \left\lfloor \frac{n}{n} \right\rfloor.
+\]
+Prove that $D(n) = \left\lfloor \sqrt{4n + 1} \right\rfloor - 1$.
+\end{enumerate}
+\ifsolutions
+\medskip
+\bigskip
+    
+\sol Let $m = \lfloor \sqrt n \rfloor$, so that $m \ge 1$ and $m^2 \le n < (m + 1)^2$.
+
+\bigskip
+
+\begin{claim}
+Every integer $v$ with $1 \le v \le m$ equals $\lfloor n/k \rfloor$ for some $k$.
+\end{claim}
+\begin{proof}
+Let $k = \lfloor n/v \rfloor$. Then $k \ge v$, because $n \ge m^2 \ge v^2$. From $k \le \frac nv < k + 1$ we get $\frac nk \ge v$ and
+\[
+    \frac nk < \frac{v(k + 1)}{k} = v + \frac vk \le v + 1,
+\]
+so $\lfloor n/k \rfloor = v$.
+\end{proof}
+
+\bigskip
+
+\begin{claim}
+If $k \ge m + 1$, then $\lfloor n/k \rfloor \le m$.
+\end{claim}
+\begin{proof}
+We have
+\[
+    \frac nk < \frac{(m + 1)^2}{m + 1} = m + 1. \qedhere
+\]
+\end{proof}
+
+\bigskip
+
+\begin{claim}
+The numbers $\lfloor n/k \rfloor$ for $k = 1, 2, \dots, m$ are distinct, and all of them are at least $m$.
+\end{claim}
+\begin{proof}
+For $1 \le k \le m - 1$ we have $k(k + 1) \le (m - 1)m < m^2 \le n$, so
+\[
+    \frac nk - \frac n{k+1} = \frac{n}{k(k+1)} > 1, \qquad\text{hence}\qquad \left\lfloor \frac nk \right\rfloor > \left\lfloor \frac n{k+1} \right\rfloor.
+\]
+The smallest of these numbers is $\lfloor n/m \rfloor \ge m$.
+\end{proof}
+By the three claims, the values are the numbers $1, 2, \dots, m$ together with $m$ distinct numbers
+\[
+    \left\lfloor \frac n1 \right\rfloor > \left\lfloor \frac n2 \right\rfloor > \dots > \left\lfloor \frac nm \right\rfloor \ge m.
+\]
+The two lists can only share the number $m$, and they share it exactly when $\lfloor n/m \rfloor = m$, that is, when $n < m(m + 1)$. Therefore
+\[
+    D(n) = \begin{cases} 2m - 1 & \text{if } m^2 \le n \le m^2 + m - 1, \\[2pt] 2m & \text{if } m^2 + m \le n \le m^2 + 2m. \end{cases}
+\]
+In the first case,
+\[
+    (2m)^2 < 4n + 1 \le 4m^2 + 4m - 3 < (2m + 1)^2,
+\]
+so $\lfloor \sqrt{4n + 1} \rfloor - 1 = 2m - 1$. In the second case,
+\[
+    (2m + 1)^2 \le 4n + 1 \le 4m^2 + 8m + 1 < (2m + 2)^2,
+\]
+so $\lfloor \sqrt{4n + 1} \rfloor - 1 = 2m$. Either way, $D(n) = \lfloor \sqrt{4n + 1} \rfloor - 1$. \hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+The values $\lfloor n/k \rfloor$ come in two very different groups. For $k \le \sqrt n$ they are large and spread out, so they are all different; for $k > \sqrt n$ they are small and bunched together, so every value up to $\sqrt n$ shows up. So $D(n)$ is about $2\sqrt n$, and the only delicate point is whether the two groups meet at $m = \lfloor \sqrt n \rfloor$, which happens exactly when $n < m(m + 1)$. The formula $\lfloor \sqrt{4n + 1} \rfloor - 1$ handles both cases at once, because $4n + 1$ reaches the odd square $(2m + 1)^2$ exactly at $n = m^2 + m$.
+\end{remarkbox}
+
+    \newpage
+\fi
+\bigskip
+\bigskip
+\bigskip
+
+    %==================== PROBLEM 5 ====================
+\begin{enumerate}
+    \item[5.] Let $ABC$ be a triangle with $AB \neq AC$ and circumcircle $\Omega$. The incircle of $ABC$ touches $CA$ and $AB$ at $E$ and $F$, and the $A$-excircle touches lines $CA$ and $AB$ at $Y$ and $Z$. The circumcircles of triangles $AEF$ and $AYZ$ meet $\Omega$ again at $P$ and $Q$, respectively. The circle inside $\Omega$ that is tangent to $\Omega$ and to segments $AB$ and $AC$ touches $\Omega$ at $T$, and the circle outside $\Omega$ that is tangent to $\Omega$ and to rays $AB$ and $AC$ touches $\Omega$ at $T'$. Prove that lines $PT'$ and $QT$ meet on line $BC$.
+\end{enumerate}
+\ifsolutions
+\medskip
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (2.400,3.600) circle (4.327);
+\draw[thick] (-1.200,6.000) -- (0.000,0.000) -- (4.800,0.000) -- cycle;
+\draw[thin] (-1.200,6.000) -- (5.660,-0.860);
+\draw[thin] (-1.200,6.000) -- (0.703,-3.514);
+\draw[blue!70!black] (1.217,1.484) circle (1.484);
+\draw[red!75!black] (3.583,-2.938) circle (2.938);
+\draw[blue!70!black, dashed] (0.008,3.742) circle (2.561);
+\draw[red!75!black, dashed] (1.192,1.531) circle (5.069);
+\draw[green!50!black] (1.438,1.070) circle (1.620);
+\draw[violet!80!black] (4.022,-3.757) circle (3.207);
+\draw[orange!85!black, thick] (-1.698,1.757) -- (3.715,-0.807);
+\draw[orange!85!black, thick] (6.529,1.748) -- (0.431,-0.611);
+\fill[black] (-1.200,6.000) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (4.800,0.000) circle (1.5pt);
+\fill[blue!70!black] (2.266,2.534) circle (1.5pt);
+\fill[blue!70!black] (-0.239,1.193) circle (1.5pt);
+\fill[red!75!black] (5.660,-0.860) circle (1.5pt);
+\fill[red!75!black] (0.703,-3.514) circle (1.5pt);
+\fill[black] (-1.459,1.643) circle (1.5pt);
+\fill[black] (6.259,1.643) circle (1.5pt);
+\fill[green!50!black] (0.863,-0.444) circle (1.5pt);
+\fill[violet!80!black] (3.331,-0.625) circle (1.5pt);
+\fill[orange!85!black] (2.011,0.000) circle (1.5pt);
+\node at (-1.393,6.230) {\small $A$};
+\node at (-0.260,-0.150) {\small $B$};
+\node at (4.852,0.295) {\small $C$};
+\node at (2.562,2.586) {\small $E$};
+\node at (-0.483,0.902) {\small $F$};
+\node at (5.956,-0.808) {\small $Y$};
+\node at (0.510,-3.743) {\small $Z$};
+\node at (-1.652,1.413) {\small $P$};
+\node at (6.519,1.493) {\small $Q$};
+\node at (0.863,-0.744) {\small $T$};
+\node at (3.331,-0.925) {\small $T'$};
+\node at (1.781,0.398) {\small $L$};
+\end{tikzpicture}
+\end{center}
+
+\sol Let $b = CA$ and $c = AB$. Let $I$ and $I_A$ be the incenter and the $A$-excenter, let $D$ and $X$ be the points where the incircle and the $A$-excircle touch $BC$, let $L$ be the point where line $AI$ meets $BC$, and let $M_A$ be the second intersection of line $AI$ with $\Omega$. We show that both lines pass through $L$.
+
+Let $\Phi$ be the inversion centered at $A$ with radius $\sqrt{bc}$, followed by the reflection in line $AI$. The inversion and the reflection commute, and each undoes itself, so $\Phi$ undoes itself. We use the following properties.
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=3pt]
+    \item $\Phi$ maps circles through $A$ to lines not through $A$ and vice versa, and circles not through $A$ to circles not through $A$, and it preserves tangency. It maps every ray from $A$ to the reflection of that ray in $AI$, so it maps the inside of angle $BAC$ to itself.
+    \item $\Phi(B) = C$ and $\Phi(C) = B$, since $AB \cdot AC = bc$ and the reflection swaps rays $AB$ and $AC$. So $\Phi$ swaps lines $AB$ and $AC$, and it swaps $\Omega$ with line $BC$, because $\Omega$ passes through $A$, $B$, $C$. The inversion alone takes $\Omega$ to a line and the inside of $\Omega$ to the side of that line away from $A$, and the reflection fixes $A$; so $\Phi$ takes the inside of $\Omega$ to the side of $BC$ not containing $A$, and the outside of $\Omega$ to the side containing $A$.
+    \item $\Phi(I) = I_A$, because $AI \cdot AI_A = bc$: the triangles $ABI_A$ and $AIC$ are similar, since $\angle BAI_A = \angle IAC = \tfrac12\angle A$ and $\angle AI_AB = \tfrac12\angle C = \angle ACI$, so $\frac{AB}{AI} = \frac{AI_A}{AC}$.
+    \item $\Phi(L) = M_A$, since $L$ is on line $AI$ and on $BC$, so its image is on line $AI$ and on $\Omega$, and is not $A$.
+\end{itemize}
+
+\begin{claim}
+We have $\Phi(T) = X$ and $\Phi(T') = D$.
+\end{claim}
+\begin{proof}
+Let $\omega$ be the circle through $T$ in the statement. It does not pass through $A$, so $\Phi(\omega)$ is a circle. It is tangent to lines $AC$ and $AB$ (the images of $AB$ and $AC$) and to line $BC$ (the image of $\Omega$), it lies inside angle $BAC$, and since $\omega$ lies inside $\Omega$, it lies on the side of $BC$ not containing $A$. The only circle with all these properties is the $A$-excircle. So $\Phi$ maps the point $T$ where $\omega$ touches $\Omega$ to the point $X$ where the $A$-excircle touches $BC$. In the same way, the circle through $T'$ lies outside $\Omega$, so its image is a circle inside angle $BAC$ that is tangent to all three side lines and lies on the same side of $BC$ as $A$. This is the incircle, so $\Phi(T') = D$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (1.560,2.340) circle (2.812);
+\draw[thick] (-0.780,3.900) -- (0.000,0.000) -- (3.120,0.000) -- cycle;
+\draw[thin] (0.000,0.000) -- (0.457,-2.284);
+\draw[thin] (3.120,0.000) -- (3.679,-0.559);
+\draw[densely dashed, black!45] (-0.780,3.900) -- (2.516,-2.258);
+\draw[green!50!black] (0.935,0.696) circle (1.053);
+\draw[red!75!black] (2.329,-1.909) circle (1.909);
+\draw[green!50!black, thick] (-0.780,3.900) -- (0.561,-0.289);
+\draw[red!75!black, thick] (-0.780,3.900) -- (2.329,0.000);
+\fill[black] (-0.780,3.900) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (3.120,0.000) circle (1.5pt);
+\fill[green!50!black] (0.561,-0.289) circle (1.5pt);
+\fill[red!75!black] (2.329,0.000) circle (1.5pt);
+\node at (-1.010,4.093) {\small $A$};
+\node at (-0.260,-0.150) {\small $B$};
+\node at (3.172,0.295) {\small $C$};
+\node at (0.434,-0.561) {\small $T$};
+\node at (2.479,0.260) {\small $X$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (1.560,2.340) circle (2.812);
+\draw[thick] (-0.780,3.900) -- (0.000,0.000) -- (3.120,0.000) -- cycle;
+\draw[thin] (0.000,0.000) -- (0.457,-2.284);
+\draw[thin] (3.120,0.000) -- (3.679,-0.559);
+\draw[densely dashed, black!45] (-0.780,3.900) -- (2.516,-2.258);
+\draw[violet!80!black] (2.614,-2.442) circle (2.084);
+\draw[blue!70!black] (0.791,0.965) circle (0.965);
+\draw[violet!80!black, thick] (-0.780,3.900) -- (2.165,-0.406);
+\draw[blue!70!black, thick] (-0.780,3.900) -- (0.791,0.000);
+\fill[black] (-0.780,3.900) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (3.120,0.000) circle (1.5pt);
+\fill[violet!80!black] (2.165,-0.406) circle (1.5pt);
+\fill[blue!70!black] (0.791,0.000) circle (1.5pt);
+\node at (-1.010,4.093) {\small $A$};
+\node at (-0.260,-0.150) {\small $B$};
+\node at (3.172,0.295) {\small $C$};
+\node at (2.268,-0.688) {\small $T'$};
+\node at (0.894,0.282) {\small $D$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\begin{claim}
+Let $U$ and $V$ be the points where the lines through $I_A$ and through $I$ perpendicular to $AI$ meet line $BC$. Then $\Phi(P) = U$ and $\Phi(Q) = V$.
+\end{claim}
+\begin{proof}
+These lines are not parallel to $BC$, because $AI$ is not perpendicular to $BC$ when $AB \neq AC$. Since $\angle AEI = \angle AFI = 90^\circ$, the circle $AEF$ has diameter $AI$. The inversion maps a circle through $A$ to a line perpendicular to its diameter through $A$, and the reflection in $AI$ keeps it perpendicular to $AI$; so $\Phi$ maps the circle $AEF$ to the line through $\Phi(I) = I_A$ perpendicular to $AI$. The point $P$ lies on the circle $AEF$ and on $\Omega$, so $\Phi(P)$ lies on this line and on $\Phi(\Omega) = BC$; that is, $\Phi(P) = U$. Similarly, the circle $AYZ$ has diameter $AI_A$, so $\Phi$ maps it to the line through $\Phi(I_A) = I$ perpendicular to $AI$, and $\Phi(Q) = V$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (2.100,3.150) circle (3.786);
+\draw[thick] (-1.050,5.250) -- (0.000,0.000) -- (4.200,0.000) -- cycle;
+\draw[thin] (-2.106,0.000) -- (8.496,0.000);
+\draw[densely dashed, black!45] (-1.050,5.250) -- (3.135,-2.570);
+\draw[blue!70!black, dashed] (0.007,3.274) circle (2.241);
+\draw[red!75!black, dashed] (1.043,1.340) circle (4.435);
+\draw[blue!70!black, thick] (1.065,1.299) -- (-1.362,0.000);
+\draw[red!75!black, thick] (3.135,-2.570) -- (7.938,0.000);
+\draw[blue!70!black] (-1.050,5.250) -- (-1.277,1.438);
+\draw[red!75!black] (-1.050,5.250) -- (7.938,0.000);
+\draw[red!75!black] (-1.050,5.250) -- (5.477,1.438);
+\draw[blue!70!black] (-1.050,5.250) -- (-1.362,0.000);
+\fill[black] (-1.050,5.250) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (4.200,0.000) circle (1.5pt);
+\fill[blue!70!black] (1.065,1.299) circle (1.5pt);
+\fill[red!75!black] (3.135,-2.570) circle (1.5pt);
+\fill[blue!70!black] (-1.277,1.438) circle (1.5pt);
+\fill[red!75!black] (5.477,1.438) circle (1.5pt);
+\fill[red!75!black] (7.938,0.000) circle (1.5pt);
+\fill[blue!70!black] (-1.362,0.000) circle (1.5pt);
+\node at (-1.243,5.480) {\small $A$};
+\node at (-0.103,-0.282) {\small $B$};
+\node at (4.303,-0.282) {\small $C$};
+\node at (1.360,1.247) {\small $I$};
+\node at (3.349,-2.825) {\small $I_A$};
+\node at (-1.558,1.335) {\small $P$};
+\node at (5.758,1.540) {\small $Q$};
+\node at (7.990,-0.295) {\small $U$};
+\node at (-1.362,-0.300) {\small $V$};
+\end{tikzpicture}
+\end{center}
+
+\begin{claim}
+The point $L$ lies between $D$ and $X$, and
+\[
+    LB \cdot LC = LI \cdot LI_A \qquad\text{and}\qquad \frac{LX}{LD} = \frac{LI_A}{LI}.
+\]
+\end{claim}
+\begin{proof}
+The internal and external bisectors at $B$ are perpendicular, so $\angle IBI_A = 90^\circ$, and likewise $\angle ICI_A = 90^\circ$. So $B$, $I$, $C$, $I_A$ lie on the circle with diameter $II_A$, and $L$ is the intersection of its chords $BC$ and $II_A$, which gives $LB \cdot LC = LI \cdot LI_A$ by the power of the point $L$. The incenter $I$ and the excenter $I_A$ lie on opposite sides of $BC$, so $L$ lies between them on line $AI$. Projecting perpendicularly onto $BC$ sends $L$, $I$, $I_A$ to $L$, $D$, $X$ and keeps ratios along the line, so $L$ lies between $D$ and $X$ and $\frac{LX}{LD} = \frac{LI_A}{LI}$. (The shaded right triangles in the figure are similar.)
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thin] (-1.600,0.000) -- (8.000,0.000);
+\draw[black!45, dashed] (3.200,-0.969) circle (3.343);
+\draw[thick] (1.622,1.979) -- (4.778,-3.917);
+\fill[blue!8] (2.681,0.000) -- (1.622,0.000) -- (1.622,1.979) -- cycle;
+\draw[blue!70!black, thick] (2.681,0.000) -- (1.622,0.000) -- (1.622,1.979) -- cycle;
+\fill[red!8] (2.681,0.000) -- (4.778,0.000) -- (4.778,-3.917) -- cycle;
+\draw[red!75!black, thick] (2.681,0.000) -- (4.778,0.000) -- (4.778,-3.917) -- cycle;
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (6.400,0.000) circle (1.5pt);
+\fill[blue!70!black] (1.622,1.979) circle (1.5pt);
+\fill[red!75!black] (4.778,-3.917) circle (1.5pt);
+\fill[orange!85!black] (2.681,0.000) circle (1.5pt);
+\fill[blue!70!black] (1.622,0.000) circle (1.5pt);
+\fill[red!75!black] (4.778,0.000) circle (1.5pt);
+\fill[black!45] (3.200,-0.969) circle (1.5pt);
+\node at (0.193,-0.230) {\small $B$};
+\node at (6.207,-0.230) {\small $C$};
+\node at (1.472,2.239) {\small $I$};
+\node at (4.991,-4.171) {\small $I_A$};
+\node at (2.831,0.260) {\small $L$};
+\node at (1.622,-0.300) {\small $D$};
+\node at (4.778,0.300) {\small $X$};
+\node at (3.526,-0.850) {\small $M_A$};
+\end{tikzpicture}
+\end{center}
+
+\begin{claim}
+The points $A$, $V$, $X$, $M_A$ lie on a circle, and so do $A$, $U$, $D$, $M_A$.
+\end{claim}
+\begin{proof}
+The chord $AM_A$ of $\Omega$ meets $BC$ at $L$, with $L$ between $A$ and $M_A$, so $LA \cdot LM_A = LB \cdot LC$. In triangle $LIV$ the angle at $I$ is right and $D$ is the foot of the altitude from $I$, so $D$ lies between $L$ and $V$ and $LI^2 = LD \cdot LV$. By Claim 3,
+\[
+    LV \cdot LX = \frac{LI^2}{LD} \cdot LX = LI^2 \cdot \frac{LI_A}{LI} = LI \cdot LI_A = LB \cdot LC = LA \cdot LM_A.
+\]
+Also, $V$ is on the same side of $L$ as $D$, so $V$ and $X$ lie on opposite sides of $L$. By the converse of the power of a point, $A$, $V$, $X$, $M_A$ are concyclic.
+
+In the same way, in triangle $LI_AU$ the angle at $I_A$ is right and $X$ is the foot of the altitude from $I_A$, so $X$ lies between $L$ and $U$ and $LI_A^2 = LX \cdot LU$. Then
+\[
+    LU \cdot LD = \frac{LI_A^2}{LX} \cdot LD = LI_A^2 \cdot \frac{LI}{LI_A} = LI \cdot LI_A = LA \cdot LM_A,
+\]
+and $U$ and $D$ lie on opposite sides of $L$, so $A$, $U$, $D$, $M_A$ are concyclic.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (2.100,3.150) circle (3.786);
+\draw[thick] (-1.050,5.250) -- (0.000,0.000) -- (4.200,0.000) -- cycle;
+\draw[thin] (-2.106,0.000) -- (8.496,0.000);
+\draw[densely dashed, black!45] (-1.050,5.250) -- (2.100,-0.636);
+\draw[blue!70!black] (0.887,2.501) circle (3.363);
+\draw[red!75!black] (4.501,4.435) circle (5.611);
+\fill[black] (-1.050,5.250) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (4.200,0.000) circle (1.5pt);
+\fill[black] (2.100,-0.636) circle (1.5pt);
+\fill[orange!85!black] (1.760,0.000) circle (1.5pt);
+\fill[red!75!black] (1.065,0.000) circle (1.5pt);
+\fill[blue!70!black] (3.135,0.000) circle (1.5pt);
+\fill[red!75!black] (7.938,0.000) circle (1.5pt);
+\fill[blue!70!black] (-1.362,0.000) circle (1.5pt);
+\node at (-1.310,5.400) {\small $A$};
+\node at (-0.103,-0.282) {\small $B$};
+\node at (4.303,-0.282) {\small $C$};
+\node at (2.100,-0.936) {\small $M_A$};
+\node at (1.910,0.260) {\small $L$};
+\node at (1.167,0.282) {\small $D$};
+\node at (3.033,0.282) {\small $X$};
+\node at (8.041,-0.282) {\small $U$};
+\node at (-1.465,-0.282) {\small $V$};
+\end{tikzpicture}
+\end{center}
+
+Now we finish. By Claims 1 and 2, $\Phi(Q) = V$ and $\Phi(T) = X$, and $V \neq X$ since they lie on opposite sides of $L$; so $Q \neq T$, and line $QT$ meets $\Omega$ only at $Q$ and $T$, hence does not pass through $A$. So $\Phi$ maps line $QT$ to the circle through $A$, $V$, $X$, which passes through $M_A$ by Claim 4. Hence $\Phi(M_A) = L$ lies on line $QT$. In the same way, $\Phi(P) = U$ and $\Phi(T') = D$ are different points, and $\Phi$ maps line $PT'$ to the circle through $A$, $U$, $D$, which passes through $M_A$; so $L$ lies on line $PT'$. Therefore lines $PT'$ and $QT$ meet at the point $L$ of line $BC$, the foot of the bisector from $A$. \hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+The configuration is built for the $\sqrt{bc}$ inversion $\Phi$. It exchanges $\Omega$ with line $BC$, the circle at $T$ with the $A$-excircle, and the circle at $T'$ with the incircle, and it turns the two circles through $A$ in the statement into lines perpendicular to $AI$, so that $P$ and $Q$ become the points $U$ and $V$ on $BC$. After that, the whole problem lives on the line $BC$, where it is two applications of the power of the point $L$. The way to find this is to notice that all seven circles in the statement are tangent to lines $AB$ and $AC$ or pass through $A$, which is exactly the kind of figure that $\Phi$ simplifies. The same picture contains more: in the figure for Claim 2, line $AU$ passes through $Q$ and line $AV$ through $P$, which says that $AP$ and $AQ$ are reflections of each other in $AI$, that is, $PQ \parallel BC$. This problem also appears as Problem 6 of the SSAJMMO.
+\end{remarkbox}
+
+    \newpage
+\fi
+\bigskip
+\bigskip
+\bigskip
+
+    %==================== PROBLEM 6 ====================
+\begin{enumerate}
+    \item[6.] The numbers $1, 2, \dots, 2027$ are written in a row in some order, and each number has a lamp, which is initially off. A \emph{\textbf{move}} consists of choosing a number that is at least $2$ larger than the number immediately to its right, moving it to the right end of the row (the other numbers keep their order), and switching its lamp, from off to on or from on to off. Let $N$ be the largest possible number of moves that can be made in total, over all starting orders and all choices of moves. Find $N$, and prove that after any sequence of $N$ moves the same number of lamps are on; find this number.
+\end{enumerate}
+\ifsolutions
+\medskip
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\node[anchor=east, font=\footnotesize, text=black!70] at (-2.12,0.32) {before};
+\node[anchor=west, font=\footnotesize, text=white] at (2.12,0.32) {before};
+\draw[draw=black!70] (-1.88,0.00) rectangle (-1.12,0.64);
+\node at (-1.50,0.32) {$5$};
+\draw[black!60, fill=white] (-1.50,-0.28) circle (0.12);
+\draw[very thick, draw=red!70!black] (-1.12,0.00) rectangle (-0.38,0.64);
+\node at (-0.75,0.32) {$3$};
+\draw[black!60, fill=white] (-0.75,-0.28) circle (0.12);
+\draw[draw=black!70] (-0.38,0.00) rectangle (0.38,0.64);
+\node at (0.00,0.32) {$1$};
+\draw[black!60, fill=white] (0.00,-0.28) circle (0.12);
+\draw[draw=black!70] (0.38,0.00) rectangle (1.12,0.64);
+\node at (0.75,0.32) {$4$};
+\draw[black!60, fill=white] (0.75,-0.28) circle (0.12);
+\draw[draw=black!70] (1.12,0.00) rectangle (1.88,0.64);
+\node at (1.50,0.32) {$2$};
+\draw[black!60, fill=white] (1.50,-0.28) circle (0.12);
+\draw[-{Stealth[length=6pt]}, red!70!black, thick] (-0.75,0.72) to[out=50,in=130] (1.99,0.72);
+\node[font=\footnotesize, text=red!70!black, fill=white, inner sep=1pt] at (0.60,1.62) {$3 \ge 1 + 2$, so $3$ may jump to the end};
+\node[anchor=east, font=\footnotesize, text=black!70] at (-2.12,-1.83) {after};
+\node[anchor=west, font=\footnotesize, text=white] at (2.12,-1.83) {after};
+\draw[draw=black!70] (-1.88,-2.15) rectangle (-1.12,-1.51);
+\node at (-1.50,-1.83) {$5$};
+\draw[black!60, fill=white] (-1.50,-2.43) circle (0.12);
+\draw[draw=black!70] (-1.12,-2.15) rectangle (-0.38,-1.51);
+\node at (-0.75,-1.83) {$1$};
+\draw[black!60, fill=white] (-0.75,-2.43) circle (0.12);
+\draw[draw=black!70] (-0.38,-2.15) rectangle (0.38,-1.51);
+\node at (0.00,-1.83) {$4$};
+\draw[black!60, fill=white] (0.00,-2.43) circle (0.12);
+\draw[draw=black!70] (0.38,-2.15) rectangle (1.12,-1.51);
+\node at (0.75,-1.83) {$2$};
+\draw[black!60, fill=white] (0.75,-2.43) circle (0.12);
+\draw[draw=black!70] (1.12,-2.15) rectangle (1.88,-1.51);
+\node at (1.50,-1.83) {$3$};
+\draw[black!60, fill=yellow!80!orange] (1.50,-2.43) circle (0.12);
+\node[font=\footnotesize, text=black!65] at (0,-3.0) {the lamp of $3$ is now on};
+\end{tikzpicture}
+\end{center}
+
+\bigskip
+
+\sol Let $F_1 = F_2 = 1$ and $F_{j+2} = F_{j+1} + F_j$. The answer is that the largest possible number of moves is
+\[
+    \boxed{\, N = F_{2027} - 1, \,}
+\]
+and that after any sequence of $N$ moves, exactly
+\[
+    \boxed{\, 1350 \,} \,\, \, \text{lamps are on.}
+\]
+
+Let $n = 2027$. The numbers $1$ and $2$ are never moved, since a moved number $a$ needs a right neighbor of size at most $a - 2$. Call a number $c \ge 3$ \emph{\textbf{free}} if every number that is at most $c - 2$ stands to the left of $c$. Give $c$ the weight $F_{n-c+1}$, and let
+\[
+    B = \sum_{c \text{ free}} F_{n-c+1}
+\]
+be the total weight of the free numbers. A free number $c$ can never be moved, because its right neighbor, if it has one, is at least $c - 1$.
+
+\bigskip
+
+\noindent\textbf{The upper bound.}
+
+\begin{claim}
+Suppose a move takes $a$ to the right end. Then $a$ is not free before the move and is free after it; every $c \ne a$ with $c \le a + 1$ keeps its status; and every $c \ge a + 2$ is not free after the move.
+\end{claim}
+\begin{proof}
+Before the move, the right neighbor of $a$ is at most $a - 2$ and lies to its right, so $a$ is not free; afterwards everything is to the left of $a$. The move does not change the order of the other numbers, and whether $c$ is free depends only on where the numbers at most $c - 2$ are relative to $c$. 
+\begin{itemize}
+	\item If $c \le a + 1$ and $c \ne a$, then $a$ is not one of these numbers, so nothing changes for $c$. 
+	\item If $c \ge a + 2$, then $a \le c - 2$ ends up to the right of $c$.
+\end{itemize}
+
+\vspace{-0.5cm}
+
+\end{proof}
+
+\begin{claim}
+Every move increases $B$ by at least $1$. It increases $B$ by exactly $1$ if and only if all the numbers $c \ge a + 2$ are free just before $a$ is moved.
+\end{claim}
+\begin{proof}
+By Claim 1, $B$ gains the weight $F_{n-a+1}$ of $a$ and loses the weights of those $c \ge a+2$ that were free. Those weights add up to at most
+\[
+    F_{n-a-1} + F_{n-a-2} + \dots + F_1 = F_{n-a+1} - 1,
+\]
+by the identity $F_1 + \dots + F_j = F_{j+2} - 1$, with equality exactly when all of them were free. So
+\[
+    \Delta B \;\ge\; F_{n-a+1} - \left(F_{n-a+1} - 1\right) \;=\; 1.
+\]
+
+\vspace{-0.5cm}
+\end{proof}
+
+Since
+\[
+    0 \;\le\; B \;\le\; F_1 + F_2 + \dots + F_{n-2} \;=\; F_n - 1,
+\]
+at most $F_n - 1$ moves can be made. Moreover, in any sequence of exactly $F_n - 1$ moves, $B$ starts at $0$ and ends at $F_n - 1$ (so at the end every $c \ge 3$ is free), and every move increases $B$ by exactly $1$; we call such moves \emph{\textbf{exact}}.
+
+\bigskip
+
+\noindent\textbf{The construction.} For integers $a$ and $b$, let $\mathcal P_0(a, b)$ be the arrangement of $a, a+1, \dots, b$ in increasing order, except that each pair $a + 3j$, $a + 3j + 1$ (for $j \ge 0$ with $a + 3j + 1 \le b$) is written in the order $a + 3j + 1, a + 3j$. Let $\mathcal P_1(a, b)$ be defined in the same way with the pairs $a + 3j + 1$, $a + 3j + 2$ swapped instead. Both are empty when $a > b$. For example,
+\[
+    \mathcal P_0(3, 8) = 4, 3, 5, 7, 6, 8 \qquad\text{and}\qquad \mathcal P_1(3, 8) = 3, 5, 4, 6, 8, 7.
+\]
+Directly from the definitions,
+\begin{align*}
+    \text{(F1)}\quad & \mathcal P_1(a, b) = a,\ \mathcal P_0(a+1, b), \\
+    \text{(F2)}\quad & \mathcal P_0(a, b) = a+1,\ a,\ \mathcal P_1(a+2, b) \qquad \text{when } a + 1 \le b, \\
+    \text{(F3)}\quad & \mathcal P_1(a, b) = a,\ a+2,\ a+1,\ \mathcal P_1(a+3, b) \qquad \text{when } a + 2 \le b.
+\end{align*}
+
+For a number $g$ we define a procedure $\mathcal R(g)$: \emph{as long as the number immediately to the left of $g$ is at least $g + 2$, move that number, call it $x$, to the right end of the row, and then carry out $\mathcal R(x)$.} Each move in $\mathcal R(g)$ is allowed, since the moved number $x$ has the right neighbor $g \le x - 2$.
+
+\begin{claim}
+Suppose $g$ is at the right end of the row, the numbers $g+2, \dots, n$ fill the places just before $g$ in the arrangement $\mathcal P_0(g+2, n)$, and $g+1$ is somewhere farther left. Then $\mathcal R(g)$ makes exactly $F_{n-g+1} - 1$ moves, all of them moves of the numbers $g + 2, \dots, n$, and afterwards these numbers fill the last places of the row, right after $g$, in the arrangement $\mathcal P_1(g+2, n)$.
+\end{claim}
+\begin{proof}
+We use induction on $n - g$. If $n - g \le 1$, there are no numbers $g + 2, \dots, n$, and $\mathcal R(g)$ makes $0 = F_{n-g+1} - 1$ moves.
+
+Let $n - g \ge 2$ and $a = g + 2$. Split $\mathcal P_0(a, n)$ from the left into groups $c+1, c, c+2$ for $c = a, a+3, a+6, \dots$; the last group may be cut short at $n$, and then it is $c+1, c$ or just $c$. The procedure $\mathcal R(g)$ works on these groups from right to left. We show:
+\begin{lemma}
+If, at some moment, the numbers $c+3, \dots, n$ fill the places right after $g$ in the arrangement $\mathcal P_1(c+3, n)$, and the group $c+1, c, c+2$ fills the places just before $g$, then once its numbers have crossed $g$, the numbers $c, \dots, n$ fill the places right after $g$ in the arrangement $\mathcal P_1(c, n)$.
+\end{lemma}
+\begin{proof}
+\renewcommand{\qedsymbol}{$\diamond$}
+The crossings happen in the order $c + 2$, $c$, $c + 1$:
+\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=*, itemsep=3pt, topsep=4pt]
+    \item $c+2$ crosses. The end of the row is now $\mathcal P_1(c+3, n), c+2$, which by (F1) is $c+3, \mathcal P_0(c+4, n), c+2$. This is the situation of Claim 3 for the number $c+2$ (with $c+3$ to the left), so by induction $\mathcal R(c+2)$ ends with $c+3, c+2, \mathcal P_1(c+4, n)$.
+    \item $c$ crosses. The end is now $c+3, c+2, \mathcal P_1(c+4, n), c$, and by (F2) the part before $c$ is $\mathcal P_0(c+2, n)$; the number $c+1$ is still to the left of $g$. By induction $\mathcal R(c)$ ends with $c, \mathcal P_1(c+2, n)$.
+    \item $c+1$ crosses. The end is now $c, \mathcal P_1(c+2, n), c+1$, and by (F1) the part between $c$ and $c+1$ is $c+2, \mathcal P_0(c+3, n)$. By induction $\mathcal R(c+1)$ ends with $c, c+2, c+1, \mathcal P_1(c+3, n)$, which is $\mathcal P_1(c, n)$ by (F3).
+\end{enumerate}
+If the group is cut short, the same steps work with the missing numbers left out. The sub-procedures only move numbers to the right of $g$, so the next group is now just before $g$.
+\end{proof}
+At the start nothing is right after $g$, and $\mathcal P_1(c + 3, n)$ is empty for the last group, so applying this group by group gives the claim; when the groups run out, the number just before $g$ is $g + 1$ or something smaller than $g$, and $\mathcal R(g)$ stops.
+
+Every number $x$ from $g+2$ to $n$ crosses $g$ once, and the crossing is followed by $\mathcal R(x)$, which by induction makes $F_{n-x+1} - 1$ moves. So $\mathcal R(g)$ makes
+\[
+    \sum_{x=g+2}^{n} F_{n-x+1} = F_1 + \dots + F_{n-g-1} = F_{n-g+1} - 1
+\]
+moves.
+\end{proof}
+
+Start from the order $2, \mathcal P_0(3, n), 1$ and carry out $\mathcal R(1)$. By Claim 3 this makes $F_n - 1$ moves, so $N = F_n - 1 = F_{2027} - 1$. The figure shows the whole process for $n = 6$; a red frame marks the number that has just moved, and yellow marks the lamps that are on.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[draw=black!70] (0.00,0.00) rectangle (0.62,0.56);
+\node at (0.31,0.28) {\small $2$};
+\draw[draw=black!70] (0.62,0.00) rectangle (1.24,0.56);
+\node at (0.93,0.28) {\small $4$};
+\draw[draw=black!70] (1.24,0.00) rectangle (1.86,0.56);
+\node at (1.55,0.28) {\small $3$};
+\draw[draw=black!70] (1.86,0.00) rectangle (2.48,0.56);
+\node at (2.17,0.28) {\small $5$};
+\draw[draw=black!70] (2.48,0.00) rectangle (3.10,0.56);
+\node at (2.79,0.28) {\small $6$};
+\draw[draw=black!70] (3.10,0.00) rectangle (3.72,0.56);
+\node at (3.41,0.28) {\small $1$};
+\node[anchor=west, font=\footnotesize] at (3.97,0.28) {start $2,\mathcal P_0(3,6),1$};
+\draw[draw=black!70] (0.00,-0.85) rectangle (0.62,-0.29);
+\node at (0.31,-0.57) {\small $2$};
+\draw[draw=black!70] (0.62,-0.85) rectangle (1.24,-0.29);
+\node at (0.93,-0.57) {\small $4$};
+\draw[draw=black!70] (1.24,-0.85) rectangle (1.86,-0.29);
+\node at (1.55,-0.57) {\small $3$};
+\draw[draw=black!70] (1.86,-0.85) rectangle (2.48,-0.29);
+\node at (2.17,-0.57) {\small $5$};
+\draw[draw=black!70] (2.48,-0.85) rectangle (3.10,-0.29);
+\node at (2.79,-0.57) {\small $1$};
+\draw[fill=yellow!70!orange!60,very thick, draw=red!70!black] (3.10,-0.85) rectangle (3.72,-0.29);
+\node at (3.41,-0.57) {\small $6$};
+\node[anchor=west, font=\footnotesize] at (3.97,-0.57) {$6$ crosses the gate $1$};
+\draw[draw=black!70] (0.00,-1.70) rectangle (0.62,-1.14);
+\node at (0.31,-1.42) {\small $2$};
+\draw[draw=black!70] (0.62,-1.70) rectangle (1.24,-1.14);
+\node at (0.93,-1.42) {\small $4$};
+\draw[draw=black!70] (1.24,-1.70) rectangle (1.86,-1.14);
+\node at (1.55,-1.42) {\small $3$};
+\draw[draw=black!70] (1.86,-1.70) rectangle (2.48,-1.14);
+\node at (2.17,-1.42) {\small $1$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (2.48,-1.70) rectangle (3.10,-1.14);
+\node at (2.79,-1.42) {\small $6$};
+\draw[fill=yellow!70!orange!60,very thick, draw=red!70!black] (3.10,-1.70) rectangle (3.72,-1.14);
+\node at (3.41,-1.42) {\small $5$};
+\node[anchor=west, font=\footnotesize] at (3.97,-1.42) {$5$ crosses the gate $1$};
+\draw[draw=black!70] (0.00,-2.55) rectangle (0.62,-1.99);
+\node at (0.31,-2.27) {\small $2$};
+\draw[draw=black!70] (0.62,-2.55) rectangle (1.24,-1.99);
+\node at (0.93,-2.27) {\small $4$};
+\draw[draw=black!70] (1.24,-2.55) rectangle (1.86,-1.99);
+\node at (1.55,-2.27) {\small $1$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (1.86,-2.55) rectangle (2.48,-1.99);
+\node at (2.17,-2.27) {\small $6$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (2.48,-2.55) rectangle (3.10,-1.99);
+\node at (2.79,-2.27) {\small $5$};
+\draw[fill=yellow!70!orange!60,very thick, draw=red!70!black] (3.10,-2.55) rectangle (3.72,-1.99);
+\node at (3.41,-2.27) {\small $3$};
+\node[anchor=west, font=\footnotesize] at (3.97,-2.27) {$3$ crosses the gate $1$};
+\draw[draw=black!70] (0.00,-3.40) rectangle (0.62,-2.84);
+\node at (0.31,-3.12) {\small $2$};
+\draw[draw=black!70] (0.62,-3.40) rectangle (1.24,-2.84);
+\node at (0.93,-3.12) {\small $4$};
+\draw[draw=black!70] (1.24,-3.40) rectangle (1.86,-2.84);
+\node at (1.55,-3.12) {\small $1$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (1.86,-3.40) rectangle (2.48,-2.84);
+\node at (2.17,-3.12) {\small $6$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (2.48,-3.40) rectangle (3.10,-2.84);
+\node at (2.79,-3.12) {\small $3$};
+\draw[very thick, draw=red!70!black] (3.10,-3.40) rectangle (3.72,-2.84);
+\node at (3.41,-3.12) {\small $5$};
+\node[anchor=west, font=\footnotesize] at (3.97,-3.12) {inside $\mathcal R(3)$: $5$ crosses $3$};
+\draw[draw=black!70] (0.00,-4.25) rectangle (0.62,-3.69);
+\node at (0.31,-3.97) {\small $2$};
+\draw[draw=black!70] (0.62,-4.25) rectangle (1.24,-3.69);
+\node at (0.93,-3.97) {\small $4$};
+\draw[draw=black!70] (1.24,-4.25) rectangle (1.86,-3.69);
+\node at (1.55,-3.97) {\small $1$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (1.86,-4.25) rectangle (2.48,-3.69);
+\node at (2.17,-3.97) {\small $3$};
+\draw[draw=black!70] (2.48,-4.25) rectangle (3.10,-3.69);
+\node at (2.79,-3.97) {\small $5$};
+\draw[very thick, draw=red!70!black] (3.10,-4.25) rectangle (3.72,-3.69);
+\node at (3.41,-3.97) {\small $6$};
+\node[anchor=west, font=\footnotesize] at (3.97,-3.97) {inside $\mathcal R(3)$: $6$ crosses $3$};
+\draw[draw=black!70] (0.00,-5.10) rectangle (0.62,-4.54);
+\node at (0.31,-4.82) {\small $2$};
+\draw[draw=black!70] (0.62,-5.10) rectangle (1.24,-4.54);
+\node at (0.93,-4.82) {\small $1$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (1.24,-5.10) rectangle (1.86,-4.54);
+\node at (1.55,-4.82) {\small $3$};
+\draw[draw=black!70] (1.86,-5.10) rectangle (2.48,-4.54);
+\node at (2.17,-4.82) {\small $5$};
+\draw[draw=black!70] (2.48,-5.10) rectangle (3.10,-4.54);
+\node at (2.79,-4.82) {\small $6$};
+\draw[fill=yellow!70!orange!60,very thick, draw=red!70!black] (3.10,-5.10) rectangle (3.72,-4.54);
+\node at (3.41,-4.82) {\small $4$};
+\node[anchor=west, font=\footnotesize] at (3.97,-4.82) {$4$ crosses the gate $1$};
+\draw[draw=black!70] (0.00,-5.95) rectangle (0.62,-5.39);
+\node at (0.31,-5.67) {\small $2$};
+\draw[draw=black!70] (0.62,-5.95) rectangle (1.24,-5.39);
+\node at (0.93,-5.67) {\small $1$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (1.24,-5.95) rectangle (1.86,-5.39);
+\node at (1.55,-5.67) {\small $3$};
+\draw[draw=black!70] (1.86,-5.95) rectangle (2.48,-5.39);
+\node at (2.17,-5.67) {\small $5$};
+\draw[fill=yellow!70!orange!60,draw=black!70] (2.48,-5.95) rectangle (3.10,-5.39);
+\node at (2.79,-5.67) {\small $4$};
+\draw[fill=yellow!70!orange!60,very thick, draw=red!70!black] (3.10,-5.95) rectangle (3.72,-5.39);
+\node at (3.41,-5.67) {\small $6$};
+\node[anchor=west, font=\footnotesize] at (3.97,-5.67) {inside $\mathcal R(4)$: $6$ crosses $4$};
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{The lamps.}
+
+\begin{claim}
+In every sequence of $N$ moves, each number $c$ with $3 \le c \le n$ is moved exactly $F_{c-2}$ times.
+\end{claim}
+\begin{proof}
+Let $m_c$ be the number of moves of $c$, so $m_1 = m_2 = 0$. All $N$ moves are exact. A number becomes free only when it is moved, since a number at most $c - 2$ that stands to the right of $c$ can only move farther right, and every move of $c$ makes $c$ free. By Claim 1, a free number $c$ stops being free exactly when some $a \le c - 2$ is moved. Conversely, every move of every $a \le c - 2$ happens while $c$ is free, because the move is exact, so it makes $c$ non-free. Hence $c$ goes from free to non-free exactly $m_1 + \dots + m_{c-2}$ times and from non-free to free exactly $m_c$ times. Since $c$ starts non-free and ends free,
+\[
+    m_c = 1 + m_1 + m_2 + \dots + m_{c-2}.
+\]
+This gives $m_3 = m_4 = 1$, and subtracting the equation for $c - 1$ from the one for $c$ gives $$m_c = m_{c-1} + m_{c-2} \qquad \text{ for } c \ge 5.$$ So $m_c = F_{c-2}$.
+\end{proof}
+
+So after any $N$ moves, the lamp of $c$ is on exactly when $F_{c-2}$ is odd. Taking mod $2$, the Fibonaci numbers become:
+\[
+    F_1, F_2, F_3, F_4, F_5, F_6, \ldots \;\equiv\; 1, 1, 0, 1, 1, 0, \ldots \pmod 2,
+\]
+so $F_j$ is even exactly when $3 \mid j$. The lamps that are on are those of the numbers $c$ with $3 \le c \le 2027$ and $c \not\equiv 2 \pmod 3$. There are $2025$ numbers from $3$ to $2027$, of which $675$ are $\equiv 2 \pmod 3$, so exactly
+\[
+    2025 - 675 = 1350
+\]
+lamps are on. \hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+The bound is the Fibonacci cousin of the classical problem where any number larger than its right neighbor may jump to the end; there the weights are powers of $2$. With the rule ``at least $2$ larger,'' a move of $a$ never affects $a + 1$, so the weights only need
+\[
+    w(a) > w(a+2) + w(a+3) + \cdots + w(n), \qquad\text{instead of}\qquad w(a) > w(a+1) + w(a+2) + \cdots + w(n),
+\]
+and the smallest integer weights of the first kind are Fibonacci numbers. 
+
+\medskip
+
+The main difficulty of this problem is the construction: the number $1$ acts as a gate, every other number crosses it once, and after each crossing the same procedure runs one level up with the new number as its gate. The two arrangements $\mathcal P_0$ and $\mathcal P_1$ are exactly what makes this recursion close up, and they were found by computing small cases. 
+
+\medskip
+
+The lamps then detect that every longest game is rigid: each number moves a fixed number of times, and the lamps record those numbers mod $2$.
+\end{remarkbox}
+
+    \newpage
+\fi
+
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of the examination.}
+\end{center}
+\fi
+\end{document}

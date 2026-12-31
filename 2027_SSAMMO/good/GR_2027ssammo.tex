@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Shady Side Academy Mock Mathematics Olympiad}\rhead{\small 2027 SSAMMO Grading Rubric}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\sloppy
+\newcommand{\pts}[1]{\par\smallskip\hangindent=5.2em\hangafter=1\makebox[5.2em][l]{\textbf{#1}}}
+\newcommand{\fig}[1]{\begin{center}#1\\[2pt]{\small Labels as in the official solution.}\end{center}}
+\newenvironment{problem}[1]{\par\bigskip\noindent\begin{minipage}{\textwidth}\setlength{\parskip}{6pt}\noindent\textbf{Problem #1:}\par}{\end{minipage}\par}
+\begin{document}
+\begin{center}{\large \textbf{Shady Side Academy Mock Mathematics Olympiad}}\\[4pt]{\Large \textbf{SSAMMO Grading Rubric}}\\[3pt]{2027}\end{center}
+\medskip
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]\item The grading rubric is designed to be both specific and flexible. For common solution methods, it gives a specific allocation of points so that graders are consistent. Less common methods may not fit the rubric closely; for those, judge the amount of constructive progress, including any intermediate results mentioned below.\item Any correct and complete solution earns $7$ points, even if its method does not divide neatly into the steps below.\item A student's justification must be rigorous and reasonably clear to earn $7$ points. If there is a meaningful gap in the argument, or a key step is unclear, deduct points accordingly. A minor slip that doesn't break the argument, like a small arithmetic error or a missing trivial case, costs at most $1$ point.\item Points from different approaches don't add up. If a student tries more than one approach, grade the one that earns the most.\item Well-known results (for example the law of sines, the reflection of the orthocenter in a side lying on the circumcircle, the nine-point circle, the incenter--excenter lemma, the power of a point and its converse, or M\"obius inversion) can be quoted without proof, as long as they are stated correctly.\item Checking small cases is not a proof and earns no credit on its own, unless a problem below says otherwise.\item For Problems $2$, $3$, and $6$, award a total of $1$ point for a correct answer with little or no explanation (for Problem $6$, both $N$ and the number of lamps that are on). This point is not added to points earned from the items below.\end{enumerate}
+
+
+\begin{problem}{1}
+\fig{\begin{tikzpicture}[scale=1.75, line cap=round, line join=round]
+% circles
+\draw[blue!60!black, thick] (0.713,1.666) circle (2.000);
+\node[blue!60!black] at (2.273,3.226) {$\omega$};
+\draw[green!45!black, dashed, thick] (-0.174,-0.015) circle (1.000);
+% the four vectors of length R from H
+\draw[gray!75] (-0.347,-0.030) -- (0.000,-2.000);
+\draw[gray!75] (-0.347,-0.030) -- (1.385,0.970);
+\draw[gray!75] (-0.347,-0.030) -- (-2.079,0.970);
+\draw[gray!75] (-0.347,-0.030) -- (0.713,1.666);
+% A = O_B + O_C, B = O_C + O_A, C = O_A + O_B: a hexagon with all sides R
+\draw[green!50!black] (-0.347,1.970) -- (1.385,0.970) -- (1.732,-1.000) -- (0.000,-2.000) -- (-1.732,-1.000) -- (-2.079,0.970) -- cycle;
+% D = X + O_A
+\draw[orange!85!black] (0.713,1.666) -- (1.060,-0.304) -- (0.000,-2.000);
+% M is the midpoint of SX, N the midpoint of HS, and the midpoint of BC is the midpoint of S O_A
+\draw[violet, dashed] (0.000,0.000) -- (0.713,1.666);
+\draw[violet] (-0.347,-0.030) -- (0.000,0.000);
+\draw[gray, densely dotted] (0.000,0.000) -- (0.000,-2.000);
+% triangle and the three segments
+\draw[thick] (-0.347,1.970) -- (-1.732,-1.000) -- (1.732,-1.000) -- cycle;
+\draw[red!65!black] (-0.347,1.970) -- (1.060,-0.304);
+\draw[red!65!black] (-1.732,-1.000) -- (2.445,2.666);
+\draw[red!65!black] (1.732,-1.000) -- (-1.020,2.666);
+% points
+\fill (-0.347,1.970) circle (1.5pt) node[above left=1pt] {$A$};
+\fill (-1.732,-1.000) circle (1.5pt) node[below left=1pt] {$B$};
+\fill (1.732,-1.000) circle (1.5pt) node[below right=1pt] {$C$};
+\fill (1.060,-0.304) circle (1.5pt) node[below right=1pt] {$D$};
+\fill (2.445,2.666) circle (1.5pt) node[above right=1pt] {$E$};
+\fill (-1.020,2.666) circle (1.5pt) node[above left=1pt] {$F$};
+\fill (-0.347,-0.030) circle (1.5pt) node[left=2pt] {$H$};
+\fill[gray!40!black] (0.000,-2.000) circle (1.4pt) node[below=2pt] {$O_A$};
+\fill[gray!40!black] (1.385,0.970) circle (1.4pt) node[right=2pt] {$O_B$};
+\fill[gray!40!black] (-2.079,0.970) circle (1.4pt) node[left=2pt] {$O_C$};
+\fill[gray!40!black] (0.713,1.666) circle (1.4pt) node[right=2pt] {$X$};
+\fill[violet] (0.000,0.000) circle (1.5pt) node[below right=0pt] {$S$};
+\fill[green!45!black] (-0.174,-0.015) circle (1.4pt) node[below=2pt] {$N$};
+\filldraw[fill=white, draw=green!45!black] (0.000,-1.000) circle (1.3pt);
+\filldraw[fill=white, draw=green!45!black] (0.692,0.485) circle (1.3pt);
+\filldraw[fill=white, draw=green!45!black] (-1.040,0.485) circle (1.3pt);
+\fill[red!65!black] (0.356,0.833) circle (1.8pt) node[right=3pt] {$M$};
+\end{tikzpicture}}
+
+\pts{1 point:} Student proves that the circumcircles of $BHC$, $CHA$, and $AHB$ all have radius $R$, the circumradius of $ABC$, for example from $\angle BHC = 180^\circ - \angle A$ and the law of sines.
+\pts{2 points:} Student proves that if two distinct, non-tangent circles of radius $R$ pass through $H$ and have centers $U$ and $V$, then with $H$ as the origin their second intersection point is $U + V$. Award $1$ point for spotting the rhombus $H$, $U$, $U + V$, $V$ without explaining why $U + V$ is the second intersection point and not $H$.
+\pts{1 point:} Student uses this to write $A = O_B + O_C$, $B = O_C + O_A$, $C = O_A + O_B$ and $D = X + O_A$, $E = X + O_B$, $F = X + O_C$, where $O_A$, $O_B$, $O_C$ are the centers of the circumcircles of $BHC$, $CHA$, $AHB$, and $X$ is the center of $\omega$.
+\pts{1 point:} Student concludes that $AD$, $BE$, and $CF$ have the common midpoint $M = \frac{S + X}{2}$, where $S = O_A + O_B + O_C$.
+\pts{2 points:} Student proves that $M$ lies on the circle through the midpoints of the sides. Award $1$ point for showing that this circle has center $N = \frac{S}{2}$ and radius $\frac{R}{2}$, for example from $\frac{B + C}{2} = \frac{S + O_A}{2}$, and $1$ point for $|M - N| = \frac{R}{2}$.
+
+Note: Complex numbers or coordinates are fine. A complete computation earns full credit, and an incomplete one earns credit for the steps above that it actually proves. There is no deduction for skipping that the circumcircles of $CHA$ and $AHB$ are distinct, or that the three side midpoints are not collinear.
+\end{problem}
+
+\vfill
+
+\begin{problem}{2}
+\pts{1 point:} Student states the correct answer in all four cases.
+\pts{1 point:} Student proves the recursion $h(n) = \sum_{d \mid n,\ d < n} h(d)$ (with $h(1) = 1$), or an equivalent identity such as $h * \vec 1 = 2h - e$.
+\pts{2 points:} Student derives $h \equiv -\mu - 2(\mu * \mu) \pmod 4$, or an equivalent description of $h(n)$ modulo $4$. Award $1$ point for the parity statement alone ($h(n)$ is odd exactly when $n$ is squarefree), with proof.
+\pts{2 points:} Student computes $\mu * \mu$ on prime powers and proves it is odd exactly when every exponent of $n$ equals $2$.
+\pts{1 point:} Student puts the pieces together in all cases.
+
+Note: A purely combinatorial proof (for example, refining the involution that swaps the first two factors) earns full credit if complete.
+\end{problem}
+
+\vfill
+
+\begin{problem}{3}
+\pts{1 point:} Student states the correct answer $C = \frac{1}{2^n}\binom{n-1}{k-1}$.
+\pts{2 points:} Student proves the lower bound, for example with the alternating sum over the $2^n$ corners of the cube. Award $1$ point for showing that every $f_i$ cancels in such a sum, and $1$ point for computing the contribution of $M_k$, namely $\pm\binom{n-1}{k-1}$.
+\pts{1 point:} Student writes $M_k(x)$ as a length-weighted sum over the intervals cut out by the coordinates (or an equivalent threshold representation).
+\pts{1 point:} Student expands the indicator ``at least $k$ signs are $+1$'' in the products $\prod_{i \in T} s_i$ and finds the top coefficient $\pm\frac{1}{2^n}\binom{n-1}{k-1}$.
+\pts{1 point:} Student shows that every term with $T \ne [n]$ depends only on the coordinates in $T$, and so can be absorbed into some $f_i$.
+\pts{1 point:} Student shows that the leftover term (an alternating sum of gaps) has absolute value at most $1$.
+
+Note: Solving only the case $n = 2$, or only $k = 1$, earns at most $2$ points. A construction that only works at the corners of the cube earns none of the last four points. Proofs that use integrals are fine if they are correct.
+\end{problem}
+
+\vfill
+
+\begin{problem}{4}
+\pts{1 point:} Student splits the values at $m = \lfloor \sqrt{n} \rfloor$ and proves that $\lfloor n/k \rfloor \le m$ for every $k \ge m + 1$.
+\pts{2 points:} Student proves that every integer $v$ with $1 \le v \le m$ equals $\lfloor n/k \rfloor$ for some $k$. Award $1$ point for the right choice, such as $k = \lfloor n/v \rfloor$, if the proof that it works is incomplete.
+\pts{2 points:} Student proves that $\lfloor n/1 \rfloor, \lfloor n/2 \rfloor, \dots, \lfloor n/m \rfloor$ are distinct and all at least $m$. Award $1$ point for distinctness alone, for example from $\frac{n}{k} - \frac{n}{k + 1} > 1$ when $k \le m - 1$.
+\pts{1 point:} Student handles the overlap at the value $m$, getting $D(n) = 2m - 1$ when $n < m(m + 1)$ and $D(n) = 2m$ when $n \ge m(m + 1)$.
+\pts{1 point:} Student matches both cases with $\lfloor \sqrt{4n + 1} \rfloor - 1$.
+
+Note: A solution that forgets that the two lists can share the value $m$, and so claims $D(n) = 2m$ for every $n$, can earn at most $5$ points.
+\end{problem}
+
+\vfill
+
+\begin{problem}{5}
+\pts{1 point:} Student introduces the inversion at $A$ with radius $\sqrt{AB \cdot AC}$ followed by the reflection in $AI$ (or an equivalent map), and records that it swaps $B$ and $C$, swaps $\Omega$ with line $BC$, and maps $I$ to $I_A$.
+\pts{2 points:} Student proves that this map sends $T$ to the point where the $A$-excircle touches $BC$ and $T'$ to the point where the incircle touches $BC$. Citing these as known properties of the mixtilinear circles, without proof, earns $1$ point.
+\pts{1 point:} Student proves that the map sends $P$ and $Q$ to the points $U$ and $V$ where the perpendiculars to $AI$ through $I_A$ and through $I$ meet $BC$.
+\pts{2 points:} Student proves that $A$, $V$, $X$, $M_A$ are concyclic and that $A$, $U$, $D$, $M_A$ are concyclic, for example through $LV \cdot LX = LU \cdot LD = LB \cdot LC$. Award $1$ point for one of the two.
+\pts{1 point:} Student concludes that both lines pass through the foot $L$ of the bisector from $A$.
+
+Note: A proof that only one of the lines $PT'$, $QT$ passes through $L$ earns at most $5$ points. A complete computational solution (complex numbers, barycentric coordinates, or trigonometry) earns full credit; partial computations earn points only for the steps above that they actually establish. Proving only that $PQ \parallel BC$ earns no points. This problem is also Problem $6$ of the SSAJMMO; grade it the same way on both tests.
+\end{problem}
+
+\vfill
+
+\begin{problem}{6}
+\pts{1 point:} Student states both answers: $N = F_{2027} - 1$ (with $F_1 = F_2 = 1$), and $1350$ lamps on.
+\pts{2 points:} Student proves that at most $F_{2027} - 1$ moves can be made, for example with the total weight $F_{2028 - c}$ of the ``free'' numbers $c$ (all numbers at most $c - 2$ to the left of $c$). Award $1$ point for the right notion of free numbers without a complete proof.
+\pts{3 points:} Student proves that $F_{2027} - 1$ moves are possible. Award $1$ point for a correct strategy for small rows or a correct starting order without proof, and $2$ points for a correct general procedure whose proof has a gap.
+\pts{1 point:} Student proves that in every game of $N$ moves each number $c \ge 3$ moves exactly $F_{c-2}$ times, and counts the lamps that are on.
+
+Note: The lamp count needs both halves: that a longest game exists, and that every longest game has the same move counts.
+\end{problem}
+
+\end{document}
