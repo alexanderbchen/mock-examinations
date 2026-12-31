@@ -27,6 +27,7 @@ REPORT = {"unknown": {}, "figfail": []}
 MC = {"correct": 6, "blank": 1.5, "wrong": 0, "max": 150}
 GUTS_POINTS = [1, 3, 6, 10, 15]
 S26 = "SSAMO/2026"
+S27 = "SSAMO/2027"
 PREVIEW_NOTE = "Format preview with sample problems. The real 2027 problems will be posted after the contest."
 OLY_DAYS = [{"title": "Day 1", "minutes": 270, "from": 1, "to": 3},
             {"title": "Day 2", "minutes": 270, "from": 4, "to": 6}]
@@ -56,15 +57,36 @@ TESTS = [
     dict(id="ssaimme-2027-ii", comp="ssaimme", track="aime", year=2027, version="II", title="2027 SSAIMME II", format="aime",
          tex="2027_SSAIMME/II/P_2027ssaimmeii.tex", key="331,142,156,764,219,297,064,901,512,289,338,252,352,272,092",
          pdf=["2027_SSAIMME/II/P_2027ssaimmeii.pdf", "2027_SSAIMME/II/S_2027ssaimmeii.pdf"]),
-    dict(id="ssajmmo-2027", comp="ssajmmo", track="jmmo", year=2027, version="", title="2027 SSAJMMO",
-         format="olympiad", minutes=270, tex="2027_SSAJMMO/P_2027ssajmmo.tex", sections=OLY_DAYS,
-         pdf=["2027_SSAJMMO/P_2027ssajmmo.pdf", "2027_SSAJMMO/S_2027ssajmmo.pdf"]),
-    dict(id="ssammo-2027", comp="ssajmmo", track="mmo", year=2027, version="", title="2027 SSAMMO",
-         format="olympiad", minutes=270, tex="2027_SSAMMO/P_2027ssammo.tex", sections=OLY_DAYS,
-         pdf=["2027_SSAMMO/P_2027ssammo.pdf", "2027_SSAMMO/S_2027ssammo.pdf"]),
+    # 2027 SSA(J)MMO: three versions of each test, in 2027_SSA(J)MMO/easy, /good and /hard.
+    # The easy versions keep the old ids, so results already on the site stay with them.
+    # version only sets the order on the site: Similar Difficulty Mock, then Easy, then Hard.
+    dict(id="ssajmmo-2027", comp="ssajmmo", track="jmmo", year=2027, version="2", title="2027 SSAJMMO - Easy",
+         format="olympiad", minutes=270, tex="2027_SSAJMMO/easy/EP_2027ssajmmo.tex", sections=OLY_DAYS,
+         pdf=["2027_SSAJMMO/easy/EP_2027ssajmmo.pdf", "2027_SSAJMMO/easy/ES_2027ssajmmo.pdf", "2027_SSAJMMO/easy/ER_2027ssajmmo.pdf"],
+         note="Our first take on this mock, and the friendliest of the three. A great place to start!"),
+    dict(id="ssajmmo-2027-good", comp="ssajmmo", track="jmmo", year=2027, version="1", title="2027 SSAJMMO - Similar Difficulty Mock",
+         format="olympiad", minutes=270, tex="2027_SSAJMMO/good/GP_2027ssajmmo.tex", sections=OLY_DAYS,
+         pdf=["2027_SSAJMMO/good/GP_2027ssajmmo.pdf", "2027_SSAJMMO/good/GS_2027ssajmmo.pdf", "2027_SSAJMMO/good/GR_2027ssajmmo.pdf"],
+         note="The best problems from all our drafts, at real USAJMO difficulty: P1 and P4 are friendly, P3 and P6 are not :]"),
+    dict(id="ssajmmo-2027-hard", comp="ssajmmo", track="jmmo", year=2027, version="3", title="2027 SSAJMMO - Hard",
+         format="olympiad", minutes=270, tex="2027_SSAJMMO/hard/HP_2027ssajmmo.tex", sections=OLY_DAYS,
+         pdf=["2027_SSAJMMO/hard/HP_2027ssajmmo.pdf", "2027_SSAJMMO/hard/HS_2027ssajmmo.pdf", "2027_SSAJMMO/hard/HR_2027ssajmmo.pdf"],
+         note="Every problem here is pitched way above a real USAJMO. Only for the brave!"),
+    dict(id="ssammo-2027", comp="ssajmmo", track="mmo", year=2027, version="2", title="2027 SSAMMO - Easy",
+         format="olympiad", minutes=270, tex="2027_SSAMMO/easy/EP_2027ssammo.tex", sections=OLY_DAYS,
+         pdf=["2027_SSAMMO/easy/EP_2027ssammo.pdf", "2027_SSAMMO/easy/ES_2027ssammo.pdf", "2027_SSAMMO/easy/ER_2027ssammo.pdf"],
+         note="Our first take on this mock, and the friendliest of the three. A great place to start!"),
+    dict(id="ssammo-2027-good", comp="ssajmmo", track="mmo", year=2027, version="1", title="2027 SSAMMO - Similar Difficulty Mock",
+         format="olympiad", minutes=270, tex="2027_SSAMMO/good/GP_2027ssammo.tex", sections=OLY_DAYS,
+         pdf=["2027_SSAMMO/good/GP_2027ssammo.pdf", "2027_SSAMMO/good/GS_2027ssammo.pdf", "2027_SSAMMO/good/GR_2027ssammo.pdf"],
+         note="The best problems from all our drafts, at real USAMO difficulty: P1 and P4 are friendly, P3 and P6 are not :]"),
+    dict(id="ssammo-2027-hard", comp="ssajmmo", track="mmo", year=2027, version="3", title="2027 SSAMMO - Hard",
+         format="olympiad", minutes=270, tex="2027_SSAMMO/hard/HP_2027ssammo.tex", sections=OLY_DAYS,
+         pdf=["2027_SSAMMO/hard/HP_2027ssammo.pdf", "2027_SSAMMO/hard/HS_2027ssammo.pdf", "2027_SSAMMO/hard/HR_2027ssammo.pdf"],
+         note="Every problem here is pitched way above a real USAMO. Only for the brave!"),
     dict(id="ssamts-2027", comp="ssamts", track="rounds", year=2027, version="1", title="2027 SSAMTS Round 1",
          format="olympiad", minutes=43200, tex="2027_SSAMTS/P_2027ssamts.tex", scoring={"max": 25},
-         pdf=["2027_SSAMTS/P_2027ssamts.pdf", "2027_SSAMTS/S_2027ssamts.pdf"],
+         pdf=["2027_SSAMTS/P_2027ssamts.pdf", "2027_SSAMTS/S_2027ssamts.pdf", "2027_SSAMTS/R_2027ssamts.pdf"],
          note="Five problems, 5 points each, and 30 days to work on them. Problem 1 just needs an answer; the other four need full proofs."),
     dict(id="ssarml-2027-individual", comp="ssarml", track="individual", year=2027, version="", title="2027 SSARML Individual Round",
          format="short", tex="2027_SSARML/P_2027ssarml_individual.tex", sol="2027_SSARML/S_2027ssarml_individual.tex",
@@ -79,7 +101,7 @@ TESTS = [
          note="Two relays of three problems, 6 minutes each. Your answer to each problem is the T in the next one. Hand a relay in within 3 minutes for 5 points, or by 6 minutes for 3."),
     dict(id="ssarml-2027-power", comp="ssarml", track="power", year=2027, version="", title="2027 SSARML Power Round",
          format="olympiad", minutes=60, tex="2027_SSARML/P_2027ssarml_power.tex",
-         pdf=["2027_SSARML/P_2027ssarml_power.pdf", "2027_SSARML/S_2027ssarml_power.pdf"],
+         pdf=["2027_SSARML/P_2027ssarml_power.pdf", "2027_SSARML/S_2027ssarml_power.pdf", "2027_SSARML/R_2027ssarml_power.pdf"],
          note="Racking the Balls: five proofs in 60 minutes. The setup and the labeled rack are at the top of Problem 1."),
     dict(id="ssamo-2026-prelims", comp="ssamo", track="prelims", year=2026, version="", title="2026 SSAMO Individual Prelims",
          format="short", minutes=60, tex=S26 + "/individual.tex", sol=S26 + "/individual_solution.tex",
@@ -87,7 +109,7 @@ TESTS = [
          note="Here every problem is worth 1 point. (The real SSAMO weights each problem by how many people solve it.)"),
     dict(id="ssamo-2026-finals", comp="ssamo", track="finals", year=2026, version="", title="2026 SSAMO Individual Finals",
          format="olympiad", minutes=75, tex=S26 + "/individual_finals.tex",
-         pdf=[S26 + "/individual_finals.pdf", S26 + "/individual_finals_solution.pdf"]),
+         pdf=[S26 + "/individual_finals.pdf", S26 + "/individual_finals_solution.pdf", S26 + "/individual_finals_rubric.pdf"]),
     dict(id="ssamo-2026-team", comp="ssamo", track="team", year=2026, version="", title="2026 SSAMO Team Round",
          format="short", minutes=30, tex=S26 + "/team.tex", sol=S26 + "/team_solution.tex",
          pdf=[S26 + "/team.pdf", S26 + "/team_solution.pdf"]),
@@ -95,6 +117,19 @@ TESTS = [
          format="guts", minutes=75, tex=S26 + "/guts.tex", sol=S26 + "/guts_solution.tex",
          pdf=[S26 + "/guts.pdf", S26 + "/guts_solution.pdf"],
          note="The 2026 guts round was 75 minutes; in 2027 it is 45."),
+    dict(id="ssamo-2027-prelims", comp="ssamo", track="prelims", year=2027, version="", title="2027 SSAMO Individual Prelims",
+         format="short", minutes=60, tex=S27 + "/Individual/Prelims/individual.tex", sol=S27 + "/Individual/Prelims/individual_solution.tex",
+         pdf=[S27 + "/Individual/Prelims/individual.pdf", S27 + "/Individual/Prelims/individual_solution.pdf"],
+         note="Here every problem is worth 1 point. (The real SSAMO weights each problem by how many people solve it.)"),
+    dict(id="ssamo-2027-finals", comp="ssamo", track="finals", year=2027, version="", title="2027 SSAMO Individual Finals",
+         format="olympiad", minutes=60, tex=S27 + "/Individual/Finals/individual_finals.tex",
+         pdf=[S27 + "/Individual/Finals/individual_finals.pdf", S27 + "/Individual/Finals/individual_finals_solution.pdf", S27 + "/Individual/Finals/individual_finals_rubric.pdf"]),
+    dict(id="ssamo-2027-team", comp="ssamo", track="team", year=2027, version="", title="2027 SSAMO Team Round",
+         format="short", minutes=30, tex=S27 + "/Team/team.tex", sol=S27 + "/Team/team_solution.tex",
+         pdf=[S27 + "/Team/team.pdf", S27 + "/Team/team_solution.pdf"]),
+    dict(id="ssamo-2027-guts", comp="ssamo", track="guts", year=2027, version="", title="2027 SSAMO Guts Round",
+         format="guts", minutes=45, tex=S27 + "/Guts/guts.tex", sol=S27 + "/Guts/guts_solution.tex",
+         pdf=[S27 + "/Guts/guts.pdf", S27 + "/Guts/guts_solution.pdf"]),
 ]
 
 CATALOG = {"competitions": [
@@ -271,6 +306,10 @@ PREVIEWS = [
 ]
 
 # --------------------------------------------------------------------------- LaTeX helpers
+# The real 2027 SSAMO tests replace the SSAMO format previews.
+PREVIEWS = [p for p in PREVIEWS if p["comp"] != "ssamo"]
+
+
 def read_group(s, i):
     """s[i] == '{'; return (content, index after the matching '}')."""
     depth, j = 0, i
@@ -770,6 +809,8 @@ def tex_to_py(s):
 
 def latex_value(s):
     s = s.strip().rstrip(".").strip()
+    if "=" in s:  # an answer shown two ways, like (7/6)^6 = 117649/46656: use the last form
+        return latex_value(s.rsplit("=", 1)[1])
     if ":" in s:
         a, b = s.split(":", 1)
         return latex_value(a) / latex_value(b)
@@ -782,11 +823,21 @@ def short_key(tex):
     m = re.search(r"\\textbf\{\(([A-E])\)\}", t)
     if m:
         return {"kind": "letter", "letter": m.group(1), "tex": r"\textbf{(%s)}" % m.group(1)}
+    shown = t
+    t = re.sub(r"\^\s*\{?\s*\\circ\s*\}?|\\degree|\u00b0", "", t)  # 9^\circ -> 9
+    t = re.sub(r"(?<=\d)\{,\}(?=\d{3})", "", t)  # 20{,}000{,}000 -> 20000000
+    t = re.sub(r"\\([dt]?frac)\s*(\d)\s*(\d)", r"\\\1{\2}{\3}", t)  # \dfrac12 -> \dfrac{1}{2}
+    m = re.fullmatch(r"\\[dt]?binom\s*\{\s*(\d+)\s*\}\s*\{\s*(\d+)\s*\}", t)
+    if m:  # huge binomials (C(2027,1013) is about 10^608) can't be compared as decimals
+        n, k = int(m.group(1)), int(m.group(2))
+        if math.comb(n, k) > 10 ** 15:
+            return {"kind": "binom", "n": n, "k": k, "tex": shown}
+        t = str(math.comb(n, k))
     parts = re.split(r"\\quad\s*\\text\{\s*and\s*\}\s*\\quad|\\text\{\s*and\s*\}", t)
     if len(parts) > 1:
-        return {"kind": "all", "vals": [latex_value(p) for p in parts], "tex": t}
+        return {"kind": "all", "vals": [latex_value(p) for p in parts], "tex": shown}
     parts = re.split(r"\\text\{\s*or\s*\}", t)
-    return {"kind": "any", "vals": [latex_value(p) for p in parts], "tex": t}
+    return {"kind": "any", "vals": [latex_value(p) for p in parts], "tex": shown}
 
 
 def answers_from_solutions(path):
@@ -898,6 +949,8 @@ def main():
         comp = comps[t["comp"]]
         raw_key = ",".join(key) if fmt in ("mc", "aime") else json.dumps(key, separators=(",", ":"))
         pdf = {"problems": t["pdf"][0], "solutions": t["pdf"][1]} if t.get("pdf") else None
+        if pdf and len(t["pdf"]) > 2:  # optional grading rubric, offered after submitting
+            pdf["rubric"] = t["pdf"][2]
         data = {"id": t["id"], "title": t["title"], "comp": comp["short"], "compName": comp["name"], "format": fmt,
                 "sections": sections, "scoring": scoring, "pdf": pdf, "problems": problems,
                 "key": obfuscate(raw_key) if key else "", "preview": preview, "leaderboard": board}
@@ -921,7 +974,7 @@ def main():
         log.append("%-19s %2d problems %2d figures  %s" % (t["id"], N, nfig, fmt))
         if fmt in ("short", "guts"):
             for i, k in enumerate(key, 1):
-                shown = k["letter"] if k["kind"] == "letter" else ", ".join("%.10g" % v for v in k["vals"])
+                shown = k["letter"] if k["kind"] == "letter" else "C(%d,%d)" % (k["n"], k["k"]) if k["kind"] == "binom" else ", ".join("%.10g" % v for v in k["vals"])
                 log.append("      %2d. %-60s -> %s%s" % (i, k["tex"][:60], shown, "  (all)" if k["kind"] == "all" else ""))
         if fmt == "olympiad" and not preview:
             for p in problems:
