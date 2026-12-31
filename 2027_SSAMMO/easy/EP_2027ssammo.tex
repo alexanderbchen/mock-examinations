@@ -1,0 +1,582 @@
+\documentclass[11pt,oneside]{amsart}
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\setlength{\parindent}{11pt}
+% ---- ONE SOURCE, TWO DOCUMENTS -------------------------------------
+% \solutionstrue  -> solutions manual (also prints the answer key)
+% \solutionsfalse -> contest booklet  (no solutions, no key)
+\newif\ifsolutions
+\solutionsfalse
+\ifsolutions
+  \newcommand{\doctype}{Solutions}
+\else
+  \newcommand{\doctype}{Problems}
+\fi
+% ---- ANSWER FORM ----------------------------------------------------
+% Submission page for this test on the mock-exam website.
+\newcommand{\formlink}{https://alexanderbchen.github.io/mock-examinations/\#/t/ssammo-2027}
+% --------------------------------------------------------------------
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{claim}[theo]{Claim}
+\newtheorem{ax}[theo]{Axiom}
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\sol}{\noindent\textbf{\underline{\emph{Solution:}}} \, }
+\newcommand{\remark}{\noindent\textbf{\emph{Remark.}} \,}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2027 USAMO Mock Test \MakeUppercase{\doctype}: 2027 SSAMMO}
+\author{Alex Chen \qquad Ryan Gong \\\\ \underline{The 2026-2027 Shady Side Academy Math Club/Team}}
+\begin{document}
+\begin{center}
+    \textsc{1st Annual Shady Side Academy Mock Mathematics Olympiad}
+\end{center}
+\smallskip
+\maketitle
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\smallskip
+\begin{enumerate}
+    \item This is a six-problem examination held over two days. \textbf{Day 1} consists of Problems 1--3 and \textbf{Day 2} consists of Problems 4--6. Each day you will have \textbf{4.5 hours} to work on that day's three problems, and you may not work on the problems of one day during the time allotted to the other.
+    \medskip
+    \item Every problem requires a complete, rigorous proof. An answer without a proof earns little or no credit. Each problem is worth \textbf{7 points}, for a maximum total score of 42.
+    \medskip
+    \item Write your solutions on blank paper. Start each problem on a new sheet, write on one side only, and put your name and the problem number on every page. Then scan or photograph your work and upload it on the \href{\formlink}{SSAMMO Submission Page}.
+    \medskip
+    \item No aids are permitted other than writing and drawing tools: pens, pencils, erasers, rulers, and compasses. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problem requires any computation beyond what you can do by hand.
+    \medskip
+    \item Good luck! These problems are meant to be hard, and partial progress is valuable, so write down everything you can prove. Remember that this is simply a mock test: do not be discouraged if you cannot solve the later problems of each day.
+\end{enumerate}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\vspace{2.5cm}
+\begin{center}
+{\Huge \textbf{2027 USAMO Mock: 1$^{\text{st}}$ SSAMMO}}\\
+\end{center}
+\smallskip
+\ifsolutions
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+\else
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+\fi
+\vspace{2.25cm}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen, Ryan Gong, and the 2026-27 Shady Side Academy Math Team alone. All problem statements are our own. This mock test is not affiliated with or endorsed by the Mathematical Association of America.}}
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 1}} \\[0.3em]
+    {\small Problems 1--3 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+
+    %==================== PROBLEM 1 ====================
+    \item[1.] For a positive integer $n$, let $D(n)$ be the number of distinct integers among
+\[
+    \left\lfloor \frac{n}{1} \right\rfloor, \ \left\lfloor \frac{n}{2} \right\rfloor, \ \left\lfloor \frac{n}{3} \right\rfloor, \ \dots, \ \left\lfloor \frac{n}{n} \right\rfloor.
+\]
+Prove that $D(n) = \left\lfloor \sqrt{4n + 1} \right\rfloor - 1$.
+    \ifsolutions
+
+    \medskip
+\sol Let $m = \lfloor \sqrt n \rfloor$, so that $m \ge 1$ and $m^2 \le n < (m + 1)^2$.
+
+\noindent\textbf{Claim 1.} {\it Every integer $v$ with $1 \le v \le m$ equals $\lfloor n/k \rfloor$ for some $k$.}
+\begin{proof}
+Let $k = \lfloor n/v \rfloor$. Then $k \ge v$, because $n \ge m^2 \ge v^2$. From $k \le \frac nv < k + 1$ we get $\frac nk \ge v$ and
+\[
+    \frac nk < \frac{v(k + 1)}{k} = v + \frac vk \le v + 1,
+\]
+so $\lfloor n/k \rfloor = v$.
+\end{proof}
+\noindent\textbf{Claim 2.} {\it If $k \ge m + 1$, then $\lfloor n/k \rfloor \le m$.}
+\begin{proof}
+We have
+\[
+    \frac nk < \frac{(m + 1)^2}{m + 1} = m + 1. \qedhere
+\]
+\end{proof}
+\noindent\textbf{Claim 3.} {\it The numbers $\lfloor n/k \rfloor$ for $k = 1, 2, \dots, m$ are distinct, and all of them are at least $m$.}
+\begin{proof}
+For $1 \le k \le m - 1$ we have $k(k + 1) \le (m - 1)m < m^2 \le n$, so
+\[
+    \frac nk - \frac n{k+1} = \frac{n}{k(k+1)} > 1, \qquad\text{hence}\qquad \left\lfloor \frac nk \right\rfloor > \left\lfloor \frac n{k+1} \right\rfloor.
+\]
+The smallest of these numbers is $\lfloor n/m \rfloor \ge m$.
+\end{proof}
+By the three claims, the values are the numbers $1, 2, \dots, m$ together with $m$ distinct numbers
+\[
+    \left\lfloor \frac n1 \right\rfloor > \left\lfloor \frac n2 \right\rfloor > \dots > \left\lfloor \frac nm \right\rfloor \ge m.
+\]
+The two lists can only share the number $m$, and they share it exactly when $\lfloor n/m \rfloor = m$, that is, when $n < m(m + 1)$. Therefore
+\[
+    D(n) = \begin{cases} 2m - 1 & \text{if } m^2 \le n \le m^2 + m - 1, \\[2pt] 2m & \text{if } m^2 + m \le n \le m^2 + 2m. \end{cases}
+\]
+In the first case,
+\[
+    (2m)^2 < 4n + 1 \le 4m^2 + 4m - 3 < (2m + 1)^2,
+\]
+so $\lfloor \sqrt{4n + 1} \rfloor - 1 = 2m - 1$. In the second case,
+\[
+    (2m + 1)^2 \le 4n + 1 \le 4m^2 + 8m + 1 < (2m + 2)^2,
+\]
+so $\lfloor \sqrt{4n + 1} \rfloor - 1 = 2m$. Either way, $D(n) = \lfloor \sqrt{4n + 1} \rfloor - 1$. \hfill$\blacksquare$
+
+    \newpage
+    \fi
+
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 2 ====================
+    \item[2.] Let $N$ be a positive integer. Initially, $N$ chips lie at position $0$ of the number line. A \emph{move} is one of the following:
+
+    \bigskip
+
+    \begin{enumerate}
+    	\item[(i)] choose a position holding at least two chips, remove two chips from it, and place one chip one unit to its right and one chip two units to its left; or
+
+	\medskip
+
+	\item[(ii)] choose two chips at adjacent positions $x$ and $x + 1$, remove both of them, and place one chip at position $x + 2$.
+\end{enumerate}
+
+\bigskip
+
+In terms of $N$, determine the largest integer $m$ for which it is possible, after finitely many moves, to have a chip at position $m$.
+    \ifsolutions
+
+    \medskip
+\sol Let
+\[
+    \varphi = \frac{1 + \sqrt 5}{2}, \qquad\text{so that}\qquad \varphi^2 = \varphi + 1.
+\]
+The answer is
+\[
+    \boxed{\, \text{the largest integer } m \ge 0 \text{ with } \varphi^m \le N \,}.
+\]
+Give a chip at position $x$ the \emph{weight} $\varphi^x$.
+
+\noindent\textbf{Claim 1.} {\it No move changes the total weight of the chips.}
+\begin{proof}
+For move (ii) this is the identity
+\[
+    \varphi^x + \varphi^{x+1} = \varphi^x(1 + \varphi) = \varphi^{x+2}.
+\]
+For move (i) we need $\varphi^{x+1} + \varphi^{x-2} = 2\varphi^x$. Dividing by $\varphi^{x-2}$, this says $\varphi^3 - 2\varphi^2 + 1 = 0$, which is true because
+\[
+    \varphi^3 - 2\varphi^2 + 1 = (\varphi - 1)(\varphi^2 - \varphi - 1) = 0. \qedhere
+\]
+\end{proof}
+So the total weight is always $N$, and a chip at position $m$ forces $\varphi^m \le N$. For the converse, the case $m = 0$ is trivial, so fix $m \ge 1$ with $\varphi^m \le N$. We must put a chip at position $m$.
+
+Define the Lucas numbers by $L_0 = 2$, $L_1 = 1$, and $L_{k+1} = L_k + L_{k-1}$. The number $\psi = -\frac{1}{\varphi}$ also satisfies $\psi^2 = \psi + 1$, so $\varphi^k + \psi^k$ satisfies the same recursion as $L_k$, with the same first two values. Hence
+\[
+    L_k = \varphi^k + \psi^k, \qquad\text{that is,}\qquad \varphi^k = L_k - (-1)^k \varphi^{-k}.
+\]
+Since $0 < \varphi^{-k} < 1$ for $k \ge 1$, the smallest integer that is at least $\varphi^m$ is $L_m$ when $m$ is even and $L_m + 1$ when $m$ is odd, and $N$ is at least this integer. Extra chips can simply be left alone. So it is enough to produce a chip at $m$ from $L_m$ chips at $0$ when $m$ is even, and from $L_m + 1$ chips at $0$ when $m$ is odd.
+
+Below, a procedure only moves its own chips, so it works no matter what other chips are present. Consider the following statements:
+\begin{itemize}[leftmargin=2.6em]
+    \item[$(E_k)$] for even $k \ge 0$: from $L_k$ chips at $0$ one can end with exactly two chips, at $k$ and at $-k$;
+    \item[$(O_k)$] for odd $k \ge 1$: from $L_k$ chips at $0$ and one chip at $-k$ one can end with exactly one chip, at $k$;
+    \item[$(P_k)$] for odd $k \ge 1$: from $L_k$ chips at $0$ and one chip at $1 - k$ one can end with exactly two chips, at $k$ and at $-k - 1$.
+\end{itemize}
+\noindent\textbf{Claim 2.} {\it All the statements $(E_k)$, $(O_k)$, $(P_k)$ are true.}
+\begin{proof}
+For $(E_0)$ there is nothing to do. For $(O_1)$, merge the chips at $-1$ and $0$. For $(P_1)$, there are two chips at $0$, and move (i) turns them into chips at $1$ and $-2$. Now let $k \ge 2$ and assume all statements with smaller index.
+
+$(E_k)$, $k$ even. Since $L_k = L_{k-2} + L_{k-1}$, apply $(E_{k-2})$ to $L_{k-2}$ chips to get chips at $k - 2$ and $2 - k$. Then apply $(P_{k-1})$ to $L_{k-1}$ chips together with the chip at $2 - k = 1 - (k - 1)$, to get chips at $k - 1$ and $-k$. Merging the chips at $k - 2$ and $k - 1$ leaves exactly the chips at $k$ and $-k$.
+
+$(O_k)$, $k$ odd. Since $L_k = L_{k-1} + L_{k-2}$, apply $(E_{k-1})$ to get chips at $k - 1$ and $1 - k$, and merge the given chip at $-k$ with the chip at $1 - k$ into a chip at $2 - k$. Then $(O_{k-2})$, applied to $L_{k-2}$ chips and the chip at $2 - k$, gives a chip at $k - 2$. Merging it with the chip at $k - 1$ leaves a single chip at $k$.
+
+$(P_k)$, $k$ odd. Apply $(E_{k-1})$ to get chips at $k - 1$ and $1 - k$. Together with the given chip, there are now two chips at $1 - k$, and move (i) turns them into chips at $2 - k$ and $-k - 1$. Then $(O_{k-2})$, applied to $L_{k-2}$ chips and the chip at $2 - k$, gives a chip at $k - 2$. Merging it with the chip at $k - 1$ leaves exactly the chips at $k$ and $-k - 1$.
+\end{proof}
+\noindent\textbf{Claim 3.} {\it For odd $m \ge 1$, from $L_m + 1$ chips at $0$ one can produce a chip at $m$.}
+\begin{proof}
+For $m = 1$, apply move (i) to two chips at $0$. For odd $m \ge 3$, write
+\[
+    L_m + 1 = L_{m-1} + \left(L_{m-2} + 1\right).
+\]
+Statement $(E_{m-1})$ produces a chip at $m - 1$ from the first $L_{m-1}$ chips, the case $m - 2$ of this claim produces a chip at $m - 2$ from the others, and merging these two chips gives a chip at $m$.
+\end{proof}
+For even $m$, statement $(E_m)$ produces a chip at $m$ from $L_m$ chips, and for odd $m$, Claim 3 does so from $L_m + 1$ chips. This proves that the answer is the largest $m$ with $\varphi^m \le N$. \hfill$\blacksquare$
+
+    \newpage
+    \fi
+
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 3 ====================
+    \item[3.] Let $ABC$ be an acute triangle with orthocenter $H$, and let $\omega$ be a circle through $H$ whose radius equals the circumradius of triangle $ABC$. Assume that $\omega$ is different from, and not tangent to, the circumcircles of triangles $BHC$, $CHA$, and $AHB$, and let it meet these three circles again at $D$, $E$, and $F$, respectively. Prove that the segments $AD$, $BE$, and $CF$ have a common midpoint, and that this point lies on the circle through the midpoints of $BC$, $CA$, and $AB$.
+    \ifsolutions
+
+    \medskip
+\sol Let $R$ be the circumradius of triangle $ABC$.
+
+\noindent\textbf{Claim 1.} {\it The circumcircles of triangles $BHC$, $CHA$, and $AHB$ all have radius $R$.}
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line cap=round, line join=round]
+\fill[blue!8] (-1.732,-1.000) -- (-0.347,-0.030) -- (1.732,-1.000) -- cycle;
+\draw[blue!60!black, thick] (-0.000,-2.000) circle (2.000);
+\draw[thick] (-0.347,1.970) -- (-1.732,-1.000) -- (1.732,-1.000) -- cycle;
+\draw[blue!60!black] (-1.732,-1.000) -- (-0.347,-0.030) -- (1.732,-1.000);
+\draw[gray, dashed] (-0.347,-0.030) -- (0.592,0.628);
+\draw[gray, dashed] (-0.347,-0.030) -- (-1.113,0.327);
+\fill (-0.347,1.970) circle (1.5pt);
+\node at (-0.384,2.287) {$A$};
+\fill (-1.732,-1.000) circle (1.5pt);
+\node at (-2.005,-1.167) {$B$};
+\fill (1.732,-1.000) circle (1.5pt);
+\node at (2.014,-1.151) {$C$};
+\fill (-0.347,-0.030) circle (1.5pt) node[above right=0pt] {$H$};
+\fill[blue!60!black] (-0.000,-2.000) circle (1.4pt) node[below=2pt] {$O_A$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Look at the shaded triangle $BHC$ in the figure. Since $ABC$ is acute, $H$ lies inside it, and the altitudes give
+\[
+    \angle HBC = 90^\circ - \angle C \qquad\text{and}\qquad \angle HCB = 90^\circ - \angle B.
+\]
+Hence $\angle BHC = \angle B + \angle C = 180^\circ - \angle A$, and $\sin \angle BHC = \sin A$. By the law of sines in triangles $BHC$ and $ABC$, the circumradius of $BHC$ is
+\[
+    \frac{BC}{2\sin \angle BHC} = \frac{BC}{2 \sin A} = R.
+\]
+The other two circles are handled in the same way.
+\end{proof}
+\noindent\textbf{Claim 2.} {\it Let two distinct circles of radius $R$ pass through $H$, with centers $U$ and $V$, and suppose they are not tangent. With $H$ as the origin, their second intersection point is $U + V$.}
+\begin{center}
+\begin{tikzpicture}[scale=1.1, line cap=round, line join=round]
+\draw[gray!70!black] (-0.676,1.450) circle (1.600);
+\draw[gray!70!black] (1.504,0.547) circle (1.600);
+\draw[green!45!black, thick] (0,0) -- (-0.676,1.450) -- (0.827,1.997) -- (1.504,0.547) -- cycle;
+\draw[green!45!black, dashed] (0,0) -- (0.827,1.997);
+\fill (0.000,0.000) circle (1.5pt);
+\node at (-0.138,-0.333) {$H$};
+\fill (-0.676,1.450) circle (1.5pt);
+\node at (-1.009,1.588) {$U$};
+\fill (1.504,0.547) circle (1.5pt);
+\node at (1.836,0.409) {$V$};
+\fill (0.827,1.997) circle (1.5pt);
+\node at (0.965,2.330) {$U + V$};
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+Since $|U| = |V| = R$, the point $U + V$ satisfies
+\[
+    \big|(U + V) - U\big| = |V| = R \qquad\text{and}\qquad \big|(U + V) - V\big| = |U| = R,
+\]
+so it lies on both circles; in the figure, $H$, $U$, $U + V$, $V$ form a rhombus. It is not $H$, since $U + V = 0$ would make the two circles tangent at $H$. Two distinct circles have at most two common points, so this is the second intersection point.
+\end{proof}
+Now place the origin at $H$. Let $O_A$, $O_B$, $O_C$ be the centers of the circumcircles of $BHC$, $CHA$, $AHB$, and let $X$ be the center of $\omega$. By Claim 1, all four of these vectors have length $R$.
+
+The circumcircles of $CHA$ and $AHB$ are distinct, since otherwise $A$, $B$, $C$, $H$ would lie on one circle, which is impossible when $H$ is inside triangle $ABC$. They meet again at $A$, so Claim 2 gives $A = O_B + O_C$. In the same way $B = O_C + O_A$ and $C = O_A + O_B$, and Claim 2 also gives
+\[
+    D = X + O_A, \qquad E = X + O_B, \qquad F = X + O_C.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.3, line cap=round, line join=round]
+\draw[blue!60!black, thick] (0.713,1.666) circle (2.000);
+\node[blue!60!black] at (2.273,3.226) {$\omega$};
+\draw[green!45!black, dashed, thick] (-0.174,-0.015) circle (1.000);
+\draw[thick] (-0.347,1.970) -- (-1.732,-1.000) -- (1.732,-1.000) -- cycle;
+\draw[red!65!black] (-0.347,1.970) -- (1.060,-0.304);
+\draw[red!65!black] (-1.732,-1.000) -- (2.445,2.666);
+\draw[red!65!black] (1.732,-1.000) -- (-1.020,2.666);
+\fill (-0.347,1.970) circle (1.5pt);
+\node at (-0.537,2.276) {$A$};
+\fill (-1.732,-1.000) circle (1.5pt);
+\node at (-2.003,-1.237) {$B$};
+\fill (1.732,-1.000) circle (1.5pt);
+\node at (1.948,-1.288) {$C$};
+\fill (1.060,-0.304) circle (1.5pt);
+\node at (1.249,-0.610) {$D$};
+\fill (2.445,2.666) circle (1.5pt);
+\node at (2.715,2.903) {$E$};
+\fill (-1.020,2.666) circle (1.5pt);
+\node at (-1.236,2.954) {$F$};
+\fill (-0.347,-0.030) circle (1.5pt) node[below left=0pt] {$H$};
+\fill[red!65!black] (0.356,0.833) circle (1.8pt) node[above left=1pt] {$M$};
+\end{tikzpicture}
+\end{center}
+Let $S = O_A + O_B + O_C$. Then
+\[
+    A + D = B + E = C + F = S + X,
+\]
+so the three segments $AD$, $BE$, $CF$ have the common midpoint
+\[
+    M = \frac{S + X}{2}.
+\]
+For the second part, let $N = \frac{S}{2}$. The midpoint of $BC$ is
+\[
+    \frac{B + C}{2} = \frac{S + O_A}{2},
+\]
+whose distance from $N$ is $\frac{|O_A|}{2} = \frac R2$. In the same way, the midpoints of $CA$ and $AB$ are at distance $\frac R2$ from $N$. These three midpoints are not collinear, so the circle through them is the circle with center $N$ and radius $\frac R2$. Finally,
+\[
+    |M - N| = \frac{|X|}{2} = \frac R2,
+\]
+so $M$ lies on this circle (the dashed circle in the figure). \hfill$\blacksquare$
+    \fi
+
+\end{enumerate}
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of Day 1. Do not turn the page until Day 2 begins.}
+\end{center}
+\fi
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 2}} \\[0.3em]
+    {\small Problems 4--6 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+
+    %==================== PROBLEM 4 ====================
+    \item[4.] Let $ABC$ be a triangle with $AB \ne AC$, and let $I$ be its incenter. The circle through $B$, $I$, and $C$ meets lines $AB$ and $AC$ again at $E$ and $F$, respectively. Prove that line $EF$ is tangent to the incircle of triangle $ABC$.
+    \ifsolutions
+
+    \medskip
+\sol Let $M$ be the midpoint of the arc $BC$ of the circumcircle of $ABC$ that does not contain $A$. Since $AI$ bisects angle $A$, the point $M$ lies on line $AI$.
+\begin{center}
+\begin{tikzpicture}[scale=1.05, line cap=round, line join=round]
+\draw[gray!60!black] (1.500,-2.040) circle (3.384);
+\draw[blue!60!black] (0.418,1.167) circle (1.167);
+\draw[thick] (-0.200,3.000) -- (-1.200,0.000) -- (4.200,0.000) -- cycle;
+\draw (-1.200,0.000) -- (-1.884,-2.052);
+\draw[gray, dashed] (-0.200,3.000) -- (1.704,-2.645);
+\draw[red!65!black, thick] (-2.529,-2.543) -- (3.057,1.709);
+\fill (-0.200,3.000) circle (1.5pt);
+\node at (-0.368,3.296) {$A$};
+\fill (-1.200,0.000) circle (1.5pt);
+\node at (-1.508,-0.144) {$B$};
+\fill (4.200,0.000) circle (1.5pt);
+\node at (4.525,-0.100) {$C$};
+\fill (-1.884,-2.052) circle (1.5pt);
+\node at (-2.115,-2.302) {$E$};
+\fill (2.413,1.219) circle (1.5pt);
+\node at (2.749,1.268) {$F$};
+\fill (0.418,1.167) circle (1.5pt) node[right=2pt] {$I$};
+\fill (1.500,-2.040) circle (1.5pt) node[below right=1pt] {$M$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Claim 1.} {\it $MB = MI = MC$, so the circle through $B$, $I$, $C$ has center $M$.}
+\begin{proof}
+The inscribed angles on arc $MC$ give $\angle MBC = \angle MAC = \frac{\angle A}{2}$, so
+\[
+    \angle MBI = \angle MBC + \angle CBI = \frac{\angle A}{2} + \frac{\angle B}{2}.
+\]
+The angle $\angle MIB$ is an exterior angle of triangle $ABI$, so
+\[
+    \angle MIB = \angle IAB + \angle IBA = \frac{\angle A}{2} + \frac{\angle B}{2}.
+\]
+Hence triangle $MBI$ is isosceles with $MB = MI$. In the same way $MC = MI$.
+\end{proof}
+Let $\sigma$ be the reflection in line $AI$. Since $AI$ bisects angle $A$, $\sigma$ swaps lines $AB$ and $AC$. Since the center $M$ of the circle through $B$, $I$, $C$ lies on line $AI$, the reflection $\sigma$ maps this circle to itself.
+
+\noindent\textbf{Claim 2.} {\it $E = \sigma(C)$ and $F = \sigma(B)$.}
+\begin{proof}
+The point $\sigma(C)$ lies on line $AB$ (the image of line $AC$) and on the circle. It is the point of ray $AB$ at distance $AC$ from $A$, so it is not $B$, because $AB \ne AC$. The circle meets line $AB$ only at $B$ and $E$, so $\sigma(C) = E$. In the same way $\sigma(B) = F$.
+\end{proof}
+By Claim 2, line $EF$ is the image of line $CB$ under $\sigma$. The incircle has its center $I$ on line $AI$, so $\sigma$ maps the incircle to itself. Since line $BC$ is tangent to the incircle, so is its image $EF$. \hfill$\blacksquare$
+
+    \newpage
+    \fi
+
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 5 ====================
+    \item[5.] Find all functions $f\colon \mathbb Q \to \mathbb Q$ such that
+\[
+    f(x + y)f(x - y) + f(x + y) + f(x - y) = \big(f(x) - f(y)\big)^2 + 2f(x) + 2f(y)
+\]
+for all rational numbers $x$ and $y$.
+    \ifsolutions
+
+    \medskip
+\sol The solutions are
+\[
+    \boxed{\, f(x) = 2 \ \text{ for all } x \,} \qquad\text{and}\qquad \boxed{\, f(x) = cx^2 \ \text{ for all } x \,},
+\]
+where $c$ is any rational number.
+
+Both work. For the constant $2$, both sides equal $8$. For $f(x) = cx^2$, rewrite the equation as
+\[
+    \Big(f(x + y)f(x - y) - \big(f(x) - f(y)\big)^2\Big) + \Big(f(x + y) + f(x - y) - 2f(x) - 2f(y)\Big) = 0.
+\]
+Both brackets vanish, because
+\[
+    (x + y)^2(x - y)^2 = \left(x^2 - y^2\right)^2 \qquad\text{and}\qquad (x + y)^2 + (x - y)^2 = 2x^2 + 2y^2.
+\]
+Now let $f$ be any solution, and write $Q(x, y)$ for the equation. The case $Q(0, 0)$ reads
+\[
+    f(0)^2 + 2f(0) = 4f(0), \qquad\text{so}\qquad f(0) \in \{0, 2\}.
+\]
+The case $Q(x, 0)$ reads $f(x)^2 + 2f(x) = \big(f(x) - f(0)\big)^2 + 2f(x) + 2f(0)$, that is,
+\[
+    2f(0)f(x) = f(0)^2 + 2f(0).
+\]
+If $f(0) = 2$, this gives $f(x) = 2$ for every $x$. From now on assume $f(0) = 0$. Then $Q(x, x)$ gives
+\[
+    f(2x) = 4f(x) \qquad\text{for every } x.
+\]
+\noindent\textbf{Claim 1.} {\it For all rational $x$ and $y$, we have $f(x + y) + f(x - y) = 2f(x) + 2f(y)$.}
+\begin{proof}
+Fix $x$ and $y$, and write
+\[
+    u = f(x), \quad v = f(y), \quad a = f(x + y), \quad b = f(x - y), \quad s = a + b.
+\]
+The equation $Q(x, y)$ says
+\[
+    ab + s = (u - v)^2 + 2(u + v).
+\]
+The equation $Q(x + y, x - y)$, together with $f(2x) = 4u$ and $f(2y) = 4v$, says
+\[
+    16uv + 4u + 4v = (a - b)^2 + 2s = s^2 - 4ab + 2s.
+\]
+Eliminating $ab$ between these two equations gives
+\[
+    s^2 + 6s = 4(u + v)^2 + 12(u + v), \qquad\text{that is,}\qquad (s + 3)^2 = \big(2(u + v) + 3\big)^2.
+\]
+So for every pair $(x, y)$, either $s = 2(u + v)$ or $s = -2(u + v) - 6$.
+
+Suppose that $s \ne 2(u + v)$ for some pair $(x, y)$, so that $s = -2(u + v) - 6$. Apply the same dichotomy to the pair $(2x, 2y)$, where all four values are multiplied by $4$. Either $4s = 8(u + v)$, which contradicts $s \ne 2(u + v)$, or
+\[
+    4s = -8(u + v) - 6, \qquad\text{that is,}\qquad s = -2(u + v) - \tfrac{3}{2},
+\]
+which contradicts $s = -2(u + v) - 6$. Hence $s = 2(u + v)$ for every pair.
+\end{proof}
+\noindent\textbf{Claim 2.} {\it $f(-x) = f(x)$ and $f(nx) = n^2 f(x)$ for every rational $x$ and every integer $n \ge 0$.}
+\begin{proof}
+Claim 1 with $x = 0$ gives $f(y) + f(-y) = 2f(y)$, so $f$ is even. The second statement holds for $n = 0$ and $n = 1$. If it holds for $n - 1$ and $n$, then Claim 1 applied to $(nx, x)$ gives
+\[
+    f\big((n + 1)x\big) = 2f(nx) + 2f(x) - f\big((n - 1)x\big) = \big(2n^2 + 2 - (n - 1)^2\big) f(x) = (n + 1)^2 f(x). \qedhere
+\]
+\end{proof}
+Finally, let $x = \frac pq$ with integers $p$ and $q > 0$, and put $c = f(1)$. By Claim 2 and evenness,
+\[
+    q^2 f(x) = f(qx) = f(p) = p^2 c, \qquad\text{so}\qquad f(x) = c x^2.
+\]
+\hfill$\blacksquare$
+
+    \newpage
+    \fi
+
+    \bigskip
+    \bigskip
+    \bigskip
+    \bigskip
+
+    %==================== PROBLEM 6 ====================
+    \item[6.] Prove that for every positive integer $n$ and every integer $r$ relatively prime to $n$, there exists a positive integer $k$ such that $k^k - r$ is divisible by $n$.
+    \ifsolutions
+
+    \medskip
+\sol Throughout, $\varphi(m)$ denotes the number of integers in $\{1, 2, \dots, m\}$ relatively prime to $m$. Recall Euler's theorem: $y^{\varphi(m)} \equiv 1 \pmod m$ whenever $\gcd(y, m) = 1$. For $u$ relatively prime to $m$, the \emph{order} of $u$ modulo $m$ is the least $d \ge 1$ with $u^d \equiv 1 \pmod m$; then $u^a \equiv u^b \pmod m$ whenever $a \equiv b \pmod d$, and $d \le \varphi(m)$.
+
+The heart of the proof is the following statement, which looks like the problem itself but with the base frozen.
+
+\noindent\textbf{Claim 1.} {\it Let $m \ge 1$, let $u$ be relatively prime to $m$, and let $Q \ge 1$. Then there is a positive integer $x$ with $\gcd(x, Q) = 1$ and
+\[
+    x \cdot u^x \equiv 1 \pmod m.
+\]}
+\begin{proof}
+We use strong induction on $m$. For $m = 1$, take $x = 1$. Now let $m \ge 2$, and let $d$ be the order of $u$ modulo $m$. Put
+\[
+    g = \gcd(m, d).
+\]
+Since $g \le d \le \varphi(m) < m$, the induction hypothesis applies to the modulus $g$ (with the same $u$, and with $Qdm$ in place of $Q$). It gives a positive integer $x_0$ with
+\[
+    \gcd(x_0, Qdm) = 1 \qquad\text{and}\qquad x_0 \cdot u^{x_0} \equiv 1 \pmod g.
+\]
+Let $v$ be an inverse of $u^{x_0}$ modulo $m$, so $v \cdot u^{x_0} \equiv 1 \pmod m$. We look for $x$ with
+\[
+    x \equiv x_0 \pmod d \qquad\text{and}\qquad x \equiv v \pmod m.
+\]
+These two congruences are compatible: modulo $g = \gcd(d, m)$, both $x_0$ and $v$ are inverses of $u^{x_0}$, so $x_0 \equiv v \pmod g$. By the Chinese remainder theorem, the solutions form a residue class modulo $\operatorname{lcm}(d, m)$. Within this class we may also require $x \equiv 1$ modulo every prime that divides $Q$ but not $dm$, and $x > 0$.
+
+Such an $x$ works. Since $x \equiv x_0 \pmod d$, we have $u^x \equiv u^{x_0} \pmod m$, so
+\[
+    x \cdot u^x \equiv v \cdot u^{x_0} \equiv 1 \pmod m.
+\]
+A prime factor of $Q$ dividing $m$ does not divide $x$, because $x \equiv v \pmod m$ with $v$ relatively prime to $m$. A prime factor of $Q$ dividing $d$ does not divide $x$, because $x \equiv x_0 \pmod d$ and $\gcd(x_0, d) = 1$. Every other prime factor $p$ of $Q$ has $x \equiv 1 \pmod p$. So $\gcd(x, Q) = 1$.
+\end{proof}
+Now let $n$ and $r$ be as in the problem, and put
+\[
+    E = \varphi(n) \qquad\text{and}\qquad g = \gcd(n, E).
+\]
+Apply Claim 1 with $m = g$, $u = r$, and $Q = E$. It gives a positive integer $f$ with
+\[
+    \gcd(f, E) = 1 \qquad\text{and}\qquad f \cdot r^f \equiv 1 \pmod g.
+\]
+Since $\gcd(f, E) = 1$, there is a positive integer $e$ with $ef \equiv 1 \pmod E$. Let $s = r^f$. We want $k$ with
+\[
+    k \equiv s \pmod n \qquad\text{and}\qquad k \equiv e \pmod E.
+\]
+These are compatible modulo $g = \gcd(n, E)$: both $r^f$ and $e$ are inverses of $f$ modulo $g$ (the second because $g \mid E$), so $s \equiv e \pmod g$. By the Chinese remainder theorem, such a positive integer $k$ exists.
+
+This $k$ works. First, $k \equiv s \pmod n$ is relatively prime to $n$, so Euler's theorem gives $k^E \equiv 1 \pmod n$. Since $k \equiv e \pmod E$, it follows that $k^k \equiv k^e \pmod n$. Therefore
+\[
+    k^k \equiv k^e \equiv s^e = r^{fe} \equiv r \pmod n,
+\]
+where the last step uses $fe \equiv 1 \pmod E$ and $r^E \equiv 1 \pmod n$. \hfill$\blacksquare$
+
+\remark The condition $\gcd(r, n) = 1$ cannot be dropped. For example, no $k$ has $k^k \equiv 2 \pmod 4$: such a $k$ would be even, and then $4 \mid k^k$.
+    \fi
+
+\end{enumerate}
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of the examination.}
+\end{center}
+\fi
+\end{document}
