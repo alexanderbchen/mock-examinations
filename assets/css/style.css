@@ -462,11 +462,21 @@ body.in-exam .nav, body.in-exam .site-footer { display: none; }
 
 /* leaderboard statistics */
 .stats { margin-top: 1.25rem; }
-.hist { display: flex; align-items: flex-end; gap: 3px; height: 150px; margin: .5rem 0 1rem; }
-.hist-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
-.hist-bar { display: block; width: 100%; background: currentColor; opacity: .55; border-radius: 3px 3px 0 0; min-height: 1px; }
-.hist-n, .hist-l { font: 11px/1.3 "IBM Plex Mono", monospace; opacity: .75; white-space: nowrap; }
-.hist-l { margin-top: 3px; }
+.stats { container-type: inline-size; }
+.hist { display: grid; grid-template-columns: 2.4em 1fr; column-gap: 6px; margin: 1rem 0 0; }
+.hist-y, .hist-plot { position: relative; height: 240px; }
+.hist-y span, .hist-x span { position: absolute; font: 11px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.hist-y span { right: 0; transform: translateY(50%); }
+.hist-plot { display: flex; align-items: flex-end; border-left: 1px solid var(--rule); border-bottom: 1px solid var(--muted); }
+.hist-grid { position: absolute; left: 0; right: 0; border-top: 1px dotted var(--rule); }
+.hist-col { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; }
+.hist-col:hover { background: var(--grid); }
+.hist-bar { display: block; width: 100%; min-height: 2px; background: var(--accent); opacity: .65; box-shadow: inset -1px 0 var(--paper); }
+.hist-col:hover .hist-bar { opacity: 1; }
+.hist-x { grid-column: 2; position: relative; height: 1.6em; }
+.hist-x span { top: 6px; transform: translateX(-50%); }
+.hist-read { margin: .2rem 0 1rem; }
+@container (max-width: 700px) { .hist-x .minor { display: none; } }
 .solve { display: grid; gap: 4px; margin: .4rem 0 .8rem; }
 .solve-row { display: grid; grid-template-columns: 3.2em 1fr 4.6em; align-items: center; gap: .6em; }
 .solve-bar { display: block; height: 10px; border-radius: 5px; background: rgba(127,127,127,.18); overflow: hidden; }
