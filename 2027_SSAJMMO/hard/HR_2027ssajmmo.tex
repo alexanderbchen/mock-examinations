@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Shady Side Academy Junior Mock Mathematics Olympiad}\rhead{\small 2027 SSAJMMO Grading Rubric}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\sloppy
+\newcommand{\pts}[1]{\par\smallskip\hangindent=5.2em\hangafter=1\makebox[5.2em][l]{\textbf{#1}}}
+\newcommand{\fig}[1]{\begin{center}#1\\[2pt]{\small Labels as in the official solution.}\end{center}}
+\newenvironment{problem}[1]{\par\bigskip\noindent\begin{minipage}{\textwidth}\setlength{\parskip}{6pt}\noindent\textbf{Problem #1:}\par}{\end{minipage}\par}
+\begin{document}
+\begin{center}{\large \textbf{Shady Side Academy Junior Mock Mathematics Olympiad}}\\[4pt]{\Large \textbf{SSAJMMO Grading Rubric}}\\[3pt]{2027}\end{center}
+\medskip
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]\item The grading rubric is designed to be both specific and flexible. For common solution methods, it gives a specific allocation of points so that graders are consistent. Less common methods may not fit the rubric closely; for those, judge the amount of constructive progress, including any intermediate results mentioned below.\item Any correct and complete solution earns $7$ points, even if its method does not divide neatly into the steps below.\item A student's justification must be rigorous and reasonably clear to earn $7$ points. If there is a meaningful gap in the argument, or a key step is unclear, deduct points accordingly. A minor slip that doesn't break the argument, like a small arithmetic error or a missing trivial case, costs at most $1$ point.\item Points from different approaches don't add up. If a student tries more than one approach, grade the one that earns the most.\item Well-known results (for example equal tangent lengths, the angle bisector theorem, the incenter--excenter lemma, the spiral similarity at the second intersection of two circles, the converse of the power of a point, or Fermat's little theorem) can be quoted without proof, as long as they are stated correctly.\item Checking small cases is not a proof and earns no credit on its own, unless a problem below says otherwise.\item For Problems $2$, $3$, $4$, and $5$, award a total of $1$ point for a correct answer with little or no explanation (for Problem $3$, both the number of moves and the optimal starting orders). This point is not added to points earned from the items below. For Problem $4$ the answer needs both the largest sum and the number of moves, and for Problem $5$ both families of solutions, including the additive functions.\end{enumerate}
+
+
+\begin{problem}{1}
+\pts{2 points:} Student shows that a balanced triangulation gives a number $t_V$ at each vertex with $UV = t_U + t_V$ for every side and diagonal $UV$ of the triangulation. Award $1$ point for the tangent-length formula together with the fact that the tangent lengths at the two ends of a shared side agree, without the conclusion that the tangent length at a vertex is the same in all of its triangles.
+\pts{1 point:} Student shows that, because $2027$ is odd, the numbers $t_V$ are determined by the side lengths, so that any two balanced triangulations share them.
+\pts{2 points:} Student proves that for any two vertices $U$, $V$ there is at most one vertex $X$ on each side of line $UV$ with $UX = t_U + t_X$ and $VX = t_V + t_X$, using that the diagonals of a convex quadrilateral are together longer than a pair of opposite sides.
+\pts{2 points:} Student completes the proof: the two triangles on a side of the polygon coincide ($1$ point), and agreement spreads across diagonals to every triangle ($1$ point).
+
+Note: A complete proof that two different balanced triangulations of the same convex polygon have no triangle in common, without using that $2027$ is odd, earns $3$ points; these are not added to the $2$ points for the crossing argument. An argument that never uses the parity cannot be complete, because some hexagons have two balanced triangulations.
+\end{problem}
+
+\vfill
+
+\begin{problem}{2}
+\pts{1 point:} Student reformulates: $x$ is not of the form $a + 2b$ exactly when $A$ and $\{x - 2b : b \in A\}$ are disjoint, or an equivalent statement about the map $b \mapsto x - 2b$.
+\pts{2 points:} Student finds the cycle structure: the map $b \mapsto x - 2b$ fixes $x/3$ and moves the other residues in cycles whose length is the order of $-2$, and proves that this order is $1013$ (for example from $45^2 \equiv -2$, or from $2027 \equiv 3 \pmod 8$ and the supplementary laws). Award $1$ point for the cycle structure without the order, or for the order alone.
+\pts{2 points:} Student proves that every set of $1013$ residues works, using that a set avoiding its own image has no two consecutive elements of an odd cycle, so it has at most $506$ elements in each cycle and does not contain $x/3$.
+\pts{2 points:} Student gives a set of $1012$ residues and a residue that it misses, with proof, for example $\{\pm 4^j : 0 \le j \le 505\}$ and $x = 0$. Award $1$ point for a correct construction whose proof is incomplete.
+
+Note: The pigeonhole argument that $1014$ residues always suffice earns no points by itself, and an answer of $1014$ earns at most the $1$ point of the first item. A construction can be given in other forms, such as every other element of each of the two cycles of $u \mapsto -2u$.
+\end{problem}
+
+\vfill
+
+\begin{problem}{3}
+\pts{1 point:} Student states the correct maximum $2^{2027} - 2028$ and that only the order $2027, 2026, \dots, 1$ reaches it.
+\pts{3 points:} Student defines a quantity that every move decreases by at least $1$, such as $\Phi = \sum_c 2^{2027 - c}\,\nu(c)$, where $\nu(c)$ counts the smaller numbers to the right of $c$, and proves the decrease. Award $1$ point for such a quantity with correct weights but an incomplete proof.
+\pts{1 point:} Student computes the largest value of the quantity, $2^{2027} - 2028$, and concludes the upper bound and the uniqueness of the starting order.
+\pts{2 points:} Student gives a procedure that makes $2^{2027} - 2028$ moves from the decreasing order, with proof. Award $1$ point for the right recursion (or a correct procedure for small cases) without a complete proof.
+
+Note: An argument that only works when numbers move to the right end (giving $2^{2026} - 1$) earns at most $1$ point.
+\end{problem}
+
+\vfill
+
+\begin{problem}{4}
+\pts{1 point:} Student states the correct answer in all four cases.
+\pts{1 point:} Student proves the recursion $h(n) = \sum_{d \mid n,\ d < n} h(d)$ (with $h(1) = 1$), or an equivalent identity such as $h * \vec 1 = 2h - e$.
+\pts{2 points:} Student derives $h \equiv -\mu - 2(\mu * \mu) \pmod 4$, or an equivalent description of $h(n)$ modulo $4$. Award $1$ point for the parity statement alone ($h(n)$ is odd exactly when $n$ is squarefree), with proof.
+\pts{2 points:} Student computes $\mu * \mu$ on prime powers and proves it is odd exactly when every exponent of $n$ equals $2$.
+\pts{1 point:} Student puts the pieces together in all cases.
+
+Note: A purely combinatorial proof (for example, refining the involution that swaps the first two factors) earns full credit if complete.
+\end{problem}
+
+\vfill
+
+\begin{problem}{5}
+\pts{1 point:} Student states the correct answer $C = \frac{1}{2^n}\binom{n-1}{k-1}$.
+\pts{2 points:} Student proves the lower bound, for example with the alternating sum over the $2^n$ corners of the cube. Award $1$ point for showing that every $f_i$ cancels in such a sum, and $1$ point for computing the contribution of $M_k$, namely $\pm\binom{n-1}{k-1}$.
+\pts{1 point:} Student writes $M_k(x)$ as a length-weighted sum over the intervals cut out by the coordinates (or an equivalent threshold representation).
+\pts{1 point:} Student expands the indicator ``at least $k$ signs are $+1$'' in the products $\prod_{i \in T} s_i$ and finds the top coefficient $\pm\frac{1}{2^n}\binom{n-1}{k-1}$.
+\pts{1 point:} Student shows that every term with $T \ne [n]$ depends only on the coordinates in $T$, and so can be absorbed into some $f_i$.
+\pts{1 point:} Student shows that the leftover term (an alternating sum of gaps) has absolute value at most $1$.
+
+Note: Solving only the case $n = 2$, or only $k = 1$, earns at most $2$ points. A construction that only works at the corners of the cube earns none of the last four points. Proofs that use integrals are fine if they are correct; this problem is shared by both tests and should be graded the same way.
+\end{problem}
+
+\vfill
+
+\begin{problem}{6}
+\pts{1 point:} Student introduces the inversion at $A$ with radius $\sqrt{AB \cdot AC}$ followed by the reflection in $AI$ (or an equivalent map), and records that it swaps $B$ and $C$, swaps $\Omega$ with line $BC$, and maps $I$ to $I_A$.
+\pts{2 points:} Student proves that this map sends $T$ to the point where the $A$-excircle touches $BC$ and $T'$ to the point where the incircle touches $BC$. Citing these as known properties of the mixtilinear circles, without proof, earns $1$ point.
+\pts{1 point:} Student proves that the map sends $P$ and $Q$ to the points $U$ and $V$ where the perpendiculars to $AI$ through $I_A$ and through $I$ meet $BC$.
+\pts{2 points:} Student proves that $A$, $V$, $X$, $M_A$ are concyclic and that $A$, $U$, $D$, $M_A$ are concyclic, for example through $LV \cdot LX = LU \cdot LD = LB \cdot LC$. Award $1$ point for one of the two.
+\pts{1 point:} Student concludes that both lines pass through the foot $L$ of the bisector from $A$.
+
+Note: A proof that only one of the lines $PT'$, $QT$ passes through $L$ earns at most $5$ points. A complete computational solution (complex numbers, barycentric coordinates, or trigonometry) earns full credit; partial computations earn points only for the steps above that they actually establish. Proving only that $PQ \parallel BC$ earns no points.
+\end{problem}
+
+\end{document}
