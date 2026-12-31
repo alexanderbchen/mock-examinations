@@ -1,0 +1,973 @@
+\documentclass[11pt,oneside]{amsart}
+\PassOptionsToPackage{dvipsnames,svgnames}{xcolor}
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left=25mm,
+    right=25mm,
+    top=27mm
+}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{calc, arrows.meta, decorations.pathreplacing}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, amsfonts, bm, mathtools}
+\usepackage{graphicx, caption, subfig, xcolor}
+\usepackage{thmtools}
+\usepackage[framemethod=TikZ]{mdframed}
+% ---- boxes for claims and remarks ----
+\mdfdefinestyle{leftrule}{
+  topline=false, bottomline=false, rightline=false,
+  linewidth=2pt, innerleftmargin=10pt, innertopmargin=5pt,
+  innerbottommargin=5pt, innerrightmargin=0pt,
+  skipabove=7pt, skipbelow=7pt,
+  nobreak=true
+}
+\declaretheoremstyle[
+  headfont=\bfseries\sffamily\color{NavyBlue!80!black},
+  bodyfont=\normalfont,
+  mdframed={style=leftrule, linecolor=NavyBlue!70}
+]{thmbox}
+\declaretheoremstyle[
+  headfont=\bfseries\sffamily\color{ForestGreen!75!black},
+  bodyfont=\normalfont,
+  mdframed={style=leftrule, linecolor=ForestGreen!60}
+]{defbox}
+\declaretheoremstyle[
+  headfont=\bfseries\sffamily\color{BurntOrange!85!black},
+  bodyfont=\normalfont,
+  mdframed={style=leftrule, linecolor=BurntOrange!70}
+]{exbox}
+\declaretheorem[style=thmbox, name=Claim]{claim}
+\declaretheorem[style=thmbox, name=Claim, numbered=no]{claimx}
+\declaretheorem[style=exbox, name=Remark, numbered=no]{remarkbox}
+
+\captionsetup{font=small,labelfont=bf}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\setlength{\parindent}{11pt}
+% ---- ONE SOURCE, TWO DOCUMENTS -------------------------------------
+% \solutionstrue  -> solutions manual (also prints the answer key)
+% \solutionsfalse -> contest booklet  (no solutions, no key)
+\newif\ifsolutions
+\solutionsfalse
+\ifsolutions
+  \newcommand{\doctype}{Solutions}
+\else
+  \newcommand{\doctype}{Problems}
+\fi
+% ---- ANSWER FORM ----------------------------------------------------
+% Submission page for this test on the mock-exam website.
+\newcommand{\formlink}{https://alexanderbchen.github.io/mock-examinations/\#/t/ssajmmo-2027}
+% --------------------------------------------------------------------
+% Theorem-like environments
+\newtheorem{theo}{Theorem}
+\newtheorem{cor}[theo]{Corollary}
+\newtheorem{lem}[theo]{Lemma}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{ax}[theo]{Axiom}
+% Custom commands
+\renewcommand{\d}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\sol}{\setcounter{claim}{0}\noindent\textbf{\underline{\emph{Solution:}}} \, }
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+%-----------------------------------------------
+% Document begins
+%-----------------------------------------------
+\title{2027 USAJMO Mock Test \MakeUppercase{\doctype}: 2027 SSAJMMO}
+\author{Alex Chen \qquad Ryan Gong \\\\ \underline{The 2026-2027 Shady Side Academy Math Club/Team}}
+\raggedbottom
+\begin{document}
+\begin{center}
+    \textsc{1st Annual Shady Side Academy Junior Mock Mathematics Olympiad}
+\end{center}
+\smallskip
+\maketitle
+\begin{center}
+    \textbf{INSTRUCTIONS.}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\smallskip
+\begin{enumerate}
+    \item This is a six-problem examination held over two days. \textbf{Day 1} consists of Problems 1--3 and \textbf{Day 2} consists of Problems 4--6. Each day you will have \textbf{4.5 hours} to work on that day's three problems, and you may not work on the problems of one day during the time allotted to the other.
+    \medskip
+    \item Every problem requires a complete, rigorous proof. An answer without a proof earns little or no credit. Each problem is worth \textbf{7 points}, for a maximum total score of 42.
+    \medskip
+    \item Write your solutions on blank paper. Start each problem on a new sheet, write on one side only, and put your name and the problem number on every page. Then scan or photograph your work and upload it on the \href{\formlink}{SSAJMMO Submission Page}.
+    \medskip
+    \item No aids are permitted other than writing and drawing tools: pens, pencils, erasers, rulers, and compasses. No calculators, smartwatches, computing devices, or Artificial Intelligence models are allowed. No problem requires any computation beyond what you can do by hand.
+    \medskip
+    \item Good luck! These problems are meant to be hard, and partial progress is valuable, so write down everything you can prove. Remember that this is simply a mock test: do not be discouraged if you cannot solve the later problems of each day.
+\end{enumerate}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\vspace{2.5cm}
+\begin{center}
+{\Huge \textbf{2027 USAJMO Mock: 1$^{\text{st}}$ SSAJMMO}}\\
+\end{center}
+\smallskip
+\ifsolutions
+\begin{center}
+    {\Huge \textbf{SOLUTIONS}}
+\end{center}
+\else
+\begin{center}
+    {\Huge \textbf{PROBLEMS}}
+\end{center}
+\fi
+\vspace{1.4cm}
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt}
+\end{center}
+\noindent{\tiny \emph{\textbf{Disclaimer:} This mock test is made by Alex Chen, Ryan Gong, and the 2026-27 Shady Side Academy Math Team alone. All problem statements are our own; where a solution relies on a classical lemma, it says so. This mock test is not affiliated with or endorsed by the Mathematical Association of America.}}
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 1}} \\[0.3em]
+    {\small Problems 1--3 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 1 ====================
+    \item[1.] A \emph{\textbf{triangulation}} of a convex polygon is a division of the polygon into triangles by diagonals that do not cross one another. A triangulation is \emph{\textbf{balanced}} if, whenever two of its triangles share a side, the incircles of these two triangles touch that side at the same point. Prove that two different balanced triangulations of the same convex polygon have no triangle in common.
+\end{enumerate}
+\ifsolutions
+\medskip
+\sol We emphasize that the vertices of the polygon are in convex position and no three of them are collinear. Any triangulation of an $n$-gon has exactly $n - 2$ triangles, since the angles of its triangles add up to the angle sum $(n - 2)\pi$ of the polygon.
+
+Two balanced triangulations of one polygon can exist. In the hexagon with vertices $(\pm 2, 0)$ and $\left(\pm\tfrac12, \pm 2\right)$ below, the fan of diagonals from $A$ and the fan from $D$ are both balanced (each dot is a point where two incircles touch the same diagonal), and indeed they share no triangle.
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round, scale=1.0]
+\draw[thick] (-2.500,0.000) -- (-0.625,2.500) -- (0.625,2.500) -- (2.500,0.000) -- (0.625,-2.500) -- (-0.625,-2.500) -- cycle;
+\draw[blue!60!black, thick] (-2.500,0.000) -- (0.625,2.500);
+\draw[blue!60!black, thick] (-2.500,0.000) -- (2.500,0.000);
+\draw[blue!60!black, thick] (-2.500,0.000) -- (0.625,-2.500);
+\draw[blue!60!black!70!white] (-0.438,2.127) circle (0.373);
+\draw[blue!60!black!70!white] (0.438,1.031) circle (1.031);
+\draw[blue!60!black!70!white] (0.438,-1.031) circle (1.031);
+\draw[blue!60!black!70!white] (-0.438,-2.127) circle (0.373);
+\fill[blue!60!black] (-0.205,1.836) circle (1.8pt);
+\fill[blue!60!black] (0.438,0.000) circle (1.8pt);
+\fill[blue!60!black] (-0.205,-1.836) circle (1.8pt);
+\fill[black] (-2.500,0.000) circle (1.5pt);
+\fill[black] (-0.625,2.500) circle (1.5pt);
+\fill[black] (0.625,2.500) circle (1.5pt);
+\fill[black] (2.500,0.000) circle (1.5pt);
+\fill[black] (0.625,-2.500) circle (1.5pt);
+\fill[black] (-0.625,-2.500) circle (1.5pt);
+\node at (-2.820,0.000) {\small $A$};
+\node at (-0.734,2.801) {\small $B$};
+\node at (0.734,2.801) {\small $C$};
+\node at (2.820,0.000) {\small $D$};
+\node at (0.734,-2.801) {\small $E$};
+\node at (-0.734,-2.801) {\small $F$};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[line cap=round, line join=round, scale=1.0]
+\draw[thick] (-2.500,0.000) -- (-0.625,2.500) -- (0.625,2.500) -- (2.500,0.000) -- (0.625,-2.500) -- (-0.625,-2.500) -- cycle;
+\draw[red!65!black, thick] (2.500,0.000) -- (-0.625,-2.500);
+\draw[red!65!black, thick] (2.500,0.000) -- (-2.500,0.000);
+\draw[red!65!black, thick] (2.500,0.000) -- (-0.625,2.500);
+\draw[red!65!black!70!white] (0.438,-2.127) circle (0.373);
+\draw[red!65!black!70!white] (-0.438,-1.031) circle (1.031);
+\draw[red!65!black!70!white] (-0.438,1.031) circle (1.031);
+\draw[red!65!black!70!white] (0.438,2.127) circle (0.373);
+\fill[red!65!black] (0.205,-1.836) circle (1.8pt);
+\fill[red!65!black] (-0.438,0.000) circle (1.8pt);
+\fill[red!65!black] (0.205,1.836) circle (1.8pt);
+\fill[black] (-2.500,0.000) circle (1.5pt);
+\fill[black] (-0.625,2.500) circle (1.5pt);
+\fill[black] (0.625,2.500) circle (1.5pt);
+\fill[black] (2.500,0.000) circle (1.5pt);
+\fill[black] (0.625,-2.500) circle (1.5pt);
+\fill[black] (-0.625,-2.500) circle (1.5pt);
+\node at (-2.820,0.000) {\small $A$};
+\node at (-0.734,2.801) {\small $B$};
+\node at (0.734,2.801) {\small $C$};
+\node at (2.820,0.000) {\small $D$};
+\node at (0.734,-2.801) {\small $E$};
+\node at (-0.734,-2.801) {\small $F$};
+\end{tikzpicture}
+\end{center}
+
+We use the lengths of tangent segments.
+
+\medskip
+
+\begin{claim}
+In any $\triangle XYZ$, the incircle touches side $XY$ at the point whose distance from $X$ is $$\frac{XY + XZ - YZ}{2}.$$
+\end{claim}
+\begin{proof}
+Let the incircle touch $YZ$, $ZX$, $XY$ at $K$, $L$, $M$. The two tangent segments from a point to a circle have equal length, so $XL = XM = s$, $YM = YK = t$, $ZK = ZL = u$ for some numbers $s$, $t$, $u$, as in the figure. Then $XY + XZ - YZ = (s + t) + (s + u) - (t + u) = 2s = 2XM$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round, scale=1.3]
+\draw[thick] (0.900,3.200) -- (0.000,0.000) -- (4.600,0.000) -- cycle;
+\draw[blue!60!black] (1.516,1.149) circle (1.149);
+\draw[red!65!black, very thick] (0.900,3.200) -- (0.410,1.460);
+\draw[red!65!black, very thick] (0.900,3.200) -- (2.267,2.017);
+\draw[red!65!black, very thick] (0.000,0.000) -- (0.410,1.460);
+\draw[red!65!black, very thick] (0.000,0.000) -- (1.516,0.000);
+\draw[red!65!black, very thick] (4.600,0.000) -- (1.516,0.000);
+\draw[red!65!black, very thick] (4.600,0.000) -- (2.267,2.017);
+\fill[black] (0.900,3.200) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (4.600,0.000) circle (1.5pt);
+\fill[black] (1.516,0.000) circle (1.5pt);
+\fill[black] (2.267,2.017) circle (1.5pt);
+\fill[black] (0.410,1.460) circle (1.5pt);
+\node[red!65!black] at (0.409,2.373) {\small $s$};
+\node[red!65!black] at (1.775,2.769) {\small $s$};
+\node[red!65!black] at (-0.041,0.773) {\small $t$};
+\node[red!65!black] at (0.758,-0.250) {\small $t$};
+\node[red!65!black] at (3.058,-0.250) {\small $u$};
+\node[red!65!black] at (3.625,1.169) {\small $u$};
+\node at (0.848,3.495) {\small $X$};
+\node at (-0.282,-0.103) {\small $Y$};
+\node at (4.882,-0.103) {\small $Z$};
+\node at (1.516,-0.300) {\small $K$};
+\node at (2.480,2.229) {\small $L$};
+\node at (0.129,1.562) {\small $M$};
+\end{tikzpicture}
+\end{center}
+
+\begin{claim}
+Suppose that two balanced triangulations both contain a triangle $ADE$, where $AD$ is a diagonal of the polygon. Then they also contain the same triangle on the other side of $AD$.
+\end{claim}
+\begin{proof}
+Let the two triangulations contain the triangles $ACD$ and $ABD$ on the other side of $AD$, where $B$ and $C$ are vertices of the polygon on the side of line $AD$ opposite to $E$. In the first triangulation, the incircles of $ACD$ and $ADE$ touch $AD$ at the same point, so by Claim 1, measuring from $A$,
+\[
+    \frac{AC + AD - CD}{2} = \frac{AE + AD - DE}{2}, \qquad\text{that is,}\qquad AC - CD = AE - DE.
+\]
+In the same way, the second triangulation gives $AB - BD = AE - DE$. Therefore
+\[
+    AC + BD = AB + CD. \tag{$\ast$}
+\]
+Suppose that $B \neq C$. Equation $(\ast)$ does not change if we swap the names of $B$ and $C$, so we may assume that $A$, $B$, $C$, $D$ appear in this order around the polygon. Then $ABCD$ is a convex quadrilateral, so its diagonals $AC$ and $BD$ cross at a point $X$ inside it, as in the figure. The triangle inequality in triangles $AXB$ and $CXD$ gives
+\[
+    AB + CD < (AX + XB) + (CX + XD) = AC + BD,
+\]
+which contradicts $(\ast)$. Hence $B = C$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round, scale=1.0]
+\fill[black!10] (0.000,0.000) -- (5.375,0.000) -- (2.750,-2.125) -- cycle;
+\draw[thick] (0.000,0.000) -- (0.938,2.562) -- (3.812,3.062) -- (5.375,0.000) -- (2.750,-2.125) -- cycle;
+\draw[thick] (0.000,0.000) -- (5.375,0.000);
+\draw[blue!60!black, thick] (0.000,0.000) -- (3.812,3.062);
+\draw[red!65!black, thick] (0.938,2.562) -- (5.375,0.000);
+\draw[black!45] (2.737,-0.934) circle (0.934);
+\draw[blue!60!black] (3.414,1.201) circle (1.201);
+\draw[red!65!black] (1.490,1.041) circle (1.041);
+\fill[black] (2.737,0.000) circle (1.8pt);
+\fill[blue!60!black] (3.414,0.000) circle (1.8pt);
+\fill[red!65!black] (1.490,0.000) circle (1.8pt);
+\fill[black] (2.248,1.806) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (0.938,2.562) circle (1.5pt);
+\fill[black] (3.812,3.062) circle (1.5pt);
+\fill[black] (5.375,0.000) circle (1.5pt);
+\fill[black] (2.750,-2.125) circle (1.5pt);
+\node at (2.248,2.106) {\small $X$};
+\node at (-0.320,0.000) {\small $A$};
+\node at (0.778,2.840) {\small $B$};
+\node at (3.973,3.340) {\small $C$};
+\node at (5.695,0.000) {\small $D$};
+\node at (2.750,-2.445) {\small $E$};
+\end{tikzpicture}
+\end{center}
+
+\noindent The figure shows why this is a contradiction: the triangle $ADE$ is shared, and the incircles of $ACD$ (blue) and $ABD$ (red) cannot both touch $AD$ at the point where the incircle of $ADE$ does.
+
+\medskip
+
+Now suppose that $\mathcal T$ and $\mathcal T'$ are two different balanced triangulations with at least one triangle in common, and let $\mathcal S$ be the set of their common triangles. Both triangulations have the same number of triangles, so $\mathcal T \neq \mathcal T'$ means that some triangle $u$ of $\mathcal T$ is not in $\mathcal S$. Pick a triangle $t_0 \in \mathcal S$, and draw a segment from a point inside $t_0$ to a point inside $u$ that passes through no vertex of the polygon. This segment crosses a chain of triangles of $\mathcal T$, each sharing a side with the next, and that chain starts in $\mathcal S$ and ends outside $\mathcal S$. So there are triangles $t \in \mathcal S$ and $t' \in \mathcal T \setminus \mathcal S$ that share a side $d$, and $d$ is a diagonal of the polygon (in the figure, the shaded triangles form $\mathcal S$).
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round, scale=1.0]
+\fill[black!12] (0.000,1.900) -- (-1.344,1.344) -- (-1.900,0.000) -- cycle;
+\fill[black!12] (0.000,1.900) -- (-1.900,0.000) -- (-1.344,-1.344) -- cycle;
+\fill[blue!60!black!15] (0.000,1.900) -- (-1.344,-1.344) -- (-0.000,-1.900) -- cycle;
+\draw[thick] (0.000,1.900) -- (-1.344,1.344) -- (-1.900,0.000) -- (-1.344,-1.344) -- (-0.000,-1.900) -- (1.344,-1.344) -- (1.900,-0.000) -- (1.344,1.344) -- cycle;
+\draw[black!70] (0.000,1.900) -- (-1.900,0.000);
+\draw[black!70] (0.000,1.900) -- (-0.000,-1.900);
+\draw[black!70] (-0.000,-1.900) -- (1.900,-0.000);
+\draw[black!70] (0.000,1.900) -- (1.900,-0.000);
+\draw[green!45!black, very thick] (0.000,1.900) -- (-1.344,-1.344);
+\fill[black] (0.000,1.900) circle (1.5pt);
+\fill[black] (-1.344,1.344) circle (1.5pt);
+\fill[black] (-1.900,0.000) circle (1.5pt);
+\fill[black] (-1.344,-1.344) circle (1.5pt);
+\fill[black] (-0.000,-1.900) circle (1.5pt);
+\fill[black] (1.344,-1.344) circle (1.5pt);
+\fill[black] (1.900,-0.000) circle (1.5pt);
+\fill[black] (1.344,1.344) circle (1.5pt);
+\node[green!45!black] at (-0.409,0.182) {\small $d$};
+\node at (-1.081,0.185) {\small $t$};
+\node at (-0.448,-0.448) {\small $t'$};
+\end{tikzpicture}
+\end{center}
+
+Since $t$ belongs to $\mathcal T'$ and $d$ is not a side of the polygon, $\mathcal T'$ also has a triangle on the other side of $d$. By Claim 2, applied to the shared triangle $t$ and its side $d$, this triangle is $t'$. So $t'$ is in both triangulations, that is, $t' \in \mathcal S$, a contradiction. Hence two different balanced triangulations have no triangle in common. \hfill$\blacksquare$
+
+\medskip
+
+\vfill
+\begin{remarkbox}
+The starting point is the quadrilateral case. By Claim 1, the incircles of $ABC$ and $ACD$ touch $AC$ at the same point exactly when $AB + CD = BC + DA$, and the same equation describes the diagonal $BD$; so for a quadrilateral, flipping the diagonal keeps a triangulation balanced. The natural experiment in a pentagon is to flip one diagonal and see what happens to a neighboring one. The two touch-point equations at that neighbor force $AC + BD = AB + CD$, two diagonals adding up to two opposite sides, which the triangle inequality forbids. Seen this way, the problem says that one shared triangle forces its neighbors, and connectivity does the rest. The hexagon in the first figure shows that the conclusion cannot be strengthened to ``at most one balanced triangulation'': the quadrilaterals $ABCD$, $ACDE$, $ADEF$, and $ABDF$ are isosceles trapezoids and kites, and each of them satisfies the equation above.
+\end{remarkbox}
+
+    \newpage
+\fi
+\bigskip
+\bigskip
+\bigskip
+    %==================== PROBLEM 2 ====================
+\begin{enumerate}
+    \item[2.] Find all functions $f\colon \mathbb Q \to \mathbb Q$ such that
+\[
+    f(x + y)f(x - y) + f(x + y) + f(x - y) = \big(f(x) - f(y)\big)^2 + 2f(x) + 2f(y)
+\]
+for all rational numbers $x$ and $y$.
+\end{enumerate}
+\ifsolutions
+\medskip
+\sol The solutions are
+\[
+    \boxed{\, f(x) = 2 \ \text{ for all } x \,} \qquad\text{and}\qquad \boxed{\, f(x) = cx^2 \ \text{ for all } x, \,}
+\]
+where $c$ is any rational number.
+
+Both work. For the constant $2$, both sides equal $8$. For $f(x) = cx^2$, rewrite the equation as
+\[
+    \Big(f(x + y)f(x - y) - \big(f(x) - f(y)\big)^2\Big) + \Big(f(x + y) + f(x - y) - 2f(x) - 2f(y)\Big) = 0.
+\]
+Both brackets vanish, because
+\[
+    (x + y)^2(x - y)^2 = \left(x^2 - y^2\right)^2 \qquad\text{and}\qquad (x + y)^2 + (x - y)^2 = 2x^2 + 2y^2.
+\]
+Now let $f$ be any solution, and write $Q(x, y)$ for the equation. The case $Q(0, 0)$ reads
+\[
+    f(0)^2 + 2f(0) = 4f(0), \qquad\text{so}\qquad f(0) \in \{0, 2\}.
+\]
+The case $Q(x, 0)$ reads $f(x)^2 + 2f(x) = \big(f(x) - f(0)\big)^2 + 2f(x) + 2f(0)$, that is,
+\[
+    2f(0)f(x) = f(0)^2 + 2f(0).
+\]
+If $f(0) = 2$, this gives $f(x) = 2$ for every $x$. From now on assume $f(0) = 0$. Then $Q(x, x)$ gives
+\[
+    f(2x) = 4f(x) \qquad\text{for every } x.
+\]
+
+\bigskip
+
+\begin{claim}
+For all rational $x$ and $y$, we have $f(x + y) + f(x - y) = 2f(x) + 2f(y)$.
+\end{claim}
+\begin{proof}
+Fix $x$ and $y$, and write
+\[
+    u = f(x), \quad v = f(y), \quad a = f(x + y), \quad b = f(x - y), \quad s = a + b.
+\]
+The equation $Q(x, y)$ says
+\[
+    ab + s = (u - v)^2 + 2(u + v).
+\]
+The equation $Q(x + y, x - y)$, together with $f(2x) = 4u$ and $f(2y) = 4v$, says
+\[
+    16uv + 4u + 4v = (a - b)^2 + 2s = s^2 - 4ab + 2s.
+\]
+Eliminating $ab$ between these two equations gives
+\[
+    s^2 + 6s = 4(u + v)^2 + 12(u + v), \qquad\text{that is,}\qquad (s + 3)^2 = \big(2(u + v) + 3\big)^2.
+\]
+So for every pair $(x, y)$, either $s = 2(u + v)$ or $s = -2(u + v) - 6$.
+
+Suppose that $s \ne 2(u + v)$ for some pair $(x, y)$, so that $s = -2(u + v) - 6$. Apply the same dichotomy to the pair $(2x, 2y)$, where all four values are multiplied by $4$. Either $4s = 8(u + v)$, which contradicts $s \ne 2(u + v)$, or
+\[
+    4s = -8(u + v) - 6, \qquad\text{that is,}\qquad s = -2(u + v) - \tfrac{3}{2},
+\]
+which contradicts $s = -2(u + v) - 6$. Hence $s = 2(u + v)$ for every pair.
+\end{proof}
+
+\pagebreak
+
+\begin{claim}
+$f(-x) = f(x)$ and $f(nx) = n^2 f(x)$ for every rational $x$ and every integer $n \ge 0$.
+\end{claim}
+\begin{proof}
+Claim 1 with $x = 0$ gives $f(y) + f(-y) = 2f(y)$, so $f$ is even. The second statement holds for $n = 0$ and $n = 1$. If it holds for $n - 1$ and $n$, then Claim 1 applied to $(nx, x)$ gives
+\[
+    f\big((n + 1)x\big) = 2f(nx) + 2f(x) - f\big((n - 1)x\big) = \big(2n^2 + 2 - (n - 1)^2\big) f(x) = (n + 1)^2 f(x). \qedhere
+\]
+\end{proof}
+Finally, let $x = \frac pq$ with integers $p$ and $q > 0$, and put $c = f(1)$. By Claim 2 and evenness,
+\[
+    q^2 f(x) = f(qx) = f(p) = p^2 c, \qquad\text{so}\qquad f(x) = c x^2.
+\]
+\hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+For $f(x) = x^2$ the equation is the sum of two identities, $f(x+y)f(x-y) = \big(f(x) - f(y)\big)^2$ and the parallelogram law $f(x+y) + f(x-y) = 2f(x) + 2f(y)$, so the whole job is to pull the two apart. One equation in $a = f(x+y)$ and $b = f(x-y)$ only pins down one combination of them. Plugging in $(x+y, x-y)$ doubles everything, and since $f(2t) = 4f(t)$ this gives a second equation in the same four values, one that sees $(a - b)^2$ instead of $ab$. Eliminating $ab$ leaves a perfect square, which is why each pair $(x, y)$ satisfies either the parallelogram law or a copy of it shifted by $6$. The shift does not scale like everything else, so doubling $x$ and $y$ rules it out. Once the parallelogram law holds, $f(x) = cx^2$ on the rationals is the usual induction.
+\end{remarkbox}
+
+    \newpage
+\fi
+\bigskip
+\bigskip
+\bigskip
+    %==================== PROBLEM 3 ====================
+\begin{enumerate}
+    \item[3.] The numbers $1, 2, \dots, 2027$ are written in a row in some order. A \emph{\textbf{move}} consists of choosing a number that is larger than the number immediately to its right, and moving it to any position farther to the right; the other numbers keep their order. Determine the largest possible number of moves that can be made in total, and find all starting orders from which this many moves can be made.
+\end{enumerate}
+\ifsolutions
+\medskip
+\sol The answer is that the largest number of moves is
+\[
+    \boxed{\, 2^{2027} - 2028, \,}
+\]
+and that the only starting order from which this many moves can be made is
+\[
+    \boxed{\, 2027, 2026, \dots, 2, 1. \,}
+\]
+
+Let $n = 2027$. For a number $c$, let $\nu(c)$ be the number of numbers smaller than $c$ that stand to the right of $c$, and let
+\[
+    \Phi = \sum_{c=1}^{n} 2^{n-c}\, \nu(c).
+\]
+For instance, with four numbers in the order $3, 1, 4, 2$ we have $\nu(3) = 2$, $\nu(4) = 1$, $\nu(1) = \nu(2) = 0$, so $\Phi = 2^1 \cdot 2 + 2^0 \cdot 1 = 5$.
+
+\begin{claim}
+Every move decreases $\Phi$ by at least $1$.
+\end{claim}
+\begin{proof}
+Suppose a move takes the number $c$ to a position farther right. The only pairs whose order changes are the pairs formed by $c$ and a number that $c$ jumps over. The right neighbor of $c$ is smaller than $c$ and is jumped over, so $\nu(c)$ decreases by at least $1$, which lowers $\Phi$ by at least $2^{n-c}$. A jumped number $d < c$ keeps the same $\nu(d)$, because $\nu(d)$ only counts numbers smaller than $d$. A jumped number $d > c$ now has $c$ on its right, so $\nu(d)$ increases by $1$. This can happen once for each $d > c$. Altogether,
+\[
+    \Delta\Phi \;\le\; -2^{n-c} + \sum_{d = c+1}^{n} 2^{n-d} \;=\; -2^{n-c} + \left(2^{n-c} - 1\right) \;=\; -1.
+\]
+\end{proof}
+
+Since $\nu(c) \le c - 1$,
+\[
+    \Phi \le \sum_{c=1}^{n} (c-1)\, 2^{n-c} = \sum_{j=1}^{n-1} \sum_{c=j+1}^{n} 2^{n-c} = \sum_{j=1}^{n-1} \big(2^{n-j} - 1\big) = 2^n - n - 1,
+\]
+with equality only if every number has all smaller numbers on its right, which happens only for the order $n, n-1, \dots, 1$. Because $\Phi \ge 0$ and every move lowers $\Phi$ by at least $1$, the number of moves from a given starting order is at most its value of $\Phi$. So no more than $2^n - n - 1$ moves are possible, and only the decreasing order can allow that many.
+
+\begin{claim}
+Suppose $m$ numbers stand in $m$ consecutive places of the row in decreasing order. Then they can be put into increasing order, in the same places, by exactly $2^m - m - 1$ moves, each of which moves one of these numbers to another place among these $m$ places.
+\end{claim}
+\begin{proof}
+We use induction on $m$; for $m = 1$ there is nothing to do. Let $m \ge 2$ and call the numbers $a_m > a_{m-1} > \dots > a_1$, so that the block reads $a_m, a_{m-1}, \dots, a_1$. We use four stages, shown in the figure for $m = 4$.
+\begin{enumerate}[label=\textbf{Stage \arabic*.}, leftmargin=*, itemsep=3pt, topsep=4pt]
+    \item The first $m - 1$ places hold $a_m, \dots, a_2$ in decreasing order. By induction we sort them with $2^{m-1} - m$ moves, reaching $a_2, a_3, \dots, a_m, a_1$.
+    \item For $j = m, m-1, \dots, 3$ in turn, the number $a_j$ stands just to the left of $a_1$, which is smaller; move $a_j$ to the last place of the block. After these $m - 2$ moves the block reads $a_2, a_1, a_m, a_{m-1}, \dots, a_3$.
+    \item Now $a_2$ stands just to the left of $a_1$; move it to the last place: $a_1, a_m, a_{m-1}, \dots, a_2$.
+    \item The last $m - 1$ places hold $a_m, \dots, a_2$ in decreasing order. By induction we sort them with $2^{m-1} - m$ moves, reaching $a_1, a_2, \dots, a_m$.
+\end{enumerate}
+The total is $2(2^{m-1} - m) + (m - 2) + 1 = 2^m - m - 1$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[draw=black!70] (0.00,0.00) rectangle (0.62,0.56);
+\node at (0.31,0.28) {\small $4$};
+\draw[draw=black!70] (0.62,0.00) rectangle (1.24,0.56);
+\node at (0.93,0.28) {\small $3$};
+\draw[draw=black!70] (1.24,0.00) rectangle (1.86,0.56);
+\node at (1.55,0.28) {\small $2$};
+\draw[draw=black!70] (1.86,0.00) rectangle (2.48,0.56);
+\node at (2.17,0.28) {\small $1$};
+\node[anchor=west, font=\footnotesize] at (2.73,0.28) {start: decreasing block};
+\draw[draw=black!70] (0.00,-0.85) rectangle (0.62,-0.29);
+\node at (0.31,-0.57) {\small $2$};
+\draw[draw=black!70] (0.62,-0.85) rectangle (1.24,-0.29);
+\node at (0.93,-0.57) {\small $3$};
+\draw[draw=black!70] (1.24,-0.85) rectangle (1.86,-0.29);
+\node at (1.55,-0.57) {\small $4$};
+\draw[draw=black!70] (1.86,-0.85) rectangle (2.48,-0.29);
+\node at (2.17,-0.57) {\small $1$};
+\node[anchor=west, font=\footnotesize] at (2.73,-0.57) {after (i): first three sorted ($4$ moves)};
+\draw[draw=black!70] (0.00,-1.70) rectangle (0.62,-1.14);
+\node at (0.31,-1.42) {\small $2$};
+\draw[draw=black!70] (0.62,-1.70) rectangle (1.24,-1.14);
+\node at (0.93,-1.42) {\small $3$};
+\draw[draw=black!70] (1.24,-1.70) rectangle (1.86,-1.14);
+\node at (1.55,-1.42) {\small $1$};
+\draw[draw=black!70] (1.86,-1.70) rectangle (2.48,-1.14);
+\node at (2.17,-1.42) {\small $4$};
+\node[anchor=west, font=\footnotesize] at (2.73,-1.42) {(ii): move $4$ to the end};
+\draw[draw=black!70] (0.00,-2.55) rectangle (0.62,-1.99);
+\node at (0.31,-2.27) {\small $2$};
+\draw[draw=black!70] (0.62,-2.55) rectangle (1.24,-1.99);
+\node at (0.93,-2.27) {\small $1$};
+\draw[draw=black!70] (1.24,-2.55) rectangle (1.86,-1.99);
+\node at (1.55,-2.27) {\small $4$};
+\draw[draw=black!70] (1.86,-2.55) rectangle (2.48,-1.99);
+\node at (2.17,-2.27) {\small $3$};
+\node[anchor=west, font=\footnotesize] at (2.73,-2.27) {(ii): move $3$ to the end};
+\draw[draw=black!70] (0.00,-3.40) rectangle (0.62,-2.84);
+\node at (0.31,-3.12) {\small $1$};
+\draw[draw=black!70] (0.62,-3.40) rectangle (1.24,-2.84);
+\node at (0.93,-3.12) {\small $4$};
+\draw[draw=black!70] (1.24,-3.40) rectangle (1.86,-2.84);
+\node at (1.55,-3.12) {\small $3$};
+\draw[draw=black!70] (1.86,-3.40) rectangle (2.48,-2.84);
+\node at (2.17,-3.12) {\small $2$};
+\node[anchor=west, font=\footnotesize] at (2.73,-3.12) {(iii): move $2$ to the end};
+\draw[draw=black!70] (0.00,-4.25) rectangle (0.62,-3.69);
+\node at (0.31,-3.97) {\small $1$};
+\draw[draw=black!70] (0.62,-4.25) rectangle (1.24,-3.69);
+\node at (0.93,-3.97) {\small $2$};
+\draw[draw=black!70] (1.24,-4.25) rectangle (1.86,-3.69);
+\node at (1.55,-3.97) {\small $3$};
+\draw[draw=black!70] (1.86,-4.25) rectangle (2.48,-3.69);
+\node at (2.17,-3.97) {\small $4$};
+\node[anchor=west, font=\footnotesize] at (2.73,-3.97) {after (iv): last three sorted ($4$ moves)};
+\end{tikzpicture}
+\end{center}
+
+Applying Claim 2 to the whole row, starting from $n, n-1, \dots, 1$, gives $2^n - n - 1 = 2^{2027} - 2028$ moves. \hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+If the chosen number must be moved to the right end, the answer is $2^{2026} - 1$, and the usual proof uses
+\[
+    B = \sum_{c \text{ settled}} 2^{n-c}, \qquad\text{where $c$ is settled if all smaller numbers are to its left.}
+\] That argument breaks here: a number can now take many small steps in a row, and it never becomes settled in between. The weights $2^{n-c}$ survive, but they have to be attached to each pair that is out of order rather than to each settled number:
+\[
+    \Phi = \sum_{\substack{c > d \\ c \text{ left of } d}} 2^{n-c}.
+\]
+A step of $c$ always destroys an inversion of weight $2^{n-c}$ and creates inversions of total weight at most $2^{n-c} - 1$. The extra freedom roughly doubles the answer, and it also changes the best starting orders: in the right-end version every order that ends in $1$ is best, while here only the decreasing order is.
+\end{remarkbox}
+
+    \newpage
+\fi
+
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of Day 1. Do not turn the page until Day 2 begins.}
+\end{center}
+\fi
+\newpage
+\begin{center}
+    {\LARGE \textbf{Day 2}} \\[0.3em]
+    {\small Problems 4--6 \quad $\cdot$ \quad 4.5 hours}
+\end{center}
+\bigskip
+\begin{enumerate}
+    %==================== PROBLEM 4 ====================
+    \item[4.] Let $n \ge 3$ be an integer. The numbers $$1^2, 2^2, 3^2, \dots, n^2$$ are written in a row, in this order. A \emph{\textbf{move}} consists of choosing a number $a_k$ that is not at either end of the row and replacing it by the sum of its two neighbors minus itself: $$ a_k \mapsto a_{k+1}+a_{k-1}-a_k.$$ Determine the largest possible value of the sum of the numbers in the row after finitely many moves, and the smallest number of moves needed to reach a row with this sum.
+\end{enumerate}
+\ifsolutions
+\medskip
+\sol The largest possible sum is
+\[
+    \boxed{\, n + \frac{n(n-1)(4n+1)}{6} \,} \qquad \qquad \text{ with }  \qquad \qquad \boxed{\, \frac{(n-1)(n-2)}{2} \,} \text{ moves.}
+\]
+Write the row as $a_1, a_2, \dots, a_n$, and call the differences $g_j = a_{j+1} - a_j$ for $1 \le j \le n - 1$ the \emph{\textbf{gaps}}.
+
+\bigskip
+
+\begin{claim}
+A move at position $i$ swaps the gaps $g_{i-1}$ and $g_i$, and changes nothing else.
+\end{claim}
+\begin{proof}
+The move replaces $a_i$ by $a_i' = a_{i-1} + a_{i+1} - a_i$. The new gaps on the two sides of position $i$ are
+\[
+    a_i' - a_{i-1} = a_{i+1} - a_i = g_i \qquad\text{and}\qquad a_{i+1} - a_i' = a_i - a_{i-1} = g_{i-1}.
+\]
+No other number changes, so no other gap changes.
+\end{proof}
+In particular, $a_1 = 1$ never changes, and the gaps are always a rearrangement of the starting gaps
+\[
+    3, 5, 7, \dots, 2n - 1,
+\]
+because $(j + 1)^2 - j^2 = 2j + 1$. Conversely, Claim 1 lets us swap any two neighboring gaps, and such swaps can put the gaps in any order, so every rearrangement is reachable. The row is determined by $a_1 = 1$ and its gaps, and
+\[
+    a_1 + a_2 + \dots + a_n = n a_1 + \sum_{j=1}^{n-1} (n - j)\, g_j,
+\]
+because the gap $g_j$ is part of each of the $n - j$ numbers $a_{j+1}, \dots, a_n$.
+
+\bigskip
+
+\begin{claim}
+The sum is largest exactly when the gaps are in decreasing order.
+\end{claim}
+\begin{proof}
+Suppose $g_j < g_{j+1}$ for some $j$. Swapping these two gaps changes the sum by
+\[
+    \big[(n - j)g_{j+1} + (n - j - 1)g_j\big] - \big[(n - j)g_j + (n - j - 1)g_{j+1}\big] = g_{j+1} - g_j > 0,
+\]
+so that arrangement was not the best one. The only arrangement of distinct numbers with no such $j$ is the decreasing one.
+\end{proof}
+With the gaps in decreasing order we have $g_j = 2(n - j) + 1$. Writing $k = n - j$, the largest sum is
+\[
+    n + \sum_{k=1}^{n-1} k(2k + 1) = n + 2 \cdot \frac{(n-1)n(2n-1)}{6} + \frac{(n-1)n}{2} = n + \frac{n(n-1)(4n+1)}{6}.
+\]
+It remains to count moves. By Claim 2 we have to turn the increasing list of gaps into the decreasing one,
+\[
+    3, 5, \dots, 2n - 1 \quad\longrightarrow\quad 2n - 1, \dots, 5, 3,
+\]
+and by Claim 1 each move swaps two neighboring gaps. To measure how far a list is from decreasing, call a pair of gaps an \emph{\textbf{inversion}} if the larger of the two comes first.
+
+\bigskip
+
+\begin{claim}
+Each move changes the number of inversions by exactly $1$.
+\end{claim}
+\begin{proof}
+A move swaps two neighboring gaps, so the pair formed by those two gaps changes from being an inversion to not being one, or the other way around. Every other pair keeps its relative order: a gap that is not swapped stays in its place, and both swapped gaps remain on the same side of it.
+\end{proof}
+At the start the gaps increase, so there are no inversions. At the end the gaps decrease, so every pair is an inversion, and there are
+\[
+    \binom{n-1}{2} = \frac{(n-1)(n-2)}{2}
+\]
+of them. By Claim 3, we need at least this many moves. This many moves are also enough: as long as the gaps are not yet in decreasing order, some two neighboring gaps are in increasing order, and swapping them adds exactly one inversion. So after $\frac{(n-1)(n-2)}{2}$ such moves, every pair is an inversion and the gaps are in decreasing order. For example, when $n = 4$ the gaps change as
+\[
+    (3, 5, 7) \to (5, 3, 7) \to (5, 7, 3) \to (7, 5, 3),
+\]
+using $3 = \binom{3}{2}$ moves. \hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+Everything hinges on Claim 1: replacing $a_k$ by $a_{k-1} + a_{k+1} - a_k$ reflects it across the midpoint of its neighbors, which is the same as swapping the two gaps next to it. After that the problem is about sorting. The sum weights the gaps by $n - 1, n - 2, \dots, 1$ from left to right, so it is largest when the biggest gaps come first, and swapping neighbors sorts a list in exactly as many steps as it has inversions, just like bubble sort. Starting from the squares makes the gaps $3, 5, \dots, 2n - 1$ all different, so the best arrangement is unique and the number of moves is forced.
+\end{remarkbox}
+
+    \newpage
+\fi
+\bigskip
+\bigskip
+\bigskip
+%==================== PROBLEM 5 ====================
+\begin{enumerate}
+    \item[5.] Find the smallest positive integer $k$ with the following property: if $A$ is a set of $k$ integers, no two of which leave the same remainder when divided by $2027$, then for every integer $x$ there are $a, b \in A$ (not necessarily distinct) such that $a + 2b - x$ is divisible by $2027$.
+\end{enumerate}
+\ifsolutions
+\medskip
+\sol The answer is
+\[
+    \boxed{\, k = 1013. \,}
+\]
+Let $p = 2027$, which is prime, and work modulo $p$ throughout. We may think of $A$ as a set of residues modulo $p$.
+
+First, a fact about the number $-2$. Since $45^2 + 2 = 2027$, we have $45^2 \equiv -2$, so by Fermat's little theorem
+\[
+    (-2)^{1013} \equiv 45^{2026} \equiv 1 \pmod p.
+\]
+The order of $-2$ divides the prime $1013$ and is not $1$, so it is exactly $1013$. In particular, the residues $1, -2, (-2)^2, \dots, (-2)^{1012}$ are distinct.
+
+\medskip
+
+\begin{claim}
+Fix $x$, and let $\phi(b) = x - 2b$. Then $x$ can be written as $a + 2b$ with $a, b \in A$ if and only if the sets $A$ and $\phi(A) = \{\phi(b) : b \in A\}$ have a common element.
+\end{claim}
+\begin{proof}
+$x \equiv a + 2b$ means exactly that $a \equiv \phi(b)$.
+\end{proof}
+
+\begin{claim}
+Let $f \equiv x \cdot 3^{-1}$. Then $\phi(f) = f$, and the other $2026$ residues split into two cycles of $\phi$, each of length $1013$: for each $u \not\equiv 0$, the map $\phi$ sends $f + u$ to $f - 2u$, and so it moves the residues $f + u,\ f - 2u,\ f + 4u,\ \dots,\ f + (-2)^{1012}u$ around in a cycle.
+\end{claim}
+\begin{proof}
+We have $\phi(f + u) = x - 2f - 2u = f - 2u$, because $x - 2f = 3f - 2f = f$. So $\phi$ fixes $f$ and acts on $u = (\text{residue}) - f$ as multiplication by $-2$. Since $-2$ has order $1013$, each nonzero $u$ lies on a cycle $u, -2u, \dots, (-2)^{1012}u$ of exactly $1013$ distinct residues. These cycles are the cosets of the subgroup generated by $-2$, which has $1013$ elements, so the $2026$ nonzero residues form exactly two such cycles.
+\end{proof}
+
+\begin{claim}
+Every set $A$ of $1013$ residues has the property in the problem.
+\end{claim}
+\begin{proof}
+Suppose some $x$ cannot be written as $a + 2b$. By Claim 1, no element of $A$ is the image under $\phi$ of an element of $A$. In particular $f \notin A$, because $\phi(f) = f$. Also, $A$ never contains two consecutive elements of a cycle of $\phi$, since the second one is the image of the first.
+
+In a cycle of odd length $2m + 1$, a set with no two consecutive elements has at most $m$ elements: each chosen element is followed by an element that is not chosen, and different chosen elements are followed by different elements, so twice the number of chosen elements is at most $2m + 1$. With $m = 506$ for each of the two cycles of Claim 2, we get $|A| \le 2 \cdot 506 = 1012$, a contradiction.
+\end{proof}
+
+\begin{claim}
+The set
+\[
+    A = \{\, 4^j,\ -4^j : 0 \le j \le 505 \,\}
+\]
+consists of $1012$ different residues, and $0$ cannot be written as $a + 2b$ with $a, b \in A$.
+\end{claim}
+\begin{proof}
+Note that $4^j = (-2)^{2j}$. Every power of $-2$ is a square modulo $p$, because $-2 \equiv 45^2$, while $-1$ is not a square, because $p \equiv 3 \pmod 4$. So the sets $\{(-2)^i\}$ and $\{-(-2)^i\}$ do not overlap, and within each of them the elements with $0 \le i \le 1012$ are distinct. Hence the $1012$ listed residues are different.
+
+Suppose $a + 2b \equiv 0$ with $a, b \in A$, and write $b = \varepsilon (-2)^{2j}$ with $\varepsilon = \pm 1$ and $0 \le j \le 505$. Then $a \equiv -2b = \varepsilon(-2)^{2j+1}$. As $a \in A$, also $a = \varepsilon'(-2)^{2i}$ with $\varepsilon' = \pm1$ and $0 \le i \le 505$. By the previous paragraph $\varepsilon = \varepsilon'$, and then $(-2)^{2j+1} \equiv (-2)^{2i}$, so
+\[
+    2(i - j) \equiv 1 \pmod{1013}, \qquad\text{that is,}\qquad i - j \equiv 507 \pmod{1013}.
+\]
+But $-505 \le i - j \le 505$, and no integer in this range is congruent to $507$ modulo $1013$. This contradiction proves the claim.
+\end{proof}
+By Claim 3, $k = 1013$ has the property. By Claim 4, the set $A$ above shows that $k = 1012$ does not, and any subset of it shows the same for every smaller $k$. Hence the answer is $1013$. \hfill$\blacksquare$
+
+\medskip
+
+\vfill
+\begin{remarkbox}
+The pigeonhole principle gives $1014$ at once: if $|A| \ge 1014$, then $A$ and $\phi(A)$ have more than $2027$ elements together, so they overlap. To get down to $1013$, ask what a missing $x$ forces. Claim 1 says that $A$ avoids its own image under $\phi$, which is a condition on the cycles of $\phi$, and an affine map like $\phi$ has a single fixed point and all other cycles of the same length, namely the order of $-2$. Choosing every other element of a cycle loses nothing when the cycle is even and loses one element when it is odd. So the answer depends on whether the order of $-2$ is odd, and the year helps: $2027 = 45^2 + 2$ makes $-2$ a square. For a prime such as $13$, where the order of $-2$ is even, the pigeonhole bound $\frac{p+1}{2}$ is the true answer.
+\end{remarkbox}
+
+    \newpage
+\fi
+\bigskip
+\bigskip
+\bigskip
+    %==================== PROBLEM 6 ====================
+\begin{enumerate}
+    \item[6.] Let $ABC$ be a triangle with $AB \neq AC$ and circumcircle $\Omega$. The incircle of $ABC$ touches $CA$ and $AB$ at $E$ and $F$, and the $A$-excircle touches lines $CA$ and $AB$ at $Y$ and $Z$. The circumcircles of triangles $AEF$ and $AYZ$ meet $\Omega$ again at $P$ and $Q$, respectively. The circle inside $\Omega$ that is tangent to $\Omega$ and to segments $AB$ and $AC$ touches $\Omega$ at $T$, and the circle outside $\Omega$ that is tangent to $\Omega$ and to rays $AB$ and $AC$ touches $\Omega$ at $T'$. Prove that lines $PT'$ and $QT$ meet on line $BC$.
+\end{enumerate}
+\ifsolutions
+\medskip
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (2.400,3.600) circle (4.327);
+\draw[thick] (-1.200,6.000) -- (0.000,0.000) -- (4.800,0.000) -- cycle;
+\draw[thin] (-1.200,6.000) -- (5.660,-0.860);
+\draw[thin] (-1.200,6.000) -- (0.703,-3.514);
+\draw[blue!70!black] (1.217,1.484) circle (1.484);
+\draw[red!75!black] (3.583,-2.938) circle (2.938);
+\draw[blue!70!black, dashed] (0.008,3.742) circle (2.561);
+\draw[red!75!black, dashed] (1.192,1.531) circle (5.069);
+\draw[green!50!black] (1.438,1.070) circle (1.620);
+\draw[violet!80!black] (4.022,-3.757) circle (3.207);
+\draw[orange!85!black, thick] (-1.698,1.757) -- (3.715,-0.807);
+\draw[orange!85!black, thick] (6.529,1.748) -- (0.431,-0.611);
+\fill[black] (-1.200,6.000) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (4.800,0.000) circle (1.5pt);
+\fill[blue!70!black] (2.266,2.534) circle (1.5pt);
+\fill[blue!70!black] (-0.239,1.193) circle (1.5pt);
+\fill[red!75!black] (5.660,-0.860) circle (1.5pt);
+\fill[red!75!black] (0.703,-3.514) circle (1.5pt);
+\fill[black] (-1.459,1.643) circle (1.5pt);
+\fill[black] (6.259,1.643) circle (1.5pt);
+\fill[green!50!black] (0.863,-0.444) circle (1.5pt);
+\fill[violet!80!black] (3.331,-0.625) circle (1.5pt);
+\fill[orange!85!black] (2.011,0.000) circle (1.5pt);
+\node at (-1.393,6.230) {\small $A$};
+\node at (-0.260,-0.150) {\small $B$};
+\node at (4.852,0.295) {\small $C$};
+\node at (2.562,2.586) {\small $E$};
+\node at (-0.483,0.902) {\small $F$};
+\node at (5.956,-0.808) {\small $Y$};
+\node at (0.510,-3.743) {\small $Z$};
+\node at (-1.652,1.413) {\small $P$};
+\node at (6.519,1.493) {\small $Q$};
+\node at (0.863,-0.744) {\small $T$};
+\node at (3.331,-0.925) {\small $T'$};
+\node at (1.781,0.398) {\small $L$};
+\end{tikzpicture}
+\end{center}
+
+\sol Let $b = CA$ and $c = AB$. Let $I$ and $I_A$ be the incenter and the $A$-excenter, let $D$ and $X$ be the points where the incircle and the $A$-excircle touch $BC$, let $L$ be the point where line $AI$ meets $BC$, and let $M_A$ be the second intersection of line $AI$ with $\Omega$. We show that both lines pass through $L$.
+
+Let $\Phi$ be the inversion centered at $A$ with radius $\sqrt{bc}$, followed by the reflection in line $AI$. The inversion and the reflection commute, and each undoes itself, so $\Phi$ undoes itself. We use the following properties.
+\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=3pt]
+    \item $\Phi$ maps circles through $A$ to lines not through $A$ and vice versa, and circles not through $A$ to circles not through $A$, and it preserves tangency. It maps every ray from $A$ to the reflection of that ray in $AI$, so it maps the inside of angle $BAC$ to itself.
+    \item $\Phi(B) = C$ and $\Phi(C) = B$, since $AB \cdot AC = bc$ and the reflection swaps rays $AB$ and $AC$. So $\Phi$ swaps lines $AB$ and $AC$, and it swaps $\Omega$ with line $BC$, because $\Omega$ passes through $A$, $B$, $C$. The inversion alone takes $\Omega$ to a line and the inside of $\Omega$ to the side of that line away from $A$, and the reflection fixes $A$; so $\Phi$ takes the inside of $\Omega$ to the side of $BC$ not containing $A$, and the outside of $\Omega$ to the side containing $A$.
+    \item $\Phi(I) = I_A$, because $AI \cdot AI_A = bc$: the triangles $ABI_A$ and $AIC$ are similar, since $\angle BAI_A = \angle IAC = \tfrac12\angle A$ and $\angle AI_AB = \tfrac12\angle C = \angle ACI$, so $\frac{AB}{AI} = \frac{AI_A}{AC}$.
+    \item $\Phi(L) = M_A$, since $L$ is on line $AI$ and on $BC$, so its image is on line $AI$ and on $\Omega$, and is not $A$.
+\end{itemize}
+
+\begin{claim}
+We have $\Phi(T) = X$ and $\Phi(T') = D$.
+\end{claim}
+\begin{proof}
+Let $\omega$ be the circle through $T$ in the statement. It does not pass through $A$, so $\Phi(\omega)$ is a circle. It is tangent to lines $AC$ and $AB$ (the images of $AB$ and $AC$) and to line $BC$ (the image of $\Omega$), it lies inside angle $BAC$, and since $\omega$ lies inside $\Omega$, it lies on the side of $BC$ not containing $A$. The only circle with all these properties is the $A$-excircle. So $\Phi$ maps the point $T$ where $\omega$ touches $\Omega$ to the point $X$ where the $A$-excircle touches $BC$. In the same way, the circle through $T'$ lies outside $\Omega$, so its image is a circle inside angle $BAC$ that is tangent to all three side lines and lies on the same side of $BC$ as $A$. This is the incircle, so $\Phi(T') = D$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (1.560,2.340) circle (2.812);
+\draw[thick] (-0.780,3.900) -- (0.000,0.000) -- (3.120,0.000) -- cycle;
+\draw[thin] (0.000,0.000) -- (0.457,-2.284);
+\draw[thin] (3.120,0.000) -- (3.679,-0.559);
+\draw[densely dashed, black!45] (-0.780,3.900) -- (2.516,-2.258);
+\draw[green!50!black] (0.935,0.696) circle (1.053);
+\draw[red!75!black] (2.329,-1.909) circle (1.909);
+\draw[green!50!black, thick] (-0.780,3.900) -- (0.561,-0.289);
+\draw[red!75!black, thick] (-0.780,3.900) -- (2.329,0.000);
+\fill[black] (-0.780,3.900) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (3.120,0.000) circle (1.5pt);
+\fill[green!50!black] (0.561,-0.289) circle (1.5pt);
+\fill[red!75!black] (2.329,0.000) circle (1.5pt);
+\node at (-1.010,4.093) {\small $A$};
+\node at (-0.260,-0.150) {\small $B$};
+\node at (3.172,0.295) {\small $C$};
+\node at (0.434,-0.561) {\small $T$};
+\node at (2.479,0.260) {\small $X$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (1.560,2.340) circle (2.812);
+\draw[thick] (-0.780,3.900) -- (0.000,0.000) -- (3.120,0.000) -- cycle;
+\draw[thin] (0.000,0.000) -- (0.457,-2.284);
+\draw[thin] (3.120,0.000) -- (3.679,-0.559);
+\draw[densely dashed, black!45] (-0.780,3.900) -- (2.516,-2.258);
+\draw[violet!80!black] (2.614,-2.442) circle (2.084);
+\draw[blue!70!black] (0.791,0.965) circle (0.965);
+\draw[violet!80!black, thick] (-0.780,3.900) -- (2.165,-0.406);
+\draw[blue!70!black, thick] (-0.780,3.900) -- (0.791,0.000);
+\fill[black] (-0.780,3.900) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (3.120,0.000) circle (1.5pt);
+\fill[violet!80!black] (2.165,-0.406) circle (1.5pt);
+\fill[blue!70!black] (0.791,0.000) circle (1.5pt);
+\node at (-1.010,4.093) {\small $A$};
+\node at (-0.260,-0.150) {\small $B$};
+\node at (3.172,0.295) {\small $C$};
+\node at (2.268,-0.688) {\small $T'$};
+\node at (0.894,0.282) {\small $D$};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\begin{claim}
+Let $U$ and $V$ be the points where the lines through $I_A$ and through $I$ perpendicular to $AI$ meet line $BC$. Then $\Phi(P) = U$ and $\Phi(Q) = V$.
+\end{claim}
+\begin{proof}
+These lines are not parallel to $BC$, because $AI$ is not perpendicular to $BC$ when $AB \neq AC$. Since $\angle AEI = \angle AFI = 90^\circ$, the circle $AEF$ has diameter $AI$. The inversion maps a circle through $A$ to a line perpendicular to its diameter through $A$, and the reflection in $AI$ keeps it perpendicular to $AI$; so $\Phi$ maps the circle $AEF$ to the line through $\Phi(I) = I_A$ perpendicular to $AI$. The point $P$ lies on the circle $AEF$ and on $\Omega$, so $\Phi(P)$ lies on this line and on $\Phi(\Omega) = BC$; that is, $\Phi(P) = U$. Similarly, the circle $AYZ$ has diameter $AI_A$, so $\Phi$ maps it to the line through $\Phi(I_A) = I$ perpendicular to $AI$, and $\Phi(Q) = V$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (2.100,3.150) circle (3.786);
+\draw[thick] (-1.050,5.250) -- (0.000,0.000) -- (4.200,0.000) -- cycle;
+\draw[thin] (-2.106,0.000) -- (8.496,0.000);
+\draw[densely dashed, black!45] (-1.050,5.250) -- (3.135,-2.570);
+\draw[blue!70!black, dashed] (0.007,3.274) circle (2.241);
+\draw[red!75!black, dashed] (1.043,1.340) circle (4.435);
+\draw[blue!70!black, thick] (1.065,1.299) -- (-1.362,0.000);
+\draw[red!75!black, thick] (3.135,-2.570) -- (7.938,0.000);
+\draw[blue!70!black] (-1.050,5.250) -- (-1.277,1.438);
+\draw[red!75!black] (-1.050,5.250) -- (7.938,0.000);
+\draw[red!75!black] (-1.050,5.250) -- (5.477,1.438);
+\draw[blue!70!black] (-1.050,5.250) -- (-1.362,0.000);
+\fill[black] (-1.050,5.250) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (4.200,0.000) circle (1.5pt);
+\fill[blue!70!black] (1.065,1.299) circle (1.5pt);
+\fill[red!75!black] (3.135,-2.570) circle (1.5pt);
+\fill[blue!70!black] (-1.277,1.438) circle (1.5pt);
+\fill[red!75!black] (5.477,1.438) circle (1.5pt);
+\fill[red!75!black] (7.938,0.000) circle (1.5pt);
+\fill[blue!70!black] (-1.362,0.000) circle (1.5pt);
+\node at (-1.243,5.480) {\small $A$};
+\node at (-0.103,-0.282) {\small $B$};
+\node at (4.303,-0.282) {\small $C$};
+\node at (1.360,1.247) {\small $I$};
+\node at (3.349,-2.825) {\small $I_A$};
+\node at (-1.558,1.335) {\small $P$};
+\node at (5.758,1.540) {\small $Q$};
+\node at (7.990,-0.295) {\small $U$};
+\node at (-1.362,-0.300) {\small $V$};
+\end{tikzpicture}
+\end{center}
+
+\begin{claim}
+The point $L$ lies between $D$ and $X$, and
+\[
+    LB \cdot LC = LI \cdot LI_A \qquad\text{and}\qquad \frac{LX}{LD} = \frac{LI_A}{LI}.
+\]
+\end{claim}
+\begin{proof}
+The internal and external bisectors at $B$ are perpendicular, so $\angle IBI_A = 90^\circ$, and likewise $\angle ICI_A = 90^\circ$. So $B$, $I$, $C$, $I_A$ lie on the circle with diameter $II_A$, and $L$ is the intersection of its chords $BC$ and $II_A$, which gives $LB \cdot LC = LI \cdot LI_A$ by the power of the point $L$. The incenter $I$ and the excenter $I_A$ lie on opposite sides of $BC$, so $L$ lies between them on line $AI$. Projecting perpendicularly onto $BC$ sends $L$, $I$, $I_A$ to $L$, $D$, $X$ and keeps ratios along the line, so $L$ lies between $D$ and $X$ and $\frac{LX}{LD} = \frac{LI_A}{LI}$. (The shaded right triangles in the figure are similar.)
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thin] (-1.600,0.000) -- (8.000,0.000);
+\draw[black!45, dashed] (3.200,-0.969) circle (3.343);
+\draw[thick] (1.622,1.979) -- (4.778,-3.917);
+\fill[blue!8] (2.681,0.000) -- (1.622,0.000) -- (1.622,1.979) -- cycle;
+\draw[blue!70!black, thick] (2.681,0.000) -- (1.622,0.000) -- (1.622,1.979) -- cycle;
+\fill[red!8] (2.681,0.000) -- (4.778,0.000) -- (4.778,-3.917) -- cycle;
+\draw[red!75!black, thick] (2.681,0.000) -- (4.778,0.000) -- (4.778,-3.917) -- cycle;
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (6.400,0.000) circle (1.5pt);
+\fill[blue!70!black] (1.622,1.979) circle (1.5pt);
+\fill[red!75!black] (4.778,-3.917) circle (1.5pt);
+\fill[orange!85!black] (2.681,0.000) circle (1.5pt);
+\fill[blue!70!black] (1.622,0.000) circle (1.5pt);
+\fill[red!75!black] (4.778,0.000) circle (1.5pt);
+\fill[black!45] (3.200,-0.969) circle (1.5pt);
+\node at (0.193,-0.230) {\small $B$};
+\node at (6.207,-0.230) {\small $C$};
+\node at (1.472,2.239) {\small $I$};
+\node at (4.991,-4.171) {\small $I_A$};
+\node at (2.831,0.260) {\small $L$};
+\node at (1.622,-0.300) {\small $D$};
+\node at (4.778,0.300) {\small $X$};
+\node at (3.526,-0.850) {\small $M_A$};
+\end{tikzpicture}
+\end{center}
+
+\begin{claim}
+The points $A$, $V$, $X$, $M_A$ lie on a circle, and so do $A$, $U$, $D$, $M_A$.
+\end{claim}
+\begin{proof}
+The chord $AM_A$ of $\Omega$ meets $BC$ at $L$, with $L$ between $A$ and $M_A$, so $LA \cdot LM_A = LB \cdot LC$. In triangle $LIV$ the angle at $I$ is right and $D$ is the foot of the altitude from $I$, so $D$ lies between $L$ and $V$ and $LI^2 = LD \cdot LV$. By Claim 3,
+\[
+    LV \cdot LX = \frac{LI^2}{LD} \cdot LX = LI^2 \cdot \frac{LI_A}{LI} = LI \cdot LI_A = LB \cdot LC = LA \cdot LM_A.
+\]
+Also, $V$ is on the same side of $L$ as $D$, so $V$ and $X$ lie on opposite sides of $L$. By the converse of the power of a point, $A$, $V$, $X$, $M_A$ are concyclic.
+
+In the same way, in triangle $LI_AU$ the angle at $I_A$ is right and $X$ is the foot of the altitude from $I_A$, so $X$ lies between $L$ and $U$ and $LI_A^2 = LX \cdot LU$. Then
+\[
+    LU \cdot LD = \frac{LI_A^2}{LX} \cdot LD = LI_A^2 \cdot \frac{LI}{LI_A} = LI \cdot LI_A = LA \cdot LM_A,
+\]
+and $U$ and $D$ lie on opposite sides of $L$, so $A$, $U$, $D$, $M_A$ are concyclic.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[line cap=round, line join=round]
+\draw[thick] (2.100,3.150) circle (3.786);
+\draw[thick] (-1.050,5.250) -- (0.000,0.000) -- (4.200,0.000) -- cycle;
+\draw[thin] (-2.106,0.000) -- (8.496,0.000);
+\draw[densely dashed, black!45] (-1.050,5.250) -- (2.100,-0.636);
+\draw[blue!70!black] (0.887,2.501) circle (3.363);
+\draw[red!75!black] (4.501,4.435) circle (5.611);
+\fill[black] (-1.050,5.250) circle (1.5pt);
+\fill[black] (0.000,0.000) circle (1.5pt);
+\fill[black] (4.200,0.000) circle (1.5pt);
+\fill[black] (2.100,-0.636) circle (1.5pt);
+\fill[orange!85!black] (1.760,0.000) circle (1.5pt);
+\fill[red!75!black] (1.065,0.000) circle (1.5pt);
+\fill[blue!70!black] (3.135,0.000) circle (1.5pt);
+\fill[red!75!black] (7.938,0.000) circle (1.5pt);
+\fill[blue!70!black] (-1.362,0.000) circle (1.5pt);
+\node at (-1.310,5.400) {\small $A$};
+\node at (-0.103,-0.282) {\small $B$};
+\node at (4.303,-0.282) {\small $C$};
+\node at (2.100,-0.936) {\small $M_A$};
+\node at (1.910,0.260) {\small $L$};
+\node at (1.167,0.282) {\small $D$};
+\node at (3.033,0.282) {\small $X$};
+\node at (8.041,-0.282) {\small $U$};
+\node at (-1.465,-0.282) {\small $V$};
+\end{tikzpicture}
+\end{center}
+
+Now we finish. By Claims 1 and 2, $\Phi(Q) = V$ and $\Phi(T) = X$, and $V \neq X$ since they lie on opposite sides of $L$; so $Q \neq T$, and line $QT$ meets $\Omega$ only at $Q$ and $T$, hence does not pass through $A$. So $\Phi$ maps line $QT$ to the circle through $A$, $V$, $X$, which passes through $M_A$ by Claim 4. Hence $\Phi(M_A) = L$ lies on line $QT$. In the same way, $\Phi(P) = U$ and $\Phi(T') = D$ are different points, and $\Phi$ maps line $PT'$ to the circle through $A$, $U$, $D$, which passes through $M_A$; so $L$ lies on line $PT'$. Therefore lines $PT'$ and $QT$ meet at the point $L$ of line $BC$, the foot of the bisector from $A$. \hfill$\blacksquare$
+
+\vfill
+\begin{remarkbox}
+The configuration is built for the $\sqrt{bc}$ inversion $\Phi$. It exchanges $\Omega$ with line $BC$, the circle at $T$ with the $A$-excircle, and the circle at $T'$ with the incircle, and it turns the two circles through $A$ in the statement into lines perpendicular to $AI$, so that $P$ and $Q$ become the points $U$ and $V$ on $BC$. After that, the whole problem lives on the line $BC$, where it is two applications of the power of the point $L$. The way to find this is to notice that all seven circles in the statement are tangent to lines $AB$ and $AC$ or pass through $A$, which is exactly the kind of figure that $\Phi$ simplifies. The same picture contains more: in the figure for Claim 2, line $AU$ passes through $Q$ and line $AV$ through $P$, which says that $AP$ and $AQ$ are reflections of each other in $AI$, that is, $PQ \parallel BC$. This problem also appears as Problem 5 of the SSAMMO.
+\end{remarkbox}
+
+    \newpage
+\fi
+
+\ifsolutions\else
+\vfill
+\begin{center}
+    \par\noindent\rule{0.8\textwidth}{0.4pt} \\[0.4em]
+    {\small This is the end of the examination.}
+\end{center}
+\fi
+\end{document}

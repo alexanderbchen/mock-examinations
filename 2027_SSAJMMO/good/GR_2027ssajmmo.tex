@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Shady Side Academy Junior Mock Mathematics Olympiad}\rhead{\small 2027 SSAJMMO Grading Rubric}\cfoot{\small\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\sloppy
+\newcommand{\pts}[1]{\par\smallskip\hangindent=5.2em\hangafter=1\makebox[5.2em][l]{\textbf{#1}}}
+\newcommand{\fig}[1]{\begin{center}#1\\[2pt]{\small Labels as in the official solution.}\end{center}}
+\newenvironment{problem}[1]{\par\bigskip\noindent\begin{minipage}{\textwidth}\setlength{\parskip}{6pt}\noindent\textbf{Problem #1:}\par}{\end{minipage}\par}
+\begin{document}
+\begin{center}{\large \textbf{Shady Side Academy Junior Mock Mathematics Olympiad}}\\[4pt]{\Large \textbf{SSAJMMO Grading Rubric}}\\[3pt]{2027}\end{center}
+\medskip
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]\item The grading rubric is designed to be both specific and flexible. For common solution methods, it gives a specific allocation of points so that graders are consistent. Less common methods may not fit the rubric closely; for those, judge the amount of constructive progress, including any intermediate results mentioned below.\item Any correct and complete solution earns $7$ points, even if its method does not divide neatly into the steps below.\item A student's justification must be rigorous and reasonably clear to earn $7$ points. If there is a meaningful gap in the argument, or a key step is unclear, deduct points accordingly. A minor slip that doesn't break the argument, like a small arithmetic error or a missing trivial case, costs at most $1$ point.\item Points from different approaches don't add up. If a student tries more than one approach, grade the one that earns the most.\item Well-known results (for example equal tangent lengths, the incenter--excenter lemma, the power of a point and its converse, or Fermat's little theorem) can be quoted without proof, as long as they are stated correctly.\item Checking small cases is not a proof and earns no credit on its own, unless a problem below says otherwise.\item For Problems $2$, $3$, $4$, and $5$, award a total of $1$ point for a correct answer with little or no explanation (for Problem $3$, both the number of moves and the starting order). This point is not added to points earned from the items below. For Problem $2$ the answer needs both families of solutions, and for Problem $4$ both the largest sum and the number of moves.\end{enumerate}
+
+
+\begin{problem}{1}
+\fig{\scalebox{1.3}{\begin{tikzpicture}[line cap=round, line join=round] 
+\fill[black!10] (0.000,0.000) -- (5.375,0.000) -- (2.750,-2.125) -- cycle; 
+\draw[thick] (0.000,0.000) -- (0.938,2.562) -- (3.812,3.062) -- (5.375,0.000) -- (2.750,-2.125) -- cycle; 
+\draw[thick] (0.000,0.000) -- (5.375,0.000); 
+\draw[blue!60!black, thick] (0.000,0.000) -- (3.812,3.062); 
+\draw[red!65!black, thick] (0.938,2.562) -- (5.375,0.000); 
+\draw[black!45] (2.737,-0.934) circle (0.934); 
+\draw[blue!60!black] (3.414,1.201) circle (1.201); 
+\draw[red!65!black] (1.490,1.041) circle (1.041); 
+\fill[black] (2.737,0.000) circle (1.8pt); 
+\fill[blue!60!black] (3.414,0.000) circle (1.8pt); 
+\fill[red!65!black] (1.490,0.000) circle (1.8pt); 
+\fill[black] (2.248,1.806) circle (1.5pt); 
+\fill[black] (0.000,0.000) circle (1.5pt); 
+\fill[black] (0.938,2.562) circle (1.5pt); 
+\fill[black] (3.812,3.062) circle (1.5pt); 
+\fill[black] (5.375,0.000) circle (1.5pt); 
+\fill[black] (2.750,-2.125) circle (1.5pt); 
+\node at (2.248,2.106) {\small $X$}; 
+\node at (-0.320,0.000) {\small $A$}; 
+\node at (0.778,2.840) {\small $B$}; 
+\node at (3.973,3.340) {\small $C$}; 
+\node at (5.695,0.000) {\small $D$}; 
+\node at (2.750,-2.445) {\small $E$}; 
+\end{tikzpicture}}}
+
+\pts{1 point:} Student turns ``the incircles of two adjacent triangles touch their common side at the same point'' into an equation of tangent lengths, for example $AC - CD = AE - DE$ for triangles $ACD$ and $ADE$ sharing $AD$.
+\pts{3 points:} Student proves the key claim (Claim 2): if two balanced triangulations share a triangle $ADE$ with $AD$ a diagonal, they share the triangle on the other side of $AD$. Award $1$ point for deriving $AC + BD = AB + CD$ from the two triangulations, and $2$ more points for the contradiction from the crossing diagonals of the convex quadrilateral, including the case where $B$ and $C$ come in the other order (a correct symmetry argument is enough).
+\pts{3 points:} Student finishes: a shared triangle is adjacent, across a diagonal, to a triangle of one triangulation that is not shared, and Claim 2 applied there gives a contradiction. Award $1$ point for the connectivity step (some shared triangle and some non-shared triangle of the same triangulation share a diagonal), $1$ point for explaining why the other triangulation has a triangle across that diagonal, and $1$ point for applying the claim correctly.
+
+Note: A solution that only shows that a flip of one diagonal destroys balance (two triangulations that differ in a single diagonal) has proved Claim 2 in a special case and earns at most $3$ points. Using that a convex quadrilateral's diagonals add up to more than either pair of opposite sides is fine without proof.
+\end{problem}
+
+\vfill
+
+\begin{problem}{2}
+\pts{1 point:} Student finds both families of solutions, $f(x) = 2$ and $f(x) = cx^2$ for rational $c$, and checks that they work.
+\pts{1 point:} Student proves that $f(0) \in \{0, 2\}$, that $f(0) = 2$ forces $f(x) = 2$ for all $x$, and that $f(0) = 0$ gives $f(2x) = 4f(x)$.
+\pts{3 points:} Student proves that $f(x + y) + f(x - y) = 2f(x) + 2f(y)$ for all rational $x$ and $y$ when $f(0) = 0$. Write $u = f(x)$, $v = f(y)$, and $s = f(x + y) + f(x - y)$. Award $1$ point for combining the equations at $(x, y)$ and $(x + y, x - y)$ into $(s + 3)^2 = \bigl(2(u + v) + 3\bigr)^2$ or an equivalent relation, and $2$ more points for ruling out $s = -2(u + v) - 6$ for every pair, for example by comparing the pairs $(x, y)$ and $(2x, 2y)$.
+\pts{2 points:} Student finishes: $f$ is even, $f(nx) = n^2 f(x)$ for every integer $n \ge 0$, and so $f(x) = cx^2$ on all of $\mathbb{Q}$ with $c = f(1)$. Award $1$ point for $f(nx) = n^2 f(x)$ without the step to all rationals.
+
+Note: A student who takes the square root and keeps only $s = 2(u + v)$, without ruling out the other sign separately for each pair $(x, y)$, loses the $2$ points for that step. Assuming that $f$ is a polynomial (or continuous, or monotonic) earns at most the first $2$ points.
+\end{problem}
+
+\vfill
+
+\begin{problem}{3}
+\pts{1 point:} Student states the correct maximum $2^{2027} - 2028$ and that only the order $2027, 2026, \dots, 1$ reaches it.
+\pts{3 points:} Student defines a quantity that every move decreases by at least $1$, such as $\Phi = \sum_c 2^{2027 - c}\,\nu(c)$, where $\nu(c)$ counts the smaller numbers to the right of $c$, and proves the decrease. Award $1$ point for such a quantity with correct weights but an incomplete proof.
+\pts{1 point:} Student computes the largest value of the quantity, $2^{2027} - 2028$, and concludes the upper bound and the uniqueness of the starting order.
+\pts{2 points:} Student gives a procedure that makes $2^{2027} - 2028$ moves from the decreasing order, with proof. Award $1$ point for the right recursion (or a correct procedure for small cases) without a complete proof.
+
+Note: An argument that only works when numbers move to the right end (giving $2^{2026} - 1$) earns at most $1$ point.
+\end{problem}
+
+\vfill
+
+\begin{problem}{4}
+\pts{2 points:} Student proves that a move swaps two neighboring gaps $g_{i-1}$ and $g_i$, where $g_j = a_{j+1} - a_j$, and changes nothing else. So the first number stays $1$, and the gaps are always a rearrangement of $3, 5, \dots, 2n - 1$.
+\pts{2 points:} Student proves that the largest sum is $n + \frac{n(n - 1)(4n + 1)}{6}$, reached exactly when the gaps are in decreasing order, and that this order can be reached. Award $1$ point for the right value if the proof that it is the largest is incomplete or reachability is missing.
+\pts{2 points:} Student proves that at least $\frac{(n - 1)(n - 2)}{2}$ moves are needed, for example by counting inversions among the gaps. This uses the fact that decreasing order is the only arrangement with the largest sum.
+\pts{1 point:} Student shows that $\frac{(n - 1)(n - 2)}{2}$ moves are enough.
+
+Note: The largest sum can be given in any equivalent closed form, such as $\frac{4n^3 - 3n^2 + 5n}{6}$. A student who never shows that the decreasing order is the only arrangement with the largest sum has a gap in the lower bound on moves; deduct $1$ point.
+\end{problem}
+
+\vfill
+
+\begin{problem}{5}
+\pts{1 point:} Student reformulates: $x$ is not of the form $a + 2b$ exactly when $A$ and $\{x - 2b : b \in A\}$ are disjoint, or an equivalent statement about the map $b \mapsto x - 2b$.
+\pts{2 points:} Student finds the cycle structure: the map $b \mapsto x - 2b$ fixes $x/3$ and moves the other residues in cycles whose length is the order of $-2$, and proves that this order is $1013$ (for example from $45^2 \equiv -2$, or from $2027 \equiv 3 \pmod 8$ and the supplementary laws). Award $1$ point for the cycle structure without the order, or for the order alone.
+\pts{2 points:} Student proves that every set of $1013$ residues works, using that a set avoiding its own image has no two consecutive elements of an odd cycle, so it has at most $506$ elements in each cycle and does not contain $x/3$.
+\pts{2 points:} Student gives a set of $1012$ residues and a residue that it misses, with proof, for example $\{\pm 4^j : 0 \le j \le 505\}$ and $x = 0$. Award $1$ point for a correct construction whose proof is incomplete.
+
+Note: The pigeonhole argument that $1014$ residues always suffice earns no points by itself, and an answer of $1014$ earns at most the $1$ point of the first item. A construction can be given in other forms, such as every other element of each of the two cycles of $u \mapsto -2u$.
+\end{problem}
+
+\vfill
+
+\begin{problem}{6}
+\pts{1 point:} Student introduces the inversion at $A$ with radius $\sqrt{AB \cdot AC}$ followed by the reflection in $AI$ (or an equivalent map), and records that it swaps $B$ and $C$, swaps $\Omega$ with line $BC$, and maps $I$ to $I_A$.
+\pts{2 points:} Student proves that this map sends $T$ to the point where the $A$-excircle touches $BC$ and $T'$ to the point where the incircle touches $BC$. Citing these as known properties of the mixtilinear circles, without proof, earns $1$ point.
+\pts{1 point:} Student proves that the map sends $P$ and $Q$ to the points $U$ and $V$ where the perpendiculars to $AI$ through $I_A$ and through $I$ meet $BC$.
+\pts{2 points:} Student proves that $A$, $V$, $X$, $M_A$ are concyclic and that $A$, $U$, $D$, $M_A$ are concyclic, for example through $LV \cdot LX = LU \cdot LD = LB \cdot LC$. Award $1$ point for one of the two.
+\pts{1 point:} Student concludes that both lines pass through the foot $L$ of the bisector from $A$.
+
+Note: A proof that only one of the lines $PT'$, $QT$ passes through $L$ earns at most $5$ points. A complete computational solution (complex numbers, barycentric coordinates, or trigonometry) earns full credit; partial computations earn points only for the steps above that they actually establish. Proving only that $PQ \parallel BC$ earns no points. This problem is also Problem $5$ of the SSAMMO; grade it the same way on both tests.
+\end{problem}
+
+\end{document}
