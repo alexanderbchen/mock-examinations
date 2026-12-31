@@ -683,18 +683,38 @@
   function statsBlock(st) {
     if (!st || !st.count) return null;
     const max = Number(st.max) || 0, scores = (st.scores || []).map(Number);
-    const perPoint = max > 0 && max <= 25 && Number.isInteger(max);
-    const nb = perPoint ? max + 1 : 10, width = perPoint ? 1 : max / 10;
+    // One bar per possible score. SSAMC 10/12 (out of 150) scores move in steps of 1.5, everything else in steps of 1.
+    const step = max === 150 ? 1.5 : 1;
+    const nb = Math.max(1, Math.round(max / step) + 1);
     const bins = Array.from({ length: nb }, () => 0);
-    scores.forEach((x) => { const i = perPoint ? Math.round(x) : Math.min(nb - 1, Math.floor(x / width)); if (i >= 0 && i < nb) bins[i]++; });
+    scores.forEach((x) => { const i = Math.round(x / step); if (i >= 0 && i < nb) bins[i]++; });
     const top = Math.max(1, ...bins);
-    const lab = (i) => (perPoint ? String(i) : `${fmtScore(Math.round(i * width * 10) / 10)}+`);
-    const sorted = scores.slice().sort((x, y) => x - y), n = sorted.length;
-    const mid = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
-    const mean = sorted.reduce((t, x) => t + x, 0) / n;
-    const hist = el('div', { class: 'hist', role: 'img', 'aria-label': 'Score distribution' }, bins.map((c, i) =>
-      el('div', { class: 'hist-col', title: `${lab(i)}: ${c}` }, el('span', { class: 'hist-n' }, c ? String(c) : ''),
-        el('span', { class: 'hist-bar', style: `height:${Math.round((c / top) * 100)}%` }), el('span', { class: 'hist-l' }, lab(i)))));
+    const desc = scores.slice().sort((x, y) => y - x), n = desc.length;
+    const mean = desc.reduce((t, x) => t + x, 0) / n;
+    const sd = Math.sqrt(desc.reduce((t, x) => t + (x - mean) ** 2, 0) / n);
+    const atTop = (pct) => fmtScore(desc[Math.max(0, Math.ceil(n * pct / 100) - 1)]);
+    const summary = [1, 5, 10, 25, 50, 75].map((pct) => [`Top ${pct}%`, atTop(pct)])
+      .concat([['High', fmtScore(desc[0])], ['Average', mean.toFixed(2)], ['Std. dev.', sd.toFixed(2)], ['Attempts', String(st.count)]]);
+    const table = el('div', { class: 'tablewrap' }, el('table', { class: 'booktabs' },
+      el('thead', {}, el('tr', {}, summary.map(([h]) => el('th', {}, h)))),
+      el('tbody', {}, el('tr', {}, summary.map(([, v]) => el('td', { class: 'mono' }, v))))));
+    // y-axis: whole-number gridlines at a round spacing
+    const pow = 10 ** Math.floor(Math.log10(Math.max(1, top / 4)));
+    const gap = pow * [1, 2, 5, 10].find((m) => m * pow >= top / 4);
+    const yMax = Math.ceil(top / gap) * gap;
+    const yTicks = Array.from({ length: Math.round(yMax / gap) + 1 }, (_, i) => i * gap);
+    // x-axis: `fine` labels on wide screens, only the `major` ones on narrow screens
+    const [major, fine] = step === 1.5 ? [30, 6] : max > 45 ? [15, 5] : [6, 1];
+    const readout = el('p', { class: 'fine hist-read', 'aria-live': 'polite' }, 'Hover or tap a bar to see its count.');
+    const show = (i) => () => { readout.textContent = `Score ${fmtScore(i * step)}: ${plural(bins[i], 'attempt')}`; };
+    const hist = el('div', { class: 'hist', role: 'img', 'aria-label': 'Score distribution' },
+      el('div', { class: 'hist-y' }, yTicks.map((v) => el('span', { style: `bottom:${(v / yMax) * 100}%` }, String(v)))),
+      el('div', { class: 'hist-plot' },
+        yTicks.slice(1).map((v) => el('i', { class: 'hist-grid', style: `bottom:${(v / yMax) * 100}%` })),
+        bins.map((c, i) => el('div', { class: 'hist-col', title: `${fmtScore(i * step)}: ${c}`, onpointerenter: show(i), onclick: show(i) },
+          c ? el('span', { class: 'hist-bar', style: `height:${(c / yMax) * 100}%` }) : null))),
+      el('div', { class: 'hist-x' }, bins.map((c, i) => ((i * step) % fine ? null
+        : el('span', { class: (i * step) % major ? 'minor' : null, style: `left:${((i + 0.5) / nb) * 100}%` }, fmtScore(i * step))))));
     const probs = (st.problems || []).filter((p) => p.total);
     const graded = probs.length && probs[0].avg != null;
     const per = graded && max && (st.problems || []).length ? Math.round(max / st.problems.length) : 7;
@@ -706,8 +726,9 @@
     })) : null;
     return el('div', { class: 'stats' },
       el('h3', { class: 'sub-h' }, 'Score distribution'),
-      el('p', { class: 'fine' }, `${plural(st.count, 'counted attempt')}. Median ${Math.round(mid * 10) / 10}, average ${Math.round(mean * 10) / 10}.`),
+      table,
       hist,
+      readout,
       solve ? [el('h3', { class: 'sub-h' }, graded ? 'Average score per problem' : 'Solve rate per problem'), solve] : null);
   }
 
