@@ -39,6 +39,7 @@ sent from the browser, so a determined student could fake one; treat the board a
 One problem a day through 2027, at `#/relay`. Problems and answers are in the Google Sheet (tab
 `RelayProblems`), never in this repository, so nothing can be read early. Each day's answer is the
 next day's T, answers are integers 000 to 999, and the site never says whether an answer is right.
+Day k is worth k^k points; totals are kept in the sheet's `RelayStandings` tab and not shown on the site.
 To switch it on, update the Apps Script with `tools/leaderboard.gs` (steps at the top of the file),
 run `setupRelay` once, and add a row per day to `RelayProblems`.
 **Do not add the relay's .tex files or solutions to this repository: everything here is public.**
