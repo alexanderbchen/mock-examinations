@@ -444,6 +444,7 @@
     if (parts[0] === 't') return renderBriefing(parts[1]);
     if (parts[0] === 'r') return renderResults(parts[1]);
     if (parts[0] === 'errata') return renderErrata();
+    if (parts[0] === 'relay') return window.SSARelay.render({ el, setPage, setTitle, typeset, toast, jwtClaims, googleButton, confirmModal, jsonp: (params, ms) => LB.jsonp(params, ms) });
     if (parts[0] === 'l') return parts[1] ? renderBoard(parts[1]) : renderBoards();
     if (parts[0] === 'exam') return renderMissing('That test isn\u2019t running right now. Pick a test and press Start.');
     return renderMissing();
@@ -452,6 +453,7 @@
     let key = parts.length ? '' : 'home';
     if (parts[0] === 'c') key = parts[1];
     else if (parts[0] === 'l') key = 'l';
+    else if (parts[0] === 'relay') key = 'relay';
     else if (parts[0] === 't' || parts[0] === 'r') {
       const id = parts[0] === 't' ? parts[1] : (store.get('result/' + parts[1]) || {}).testId;
       const f = id && findTest(id);
@@ -529,7 +531,11 @@
           el('p', { class: 'meta' }, "We hope these mocks help you discover a few new favorite problems, sharpen your problem-solving, and have fun along the way. Good luck, and thanks for stopping by!")),
         el('aside', { class: 'toc', 'aria-label': 'Contents' }, el('h3', {}, 'Contents'),
           el('ol', {}, orderedComps().map((c) => el('li', {}, el('div', {}, el('a', { href: `#/c/${c.id}` }, c.short), el('span', { class: 'toc-desc' }, c.about)))),
+            el('li', {}, el('div', {}, el('a', { href: '#/relay' }, 'SSA Super Relay'), el('span', { class: 'toc-desc' }, 'One problem a day, all year'))),
             el('li', {}, el('div', {}, el('a', { href: '#/l' }, 'Leaderboards'))))))))),
+      band('Daily', el('ul', { class: 'entries' }, el('li', {}, el('a', { class: 'entry', href: '#/relay' },
+        el('span', { class: 'entry-head' }, el('span', { class: 'entry-title' }, 'SSA Super Relay'), el('span', { class: 'tag' }, 'new every day')),
+        el('span', { class: 'entry-desc' }, 'A 365-problem relay through 2027. Each day\u2019s problem uses your answer from the day before.')))), true),
       band('Competitions', comps),
       recent.length ? band('Your recent results', [el('ul', { class: 'entries' }, recent.map((h) => el('li', { class: 'entry-row' }, el('a', { class: 'entry', href: `#/r/${h.id}` },
         el('span', { class: 'entry-head' }, el('span', { class: 'entry-title' }, h.label), el('span', { class: 'tag' }, dateText(h.when))),
