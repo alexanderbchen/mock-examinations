@@ -22,8 +22,10 @@
  *    answer (0 to 999). The site shows a row only once its date arrives (Eastern time), so you can add
  *    problems days ahead. Correct answers are never sent to the site.
  *  - "Relay": one row per person per day, laid out like "Scores". The test column is relay-<date>,
- *    score is 1 or 0, seconds is the time since that problem posted, answers is what they typed.
+ *    Day k is worth k^k points: score is k^k or 0 (written as "14^14" from day 14 on, where the number gets
+ *    too long for a cell), seconds is the time since that problem posted, answers is what they typed.
  *    Fixed a wrong answer key? Run regradeRelay from the editor.
+ *  - "RelayStandings": totals, ranked, rebuilt after every answer. Exact even when astronomically large.
  *  - Run setupRelay once from the editor to create the two relay tabs.
  * Uploaded photos go to the Drive folder "SSA Mock Exams uploads", one subfolder per test and attempt.
  *
@@ -522,7 +524,45 @@ function relayRows_() {
   var sh = relaySheet_(), last = sh.getLastRow();
   return last < 2 ? [] : sh.getRange(2, 1, last - 1, 9).getValues();
 }
-function relayScore_(given, correct) { return correct === '' ? '' : (Number(given) === Number(correct) ? 1 : 0); }
+// Day k is worth k^k points. BigInt keeps it exact: ordinary numbers lose digits by day 14 and overflow at day 144.
+function relayPoints_(day) {
+  var base = BigInt(day), total = BigInt(1);
+  for (var i = 0; i < day; i++) total = total * base;
+  return total;
+}
+// What goes in a Relay cell: the number itself while a cell can show it exactly, then "14^14".
+function relayWorth_(day) { return day <= 13 ? Number(relayPoints_(day)) : day + '^' + day; }
+function relayScore_(given, correct, day) { return correct === '' ? '' : (Number(given) === Number(correct) ? relayWorth_(day) : 0); }
+
+// A readable size for a huge total, such as "≈ 1.11 × 10^16".
+function relayShort_(n) {
+  var s = n.toString();
+  return s.length <= 15 ? Number(s) : '≈ ' + s.charAt(0) + '.' + s.substr(1, 2) + ' × 10^' + (s.length - 1);
+}
+// Rebuilds the RelayStandings tab from the Relay tab: highest total first, then least total time.
+function updateRelayStandings() {
+  var people = {};
+  relayRows_().forEach(function (r) {
+    var key = String(r[7]), day = relayDay_(String(r[1]).replace(/^relay-/, '')), score = String(r[3]);
+    if (!key || !(day >= 1 && day <= 365)) return;
+    var who = people[key] || (people[key] = { name: '', total: BigInt(0), right: 0, best: 0, seconds: 0 });
+    who.name = String(r[2]);
+    if (score === '' || score === '0') return;
+    who.total = who.total + relayPoints_(day);
+    who.right++;
+    who.best = Math.max(who.best, day);
+    who.seconds += Number(r[5]) || 0;
+  });
+  var list = Object.keys(people).map(function (k) { return people[k]; });
+  list.sort(function (a, b) { return a.total === b.total ? a.seconds - b.seconds : (a.total > b.total ? -1 : 1); });
+  var sh = tab_('RelayStandings', ['rank', 'name', 'points', 'days correct', 'highest day', 'exact points']), last = sh.getLastRow();
+  if (last > 1) sh.getRange(2, 1, last - 1, 6).clearContent();
+  if (!list.length) return;
+  sh.getRange(2, 1, list.length, 6).setValues(list.map(function (p, i) {
+    var name = /^[=+\-@]/.test(p.name) ? "'" + p.name : p.name;
+    return [i + 1, name, relayShort_(p.total), p.right, p.best || '', "'" + p.total.toString()];
+  }));
+}
 
 // Released problems, plus this Google account's own earlier answers if signed in.
 function relay_(p) {
@@ -563,8 +603,9 @@ function relaySubmit_(p) {
     var seconds = Math.max(0, Math.round((now.getTime() - Utilities.parseDate(date + ' 00:00:00', RELAY_ZONE, 'yyyy-MM-dd HH:mm:ss').getTime()) / 1000));
     // A name starting with = + - @ would be read by Sheets as a formula, and 025 as the number 25: force text.
     var safe = /^[=+\-@]/.test(name) ? "'" + name : name;
-    relaySheet_().appendRow([now, test, safe, relayScore_(answer, problem.answer), 1, seconds,
+    relaySheet_().appendRow([now, test, safe, relayScore_(answer, problem.answer, problem.day), relayWorth_(problem.day), seconds,
       Utilities.getUuid().replace(/-/g, '').slice(0, 14), key, "'" + answer]);
+    try { updateRelayStandings(); } catch (err) { console.error(err); }  // the answer is already saved
   } finally {
     lock.releaseLock();
   }
@@ -578,13 +619,14 @@ function setupRelay() {
 }
 // Run from the editor after correcting an answer in RelayProblems: rescores every recorded answer.
 function regradeRelay() {
-  var keys = {};
-  relayReleased_().forEach(function (x) { keys['relay-' + x.date] = x.answer; });
+  var problems = {};
+  relayReleased_().forEach(function (x) { problems['relay-' + x.date] = x; });
   var sh = relaySheet_();
   relayRows_().forEach(function (r, i) {
-    var k = keys[String(r[1])];
-    if (k !== undefined) sh.getRange(i + 2, 4).setValue(relayScore_(r[8], k));
+    var x = problems[String(r[1])];
+    if (x) sh.getRange(i + 2, 4, 1, 2).setValues([[relayScore_(r[8], x.answer, x.day), relayWorth_(x.day)]]);
   });
+  updateRelayStandings();
 }
 
 // Run this once from the editor (pick it in the function dropdown, then click Run) so Google asks for
