@@ -26,6 +26,7 @@
  *    too long for a cell), seconds is the time since that problem posted, answers is what they typed.
  *    Fixed a wrong answer key? Run regradeRelay from the editor.
  *  - "RelayStandings": totals, ranked, rebuilt after every answer. Exact even when astronomically large.
+ *    Each account has one relay name: changing it renames all of that account's rows.
  *  - Run setupRelay once from the editor to create the two relay tabs.
  * Uploaded photos go to the Drive folder "SSA Mock Exams uploads", one subfolder per test and attempt.
  *
@@ -64,6 +65,7 @@ function doGet(e) {
     else if (p.action === 'auth') out = auth_(p);
     else if (p.action === 'relay') out = relay_(p);
     else if (p.action === 'relaysubmit') out = relaySubmit_(p);
+    else if (p.action === 'relayrename') out = relayRename_(p);
     else if (p.action === 'version') out = { ok: true, version: VERSION, google: !!CLIENT_ID };
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
@@ -564,6 +566,41 @@ function updateRelayStandings() {
   }));
 }
 
+// A name starting with = + - @ would be read by Sheets as a formula: force text.
+function relayText_(name) { return /^[=+\-@]/.test(name) ? "'" + name : name; }
+// The name on this account's latest relay row, or ''.
+function relayName_(rows, key) {
+  var name = '';
+  rows.forEach(function (r) { if (String(r[7]) === key) name = String(r[2]); });
+  return name;
+}
+// Puts one name on every relay row of this account. Call while holding the lock.
+function relayRenameRows_(key, name) {
+  var sh = relaySheet_(), changed = 0;
+  relayRows_().forEach(function (r, i) {
+    if (String(r[7]) !== key || String(r[2]) === name) return;
+    sh.getRange(i + 2, 3).setValue(relayText_(name));
+    changed++;
+  });
+  return changed;
+}
+// The "Save name" button on the relay page.
+function relayRename_(p) {
+  var key = verifyGoogle_(p.credential);
+  if (!key) return { ok: false, error: 'bad sign-in' };
+  var name = clean_(p.name, 40);
+  if (!name) return { ok: false, error: 'bad entry' };
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var changed = relayRenameRows_(key, name);
+    if (changed) { try { updateRelayStandings(); } catch (err) { console.error(err); } }
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true, name: name };
+}
+
 // Released problems, plus this Google account's own earlier answers if signed in.
 function relay_(p) {
   var key = p.credential ? verifyGoogle_(p.credential) : null;
@@ -597,19 +634,24 @@ function relaySubmit_(p) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var had = relayRows_().filter(function (r) { return String(r[1]) === test && String(r[7]) === key; })[0];
+    var rows = relayRows_();
+    var had = rows.filter(function (r) { return String(r[1]) === test && String(r[7]) === key; })[0];
     if (had) return { ok: false, error: 'already answered', answer: String(had[8]) };
     var now = new Date();
     var seconds = Math.max(0, Math.round((now.getTime() - Utilities.parseDate(date + ' 00:00:00', RELAY_ZONE, 'yyyy-MM-dd HH:mm:ss').getTime()) / 1000));
-    // A name starting with = + - @ would be read by Sheets as a formula, and 025 as the number 25: force text.
-    var safe = /^[=+\-@]/.test(name) ? "'" + name : name;
-    relaySheet_().appendRow([now, test, safe, relayScore_(answer, problem.answer, problem.day), relayWorth_(problem.day), seconds,
+    // Keep the account's current name unless the student just typed a new one, so that a page left open
+    // on another device can't put an old name back.
+    var current = relayName_(rows, key);
+    if (current && p.renamed !== '1') name = current;
+    else if (current) relayRenameRows_(key, name);
+    // 025 would be read by Sheets as the number 25, so the answer is forced to text.
+    relaySheet_().appendRow([now, test, relayText_(name), relayScore_(answer, problem.answer, problem.day), relayWorth_(problem.day), seconds,
       Utilities.getUuid().replace(/-/g, '').slice(0, 14), key, "'" + answer]);
     try { updateRelayStandings(); } catch (err) { console.error(err); }  // the answer is already saved
   } finally {
     lock.releaseLock();
   }
-  return { ok: true, answer: answer };
+  return { ok: true, answer: answer, name: name };
 }
 
 // Run once from the editor to create the relay tabs.
