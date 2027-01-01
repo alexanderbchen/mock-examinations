@@ -300,6 +300,8 @@
         window[name] = (data) => { done(); resolve(data); };
         s.onerror = () => { done(); reject(new Error('network')); };
         const q = new URLSearchParams(Object.assign({}, params, { callback: name }));
+        // Score submissions carry the device's time zone; the sheet keeps only the country it points to.
+        if (/^(submit|olysubmit|relaysubmit)$/.test(params.action)) q.set('tz', Intl.DateTimeFormat().resolvedOptions().timeZone || '');
         s.src = CONFIG.leaderboardEndpoint + (CONFIG.leaderboardEndpoint.includes('?') ? '&' : '?') + q.toString();
         document.head.append(s);
       });
