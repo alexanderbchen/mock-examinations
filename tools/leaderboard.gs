@@ -1,7 +1,7 @@
 /**
  * SSA Mock Exams backend: a Google Apps Script web app attached to a Google Sheet.
  * It runs the shared leaderboards, receives olympiad photos (from the test computer or a phone),
- * and records olympiad submissions so the organizers can grade them.
+ * records olympiad submissions so the organizers can grade them, and runs the SSA Super Relay.
  *
  * Updating an existing deployment (keeps the same /exec URL):
  *  1. Open the Google Sheet, then Extensions > Apps Script.
@@ -18,6 +18,13 @@
  *    SSAIMME) get "pending" in the review column and stay off the leaderboard and out of the stats. Change it to
  *    "ok" to approve the score, or put "yes" in the removed column to reject it. Either way it stays that
  *    person's first attempt.
+ *  - "RelayProblems": the Super Relay, one row per day: date (2027-01-01), problem (text with $math$),
+ *    answer (0 to 999). The site shows a row only once its date arrives (Eastern time), so you can add
+ *    problems days ahead. Correct answers are never sent to the site.
+ *  - "Relay": one row per person per day, laid out like "Scores". The test column is relay-<date>,
+ *    score is 1 or 0, seconds is the time since that problem posted, answers is what they typed.
+ *    Fixed a wrong answer key? Run regradeRelay from the editor.
+ *  - Run setupRelay once from the editor to create the two relay tabs.
  * Uploaded photos go to the Drive folder "SSA Mock Exams uploads", one subfolder per test and attempt.
  *
  * Google sign-in: put the site's OAuth client ID in CLIENT_ID below (the same one as googleClientId in assets/js/app.js).
@@ -33,7 +40,7 @@ var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problem
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16}|g[0-9a-f]{64})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
-var VERSION = 'google-5';
+var VERSION = 'google-6';
 var CLIENT_ID = '69247996361-blp0mjms0rac72p206fdg8rikbk699fm.apps.googleusercontent.com';   // the Google sign-in client ID; empty = leaderboard passwords, as before
 var ID_SALT = 'SSA-mocks-google-2027';
 
@@ -53,6 +60,8 @@ function doGet(e) {
     else if (p.action === 'delete') out = delete_(p);
     else if (p.action === 'report') out = report_(p);
     else if (p.action === 'auth') out = auth_(p);
+    else if (p.action === 'relay') out = relay_(p);
+    else if (p.action === 'relaysubmit') out = relaySubmit_(p);
     else if (p.action === 'version') out = { ok: true, version: VERSION, google: !!CLIENT_ID };
     else out = { ok: false, error: 'unknown action' };
   } catch (err) {
@@ -472,6 +481,110 @@ function removeByKey_(test, key) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ------------------------------------------------------------------ SSA Super Relay
+var RELAY_TAB = 'Relay';
+var RELAY_PROBLEMS = 'RelayProblems';
+var RELAY_ZONE = 'America/New_York';
+
+function relayProblemsSheet_() { return tab_(RELAY_PROBLEMS, ['date', 'problem', 'answer']); }
+function relaySheet_() { return tab_(RELAY_TAB, ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers']); }
+
+function relayToday_() { return Utilities.formatDate(new Date(), RELAY_ZONE, 'yyyy-MM-dd'); }
+
+// A date cell may hold text or a real date; either way, return yyyy-MM-dd.
+function relayDate_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]') {
+    return Utilities.formatDate(v, SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone(), 'yyyy-MM-dd');
+  }
+  return String(v).trim();
+}
+// Day 1 is January 1, 2027.
+function relayDay_(date) {
+  return Math.round((Date.parse(date + 'T00:00:00Z') - Date.parse('2027-01-01T00:00:00Z')) / 86400000) + 1;
+}
+// Problems whose date has arrived, with their answers. Answers stay on the server.
+function relayReleased_() {
+  var sh = relayProblemsSheet_(), last = sh.getLastRow(), today = relayToday_(), seen = {}, out = [];
+  if (last < 2) return out;
+  sh.getRange(2, 1, last - 1, 3).getValues().forEach(function (r) {
+    var date = relayDate_(r[0]), html = String(r[1] || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !html || date > today || seen[date]) return;
+    var day = relayDay_(date);
+    if (!(day >= 1 && day <= 365)) return;
+    seen[date] = true;
+    out.push({ day: day, date: date, html: html, answer: String(r[2]).trim() });
+  });
+  return out;
+}
+function relayRows_() {
+  var sh = relaySheet_(), last = sh.getLastRow();
+  return last < 2 ? [] : sh.getRange(2, 1, last - 1, 9).getValues();
+}
+function relayScore_(given, correct) { return correct === '' ? '' : (Number(given) === Number(correct) ? 1 : 0); }
+
+// Released problems, plus this Google account's own earlier answers if signed in.
+function relay_(p) {
+  var key = p.credential ? verifyGoogle_(p.credential) : null;
+  var mine = {}, name = '';
+  if (key) {
+    relayRows_().forEach(function (r) {
+      if (String(r[7]) !== key) return;
+      var date = String(r[1]).replace(/^relay-/, '');
+      if (mine[date] === undefined) mine[date] = String(r[8]);
+      name = String(r[2]);
+    });
+  }
+  var now = new Date();
+  var passed = Number(Utilities.formatDate(now, RELAY_ZONE, 'H')) * 3600 + Number(Utilities.formatDate(now, RELAY_ZONE, 'm')) * 60
+    + Number(Utilities.formatDate(now, RELAY_ZONE, 's'));
+  return {
+    ok: true, today: relayToday_(), nextInMs: (86400 - passed) * 1000, signedIn: !!key, mine: mine, name: name,
+    problems: relayReleased_().map(function (x) { return { day: x.day, date: x.date, html: x.html }; })
+  };
+}
+
+// Records one answer. The first answer from each Google account for each day is final.
+function relaySubmit_(p) {
+  var key = verifyGoogle_(p.credential);
+  if (!key) return { ok: false, error: 'bad sign-in' };
+  var date = clean_(p.date, 10), answer = String(p.answer || ''), name = clean_(p.name, 40);
+  if (!/^\d{1,3}$/.test(answer) || !name) return { ok: false, error: 'bad entry' };
+  var problem = relayReleased_().filter(function (x) { return x.date === date; })[0];
+  if (!problem) return { ok: false, error: 'not released' };
+  var test = 'relay-' + date;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var had = relayRows_().filter(function (r) { return String(r[1]) === test && String(r[7]) === key; })[0];
+    if (had) return { ok: false, error: 'already answered', answer: String(had[8]) };
+    var now = new Date();
+    var seconds = Math.max(0, Math.round((now.getTime() - Utilities.parseDate(date + ' 00:00:00', RELAY_ZONE, 'yyyy-MM-dd HH:mm:ss').getTime()) / 1000));
+    // A name starting with = + - @ would be read by Sheets as a formula, and 025 as the number 25: force text.
+    var safe = /^[=+\-@]/.test(name) ? "'" + name : name;
+    relaySheet_().appendRow([now, test, safe, relayScore_(answer, problem.answer), 1, seconds,
+      Utilities.getUuid().replace(/-/g, '').slice(0, 14), key, "'" + answer]);
+  } finally {
+    lock.releaseLock();
+  }
+  return { ok: true, answer: answer };
+}
+
+// Run once from the editor to create the relay tabs.
+function setupRelay() {
+  relayProblemsSheet_();
+  relaySheet_();
+}
+// Run from the editor after correcting an answer in RelayProblems: rescores every recorded answer.
+function regradeRelay() {
+  var keys = {};
+  relayReleased_().forEach(function (x) { keys['relay-' + x.date] = x.answer; });
+  var sh = relaySheet_();
+  relayRows_().forEach(function (r, i) {
+    var k = keys[String(r[1])];
+    if (k !== undefined) sh.getRange(i + 2, 4).setValue(relayScore_(r[8], k));
+  });
 }
 
 // Run this once from the editor (pick it in the function dropdown, then click Run) so Google asks for
