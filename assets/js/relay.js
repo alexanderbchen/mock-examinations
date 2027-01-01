@@ -98,12 +98,29 @@
         el('p', { class: 'fine' }, 'Your answers are saved to your Google account, so you can pick up the chain tomorrow on any device.'));
     }
     const name = el('input', { type: 'text', id: 'relay-name', maxlength: '40', autocomplete: 'nickname', placeholder: 'A name or nickname' });
-    name.value = read(window.localStorage, NAME_KEY) || data.name || '';
+    name.value = data.name || read(window.localStorage, NAME_KEY) || '';
     name.addEventListener('input', () => write(window.localStorage, NAME_KEY, name.value.trim()));
+    const note = el('p', { class: 'fine', role: 'status' }, 'A new name replaces the old one on all your relay answers.');
+    const save = el('button', { class: 'chip', type: 'button' }, 'Save name');
+    save.addEventListener('click', async () => {
+      const value = name.value.trim().replace(/\s+/g, ' ');
+      if (!value) { note.textContent = 'Type a name first.'; name.focus(); return; }
+      if (!fresh()) { signOut(); ui.toast('Your sign-in expired. Sign in again.'); load(); return; }
+      save.disabled = true;
+      note.textContent = 'Saving\u2026';
+      let r = null;
+      try { r = await ui.jsonp({ action: 'relayrename', credential, name: value }, 25000); } catch (e) { /* handled below */ }
+      if (r && r.error === 'bad sign-in') { signOut(); ui.toast('Your sign-in expired. Sign in again.'); load(); return; }
+      save.disabled = false;
+      if (!r || !r.ok) { note.textContent = 'That didn\u2019t save. Check your connection and try again.'; return; }
+      data.name = name.value = r.name;
+      write(window.localStorage, NAME_KEY, r.name);
+      note.textContent = 'Saved on all your relay answers.';
+    });
     return el('div', { class: 'card relay-account' }, el('h3', {}, 'Signed in'),
       el('p', { class: 'signed-in' }, ui.jwtClaims(credential).email || 'Google account'),
       el('label', { class: 'field' }, el('span', {}, 'Name to record with your answers'), name),
-      el('button', { class: 'chip', type: 'button', onclick: () => { signOut(); load(); } }, 'Sign out'));
+      el('div', { class: 'relay-inputs' }, save, el('button', { class: 'chip', type: 'button', onclick: () => { signOut(); load(); } }, 'Sign out')), note);
   }
 
   // The year as 365 links in a chain: filled = answered, outlined = open, faint = still to come.
@@ -179,11 +196,12 @@
       go.disabled = true;
       msg.textContent = 'Recording\u2026';
       let r = null;
-      try { r = await ui.jsonp({ action: 'relaysubmit', credential, date: d.date, answer: pad3(answer), name }, 25000); } catch (err) { /* handled below */ }
+      try { r = await ui.jsonp({ action: 'relaysubmit', credential, date: d.date, answer: pad3(answer), name, renamed: data.name && name !== data.name ? '1' : '' }, 25000); } catch (err) { /* handled below */ }
       if (!here()) return;
       if (r && (r.ok || r.error === 'already answered')) {
         data.mine = data.mine || {};
         data.mine[d.date] = r.answer;
+        if (r.name) { data.name = r.name; write(window.localStorage, NAME_KEY, r.name); }
         if (!r.ok) ui.toast('You had already answered this day. Your first answer stands.');
         draw();
         return;
