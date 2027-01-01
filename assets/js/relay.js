@@ -29,6 +29,15 @@
   const longDate = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const pad3 = (v) => String(v).padStart(3, '0');
 
+  // Day k is worth k^k points. Long values are shown as k^k with their size.
+  function worth(day) {
+    const el = ui.el;
+    const n = BigInt(day) ** BigInt(day);
+    const s = String(n);
+    if (s.length <= 12) return el('span', { class: 'fine relay-worth' }, `Worth ${n.toLocaleString('en-US')} point${day === 1 ? '' : 's'}`);
+    return el('span', { class: 'fine relay-worth' }, `Worth ${day}`, el('sup', {}, String(day)), ` \u2248 ${s[0]}.${s.slice(1, 3)} \u00d7 10`, el('sup', {}, String(s.length - 1)), ' points');
+  }
+
   function render(helpers) {
     ui = helpers;
     ui.setTitle('SSA Super Relay');
@@ -45,7 +54,7 @@
       el('h1', { class: 'title title--page' }, 'SSA Super Relay'),
       el('p', { class: 'subtitle' }, 'One problem a day for 365 days. Each answer is the next day\u2019s T.'),
       el('p', { class: 'abstract' }, el('span', { class: 'abs-label' }, 'How it works.'),
-        'A new problem posts at midnight Eastern. TNYWR means \u201cthe number you will receive\u201d: it is your own answer to the day before. Every answer is an integer from 000 to 999. Sign in with Google to submit. An answer is final, and you won\u2019t be told whether it is right.')), side)));
+        'A new problem posts at midnight Eastern. TNYWR means \u201cthe number you will receive\u201d: it is your own answer to the day before. Every answer is an integer from 000 to 999. Sign in with Google to submit. Day k is worth k\u1d4f points. An answer is final, and neither results nor scores are shown, since a score would give away which answers were right.')), side)));
   }
 
   const here = () => root && root.isConnected;
@@ -143,7 +152,7 @@
             : `Answer Day ${d.day - 1} first to get your T.`);
     }
     return el('article', { class: 'relay-day', id: 'relay-day-' + d.day },
-      el('div', { class: 'relay-when' }, el('span', { class: 'relay-num' }, `Day ${d.day}`), el('span', { class: 'fine' }, longDate(d.date))),
+      el('div', { class: 'relay-when' }, el('span', { class: 'relay-num' }, `Day ${d.day}`), el('span', { class: 'fine' }, longDate(d.date)), worth(d.day)),
       el('div', { class: 'relay-body' }, t, el('div', { class: 'relay-problem', html: d.html }), answerRow(d)));
   }
 
