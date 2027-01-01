@@ -525,6 +525,7 @@ body.in-exam .nav, body.in-exam .site-footer { display: none; }
   padding: 2.2rem 0; border-top: 1px solid var(--rule); scroll-margin-top: var(--nav-h);
 }
 .relay-when .fine { display: block; margin-top: .2rem; }
+.relay-when .relay-worth { color: var(--accent); }
 .relay-num { font-weight: 600; font-size: 1.75rem; line-height: 1.15; }
 .relay-body { max-width: 42rem; }
 .relay-problem { font-size: 1.14rem; overflow-x: auto; }
