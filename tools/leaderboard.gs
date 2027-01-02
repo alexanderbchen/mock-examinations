@@ -18,6 +18,8 @@
  *    SSAIMME) get "pending" in the review column and stay off the leaderboard and out of the stats. Change it to
  *    "ok" to approve the score, or put "yes" in the removed column to reject it. Either way it stays that
  *    person's first attempt.
+ *  - "Scores", "Olympiad" and "Relay" end in a "country" column, worked out from the device's time zone.
+ *    It is for the organizers only and is never sent back to the site.
  *  - "RelayProblems": the Super Relay, one row per day: date (2027-01-01), problem (text with $math$),
  *    answer (0 to 999). The site shows a row only once its date arrives (Eastern time), so you can add
  *    problems days ahead. Correct answers are never sent to the site.
@@ -38,8 +40,8 @@
  */
 var SHEET_NAME = 'Scores';
 var OLY_SHEET = 'Olympiad';
-var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers', 'removed', 'review'];
-var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'total', 'removed'];
+var HEADERS = ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers', 'removed', 'review', 'country'];
+var OLY_HEADERS = ['time', 'test', 'name', 'attempt', 'key', 'seconds', 'problems', 'folder', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'total', 'removed', 'country'];
 var FOLDER_NAME = 'SSA Mock Exams uploads';
 var KEY_RE = /^([0-9a-f]{64}|f[0-9a-f]{16}|g[0-9a-f]{64})$/;
 var TOKEN_RE = /^[0-9a-f]{24}$/;
@@ -109,11 +111,13 @@ function sheet_() {
   if (sh.getRange(1, 9).getValue() === '') sh.getRange(1, 9).setValue('answers');
   if (sh.getRange(1, 10).getValue() === '') sh.getRange(1, 10).setValue('removed');
   if (sh.getRange(1, 11).getValue() === '') sh.getRange(1, 11).setValue('review');
+  if (sh.getRange(1, 12).getValue() === '') sh.getRange(1, 12).setValue('country');
   return sh;
 }
 function olySheet_() {
   var sh = tab_(OLY_SHEET, OLY_HEADERS);
   if (sh.getRange(1, 16).getValue() === '') sh.getRange(1, 16).setValue('removed');
+  if (sh.getRange(1, 17).getValue() === '') sh.getRange(1, 17).setValue('country');
   return sh;
 }
 
@@ -149,7 +153,7 @@ function submit_(p) {
     // Too fast to be real? At least 5 right, at under 20 seconds per right answer (60 on the SSAIMME). Relays are meant to be fast.
     var right = (answers.match(/1/g) || []).length, per = /^ssaimme/.test(test) ? 60 : 20;
     var held = !/relay/.test(test) && right >= 5 && seconds < per * right;
-    sh.appendRow([new Date(), test, name, score, max, seconds, attempt, key, answers, '', held ? 'pending' : '']);
+    sh.appendRow([new Date(), test, name, score, max, seconds, attempt, key, answers, '', held ? 'pending' : '', country_(p.tz)]);
   } finally {
     lock.releaseLock();
   }
@@ -347,7 +351,7 @@ function olysubmit_(p) {
     folder.setName(name + ' (' + id.attempt + ')');
     rec.done = true;
     saveRecord_(id.attempt, rec);
-    sh.appendRow([new Date(), id.test, name, id.attempt, key, seconds, problems, folder.getUrl(), '', '', '', '', '', '', '']);
+    sh.appendRow([new Date(), id.test, name, id.attempt, key, seconds, problems, folder.getUrl(), '', '', '', '', '', '', '', '', country_(p.tz)]);
     var row = sh.getLastRow();
     sh.getRange(row, 15).setFormula('=IF(COUNT(I' + row + ':N' + row + ')>=G' + row + ', SUM(I' + row + ':N' + row + '), "")');
   } finally {
@@ -493,7 +497,11 @@ var RELAY_PROBLEMS = 'RelayProblems';
 var RELAY_ZONE = 'America/New_York';
 
 function relayProblemsSheet_() { return tab_(RELAY_PROBLEMS, ['date', 'problem', 'answer']); }
-function relaySheet_() { return tab_(RELAY_TAB, ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers']); }
+function relaySheet_() {
+  var sh = tab_(RELAY_TAB, ['time', 'test', 'name', 'score', 'max', 'seconds', 'attempt', 'key', 'answers', 'country']);
+  if (sh.getRange(1, 10).getValue() === '') sh.getRange(1, 10).setValue('country');
+  return sh;
+}
 
 function relayToday_() { return Utilities.formatDate(new Date(), RELAY_ZONE, 'yyyy-MM-dd'); }
 
@@ -646,7 +654,7 @@ function relaySubmit_(p) {
     else if (current) relayRenameRows_(key, name);
     // 025 would be read by Sheets as the number 25, so the answer is forced to text.
     relaySheet_().appendRow([now, test, relayText_(name), relayScore_(answer, problem.answer, problem.day), relayWorth_(problem.day), seconds,
-      Utilities.getUuid().replace(/-/g, '').slice(0, 14), key, "'" + answer]);
+      Utilities.getUuid().replace(/-/g, '').slice(0, 14), key, "'" + answer, country_(p.tz)]);
     try { updateRelayStandings(); } catch (err) { console.error(err); }  // the answer is already saved
   } finally {
     lock.releaseLock();
@@ -677,3 +685,263 @@ function authorizeOnce() {
   UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo', { method: 'post', payload: { id_token: 'x' }, muteHttpExceptions: true });
   Logger.log('All set: the script can now check Google sign-ins.');
 }
+
+// ------------------------------------------------------------------ country
+// Turns a device time zone such as "America/New_York" into a country name. Unknown zones give ''.
+// Only the country is saved, not the time zone.
+function country_(tz) {
+  tz = String(tz || '');
+  for (var name in ZONES) {
+    if (ZONES[name].split(' ').indexOf(tz) >= 0) return name;
+  }
+  return '';
+}
+var ZONES = {
+  'Afghanistan': 'Asia/Kabul',
+  'Albania': 'Europe/Tirane',
+  'Algeria': 'Africa/Algiers',
+  'Andorra': 'Europe/Andorra',
+  'Angola': 'Africa/Luanda',
+  'Anguilla': 'America/Anguilla',
+  'Antarctica': 'Antarctica/Casey Antarctica/Davis Antarctica/DumontDUrville Antarctica/Mawson Antarctica/McMurdo Antarctica/Palmer Antarctica/Rothera Antarctica/South_Pole Antarctica/Syowa Antarctica/Troll Antarctica/Vostok',
+  'Antigua & Barbuda': 'America/Antigua',
+  'Argentina': 'America/Argentina/Buenos_Aires America/Argentina/Catamarca America/Argentina/ComodRivadavia America/Argentina/Cordoba America/Argentina/Jujuy America/Argentina/La_Rioja America/Argentina/Mendoza America/Argentina/Rio_Gallegos America/Argentina/Salta America/Argentina/San_Juan America/Argentina/San_Luis America/Argentina/Tucuman America/Argentina/Ushuaia America/Buenos_Aires America/Catamarca America/Cordoba America/Jujuy America/Mendoza America/Rosario',
+  'Armenia': 'Asia/Yerevan',
+  'Aruba': 'America/Aruba',
+  'Australia': 'Antarctica/Macquarie Australia/ACT Australia/Adelaide Australia/Brisbane Australia/Broken_Hill Australia/Canberra Australia/Currie Australia/Darwin Australia/Eucla Australia/Hobart Australia/LHI Australia/Lindeman Australia/Lord_Howe Australia/Melbourne Australia/NSW Australia/North Australia/Perth Australia/Queensland Australia/South Australia/Sydney Australia/Tasmania Australia/Victoria Australia/West Australia/Yancowinna',
+  'Austria': 'Europe/Vienna',
+  'Azerbaijan': 'Asia/Baku',
+  'Bahamas': 'America/Nassau',
+  'Bahrain': 'Asia/Bahrain',
+  'Bangladesh': 'Asia/Dacca Asia/Dhaka',
+  'Barbados': 'America/Barbados',
+  'Belarus': 'Europe/Minsk',
+  'Belgium': 'Europe/Brussels',
+  'Belize': 'America/Belize',
+  'Benin': 'Africa/Porto-Novo',
+  'Bermuda': 'Atlantic/Bermuda',
+  'Bhutan': 'Asia/Thimbu Asia/Thimphu',
+  'Bolivia': 'America/La_Paz',
+  'Bosnia & Herzegovina': 'Europe/Sarajevo',
+  'Botswana': 'Africa/Gaborone',
+  'Brazil': 'America/Araguaina America/Bahia America/Belem America/Boa_Vista America/Campo_Grande America/Cuiaba America/Eirunepe America/Fortaleza America/Maceio America/Manaus America/Noronha America/Porto_Acre America/Porto_Velho America/Recife America/Rio_Branco America/Santarem America/Sao_Paulo Brazil/Acre Brazil/DeNoronha Brazil/East Brazil/West',
+  'British Indian Ocean Territory': 'Indian/Chagos',
+  'Brunei': 'Asia/Brunei',
+  'Bulgaria': 'Europe/Sofia',
+  'Burkina Faso': 'Africa/Ouagadougou',
+  'Burundi': 'Africa/Bujumbura',
+  'Cambodia': 'Asia/Phnom_Penh',
+  'Cameroon': 'Africa/Douala',
+  'Canada': 'America/Atikokan America/Blanc-Sablon America/Cambridge_Bay America/Coral_Harbour America/Creston America/Dawson America/Dawson_Creek America/Edmonton America/Fort_Nelson America/Glace_Bay America/Goose_Bay America/Halifax America/Inuvik America/Iqaluit America/Moncton America/Montreal America/Nipigon America/Pangnirtung America/Rainy_River America/Rankin_Inlet America/Regina America/Resolute America/St_Johns America/Swift_Current America/Thunder_Bay America/Toronto America/Vancouver America/Whitehorse America/Winnipeg America/Yellowknife Canada/Atlantic Canada/Central Canada/Eastern Canada/Mountain Canada/Newfoundland Canada/Pacific Canada/Saskatchewan Canada/Yukon',
+  'Cape Verde': 'Atlantic/Cape_Verde',
+  'Caribbean NL': 'America/Kralendijk',
+  'Cayman Islands': 'America/Cayman',
+  'Central African Rep.': 'Africa/Bangui',
+  'Chad': 'Africa/Ndjamena',
+  'Chile': 'America/Coyhaique America/Punta_Arenas America/Santiago Chile/Continental Chile/EasterIsland Pacific/Easter',
+  'China': 'Asia/Chongqing Asia/Chungking Asia/Harbin Asia/Kashgar Asia/Shanghai Asia/Urumqi PRC',
+  'Christmas Island': 'Indian/Christmas',
+  'Cocos (Keeling) Islands': 'Indian/Cocos',
+  'Colombia': 'America/Bogota',
+  'Comoros': 'Indian/Comoro',
+  'Congo (Dem. Rep.)': 'Africa/Kinshasa Africa/Lubumbashi',
+  'Congo (Rep.)': 'Africa/Brazzaville',
+  'Cook Islands': 'Pacific/Rarotonga',
+  'Costa Rica': 'America/Costa_Rica',
+  'Croatia': 'Europe/Zagreb',
+  'Cuba': 'America/Havana Cuba',
+  'Curaçao': 'America/Curacao',
+  'Cyprus': 'Asia/Famagusta Asia/Nicosia Europe/Nicosia',
+  'Czech Republic': 'Europe/Prague',
+  'Côte d’Ivoire': 'Africa/Abidjan',
+  'Denmark': 'Europe/Copenhagen',
+  'Djibouti': 'Africa/Djibouti',
+  'Dominica': 'America/Dominica',
+  'Dominican Republic': 'America/Santo_Domingo',
+  'East Timor': 'Asia/Dili',
+  'Ecuador': 'America/Guayaquil Pacific/Galapagos',
+  'Egypt': 'Africa/Cairo Egypt',
+  'El Salvador': 'America/El_Salvador',
+  'Equatorial Guinea': 'Africa/Malabo',
+  'Eritrea': 'Africa/Asmara Africa/Asmera',
+  'Estonia': 'Europe/Tallinn',
+  'Eswatini (Swaziland)': 'Africa/Mbabane',
+  'Ethiopia': 'Africa/Addis_Ababa',
+  'Falkland Islands': 'Atlantic/Stanley',
+  'Faroe Islands': 'Atlantic/Faeroe Atlantic/Faroe',
+  'Fiji': 'Pacific/Fiji',
+  'Finland': 'Europe/Helsinki',
+  'France': 'Europe/Paris',
+  'French Guiana': 'America/Cayenne',
+  'French Polynesia': 'Pacific/Gambier Pacific/Marquesas Pacific/Tahiti',
+  'French S. Terr.': 'Indian/Kerguelen',
+  'Gabon': 'Africa/Libreville',
+  'Gambia': 'Africa/Banjul',
+  'Georgia': 'Asia/Tbilisi',
+  'Germany': 'Europe/Berlin Europe/Busingen',
+  'Ghana': 'Africa/Accra',
+  'Gibraltar': 'Europe/Gibraltar',
+  'Greece': 'Europe/Athens',
+  'Greenland': 'America/Danmarkshavn America/Godthab America/Nuuk America/Scoresbysund America/Thule',
+  'Grenada': 'America/Grenada',
+  'Guadeloupe': 'America/Guadeloupe',
+  'Guam': 'Pacific/Guam',
+  'Guatemala': 'America/Guatemala',
+  'Guernsey': 'Europe/Guernsey',
+  'Guinea': 'Africa/Conakry',
+  'Guinea-Bissau': 'Africa/Bissau',
+  'Guyana': 'America/Guyana',
+  'Haiti': 'America/Port-au-Prince',
+  'Honduras': 'America/Tegucigalpa',
+  'Hong Kong': 'Asia/Hong_Kong Hongkong',
+  'Hungary': 'Europe/Budapest',
+  'Iceland': 'Atlantic/Reykjavik Iceland',
+  'India': 'Asia/Calcutta Asia/Kolkata',
+  'Indonesia': 'Asia/Jakarta Asia/Jayapura Asia/Makassar Asia/Pontianak Asia/Ujung_Pandang',
+  'Iran': 'Asia/Tehran Iran',
+  'Iraq': 'Asia/Baghdad',
+  'Ireland': 'Eire Europe/Dublin',
+  'Isle of Man': 'Europe/Isle_of_Man',
+  'Israel': 'Asia/Jerusalem Asia/Tel_Aviv Israel',
+  'Italy': 'Europe/Rome',
+  'Jamaica': 'America/Jamaica Jamaica',
+  'Japan': 'Asia/Tokyo Japan',
+  'Jersey': 'Europe/Jersey',
+  'Jordan': 'Asia/Amman',
+  'Kazakhstan': 'Asia/Almaty Asia/Aqtau Asia/Aqtobe Asia/Atyrau Asia/Oral Asia/Qostanay Asia/Qyzylorda',
+  'Kenya': 'Africa/Nairobi',
+  'Kiribati': 'Pacific/Enderbury Pacific/Kanton Pacific/Kiritimati Pacific/Tarawa',
+  'Kuwait': 'Asia/Kuwait',
+  'Kyrgyzstan': 'Asia/Bishkek',
+  'Laos': 'Asia/Vientiane',
+  'Latvia': 'Europe/Riga',
+  'Lebanon': 'Asia/Beirut',
+  'Lesotho': 'Africa/Maseru',
+  'Liberia': 'Africa/Monrovia',
+  'Libya': 'Africa/Tripoli Libya',
+  'Liechtenstein': 'Europe/Vaduz',
+  'Lithuania': 'Europe/Vilnius',
+  'Luxembourg': 'Europe/Luxembourg',
+  'Macau': 'Asia/Macao Asia/Macau',
+  'Madagascar': 'Indian/Antananarivo',
+  'Malawi': 'Africa/Blantyre',
+  'Malaysia': 'Asia/Kuala_Lumpur Asia/Kuching',
+  'Maldives': 'Indian/Maldives',
+  'Mali': 'Africa/Bamako Africa/Timbuktu',
+  'Malta': 'Europe/Malta',
+  'Marshall Islands': 'Kwajalein Pacific/Kwajalein Pacific/Majuro',
+  'Martinique': 'America/Martinique',
+  'Mauritania': 'Africa/Nouakchott',
+  'Mauritius': 'Indian/Mauritius',
+  'Mayotte': 'Indian/Mayotte',
+  'Mexico': 'America/Bahia_Banderas America/Cancun America/Chihuahua America/Ciudad_Juarez America/Ensenada America/Hermosillo America/Matamoros America/Mazatlan America/Merida America/Mexico_City America/Monterrey America/Ojinaga America/Santa_Isabel America/Tijuana Mexico/BajaNorte Mexico/BajaSur Mexico/General',
+  'Micronesia': 'Pacific/Chuuk Pacific/Kosrae Pacific/Pohnpei Pacific/Ponape Pacific/Truk Pacific/Yap',
+  'Moldova': 'Europe/Chisinau Europe/Tiraspol',
+  'Monaco': 'Europe/Monaco',
+  'Mongolia': 'Asia/Choibalsan Asia/Hovd Asia/Ulaanbaatar Asia/Ulan_Bator',
+  'Montenegro': 'Europe/Podgorica',
+  'Montserrat': 'America/Montserrat',
+  'Morocco': 'Africa/Casablanca',
+  'Mozambique': 'Africa/Maputo',
+  'Myanmar (Burma)': 'Asia/Rangoon Asia/Yangon',
+  'Namibia': 'Africa/Windhoek',
+  'Nauru': 'Pacific/Nauru',
+  'Nepal': 'Asia/Kathmandu Asia/Katmandu',
+  'Netherlands': 'Europe/Amsterdam',
+  'New Caledonia': 'Pacific/Noumea',
+  'New Zealand': 'NZ NZ-CHAT Pacific/Auckland Pacific/Chatham',
+  'Nicaragua': 'America/Managua',
+  'Niger': 'Africa/Niamey',
+  'Nigeria': 'Africa/Lagos',
+  'Niue': 'Pacific/Niue',
+  'Norfolk Island': 'Pacific/Norfolk',
+  'North Korea': 'Asia/Pyongyang',
+  'North Macedonia': 'Europe/Skopje',
+  'Northern Mariana Islands': 'Pacific/Saipan',
+  'Norway': 'Atlantic/Jan_Mayen Europe/Oslo',
+  'Oman': 'Asia/Muscat',
+  'Pakistan': 'Asia/Karachi',
+  'Palau': 'Pacific/Palau',
+  'Palestine': 'Asia/Gaza Asia/Hebron',
+  'Panama': 'America/Panama',
+  'Papua New Guinea': 'Pacific/Bougainville Pacific/Port_Moresby',
+  'Paraguay': 'America/Asuncion',
+  'Peru': 'America/Lima',
+  'Philippines': 'Asia/Manila',
+  'Pitcairn': 'Pacific/Pitcairn',
+  'Poland': 'Europe/Warsaw Poland',
+  'Portugal': 'Atlantic/Azores Atlantic/Madeira Europe/Lisbon Portugal',
+  'Puerto Rico': 'America/Puerto_Rico',
+  'Qatar': 'Asia/Qatar',
+  'Romania': 'Europe/Bucharest',
+  'Russia': 'Asia/Anadyr Asia/Barnaul Asia/Chita Asia/Irkutsk Asia/Kamchatka Asia/Khandyga Asia/Krasnoyarsk Asia/Magadan Asia/Novokuznetsk Asia/Novosibirsk Asia/Omsk Asia/Sakhalin Asia/Srednekolymsk Asia/Tomsk Asia/Ust-Nera Asia/Vladivostok Asia/Yakutsk Asia/Yekaterinburg Europe/Astrakhan Europe/Kaliningrad Europe/Kirov Europe/Moscow Europe/Samara Europe/Saratov Europe/Ulyanovsk Europe/Volgograd W-SU',
+  'Rwanda': 'Africa/Kigali',
+  'Réunion': 'Indian/Reunion',
+  'Samoa (American)': 'Pacific/Pago_Pago Pacific/Samoa US/Samoa',
+  'Samoa (western)': 'Pacific/Apia',
+  'San Marino': 'Europe/San_Marino',
+  'Sao Tome & Principe': 'Africa/Sao_Tome',
+  'Saudi Arabia': 'Asia/Riyadh',
+  'Senegal': 'Africa/Dakar',
+  'Serbia': 'Europe/Belgrade',
+  'Seychelles': 'Indian/Mahe',
+  'Sierra Leone': 'Africa/Freetown',
+  'Singapore': 'Asia/Singapore Singapore',
+  'Slovakia': 'Europe/Bratislava',
+  'Slovenia': 'Europe/Ljubljana',
+  'Solomon Islands': 'Pacific/Guadalcanal',
+  'Somalia': 'Africa/Mogadishu',
+  'South Africa': 'Africa/Johannesburg',
+  'South Georgia & the South Sandwich Islands': 'Atlantic/South_Georgia',
+  'South Korea': 'Asia/Seoul ROK',
+  'South Sudan': 'Africa/Juba',
+  'Spain': 'Africa/Ceuta Atlantic/Canary Europe/Madrid',
+  'Sri Lanka': 'Asia/Colombo',
+  'St Barthelemy': 'America/St_Barthelemy',
+  'St Helena': 'Atlantic/St_Helena',
+  'St Kitts & Nevis': 'America/St_Kitts',
+  'St Lucia': 'America/St_Lucia',
+  'St Maarten (Dutch)': 'America/Lower_Princes',
+  'St Martin (French)': 'America/Marigot',
+  'St Pierre & Miquelon': 'America/Miquelon',
+  'St Vincent': 'America/St_Vincent',
+  'Sudan': 'Africa/Khartoum',
+  'Suriname': 'America/Paramaribo',
+  'Svalbard & Jan Mayen': 'Arctic/Longyearbyen',
+  'Sweden': 'Europe/Stockholm',
+  'Switzerland': 'Europe/Zurich',
+  'Syria': 'Asia/Damascus',
+  'Taiwan': 'Asia/Taipei ROC',
+  'Tajikistan': 'Asia/Dushanbe',
+  'Tanzania': 'Africa/Dar_es_Salaam',
+  'Thailand': 'Asia/Bangkok',
+  'Togo': 'Africa/Lome',
+  'Tokelau': 'Pacific/Fakaofo',
+  'Tonga': 'Pacific/Tongatapu',
+  'Trinidad & Tobago': 'America/Port_of_Spain',
+  'Tunisia': 'Africa/Tunis',
+  'Turkey': 'Asia/Istanbul Europe/Istanbul Turkey',
+  'Turkmenistan': 'Asia/Ashgabat Asia/Ashkhabad',
+  'Turks & Caicos Is': 'America/Grand_Turk',
+  'Tuvalu': 'Pacific/Funafuti',
+  'US minor outlying islands': 'Pacific/Midway Pacific/Wake',
+  'Uganda': 'Africa/Kampala',
+  'Ukraine': 'Europe/Kiev Europe/Kyiv Europe/Simferopol Europe/Uzhgorod Europe/Zaporozhye',
+  'United Arab Emirates': 'Asia/Dubai',
+  'United Kingdom': 'Europe/Belfast Europe/London GB GB-Eire',
+  'United States': 'America/Adak America/Anchorage America/Atka America/Boise America/Chicago America/Denver America/Detroit America/Fort_Wayne America/Indiana/Indianapolis America/Indiana/Knox America/Indiana/Marengo America/Indiana/Petersburg America/Indiana/Tell_City America/Indiana/Vevay America/Indiana/Vincennes America/Indiana/Winamac America/Indianapolis America/Juneau America/Kentucky/Louisville America/Kentucky/Monticello America/Knox_IN America/Los_Angeles America/Louisville America/Menominee America/Metlakatla America/New_York America/Nome America/North_Dakota/Beulah America/North_Dakota/Center America/North_Dakota/New_Salem America/Phoenix America/Shiprock America/Sitka America/Yakutat Navajo Pacific/Honolulu Pacific/Johnston US/Alaska US/Aleutian US/Arizona US/Central US/East-Indiana US/Eastern US/Hawaii US/Indiana-Starke US/Michigan US/Mountain US/Pacific',
+  'Uruguay': 'America/Montevideo',
+  'Uzbekistan': 'Asia/Samarkand Asia/Tashkent',
+  'Vanuatu': 'Pacific/Efate',
+  'Vatican City': 'Europe/Vatican',
+  'Venezuela': 'America/Caracas',
+  'Vietnam': 'Asia/Ho_Chi_Minh Asia/Saigon',
+  'Virgin Islands (UK)': 'America/Tortola',
+  'Virgin Islands (US)': 'America/St_Thomas America/Virgin',
+  'Wallis & Futuna': 'Pacific/Wallis',
+  'Western Sahara': 'Africa/El_Aaiun',
+  'Yemen': 'Asia/Aden',
+  'Zambia': 'Africa/Lusaka',
+  'Zimbabwe': 'Africa/Harare',
+  'Åland Islands': 'Europe/Mariehamn'
+};
